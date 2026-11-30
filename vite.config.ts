@@ -33,6 +33,8 @@ export default defineConfig({
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         'ai-agent': fileURLToPath(new URL('./ai-agent/index.html', import.meta.url)),
         computer: fileURLToPath(new URL('./computer/index.html', import.meta.url)),
+        'vibe-coding': fileURLToPath(new URL('./vibe-coding/index.html', import.meta.url)),
+        history: fileURLToPath(new URL('./history/index.html', import.meta.url)),
       },
     },
   },

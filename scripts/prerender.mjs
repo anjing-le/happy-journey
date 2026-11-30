@@ -1,6 +1,6 @@
 import { readFile, writeFile, rm } from 'node:fs/promises';
 
-const { render, renderWorkbench, renderLlmWorkbench } = await import('../.ssr/entry-server.js');
+const { render, renderWorkbench, renderLlmWorkbench, renderVibeWorkbench, renderHistoryWorkbench } = await import('../.ssr/entry-server.js');
 
 const homeHtmlPath = new URL('../dist/index.html', import.meta.url);
 const homeHtml = await readFile(homeHtmlPath, 'utf8');
@@ -16,5 +16,13 @@ const aiAgentHtmlPath = new URL('../dist/ai-agent/index.html', import.meta.url);
 const aiAgentHtml = await readFile(aiAgentHtmlPath, 'utf8');
 if (!aiAgentHtml.includes('<!--llm-html-->')) throw new Error('Prerender marker missing in ai-agent/index.html');
 await writeFile(aiAgentHtmlPath, aiAgentHtml.replace('<!--llm-html-->', renderLlmWorkbench()));
+
+for(const [route,renderPage] of [['vibe-coding',renderVibeWorkbench],['history',renderHistoryWorkbench]]){
+  const target=new URL(`../dist/${route}/index.html`,import.meta.url);
+  const html=await readFile(target,'utf8');
+  const marker=`<!--${route}-html-->`;
+  if(!html.includes(marker))throw new Error(`Prerender marker missing: ${route}`);
+  await writeFile(target,html.replace(marker,renderPage()));
+}
 
 await rm(new URL('../.ssr/', import.meta.url), { recursive: true, force: true });

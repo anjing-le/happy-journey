@@ -1,4 +1,4 @@
-export type TrackId = 'llm' | 'computer' | 'finance' | 'music' | 'food' | 'fitness';
+export type TrackId = 'llm' | 'computer' | 'finance' | 'music' | 'food' | 'fitness' | 'vibe-coding' | 'history';
 
 export type Track = {
   id: TrackId;
@@ -29,6 +29,18 @@ export const tracks: Track[] = [
     scope: '4 篇 · 16 章',
     description: '从算法与硬件到操作系统和网络，用连续沙盘拆透计算机底层机制',
     href: 'computer/',
+  },
+  {
+    id:'vibe-coding',name:'Vibe Coding',seriesTitle:'Vibe Coding 图解',
+    scope:'6 篇 · 18 章目录',
+    description:'从一个保存按钮开始，学会准确表达、看懂交互与验证结果',
+    href:'vibe-coding/',
+  },
+  {
+    id:'history',name:'历史',seriesTitle:'图解历史',
+    scope:'世界并行 · 导览',
+    description:'用共同时间窗看世界，沿区域、交流与日常生活比较不同社会',
+    href:'history/',
   },
   {
     id: 'finance',

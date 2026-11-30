@@ -215,6 +215,20 @@ function ComputerMiniDiagram() {
   );
 }
 
+function NewBookPreview({history=false}:{history?:boolean}){
+ return <svg viewBox="0 0 460 162" className="shelf-preview__svg" aria-hidden="true">
+  <rect x="12" y="12" width="436" height="138" rx="16" fill={history?'#eef2e6':'#f8f0d9'}/>
+  {history?<>
+    <text x="30" y="40" fontSize="13" fontWeight="750" fill="#425b3c">同一时间，世界有不同的经历</text>
+    <line x1="248" x2="248" y1="55" y2="135" stroke="#7a9066" strokeWidth="3"/>
+    {['东亚','南亚','东地中海'].map((v,i)=><g key={v}><text x="32" y={74+i*28} fontSize="11">{v}</text><rect x={135+i*18} y={60+i*28} width={235-i*30} height="20" rx="6" fill={['#e8d7a2','#c7d7b8','#d8d0e5'][i]} stroke="#52634a"/></g>)}
+  </>:<>
+    <text x="30" y="40" fontSize="13" fontWeight="750" fill="#654e26">“保存成功”，需要哪几份证据？</text>
+    {['输入草稿','等待回执','核对记录'].map((v,i)=><g key={v}><rect x={28+i*139} y="62" width="120" height="66" rx="11" fill={['#fffdf8','#eee3bd','#d5e2c6'][i]} stroke="#40382a" strokeWidth="1.7"/><text x={88+i*139} y="90" textAnchor="middle" fontSize="12" fontWeight="700">{v}</text><text x={88+i*139} y="113" textAnchor="middle" fontSize="10">{['本地还没保存','请求还在途中','结果可查回'][i]}</text></g>)}
+  </>}
+ </svg>;
+}
+
 function QuietTrackGlyph({ id, bg }: { id: TrackId; bg?: string }) {
   return (
     <span className="quiet-card__glyph" style={{ backgroundColor: bg || '#f3efe6' }} aria-hidden="true">
@@ -262,7 +276,7 @@ function FeaturedTrackCard({ track }: { track: Track }) {
       aria-label={`${title}：${track.description}`}
     >
       <div className="featured-card__preview">
-        {track.id === 'llm' ? <LlmMiniDiagram /> : <ComputerMiniDiagram />}
+        {track.id === 'llm' ? <LlmMiniDiagram /> : track.id === 'computer' ? <ComputerMiniDiagram /> : <NewBookPreview history={track.id==='history'}/>}
       </div>
 
       <div className="featured-card__body">
