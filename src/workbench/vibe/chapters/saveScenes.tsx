@@ -29,7 +29,7 @@ function Run({kind,step,paused}:{kind:'receipt'|'failure'|'verify';step:number;p
  <Block x={620} y={374} title="昵称记录" glyph="db" spec={`记录版本 v${version}`} sub={writes?`教学写入 ${writes} 次`:'还没有本次写入'} tone={writes===2?'peach':'sage'}/>
  <Flow points={[[151,307],[240,273]]} label="发起意图" paused={paused}/>
  <Flow points={[[370,273],[555,273]]} label={failure&&step===2?'查 op-17 结果':'提交昵称 / 操作编号'} paused={paused} failed={failure&&step===0}/>
- <Flow points={[[685,292],[742,325],[742,423],[690,423]]} label={kind==='verify'&&step===2?'不再写入':'提交变更'} paused={paused} active={receipt?step===2:failure?step>0:step!==2}/>
+ <Flow points={[[685,292],[742,325],[742,423],[690,423]]} label={failure&&step===2?'读取记录':kind==='verify'&&step===2?'不再写入':'提交变更'} paused={paused} active={receipt?step===2:failure?step>0:step!==2}/>
  <Flow points={[[560,418],[422,418],[300,330]]} label={failure&&step===1?'回执丢失 → 未知':failure&&step===2?'查回已提交结果':receipt&&step<2?'等待可信回执':'核对回执与版本'} paused={paused} failed={failure&&step===1} active={!(receipt&&step<2)}/>
  {[0,1].map(i=><g key={i}><IsoPrism {...camera} x={q[0]+i*.8} y={q[1]} dx={.65} dy={.8} dz={.45} tone={kind==='verify'&&step===0?'peach':i?'ghost':'sage'}/></g>)}
  <Note x={267} y={436}>{kind==='verify'?(step===0?'两个意图 · 两个编号':'同一操作 · 稳定编号'):'操作记录：关联这一次保存'}</Note>
