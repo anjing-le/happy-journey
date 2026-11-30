@@ -299,6 +299,16 @@ export default function WorkbenchApp({
       if (liveRef.current.searchOpen) return;
 
       const targetEl = e.target as HTMLElement | null;
+      // Left index area (.wb-rail): scroll the TOC naturally instead of charging the lesson bar
+      if (targetEl?.closest('.wb-tree')) {
+        return;
+      }
+      if (targetEl?.closest('.wb-rail')) {
+        e.preventDefault();
+        treeRef.current?.scrollBy({ top: e.deltaY });
+        return;
+      }
+
       // Only allow native scroll inside right explanation body if its text genuinely overflows
       const rightBody = targetEl?.closest('.wb-panel__body') as HTMLElement | null;
       if (rightBody && rightBody.scrollHeight > rightBody.clientHeight + 2 && Math.abs(e.deltaY) >= Math.abs(e.deltaX)) {
@@ -558,7 +568,7 @@ export default function WorkbenchApp({
       onPointerDown={(e) => {
         if (searchOpen) return;
         const target = e.target as HTMLElement;
-        if (target.closest('a, button, input, pre')) return;
+        if (target.closest('a, button, input, pre, .wb-rail')) return;
         dragRef.current = {
           active: true,
           pointerId: e.pointerId,
