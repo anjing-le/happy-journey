@@ -1,0 +1,10 @@
+import type { Term } from './types';
+import { frontend } from './frontend';
+import { backend } from './backend';
+import { product } from './product';
+import { testing } from './testing';
+import { technology } from './technology';
+import { ai } from './ai';
+import { git } from './git';
+import { design } from './design';
+export const terms:Term[] = [...frontend,...backend,...product,...testing,...technology,...ai,...git,...design];

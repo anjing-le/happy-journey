@@ -2,7 +2,7 @@ import { cloneElement, type ReactNode, type ReactElement, type SVGProps, type Co
 import { IllustrationCanvas, DiagramCard, DiagramArrow } from '../IllustrationPrimitives';
 export { DiagramZone, StepBadge, VerdictBadge } from '../IllustrationPrimitives';
 export { IsoSceneCanvas, MetricStrip, StageLegend } from '../IsoPrimitives';
-export type Page={label:string;canvas?:'2d'|'iso';render:(paused:boolean,select?:(id:string,step?:number)=>void)=>ReactNode};
+export type Page={label:string;canvas?:'2d'|'iso';interactive?:boolean;render:(paused:boolean,select?:(id:string,step?:number)=>void)=>ReactNode};
 export type Pages=Record<string,Page[]>;
 export function Canvas({label,children}:{label:string;children:ReactNode}){
  return cloneElement(IllustrationCanvas({label,children}) as ReactElement<SVGProps<SVGSVGElement>>,{role:'group'});

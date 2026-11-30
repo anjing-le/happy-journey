@@ -1,218 +1,37 @@
 {
   "date": "2026-11-30",
-  "pageChecks": 57,
-  "viewports": [
-    [
-      1440,
-      900
-    ],
-    [
-      860,
-      720
-    ],
-    [
-      390,
-      844
-    ]
-  ],
-  "issues": [],
-  "runtimeErrors": [],
-  "scenarioChecks": [
-    {
-      "track": "vibe-coding",
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "staticChapters": 17
-    },
-    {
-      "track": "history",
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "staticChapters": 18
-    },
-    {
-      "track": "vibe-coding",
-      "viewport": {
-        "width": 860,
-        "height": 720
-      },
-      "staticChapters": 17
-    },
-    {
-      "track": "history",
-      "viewport": {
-        "width": 860,
-        "height": 720
-      },
-      "staticChapters": 18
-    },
-    {
-      "track": "vibe-coding",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "staticChapters": 17
-    },
-    {
-      "track": "history",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "staticChapters": 18
-    },
-    {
-      "scenario": "success",
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "pending": {
-        "attempts": "1",
-        "writes": "0",
-        "status": "pending"
-      },
-      "settled": {
-        "attempts": "1",
-        "writes": "1",
-        "status": "success",
-        "input": "安静的新昵称"
-      }
-    },
-    {
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "retry": {
-        "attempts": "2",
-        "writes": "1",
-        "status": "success"
-      }
-    },
-    {
-      "scenario": "failure",
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "pending": {
-        "attempts": "1",
-        "writes": "0",
-        "status": "pending"
-      },
-      "settled": {
-        "attempts": "1",
-        "writes": "0",
-        "status": "error",
-        "input": "安静的新昵称"
-      }
-    },
-    {
-      "scenario": "lost",
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "pending": {
-        "attempts": "1",
-        "writes": "0",
-        "status": "pending"
-      },
-      "settled": {
-        "attempts": "1",
-        "writes": "1",
-        "status": "unknown",
-        "input": "安静的新昵称"
-      }
-    },
-    {
-      "scenario": "success",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "pending": {
-        "attempts": "1",
-        "writes": "0",
-        "status": "pending"
-      },
-      "settled": {
-        "attempts": "1",
-        "writes": "1",
-        "status": "success",
-        "input": "安静的新昵称"
-      }
-    },
-    {
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "retry": {
-        "attempts": "2",
-        "writes": "1",
-        "status": "success"
-      }
-    },
-    {
-      "scenario": "failure",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "pending": {
-        "attempts": "1",
-        "writes": "0",
-        "status": "pending"
-      },
-      "settled": {
-        "attempts": "1",
-        "writes": "0",
-        "status": "error",
-        "input": "安静的新昵称"
-      }
-    },
-    {
-      "scenario": "lost",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "pending": {
-        "attempts": "1",
-        "writes": "0",
-        "status": "pending"
-      },
-      "settled": {
-        "attempts": "1",
-        "writes": "1",
-        "status": "unknown",
-        "input": "安静的新昵称"
-      }
-    },
-    {
-      "touchScroll": 179
-    },
-    {
-      "pan": {
-        "left": 188,
-        "width": 800,
-        "index": "0"
-      }
-    }
-  ],
-  "scope": {
-    "vibe": "18-chapter syllabus; preface and chapter 01 only",
-    "history": "18-chapter planned syllabus; 3-page overview only"
+  "coverage": {
+    "terms": 360,
+    "sourceExercises": 334,
+    "missingTrace": []
   },
+  "chapters": 103,
+  "lessons": 528,
+  "pages": 1380,
+  "viewports": [
+    "1440x900",
+    "860x720",
+    "390x844"
+  ],
+  "pageChecks": 4140,
+  "guideLinks": 439,
+  "quizPairs": 360,
+  "geometryIssues": 0,
+  "runtimeErrors": 0,
+  "finalNavigationAndButtonFixChecks": 72,
+  "saveAndMobileRegressionCases": 10,
+  "protectedFilesUnchanged": 6,
   "builds": [
-    "/happy-journey/ passed",
-    "/ passed"
+    "BASE_PATH=/happy-journey/ npm run build",
+    "npm run build"
+  ],
+  "artifacts": {
+    "github": "vibe-coding-xAC_iHMq.js",
+    "cloudflare": "vibe-coding-C6IS1NmD.js"
+  },
+  "limitations": [
+    "Chrome touch simulation; not iOS device testing",
+    "Local teaching simulations; no real services connected",
+    "Geometry checks do not prove teaching quality"
   ]
 }

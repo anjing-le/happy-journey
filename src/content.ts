@@ -32,8 +32,8 @@ export const tracks: Track[] = [
   },
   {
     id:'vibe-coding',name:'Vibe Coding',seriesTitle:'Vibe Coding 图解',
-    scope:'6 篇 · 18 章目录',
-    description:'从一个保存按钮开始，学会准确表达、看懂交互与验证结果',
+    scope:'360 概念 · 9 章实战',
+    description:'360个概念、官网实战与界面品控，把AI编程变成可核验的交付',
     href:'vibe-coding/',
   },
   {

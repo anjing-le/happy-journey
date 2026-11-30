@@ -1,7 +1,7 @@
 import type { Lesson } from '../../types';
 export const lessons:Lesson[]=[
  {id:'vc-save-guide',title:'本章导读',scene:'vc-save-guide',isOverview:true,steps:[
- {anchor:'亲手保存',title:'一个按钮牵着三种不同的事实',lead:'界面显示、请求结果与存储状态必须分开判断。',points:[{label:'手上',text:'输入是否保留，等待能否感知，能否重复点击'},{label:'路上',text:'请求是否成功，失败是否代表一定没有写入'},{label:'落地',text:'核对操作编号、写入结果与保存后的读回'}],takeaway:'先把这一组打磨好，其他章节只列目录。'}]},
+ {anchor:'亲手保存',title:'一个按钮牵着三种不同的事实',lead:'界面显示、请求结果与存储状态必须分开判断。',points:[{label:'手上',text:'输入是否保留，等待能否感知，能否重复点击'},{label:'路上',text:'请求是否成功，失败是否代表一定没有写入'},{label:'落地',text:'核对操作编号、写入结果与保存后的读回'}],takeaway:'把判断迁移到接口、权限、数据库与测试。'}]},
  {id:'vc-save-ui',title:'1.1 按下按钮以后',scene:'vc-save-ui',steps:[
  {anchor:'进入等待',title:'输入框里的新值，首先只是一份草稿',lead:'输入改变了页面状态，尚未证明任何保存发生。',points:[{label:'输入',text:'昵称有可见标签，空白不能提交'}, {label:'边界',text:'草稿与模拟服务端记录分开显示'}],takeaway:'试着改昵称，观察右侧记录是否跟着改变。'},
  {anchor:'核对返回',title:'等待状态先出现，成功消息要晚一点',lead:'提交后锁住重复动作，等待这次请求的实际结果。',points:[{label:'反馈',text:'按钮显示保存中，输入暂时锁定'}, {label:'防连点',text:'同一轮等待只允许一个提交进入'}],takeaway:'连续点两次，检查请求数和写入数。'},

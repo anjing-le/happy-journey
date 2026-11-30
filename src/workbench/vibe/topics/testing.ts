@@ -1,0 +1,17 @@
+import type { Term } from './types';
+export const testing:Term[] = [
+ {"id": "acceptance-criteria", "title": "验收标准", "english": "Acceptance Criteria", "category": "测试", "part": "测试", "chapter": "vc-book-59", "claim": "验收标准描述可检查的用户结果", "example": "昵称保存后刷新，仍读到相同编号和新值", "boundary": "写了实现步骤还不等于定义了成功条件", "sourcePractice": true},
+ {"id": "test-case", "title": "测试用例", "english": "Test Case", "category": "测试", "part": "测试", "chapter": "vc-book-59", "claim": "用例固定前提、输入、步骤与预期", "example": "空邮箱提交应保留输入并显示字段错误", "boundary": "一条用例不能覆盖全部风险", "sourcePractice": true},
+ {"id": "unit-test", "title": "单元测试", "english": "Unit Test", "category": "测试", "part": "测试", "chapter": "vc-book-59", "claim": "单元测试隔离检查一项较小责任", "example": "给金额函数输入边界值并断言结果", "boundary": "函数通过不能证明服务与数据库接好了", "sourcePractice": true},
+ {"id": "integration-test", "title": "集成测试", "english": "Integration Test", "category": "测试", "part": "测试", "chapter": "vc-book-59", "claim": "集成测试检查选定模块间的配合", "example": "请求经过校验进入测试数据库再读回", "boundary": "不必每次都覆盖完整浏览器旅程", "sourcePractice": true},
+ {"id": "contract-testing", "title": "契约测试", "english": "Contract Testing", "category": "测试", "part": "测试", "chapter": "vc-book-59", "claim": "契约测试检查调用双方依赖的接口约定", "example": "调用方依赖id字段，提供方删字段则失败", "boundary": "字段兼容不说明金额计算或副作用正确", "sourcePractice": true},
+ {"id": "e2e-test", "title": "端到端测试", "english": "End-to-End Test", "category": "测试", "part": "测试", "chapter": "vc-book-60", "claim": "端到端测试跨过关键用户流程的各层", "example": "从填写到提交，再刷新验证保存结果", "boundary": "成本较高，应聚焦重要旅程", "sourcePractice": true},
+ {"id": "smoke-test", "title": "冒烟测试", "english": "Smoke Test", "category": "测试", "part": "测试", "chapter": "vc-book-60", "claim": "冒烟用少量关键检查快速决定能否继续", "example": "新版本先测登录、查询与一次关键提交", "boundary": "服务能启动不是完整的关键路径证据", "sourcePractice": true},
+ {"id": "regression-test", "title": "回归测试", "english": "Regression Test", "category": "测试", "part": "测试", "chapter": "vc-book-60", "claim": "回归检查改动有没有破坏原有能力", "example": "修复筛选后重查排序与分页", "boundary": "只验证新增功能不足以发现旧功能回退", "sourcePractice": true},
+ {"id": "test-coverage", "title": "测试覆盖率", "english": "Test Coverage", "category": "测试", "part": "测试", "chapter": "vc-book-60", "claim": "覆盖率描述测试触达的范围", "example": "函数两条分支都触达后核对断言质量", "boundary": "覆盖率100%不等于没有缺陷", "sourcePractice": true},
+ {"id": "test-double", "title": "测试替身", "english": "Test Double", "category": "测试", "part": "测试", "chapter": "vc-book-60", "claim": "测试替身用可控制结果代替选定依赖", "example": "假支付依次返回成功、失败与超时", "boundary": "模拟服务成功不能证明真实支付可用", "sourcePractice": true},
+ {"id": "test-fixture", "title": "测试数据与 Fixture", "english": "Test Data and Fixture", "category": "测试", "part": "测试", "chapter": "vc-book-61", "claim": "Fixture为测试准备并清理可重复的前提", "example": "每次创建测试订单，结束删除测试记录", "boundary": "依赖上次手工残留会让测试相互污染", "sourcePractice": true},
+ {"id": "flaky-test", "title": "不稳定测试", "english": "Flaky Test", "category": "测试", "part": "测试", "chapter": "vc-book-61", "claim": "不稳定测试在同代码条件下偶发红绿变化", "example": "网络等待不固定造成同一检查时过时败", "boundary": "重复跑绿不能证明根因已经修复", "sourcePractice": true},
+ {"id": "load-testing", "title": "负载测试", "english": "Load Testing", "category": "测试", "part": "测试", "chapter": "vc-book-61", "claim": "负载测试测量给定规模下的系统表现", "example": "固定请求模型，记录吞吐、延迟与错误", "boundary": "结果只适用于此次场景与环境", "sourcePractice": true},
+ {"id": "quality-gate", "title": "质量门禁", "english": "Quality Gate", "category": "测试", "part": "测试", "chapter": "vc-book-61", "claim": "质量门禁让检查结果真正控制能否继续", "example": "测试失败时阻止合并和发布", "boundary": "扫描工具装好但没拦住流程就不是门禁", "sourcePractice": true},
+];
