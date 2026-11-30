@@ -19,7 +19,7 @@ export const tracks: Track[] = [
     name: '大模型',
     seriesTitle: '图解 AI Agent',
     scope: '7 篇 · 30 章',
-    description: '精编自企业级智能体架构白皮书，从模型认知到可靠生产系统',
+    description: '沿着架构、构建、运行、治理与调优，理解 Agent 如何从原型走向生产',
     href: 'llm/',
   },
   {
