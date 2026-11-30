@@ -4,11 +4,10 @@ import { StageCanvas } from './StageCanvas';
 import type { Lesson, SceneRendererProps, TrackJourneyConfig } from './types';
 import './workbench.css';
 
-const CHARGE_DISTANCE_PX = 165;
-/** Hold steady during active scrolling; decay smoothly after user pauses for 380ms */
-const IDLE_DECAY_DELAY_MS = 380;
-/** Horizontal wheel distance per step */
-const HORIZONTAL_STEP_PX = 54;
+const STEP_SCROLL_PX = 108;
+/** Hold steady during active scrolling; settle unfinished sub-page charge smoothly after 320ms idle */
+const IDLE_DECAY_DELAY_MS = 320;
+const HORIZONTAL_STEP_PX = 76;
 
 type FlatLessonItem = {
   chapterId: string;
@@ -70,7 +69,8 @@ export default function WorkbenchApp({
   );
   const currentItem = flatLessons[currentIdx];
   const currentLesson = currentItem.lesson;
-  const safeStepIndex = Math.min(stepIndex, currentLesson.steps.length - 1);
+  const totalSteps = Math.max(1, currentLesson.steps.length);
+  const safeStepIndex = Math.min(stepIndex, totalSteps - 1);
   const currentStep = currentLesson.steps[safeStepIndex];
 
   // Wrap-around lesson neighbors so scrolling never slams into a dead wall
@@ -80,8 +80,9 @@ export default function WorkbenchApp({
   const linearNextLesson = flatLessons[currentIdx + 1]?.lesson ?? null;
 
   // Imperative 120fps physics state (zero React state updates per wheel/rAF frame!)
+  // `charge` (-100..+100) tracks sub-page movement within the current 1/N page slice.
   const motionRef = useRef<{
-    charge: number; // -100..+100
+    charge: number;
     rafId: number | null;
     lastFrameTs: number;
     lastInputTs: number;
@@ -90,12 +91,9 @@ export default function WorkbenchApp({
     lockedAxis: 'x' | 'y' | null;
     axisSampleX: number;
     axisSampleY: number;
-    consumedFlickDir: number; // -1, 0, +1: absorbs passive inertia tail of a completed vertical switch
+    consumedFlickDir: number; // -1, 0, +1: 1-flick-1-page detent absorbing passive inertia tail
     switchTs: number;
-    accX: number;
-    prevAbsWheelDx: number;
-    consumedHorizDir: number; // -1, 0, +1: strict 1-swipe-1-step latch for horizontal trackpad flicks
-    horizSwitchTs: number;
+    smoothNextCommit: boolean;
   }>({
     charge: 0,
     rafId: null,
@@ -108,10 +106,7 @@ export default function WorkbenchApp({
     axisSampleY: 0,
     consumedFlickDir: 0,
     switchTs: 0,
-    accX: 0,
-    prevAbsWheelDx: 0,
-    consumedHorizDir: 0,
-    horizSwitchTs: 0,
+    smoothNextCommit: false,
   });
 
   const dragRef = useRef<{
@@ -120,22 +115,39 @@ export default function WorkbenchApp({
     startX: number;
     startY: number;
     lockedAxis: 'x' | 'y' | null;
-    horizStepDone: boolean;
   }>({
     active: false,
     pointerId: null,
     startX: 0,
     startY: 0,
     lockedAxis: null,
-    horizStepDone: false,
   });
 
-  // Paint charge directly onto GPU layer (`transform: scaleX`) without re-rendering React
-  const paintChargeDOM = (activeId: string, signedCharge: number) => {
-    const ratio = Math.min(1, Math.max(0, Math.abs(signedCharge) / 100));
-    const origin = signedCharge >= 0 ? 'left center' : 'right center';
+  // Paint page-proportional progress (`(stepIdx + subCharge/100) / totalSteps`) directly onto GPU layer
+  const paintProgressDOM = (
+    activeId: string,
+    stepIdx: number,
+    stepsCount: number,
+    signedSubCharge: number,
+    animate = false,
+  ) => {
+    const n = Math.max(1, stepsCount);
+    let ratio = 0;
+    let origin = 'left center';
+
+    if (signedSubCharge < 0 && stepIdx === 0) {
+      origin = 'right center';
+      ratio = Math.min(1, Math.abs(signedSubCharge) / 100 / Math.max(2, n));
+    } else {
+      origin = 'left center';
+      ratio = Math.min(1, Math.max(0, (stepIdx + signedSubCharge / 100) / n));
+    }
+
     for (const [id, span] of Object.entries(fillRefs.current)) {
       if (!span) continue;
+      span.style.transition = animate
+        ? 'transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease'
+        : 'none';
       if (id === activeId && ratio > 0.002) {
         span.style.transformOrigin = origin;
         span.style.opacity = '1';
@@ -170,8 +182,10 @@ export default function WorkbenchApp({
     } catch {
       // Ignore quota errors
     }
-    // Ensure clean 0% fill whenever active lesson changes & smoothly keep active chapter/tab in view inside .wb-tree
-    paintChargeDOM(lessonId, motionRef.current.charge);
+    const animate = motionRef.current.smoothNextCommit;
+    motionRef.current.smoothNextCommit = false;
+    paintProgressDOM(lessonId, safeStepIndex, totalSteps, motionRef.current.charge, animate);
+
     const treeEl = treeRef.current;
     const btnEl = tabBtnRefs.current[lessonId];
     const chapEl = chapterRefs.current[currentItem.chapterId];
@@ -191,12 +205,12 @@ export default function WorkbenchApp({
       }
       setTreeScrolled(nextTop > 6);
     }
-  }, [currentItem.chapterId, lessonId, safeStepIndex, storageKey]);
+  }, [currentItem.chapterId, lessonId, safeStepIndex, storageKey, totalSteps]);
 
   const selectLesson = (targetId: string, targetStep = 0) => {
     setChapterExpansion(null);
     motionRef.current.charge = 0;
-    paintChargeDOM(targetId, 0);
+    motionRef.current.smoothNextCommit = true;
     setLessonId(targetId);
     setStepIndex(targetStep);
     setScaleOverride(null);
@@ -205,50 +219,59 @@ export default function WorkbenchApp({
     setSearchOpen(false);
   };
 
-  const goPrevStep = () => {
+  const goPrevStep = (fromScroll = false) => {
+    motionRef.current.charge = 0;
+    motionRef.current.smoothNextCommit = !fromScroll;
     setScaleOverride(null);
     if (safeStepIndex > 0) {
+      if (fromScroll) {
+        paintProgressDOM(lessonId, safeStepIndex - 1, totalSteps, 0, false);
+      }
       setStepIndex(safeStepIndex - 1);
     } else {
+      const prevSteps = Math.max(1, prevWrapLesson.steps.length);
+      if (fromScroll) {
+        paintProgressDOM(prevWrapLesson.id, prevSteps - 1, prevSteps, 0, false);
+      }
       setChapterExpansion(null);
       setLessonId(prevWrapLesson.id);
-      setStepIndex(prevWrapLesson.steps.length - 1);
+      setStepIndex(prevSteps - 1);
     }
   };
 
-  const goNextStep = () => {
+  const goNextStep = (fromScroll = false) => {
+    motionRef.current.charge = 0;
+    motionRef.current.smoothNextCommit = !fromScroll;
     setScaleOverride(null);
-    if (safeStepIndex < currentLesson.steps.length - 1) {
+    if (safeStepIndex < totalSteps - 1) {
+      if (fromScroll) {
+        paintProgressDOM(lessonId, safeStepIndex + 1, totalSteps, 0, false);
+      }
       setStepIndex(safeStepIndex + 1);
     } else {
+      if (fromScroll) {
+        paintProgressDOM(nextWrapLesson.id, 0, Math.max(1, nextWrapLesson.steps.length), 0, false);
+      }
       setChapterExpansion(null);
       setLessonId(nextWrapLesson.id);
       setStepIndex(0);
     }
   };
 
-  const switchToNextLesson = () => {
-    selectLesson(nextWrapLesson.id, 0);
-  };
-
-  const switchToPrevLesson = () => {
-    selectLesson(prevWrapLesson.id, 0);
-  };
-
   const liveRef = useRef({
     lessonId,
+    safeStepIndex,
+    totalSteps,
     goPrevStep,
     goNextStep,
-    switchToNextLesson,
-    switchToPrevLesson,
     searchOpen,
   });
   liveRef.current = {
     lessonId,
+    safeStepIndex,
+    totalSteps,
     goPrevStep,
     goNextStep,
-    switchToNextLesson,
-    switchToPrevLesson,
     searchOpen,
   };
 
@@ -262,18 +285,19 @@ export default function WorkbenchApp({
       m.lastFrameTs = now;
 
       const absC = Math.abs(m.charge);
-      if (absC < 0.25) {
+      if (absC < 0.35) {
         m.charge = 0;
         m.rafId = null;
-        paintChargeDOM(liveRef.current.lessonId, 0);
+        const lv = liveRef.current;
+        paintProgressDOM(lv.lessonId, lv.safeStepIndex, lv.totalSteps, 0, false);
         return;
       }
 
       if (!dragRef.current.active && now - m.lastInputTs >= IDLE_DECAY_DELAY_MS) {
-        // Smooth exponential + linear ease-out back to 0
-        const nextAbs = Math.max(0, absC * Math.pow(0.012, dt) - 28 * dt);
+        const nextAbs = Math.max(0, absC * Math.pow(0.012, dt) - 32 * dt);
         m.charge = Math.sign(m.charge) * nextAbs;
-        paintChargeDOM(liveRef.current.lessonId, m.charge);
+        const lv = liveRef.current;
+        paintProgressDOM(lv.lessonId, lv.safeStepIndex, lv.totalSteps, m.charge, false);
       }
 
       m.rafId = window.requestAnimationFrame(tick);
@@ -336,84 +360,43 @@ export default function WorkbenchApp({
         m.axisSampleX = 0;
         m.axisSampleY = 0;
         m.consumedFlickDir = 0;
-        m.consumedHorizDir = 0;
-        m.accX = 0;
       }
 
       // Determine gesture axis lock cleanly so diagonal trackpad jitter never interrupts
       if (!m.lockedAxis) {
         m.axisSampleX += Math.abs(dx);
         m.axisSampleY += Math.abs(dy);
-        if (m.axisSampleX + m.axisSampleY >= 4) {
-          m.lockedAxis = m.axisSampleX > m.axisSampleY * 1.15 ? 'x' : 'y';
-        } else {
-          // Even before 4px lock, accumulate dominant horizontal micro-delta
-          if (Math.abs(dx) > Math.abs(dy) * 1.2) {
-            m.accX += dx;
-            return;
-          }
+        if (m.axisSampleX + m.axisSampleY >= 3.5) {
+          m.lockedAxis = m.axisSampleX > m.axisSampleY * 1.12 ? 'x' : 'y';
         }
       }
 
-      if (m.lockedAxis === 'x') {
-        const absDx = Math.abs(dx);
-        if (absDx < 0.05) return;
-        const dirX = Math.sign(dx);
+      const activeAxis = m.lockedAxis ?? (Math.abs(dx) > Math.abs(dy) * 1.12 ? 'x' : 'y');
+      const rawDelta = activeAxis === 'x' ? dx : dy;
+      const stepDist = activeAxis === 'x' ? HORIZONTAL_STEP_PX : STEP_SCROLL_PX;
+      const absDelta = Math.abs(rawDelta);
+      if (absDelta < 0.05) return;
+      const dir = Math.sign(rawDelta);
 
-        // Strict 1-swipe-1-step latch: ignore decaying inertia tail of the same horizontal swipe,
-        // unlock immediately on direction reversal or a fresh accelerating finger stroke!
-        if (m.consumedHorizDir !== 0) {
-          const reversed = dirX !== m.consumedHorizDir;
-          const reAccelerated = now - m.horizSwitchTs > 150 && absDx > m.prevAbsWheelDx * 1.5 + 4;
-          if (reversed || reAccelerated) {
-            m.consumedHorizDir = 0;
-            m.accX = 0;
-          } else {
-            m.prevAbsWheelDx = absDx;
-            return;
-          }
-        }
-        m.prevAbsWheelDx = absDx;
-
-        m.accX += dx;
-        if (m.accX >= HORIZONTAL_STEP_PX) {
-          m.accX = 0;
-          m.consumedHorizDir = 1;
-          m.horizSwitchTs = now;
-          liveRef.current.goNextStep();
-        } else if (m.accX <= -HORIZONTAL_STEP_PX) {
-          m.accX = 0;
-          m.consumedHorizDir = -1;
-          m.horizSwitchTs = now;
-          liveRef.current.goPrevStep();
-        }
-        return;
-      }
-
-      // Vertical Tab Charge Axis
-      const absDy = Math.abs(dy);
-      if (absDy < 0.05) return;
-      const dir = Math.sign(dy);
-
-      // If we just switched lessons on this flick, absorb passive coasting inertia,
-      // BUT unlock immediately if user reverses direction OR starts a fresh accelerating stroke!
+      // Strict 1-flick-1-page detent: absorb passive coasting inertia after advancing a page,
+      // BUT unlock immediately on direction reversal OR a fresh accelerating finger stroke!
       if (m.consumedFlickDir !== 0) {
         const reversed = dir !== m.consumedFlickDir;
-        const reAccelerated = now - m.switchTs > 130 && absDy > m.prevAbsWheelDelta * 1.45 + 3.5;
+        const reAccelerated = now - m.switchTs > 130 && absDelta > m.prevAbsWheelDelta * 1.45 + 3.5;
         if (reversed || reAccelerated) {
           m.consumedFlickDir = 0;
         } else {
-          m.prevAbsWheelDelta = absDy;
+          m.prevAbsWheelDelta = absDelta;
           return;
         }
       }
-      m.prevAbsWheelDelta = absDy;
+      m.prevAbsWheelDelta = absDelta;
 
-      // Smooth 1:1 tracking for trackpad glides; cap single wheel spike to 44px (~26% per notch)
-      const cappedDy = dir * Math.min(44, absDy);
-      const deltaPct = (cappedDy / CHARGE_DISTANCE_PX) * 100;
+      // Smooth 1:1 tracking for trackpad glides & mouse wheels within the current 1/N page slice
+      const cappedDelta = dir * Math.min(42, absDelta);
+      const deltaPct = (cappedDelta / stepDist) * 100;
 
-      // Reversing direction sheds opposite charge briskly
+      // Reversing direction sheds opposite sub-page charge briskly
       if (m.charge !== 0 && Math.sign(deltaPct) !== Math.sign(m.charge)) {
         m.charge += deltaPct * 1.35;
       } else {
@@ -421,16 +404,17 @@ export default function WorkbenchApp({
       }
 
       // Only active non-tail movement refreshes the hold timer (tiny <1.2px coasting tail won't block decay)
-      if (absDy >= 1.2) {
+      if (absDelta >= 1.2) {
         m.lastInputTs = now;
       }
+
+      const lv = liveRef.current;
 
       if (m.charge >= 100) {
         m.charge = 0;
         m.consumedFlickDir = 1;
         m.switchTs = now;
-        paintChargeDOM(liveRef.current.lessonId, 0);
-        liveRef.current.switchToNextLesson();
+        lv.goNextStep(true);
         return;
       }
 
@@ -438,12 +422,11 @@ export default function WorkbenchApp({
         m.charge = 0;
         m.consumedFlickDir = -1;
         m.switchTs = now;
-        paintChargeDOM(liveRef.current.lessonId, 0);
-        liveRef.current.switchToPrevLesson();
+        lv.goPrevStep(true);
         return;
       }
 
-      paintChargeDOM(liveRef.current.lessonId, m.charge);
+      paintProgressDOM(lv.lessonId, lv.safeStepIndex, lv.totalSteps, m.charge, false);
       startDecayLoop();
     };
 
@@ -468,18 +451,12 @@ export default function WorkbenchApp({
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
 
-      if (e.key === 'ArrowRight') {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
         e.preventDefault();
-        liveRef.current.goNextStep();
-      } else if (e.key === 'ArrowLeft') {
+        liveRef.current.goNextStep(false);
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
         e.preventDefault();
-        liveRef.current.goPrevStep();
-      } else if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        liveRef.current.switchToNextLesson();
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        liveRef.current.switchToPrevLesson();
+        liveRef.current.goPrevStep(false);
       } else if (e.key === ' ') {
         e.preventDefault();
         setPaused((p) => !p);
@@ -575,7 +552,6 @@ export default function WorkbenchApp({
           startX: e.clientX,
           startY: e.clientY,
           lockedAxis: null,
-          horizStepDone: false,
         };
       }}
       onPointerMove={(e) => {
@@ -587,31 +563,22 @@ export default function WorkbenchApp({
         if (!d.lockedAxis && Math.hypot(dx, dy) >= 8) {
           d.lockedAxis = Math.abs(dx) > Math.abs(dy) * 1.1 ? 'x' : 'y';
         }
+        if (!d.lockedAxis) return;
 
-        if (d.lockedAxis === 'x') {
-          if (!d.horizStepDone && Math.abs(dx) >= 48) {
-            d.horizStepDone = true;
-            if (dx < 0) goNextStep();
-            else goPrevStep();
-          }
-          return;
-        }
+        // Dragging left (dx < 0) or up (dy < 0) advances 1 page; right (dx > 0) or down (dy > 0) rewinds 1 page
+        const rawDrag = d.lockedAxis === 'x' ? dx : dy;
+        const dragDist = d.lockedAxis === 'x' ? 68 : 88;
+        const pct = Math.min(100, (Math.abs(rawDrag) / dragDist) * 100);
+        const signed = (rawDrag < 0 ? 1 : -1) * pct;
+        motionRef.current.charge = signed;
+        motionRef.current.lastInputTs = performance.now();
+        paintProgressDOM(lessonId, safeStepIndex, totalSteps, signed, false);
 
-        if (d.lockedAxis === 'y') {
-          // Dragging up (dy < 0) charges toward next lesson; dragging down (dy > 0) charges toward prev
-          const pct = Math.min(100, (Math.abs(dy) / 105) * 100);
-          const signed = (dy < 0 ? 1 : -1) * pct;
-          motionRef.current.charge = signed;
-          motionRef.current.lastInputTs = performance.now();
-          paintChargeDOM(lessonId, signed);
-
-          if (pct >= 100) {
-            d.active = false;
-            motionRef.current.charge = 0;
-            paintChargeDOM(lessonId, 0);
-            if (dy < 0) switchToNextLesson();
-            else switchToPrevLesson();
-          }
+        if (pct >= 100) {
+          d.active = false;
+          motionRef.current.charge = 0;
+          if (rawDrag < 0) goNextStep(true);
+          else goPrevStep(true);
         }
       }}
       onPointerUp={() => {
@@ -892,6 +859,8 @@ export default function WorkbenchApp({
                 aria-label={st.title}
                 onClick={(e) => {
                   if (e.detail > 0) e.currentTarget.blur();
+                  motionRef.current.charge = 0;
+                  motionRef.current.smoothNextCommit = true;
                   setScaleOverride(null);
                   setStepIndex(idx);
                 }}
@@ -956,7 +925,7 @@ export default function WorkbenchApp({
           <button
             type="button"
             className="wb-btn-prev"
-            onClick={goPrevStep}
+            onClick={() => goPrevStep(false)}
             disabled={isFirstOverall}
             aria-label="上一步"
           >
@@ -968,7 +937,7 @@ export default function WorkbenchApp({
           <button
             type="button"
             className="wb-btn-next"
-            onClick={goNextStep}
+            onClick={() => goNextStep(false)}
           >
             <span>{nextButtonText}</span>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2">
