@@ -1,12 +1,12 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import WorkbenchApp from './WorkbenchApp';
+import ComputerWorkbench from './computerWorkbench';
 
 const container = document.getElementById('workbench-root');
 if (container) {
   createRoot(container).render(
     <StrictMode>
-      <WorkbenchApp />
+      <ComputerWorkbench />
     </StrictMode>,
   );
 }

@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import App from './App';
-import WorkbenchApp from './workbench/WorkbenchApp';
+import ComputerWorkbench from './workbench/computerWorkbench';
 import LlmWorkbench from './workbench/llmWorkbench';
 
 export function render() {
@@ -8,7 +8,7 @@ export function render() {
 }
 
 export function renderWorkbench() {
-  return renderToStaticMarkup(<WorkbenchApp />);
+  return renderToStaticMarkup(<ComputerWorkbench />);
 }
 
 export function renderLlmWorkbench() {

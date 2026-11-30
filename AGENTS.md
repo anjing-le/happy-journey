@@ -49,33 +49,43 @@
    - **界面与画布中严禁出现任何 `原文 ↗` 按钮、`SourceLink` 外链或出处角标**；**标题、图注与右栏提要中严禁出现“原文 / 原书 / 原站 / 白皮书 / 本文 / 本站”等引用外部材料的字眼**（仅在技术概念本身指代“原始输入文本/明文”，如“敏感原文”“问题原文”时例外）。
 4. **严守认知先后顺序（禁止未讲先用）**：前序小节不提前甩出后序才首次定义的专有术语。
 
-### 规则 B：图随理生，静动随需（5 种《图解》母版）
-优先使用 `src/workbench/IllustrationPrimitives.tsx`（平面手绘原语）与 `IsoPrimitives.tsx`（体量原语），按知识基因选最贴切的形式：
-- **前言钩子 / 本章破局导读** → 【痛点断层对比图 + 可点击问题追问地图】（`DiagramCard` 区分 `active` / `dimmed` 并绑定 `onSelectLesson`）
-- **组成与职责边界** → 【静态全景解剖图】（内外嵌套 `DiagramZone` + 模块卡）
-- **概念深拆与多方案选型** → 【静态内部机制拆解图 + 基准坐标演进图】（画清上下文/权限/状态差异）
-- **交互顺序与反馈闭环** → 【带顺畅 `①②③` 圆章的闭环流转图】（仅此类设 `animated: true`）
-- **生产陷阱与代际对比** → 【静态同屏 `✕ 错误现场 vs ✓ 正确机制` 对照图】（`VerdictBadge`）
+### 规则 B：拒绝“全书扁平方框架构图”，按知识基因采用“2.5D 具象演进沙盘 + 2D 结构解剖”双形态《图解》
+**核心铁律：严禁把整本书画成“矩形文字框（`Card`）+ 大虚线框（`DiagramZone`）+ 折线箭头（`Arrow`）”的干巴 PPT 架构图！** 真正的《图解》（对标 `designed-to-scale` 与《图解 HTTP》《图解 TCP/IP》）必须让读者**一眼看见具象场景、物理体量、量化数字变化与因果演进**。单章内纯扁平卡片框图占比**不得超过 35%～40%**，核心机制必须优先使用以下具象形态（通过 `IllustrationPage` 的 `canvas: 'iso' | '2d'` 切换，原语均已内置于 `src/workbench/IsoPrimitives.tsx` 与 `IllustrationPrimitives.tsx` 并在各赛道 `shared.tsx` 统一导出）：
+
+1. **形态一：2.5D 等轴测演进沙盘（设 `canvas: 'iso'`，对标 `designed-to-scale`，单章主力形态）**
+   - **适用场景**：凡涉及请求/任务流转、并发与扩容（垂直 vs 水平）、单点瓶颈与过载熔断、上下文/内存膨胀与卸载压缩、模型网关路由、多级缓存命中与回源、沙箱隔离与权限护栏、检查点持久化续跑、CPU/寄存器/页表/磁盘 I/O 协作、网络握手与拥塞控制等**有实体、有负载、有状态变化**的内容，**必须使用 `canvas: 'iso'` 等轴测沙盘**。
+   - **沙盘必备四要素**：
+     - **① 顶部实时量化指标卡（`MetricStrip`）**：在画布顶部摆放 3～5 张量化指标卡（如 `用户: 100 | 请求/秒: 4 | P95 延迟: 80 ms | 错误: 0% | 成本/月: $150`，或 `上下文: 118K/128K | 首字延迟: 6.4s | 有效召回: 61% | 单次成本: $0.42`）。正常态中性展示，过载/恶化态设 `tone: 'peach' | 'yellow'`，优化恢复态设 `tone: 'sage'`，用具体数字说话而非空泛形容词。
+     - **② 具象立体角色与体块（`IsoActorPlatform` + `IsoCubeBlock` + `IsoPrism`）**：发起方/用户群/并发调用线程用带地面光环的小人簇站台（`IsoActorPlatform`）；核心服务/模型运行时/网关/缓存/数据库/沙箱/硬件单元用立体体块（`IsoCubeBlock`，传入 `glyph: 'server' | 'db' | 'cache' | 'cpu' | 'queue' | 'shield' | 'model' | 'memory'` 图标、头顶规格牌 `spec="4 vCPU · 16 GB"` 及实时负载进度胶囊 `loadPct={96}`）；复杂度增长、队列积压、树层级或分片用立体块堆叠（`IsoPrism`）。
+     - **③ 有向粒子流与左下角图例（`IsoFlow` + `StageLegend`）**：用 `IsoFlow`（开启 `arrow`；动态页设 `active` 并在故障页按需开启 `failed` 红色异常粒子）表达真实调用链与回传流，并在左下角配 `StageLegend` 标明粒子含义（如 `请求`、`失败的请求`、`缓存命中`）。
+     - **④ 同台多步连续叙事（Same-Stage Progression）**：同一小节的 3～6 个 `step` 应尽量**锚定同一组沙盘空间坐标**，按步骤递进演化参数与结构（例如：第 1 步轻载基线 `1%` → 第 2 步流量暴涨把单节点烤到 `98%` 飘红报错 → 第 3 步纵向加规格撞上天花板与单点故障 → 第 4 步横向扩多实例 + 路由分流恢复健康），让读者在同一画面中亲眼看到因果演进。
+2. **形态二：2D 具象结构解剖与时序剖面图（设 `canvas: '2d'`，对标《图解 HTTP》）**
+   - **适用场景**：① 前言与本章破局导读地图（`DiagramCard` 区分 `active` / `dimmed` 并绑定 `onSelectLesson`）；② 报文帧头、上下文窗口内部切片、虚拟内存页表槽位、进程栈帧/堆区、索引页内部指针等**微观内部结构剖面**；③ 跨角色严格先后握手的纵向时间轴；④ 同屏 `✕ 错误现场 vs ✓ 正确机制` 对照图（`VerdictBadge`）。
+   - **具象化硬要求**：即使在 `2d` 画布上，讲内部结构时也必须画出**真实的比例格、容量刻度条、字段槽位或状态标记**，严禁退化成“两三个只写名词的空心方框连箭头”。
 
 ### 规则 C：右栏“提要三件套”规范
 每个 `LessonStep` 必填 `lead`（≤ 34 字核心结论）+ `points`（2～4 条 `{ label, text }`，3 秒扫完）+ 按需 `takeaway`（≤ 38 字选型/避坑底线）；`anchor` ≤ 6～8 字。不展示任何外部原文链接。
 
 ---
 
-## 3. 多章节模块化组织与全书量产规范
+## 3. 多章节模块化组织、多赛道隔离与全书量产规范
 
-1. **按章模块化拆文件（严禁把整本书堆进单个几千行文件）**：
-   - 当赛道包含多个章节（如 `/ai-agent/` 全书 30 章）时，必须将每章的数据与定制图解拆分为独立模块存放于 `src/workbench/<track>/chapters/chXX.tsx`（例如 `src/workbench/llm/chapters/ch01.tsx`、`ch02.tsx` … `ch30.tsx`，单文件控制在 350～750 行以内），再由 `src/workbench/<track>Data.ts` 与 `src/workbench/<track>Illustrations.tsx` 统一汇总注册。
-2. **多子页章节与案例篇的完整覆盖**：
-   - **含子专题章节**（如第 09、10、17、18 章）：必须抓取该章主页面及子目录下全部专题文章（如 `overview.html`、路由实践、持久化实践、AgentLoop 数据飞轮系列等），转化为完整的 `本章导读 + 核心机制小节 + 工程实践小节`。
-   - **一线案例章节**（如第 25–28 章及补充案例）：先做该章 `本章导读（共性场景与架构取舍地图）`，再把各企业真实案例提炼为“真实约束/痛点 → 架构方案与边界 → 踩坑教训与核验指标”的图解小节，直接以独立教学视角讲述，不附外部原文链接，严禁只抄目录标题或漏读子页面。
-3. **逐章闭环质量门禁（严禁跨章偷工减料）**：
-   - 全书生成必须**以第 01 章（5～6 个小节、15～20 张精细定制图解）为最低品质基线**，按章依次抓取原文、设计图解、接入汇总并校验。
-   - **严禁出现后期退化**：绝不允许为了赶进度把中后部章节缩水成“每章只画两三张通用方框图”或“写满列表文字的伪图解”。
-   - 每完成一章（或一篇），同步更新《前言与阅读指南》第 2 页（7 篇版图）和第 3 页（5 类读者路线）的 `active` / `dimmed` 解锁状态与 `onSelectLesson` 跳转目标。
-4. **新赛道接入与构建视觉必检**：
-   - 新赛道在 `src/workbench/<track>Data.ts`、`src/workbench/<track>Workbench.tsx`、`<track>/index.html`、`src/workbench/<track>Main.tsx` 维护，注册至 `vite.config.ts`、`src/entry-server.tsx`、`scripts/prerender.mjs` 与 `src/content.ts`。
-   - 运行 `BASE_PATH=/happy-journey/ npm run build && npm run build` 确保零报错；在浏览器（`1440×900` 与 `860×720`）自动或逐页校验 SVG 几何边界框，确保**零文字重叠、零线条穿字、零 SVG 溢出裁切、零无标签哑谜符号、零按钮或目录省略号截断**。
+1. **多赛道完全解耦与并行零冲突目录边界**：
+   - 共享只读底座：`src/workbench/WorkbenchApp.tsx`、`workbench.css`、`IsoPrimitives.tsx`、`IllustrationPrimitives.tsx`（各赛道内容生成任务严禁私改共享外壳）。
+   - **`/ai-agent/`（《图解 AI Agent》）专属边界**：`src/workbench/llmData.ts`、`src/workbench/LlmIllustrations.tsx`、`src/workbench/llmWorkbench.tsx` 及 `src/workbench/llm/**`（`preface.tsx`、`registry.ts`、`chapters/ch01.tsx`…`ch30.tsx`），所有 `scene` 以 `llm-` 开头。
+   - **`/computer/`（《图解计算机基础》）专属边界**：`src/workbench/computerData.ts`、`src/workbench/ComputerIllustrations.tsx`、`src/workbench/computerWorkbench.tsx` 及 `src/workbench/computer/**`（`preface.tsx`、`registry.ts`、`chapters/ch01.tsx`…`chXX.tsx`），所有新 `scene` 以 `cs-` 开头（完成后同步更新 `src/content.ts` 中 `computer` 赛道的 `scope` 与一句话 `description`）。
+   - 当两个 Agent 并行生产不同赛道时，各自只读写本赛道专属文件（建议使用独立 `git worktree` 分支开发后再合并推送），天然零代码冲突。
+2. **按章模块化拆文件（严禁把整本书堆进单个几千行文件）**：
+   - 当赛道包含多个章节时，必须将每章的数据与定制图解拆分为独立模块存放于 `src/workbench/<track>/chapters/chXX.tsx`（单文件控制在 350～800 行以内），再由 `registry.ts`、`*Data.ts` 与 `*Illustrations.tsx` 统一汇总注册。
+3. **多子页章节与案例篇的完整覆盖**：
+   - **含子专题章节**（如 AI Agent 第 09、10、17、18 章）：必须抓取该章主页面及子目录下全部专题文章，转化为完整的 `本章导读 + 核心机制沙盘小节 + 工程实践小节`。
+   - **一线案例与综合实战章节**（如 AI Agent 第 25–28 章，或计算机基础的跨层综合链路章）：先做该章 `本章导读`，再把核心案例提炼为“真实负载/约束痛点沙盘 → 架构演进与边界 → 踩坑教训与量化指标”的图解小节，直接以独立教学视角讲述，不附外部原文链接。
+4. **逐章闭环质量门禁（严禁跨章偷工减料或退化回纯方框图）**：
+   - 全书每章须保持 **4～6 个小节、12～20 张高信息密度定制图解**，且每章必须包含充足的 `canvas: 'iso'` 2.5D 演进沙盘（配 `MetricStrip` 量化指标与 `IsoCubeBlock` / `IsoActorPlatform` 立体状态演进）与精细结构解剖图。
+   - **严禁后期退化**：绝不允许为了赶进度把中后部章节缩水成“每章只画两三张通用扁平方框图”或“写满列表文字的伪图解”。
+   - 每完成一章（或一篇），同步更新顶层《前言与阅读指南》篇章版图与读者路线的 `active` / `dimmed` 解锁状态与 `onSelectLesson` 跳转目标。
+5. **新赛道接入与构建视觉必检**：
+   - 运行 `BASE_PATH=/happy-journey/ npm run build && npm run build` 确保零报错；在浏览器（`1440×900` 与 `860×720`）校验 SVG 几何边界框，确保**零文字重叠、零指标卡溢出、零线条穿字、零 SVG 裁切、零无标签怪异符号、零按钮或目录截断**。
 
 ---
 

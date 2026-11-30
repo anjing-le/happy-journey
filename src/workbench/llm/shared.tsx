@@ -2,8 +2,31 @@ import type {ComponentProps,ReactNode} from 'react';
 import {DiagramCard,DiagramArrow} from '../IllustrationPrimitives';
 export {IllustrationCanvas,DiagramZone,StepBadge,VerdictBadge} from '../IllustrationPrimitives';
 export type {IlluHue} from '../IllustrationPrimitives';
+export {
+  CRAYON_PALETTE,
+  IsoSceneCanvas,
+  IsoBackdrop,
+  IsoGrid,
+  IsoPrism,
+  IsoNode,
+  IsoFlow,
+  IsoZoneHalo,
+  IsoPawn,
+  IsoActorPlatform,
+  IsoCubeBlock,
+  MetricStrip,
+  StageLegend,
+  iso,
+  type CrayonHue,
+  type Tone,
+  type BlockGlyphKind,
+} from '../IsoPrimitives';
 export type SelectLesson=(lessonId:string,stepIdx?:number)=>void;
-export type IllustrationPage={label:string;render:(paused:boolean,select?:SelectLesson)=>ReactNode};
+export type IllustrationPage={
+  label:string;
+  canvas?:'2d'|'iso';
+  render:(paused:boolean,select?:SelectLesson)=>ReactNode;
+};
 export type IllustrationPages=Record<string,IllustrationPage[]>;
 
 export function Heading({title,sub}: {title:string;sub?:string}) {
