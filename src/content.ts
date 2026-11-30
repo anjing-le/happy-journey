@@ -5,36 +5,30 @@ export type Track = {
   name: string;
   description: string;
   href?: string;
-  /** Featured book/series title when active */
+  /** Book/series title shown on featured card */
   seriesTitle?: string;
-  /** Progress or volume scope badge */
+  /** Quiet volume scope shown on the right of the title row */
   scope?: string;
-  /** Accent tint for category pill */
+  /** Soft pastel tint for upcoming track icon */
   badgeBg?: string;
-  /** Crisp topic pills shown at card footer */
-  topics?: string[];
 };
 
 export const tracks: Track[] = [
   {
     id: 'llm',
     name: '大模型',
-    description: '沿着架构、构建、运行、治理与调优，拆透 Agent = Model + Harness 的工程真相。',
+    seriesTitle: '图解 AI Agent',
+    scope: '7 篇 · 30 章',
+    description: '精编自企业级智能体架构白皮书，从模型认知到可靠生产系统',
     href: 'llm/',
-    seriesTitle: '智能体工程：从模型到可靠系统',
-    scope: '7 篇 · 30 章架构图解',
-    badgeBg: '#ede4f7',
-    topics: ['Model + Harness', 'Multi-Agent', '运行与治理'],
   },
   {
     id: 'computer',
     name: '计算机',
-    description: '用规模增长阶梯、跨网请求旅程与多级缓存跃迁，建立不靠死记硬背的底层直觉。',
+    seriesTitle: '图解计算机基础',
+    scope: '2 章 · 3 节',
+    description: '围绕规模复杂度、网络请求链与多级缓存跃迁建立底层直觉',
     href: 'computer/',
-    seriesTitle: '计算机直觉：规模、边界与存储层次',
-    scope: '2 章 · 3 组核心模型',
-    badgeBg: '#e3eff8',
-    topics: ['大 O 复杂度', '网络请求链', '缓存快慢比'],
   },
   {
     id: 'finance',

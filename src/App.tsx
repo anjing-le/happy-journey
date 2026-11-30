@@ -254,43 +254,23 @@ function QuietTrackGlyph({ id, bg }: { id: TrackId; bg?: string }) {
 }
 
 function FeaturedTrackCard({ track }: { track: Track }) {
+  const title = track.seriesTitle || track.name;
   return (
     <a
       className="featured-card"
       href={`${base}${track.href}`}
-      aria-label={`${track.name} · ${track.seriesTitle ?? track.name}`}
+      aria-label={`${title}：${track.description}`}
     >
       <div className="featured-card__preview">
         {track.id === 'llm' ? <LlmMiniDiagram /> : <ComputerMiniDiagram />}
       </div>
 
       <div className="featured-card__body">
-        <div className="featured-card__meta">
-          <span className="featured-card__tag" style={{ backgroundColor: track.badgeBg || '#f3efe6' }}>
-            {track.name}
-          </span>
+        <div className="featured-card__head">
+          <h2 className="featured-card__title">{title}</h2>
           {track.scope && <span className="featured-card__scope">{track.scope}</span>}
         </div>
-
-        <h2 className="featured-card__title">{track.seriesTitle || track.name}</h2>
         <p className="featured-card__desc">{track.description}</p>
-
-        <div className="featured-card__footer">
-          <div className="featured-card__topics">
-            {track.topics?.map((topic) => (
-              <span key={topic} className="featured-card__topic">
-                {topic}
-              </span>
-            ))}
-          </div>
-
-          <span className="featured-card__cta">
-            <span>开始图解</span>
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.1">
-              <path d="M6 3.5L10.5 8 6 12.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </span>
-        </div>
       </div>
     </a>
   );
@@ -325,7 +305,7 @@ export default function App() {
             <span>Happy</span>{' '}
             <span className="shelf-title__mark">Journey</span>
           </h1>
-          <p className="shelf-subtitle">把复杂体系拆成一眼看懂的《图解》卡片，先见全貌，再拆机制。</p>
+          <p className="shelf-subtitle">把复杂知识画成一眼看懂的图解</p>
         </header>
 
         <section className="shelf-section" aria-label="已开放图解专题">

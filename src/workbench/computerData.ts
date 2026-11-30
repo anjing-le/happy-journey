@@ -2,7 +2,7 @@ import type { TrackJourneyConfig } from './types';
 
 export const computerJourney: TrackJourneyConfig = {
   id: 'computer',
-  name: '计算机',
+  name: '图解计算机基础',
   theme: {
     accent: '#78aed3',
     accentSoft: '#e4eff7',

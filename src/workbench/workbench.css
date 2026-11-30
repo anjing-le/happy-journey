@@ -117,10 +117,11 @@ html, body, #workbench-root {
   gap: 6px;
   color: var(--ink);
   text-decoration: none;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 750;
-  letter-spacing: 0.02em;
-  padding: 5px 9px 5px 5px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  padding: 5px 8px 5px 5px;
   border-radius: 11px;
   transition: background-color 160ms ease;
 }
