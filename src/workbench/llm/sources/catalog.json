@@ -1,0 +1,625 @@
+[
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/reading-guide.html",
+    "title": "阅读指南",
+    "file": "reading-guide.json",
+    "chars": 968,
+    "sha256": "6fe9d5fe7f188a9d16a8ef35d0e4421d40da35170504b132aa95542aa6fc5acd"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/preface.html",
+    "title": "前言 01",
+    "file": "preface.json",
+    "chars": 1389,
+    "sha256": "d24040b7f77fc56194cc9b1c837edff38d5d3698001eb7a1ae9a368074374b25"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/preface/putting-intelligence-to-work.html",
+    "title": "智以致用：从造出智能，到用好智能",
+    "file": "preface__putting-intelligence-to-work.json",
+    "chars": 2028,
+    "sha256": "fedd9151f0fee69a01a08c0e7ad077ccce4325a42def2d44740af15212de6c4e"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/survey.html",
+    "title": "2026 Agent 开发者调研报告",
+    "file": "survey.json",
+    "chars": 5670,
+    "sha256": "4a1817d2c5e702e2e0ad05d27b16df27776eab5c05db6d1f30b36bd830e4f688"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/architecture/",
+    "title": "架构篇导读",
+    "file": "architecture.json",
+    "chars": 1072,
+    "sha256": "3dd14af01a36cdc7979b5cd893f3a3d6631c0556a4707682893658284dbd3d52"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/architecture/chapter-01.html",
+    "title": "第 01 章　AI 原生应用的新阶段",
+    "file": "architecture__chapter-01.json",
+    "chars": 11044,
+    "sha256": "427af2c9102d72875d6658b69f3ba1093795777059f7265dc19d81020063e158"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/architecture/chapter-02.html",
+    "title": "第 02 章　Agentic Application 参考架构",
+    "file": "architecture__chapter-02.json",
+    "chars": 14216,
+    "sha256": "490be3a80e3fdcdf64220cb3896b751f7b7920e4731483831c7225430e2fdd05"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/build/",
+    "title": "构建篇导读",
+    "file": "build.json",
+    "chars": 1938,
+    "sha256": "acdc3ab109f46ee249ad51ea6deee920d9e256f642112c908223abc2221587d1"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/build/chapter-03.html",
+    "title": "第 03 章　范式：Harness 的主流构建方式和责任边界",
+    "file": "build__chapter-03.json",
+    "chars": 25156,
+    "sha256": "8ec3065b51d6053ac4915402f80bc5dc1009137295ee462c6772388534bff74b"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/build/chapter-04.html",
+    "title": "第 04 章　任务：编排、长程推进与协作流转",
+    "file": "build__chapter-04.json",
+    "chars": 12240,
+    "sha256": "f54ef0dd54205ef1804a11862973a1fa7ec041085d4a30daf70b248d82476255"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/build/chapter-05.html",
+    "title": "第 05 章　信息：上下文、状态与可复用能力资产",
+    "file": "build__chapter-05.json",
+    "chars": 17535,
+    "sha256": "d1069b09c3b27be399684fa779847a21fb38ded72480dcfbea94bcb73ba84003"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/build/chapter-06.html",
+    "title": "第 06 章　行动：受控执行、验证反馈与交付准备",
+    "file": "build__chapter-06.json",
+    "chars": 20996,
+    "sha256": "9f931856b3eb93ae78021eeb0a9b6044dcf42d6900bfd4fe00cdc9fd0bd233f9"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/run/",
+    "title": "运行篇导读",
+    "file": "run.json",
+    "chars": 1351,
+    "sha256": "f967ecd0d3bda594773c4d6bf9b4a24782b1b7add2c6dd2766db3642458f0d23"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/run/chapter-07.html",
+    "title": "第 07 章　Agent 运行时与沙箱",
+    "file": "run__chapter-07.json",
+    "chars": 12900,
+    "sha256": "15fc70919d1bfbd5d685861317b8344d4a70ff7afca346920c4a89e35d00e52e"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/run/chapter-08.html",
+    "title": "第 08 章　Agent 状态存储与语义资产",
+    "file": "run__chapter-08.json",
+    "chars": 24649,
+    "sha256": "f204ee4ad3c5d8697a7288b49ca4bcd8aeeecf9f64eb7461ace04a606694723d"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/run/chapter-09.html",
+    "title": "第 09 章　AI 网关与统一流量治理",
+    "file": "run__chapter-09.json",
+    "chars": 447,
+    "sha256": "46cc70f7b146d1e6b5ad70fe228004d45696c71baf450694747d2fa868d58f0b"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/run/chapter-09/overview.html",
+    "title": "AI 网关与统一流量治理综述",
+    "file": "run__chapter-09__overview.json",
+    "chars": 24667,
+    "sha256": "b6562ed516c897362efa6703bc2a84ace74506e6e54d6975076cb7076b4c5ac1"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/run/chapter-09/intelligent-routing.html",
+    "title": "智能路由：如何利用便宜模型提升智价比",
+    "file": "run__chapter-09__intelligent-routing.json",
+    "chars": 6161,
+    "sha256": "012f2f0a1cf364c37d890df86612135508bc9b7455bb442bdcaa14a64354ad70"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/run/chapter-09/hiroute-coding-practice.html",
+    "title": "把主力模型用在刀刃上：一个月 300 亿 Token、31 万行 Rust 背后的 AI Coding 实践",
+    "file": "run__chapter-09__hiroute-coding-practice.json",
+    "chars": 6733,
+    "sha256": "982d7af754ddebcfad101b55344182962c8d1a02b4a2d1944f5a0417513c5595"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/run/chapter-10.html",
+    "title": "第 10 章　Agent 异步任务与自动化流程",
+    "file": "run__chapter-10.json",
+    "chars": 411,
+    "sha256": "7df6f39c7dd1c11ba5e7c3f608648a26d9141ac8ea3a6c2ecdc170eb607aaf90"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/run/chapter-10/overview.html",
+    "title": "01 Agent 异步任务与自动化流程综述",
+    "file": "run__chapter-10__overview.json",
+    "chars": 13488,
+    "sha256": "43071cff1cb4f72c26c9ac5a0c34d4f0fb7f6e9afb52726b30d250bb0a447245"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/run/chapter-10/durable-agent.html",
+    "title": "02 Durable Agent 详解：如何让 Agent 在云端长期稳定运行",
+    "file": "run__chapter-10__durable-agent.json",
+    "chars": 14362,
+    "sha256": "c94ffed208cd39a109d7fb53b010d9e12d74ecbc05a2510c03e7facfc3ab7fc5"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/run/chapter-10/agentscope-durable.html",
+    "title": "03 AgentScope Durable 详解",
+    "file": "run__chapter-10__agentscope-durable.json",
+    "chars": 13730,
+    "sha256": "a3b1e4e40f29856cb391a534ee68ea8dfef2c2128b8b08c997f971251c99977b"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/run/chapter-11.html",
+    "title": "第 11 章　Multi-Agent 协作与编排",
+    "file": "run__chapter-11.json",
+    "chars": 19171,
+    "sha256": "302a5e39da021c80cabb66e02f1e1c6509dfabe4be9585bc6131f2ea0567592f"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/run/chapter-12.html",
+    "title": "第 12 章　Agent 分布式通信",
+    "file": "run__chapter-12.json",
+    "chars": 14964,
+    "sha256": "9649711018ade5c5385c0970bf340a973bdfbf1fb77b03eb2542925dd0a441e8"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/governance/",
+    "title": "治理篇导读",
+    "file": "governance.json",
+    "chars": 1097,
+    "sha256": "063cfa9f265c45e4bb072d7c34aceb56f54712b93eb776ca3798ae986872e579"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/governance/chapter-13.html",
+    "title": "第 13 章　Agent 的可观测性",
+    "file": "governance__chapter-13.json",
+    "chars": 38306,
+    "sha256": "38e86fac5e95488a0829c412d30ed94ff178d9dbb74c22b18d7ed261aa502801"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/governance/chapter-14.html",
+    "title": "第 14 章　Agent 安全",
+    "file": "governance__chapter-14.json",
+    "chars": 18598,
+    "sha256": "6ce3dff203c49ec6f21b8a8db1b4f1ca912e707800c2cf82eaa857a211e699df"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/governance/chapter-15.html",
+    "title": "第 15 章　AI 资产的发现与管理",
+    "file": "governance__chapter-15.json",
+    "chars": 41319,
+    "sha256": "42fd50988e41e6b571098ab2e522cf1bd5870a2951722d7bce38c2536e6b76a2"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/governance/chapter-16.html",
+    "title": "第 16 章　Agent 行为生成与质量验证",
+    "file": "governance__chapter-16.json",
+    "chars": 14396,
+    "sha256": "9ecd2791f06fd6384c97e9065caa2d81aee755c3f459dc828ce2b752eade3780"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/optimization/",
+    "title": "调优篇导读",
+    "file": "optimization.json",
+    "chars": 1223,
+    "sha256": "eb15a18eb9aad4b65aedd55c2c0125ce7d744ad6986ee1c3a761c9031d8c6db6"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/optimization/chapter-17.html",
+    "title": "第 17 章　模型调优",
+    "file": "optimization__chapter-17.json",
+    "chars": 200,
+    "sha256": "a059d1a42e069d84ddb78349ffce63c2f9d1818b42ec45d28abe9b3dadcce461"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/optimization/chapter-17/overview.html",
+    "title": "模型调优综述",
+    "file": "optimization__chapter-17__overview.json",
+    "chars": 33747,
+    "sha256": "664900ae0ee9d7b33c4fc088ad44a85a19893524a865541f39e593d64ef441ee"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/optimization/chapter-17/inference.html",
+    "title": "深入浅出推理框架",
+    "file": "optimization__chapter-17__inference.json",
+    "chars": 16617,
+    "sha256": "85ccd02083d4f21a49e7f94b0dc380c59bca9a3ea661449af91d970d68458836"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/optimization/chapter-18.html",
+    "title": "第 18 章　Agent 调优总览和实践",
+    "file": "optimization__chapter-18.json",
+    "chars": 743,
+    "sha256": "0c0ec607e07250c1615a1bb7a1e7c330ddc642ddb052af2d3e540224cc0e4339"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/optimization/chapter-18/overview.html",
+    "title": "Agent 调优总览",
+    "file": "optimization__chapter-18__overview.json",
+    "chars": 4829,
+    "sha256": "d9dbe5c98aabe2f4e6aa08217282160fb8fb9a0128fa5938eacf10cead23fc03"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/optimization/chapter-18/flywheel-platform.html",
+    "title": "Agent 数据飞轮平台的选型和实践",
+    "file": "optimization__chapter-18__flywheel-platform.json",
+    "chars": 9214,
+    "sha256": "d9951ec95a05d6f2545edb228c099a722bcffe1292ade6be3ca073ecf42e509e"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/optimization/chapter-18/agentloop-overview.html",
+    "title": "AgentLoop 数据飞轮实践（一）：总览，让 Agent 持续调优的闭环",
+    "file": "optimization__chapter-18__agentloop-overview.json",
+    "chars": 3237,
+    "sha256": "7bebaf29df9795aaee6ee21c27fe48f16d160ef06dbea8dc7891876bd52e7f9b"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/optimization/chapter-18/agentloop-ingestion.html",
+    "title": "AgentLoop 数据飞轮实践（二）：数据接入，四种方式把 Agent 连进 AgentLoop",
+    "file": "optimization__chapter-18__agentloop-ingestion.json",
+    "chars": 3399,
+    "sha256": "8cd0e0272f557b4c69058741e77afa09012175a4e83dbd7388252be33e89c491"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/optimization/chapter-18/agentloop-evaluation.html",
+    "title": "AgentLoop 数据飞轮实践（三）：评估，从黄金指标到 Rubric",
+    "file": "optimization__chapter-18__agentloop-evaluation.json",
+    "chars": 4779,
+    "sha256": "ea9c3a097944907f3eeaad2d0c6035ec9187d97f1aa088f8b2515dd9fb0d5897"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/optimization/chapter-18/agentloop-experiment.html",
+    "title": "AgentLoop 数据飞轮实践（四）：实验，回测、离线实验平台与题目级 Rubric",
+    "file": "optimization__chapter-18__agentloop-experiment.json",
+    "chars": 4121,
+    "sha256": "4def26a2fa2322a2cdfdd6b0e6a6fd181ab922c994cef4a2503e3498689edab9"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/optimization/chapter-18/agentloop-experience.html",
+    "title": "AgentLoop 数据飞轮实践（五）：经验自进化，自动挖掘经验资产，消融实验验证真实收益",
+    "file": "optimization__chapter-18__agentloop-experience.json",
+    "chars": 2908,
+    "sha256": "8f598903c4789f19fc086a6dede6bb4d8c83a80a7df88d50cd4d3bc2db5dba2e"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/optimization/chapter-19.html",
+    "title": "第 19 章　Agent 轨迹数据",
+    "file": "optimization__chapter-19.json",
+    "chars": 4609,
+    "sha256": "c50da01c60f228ac59a711b26a88a9bf855fdcce05177b63829f9d9173313e9e"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/optimization/chapter-20.html",
+    "title": "第 20 章　Agent 运行时数据处理",
+    "file": "optimization__chapter-20.json",
+    "chars": 5825,
+    "sha256": "f4499442a787810587f85e00094140ef44176b0226f890e3b3f1ad77905def1d"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/optimization/chapter-21.html",
+    "title": "第 21 章　Agent 黄金数据集",
+    "file": "optimization__chapter-21.json",
+    "chars": 5563,
+    "sha256": "cf2acc2b337d54f3ea693444ba4087125f26e5f0c5213149dc0bfc293259d16f"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/optimization/chapter-22.html",
+    "title": "第 22 章　Agent 优化：Badcase",
+    "file": "optimization__chapter-22.json",
+    "chars": 6413,
+    "sha256": "e712adb6be9b9529e8ffedc491531aa61967d72f40e011d6d5d0135324e5c855"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/optimization/chapter-23.html",
+    "title": "第 23 章　受控自进化",
+    "file": "optimization__chapter-23.json",
+    "chars": 5653,
+    "sha256": "3f9bcd7baa3895b30c7641350cab96b80f728f3261471aa63133e79e63381ebc"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/optimization/chapter-24.html",
+    "title": "第 24 章　Agent 边缘运行时与全球优化",
+    "file": "optimization__chapter-24.json",
+    "chars": 14568,
+    "sha256": "8d79f90dee45ec494497d189743085c58e91ce45e376cdeb3ef9e6ff8397c988"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/",
+    "title": "实践篇导读",
+    "file": "cases.json",
+    "chars": 1191,
+    "sha256": "0933b31245a56392368b67adffc2a877d402ea06af563556c4db973568b57b3a"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/chapter-25/",
+    "title": "第 25 章　研发效能",
+    "file": "cases__chapter-25.json",
+    "chars": 451,
+    "sha256": "37037db7f784547c5d06540e73711ffc8bf339d0e94902bd6afdf438691ab28b"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/chapter-25/abaci.html",
+    "title": "智能体：面向内核补丁的定向测试与缺陷检测智能体",
+    "file": "cases__chapter-25__abaci.json",
+    "chars": 5802,
+    "sha256": "745f6c95d071cf9fbb20812f9db0de3059c11c42bf5dc6a0067d754244bd8021"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/chapter-25/kitta.html",
+    "title": "智能体：增强 Code Review 的智能体实践",
+    "file": "cases__chapter-25__kitta.json",
+    "chars": 7129,
+    "sha256": "fa075d56f05c129ac7f4c46a3ba4addac7b2f081040e582b3b936d4d31b11bac"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/chapter-25/patchpilot.html",
+    "title": "智能体：提升内核补丁交付效率的实践",
+    "file": "cases__chapter-25__patchpilot.json",
+    "chars": 2611,
+    "sha256": "430660dd025888b5518e38add3e518d5452bd278167e90ee8f25ad69e62c5b25"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/chapter-25/aiops-agent-evaluation.html",
+    "title": "智能体：运维领域的智能体评测和调优实践",
+    "file": "cases__chapter-25__aiops-agent-evaluation.json",
+    "chars": 12499,
+    "sha256": "978b9ece1a3e397de8758f63f28467ab21b68078e5570b1a613b0dd9405ab113"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/chapter-25/customer-support.html",
+    "title": "智能体：解放日常答疑琐事，客服 Agent 的构建和调优之路",
+    "file": "cases__chapter-25__customer-support.json",
+    "chars": 16446,
+    "sha256": "66a87a1fa7f809d3bad6925515fb4fc261dd8ea4d454deb49247c8f08990261b"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/chapter-25/agentic-soc-organization.html",
+    "title": "组织协作：Agentic SOC 安全产品⾃进化背后的组织重构",
+    "file": "cases__chapter-25__agentic-soc-organization.json",
+    "chars": 4384,
+    "sha256": "b2dde017add5ebb0c2c07ee5f7f26dd5ca21b954b8685447a645c6c02d4ba8f8"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/chapter-25/polardb-x.html",
+    "title": "组织协作：数据库领域，从报警到自动修复的端到端实践",
+    "file": "cases__chapter-25__polardb-x.json",
+    "chars": 7802,
+    "sha256": "5450be9cb3a144b5504a0e1d02b44db75f6ec9163d3735edf747317e5fcfbb1c"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/chapter-25/cloud-communications.html",
+    "title": "组织协作：云通信领域，研发端到端的交付实践",
+    "file": "cases__chapter-25__cloud-communications.json",
+    "chars": 7294,
+    "sha256": "13269f9514d58c3671edc95a395fc50f86d452330e730bfd3bf42d29ae2f3792"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/chapter-25/engineering-team.html",
+    "title": "组织协作：多 Agent 组成研发小队，提升交付效率",
+    "file": "cases__chapter-25__engineering-team.json",
+    "chars": 3423,
+    "sha256": "cb53c3779dc532370b50fa5fd2b616fd39dc469e7cf9ea6b55af6e96a6a7289e"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/chapter-25/autowonder.html",
+    "title": "组织协作：AutoWonder 如何围绕工作项组织研发交付",
+    "file": "cases__chapter-25__autowonder.json",
+    "chars": 2060,
+    "sha256": "41dce30be318a26684fa1cd29ea8f89f15741a52087fd5466e9b26ee56f73d06"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/chapter-26/",
+    "title": "第 26 章　设计工程",
+    "file": "cases__chapter-26.json",
+    "chars": 123,
+    "sha256": "9772315dbb6b3bfe65ef9fdf44f5c1d204e33e6f71ef69907d05619b27698473"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/chapter-26/genui.html",
+    "title": "GenUI：让 Agent 从给出答案走向交付结果",
+    "file": "cases__chapter-26__genui.json",
+    "chars": 7314,
+    "sha256": "bf426edc34410811f01d813fb075c31c706e40481435935182c334612e94bfab"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/chapter-26/vibe-designing.html",
+    "title": "Vibe Designing：意图驱动的AI设计范式进化",
+    "file": "cases__chapter-26__vibe-designing.json",
+    "chars": 4033,
+    "sha256": "6520383b3146369151269242077a9d6985d4e1fab734ecaa36c0dc7be287fc79"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/chapter-27/",
+    "title": "第 27 章　运维、安全与企业 IT",
+    "file": "cases__chapter-27.json",
+    "chars": 138,
+    "sha256": "9f599dd33546056fcaeaada9bfda8fc7426acc0f319eb742422f800e6400f9ee"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/chapter-27/geely.html",
+    "title": "吉利汽车智能运维的落地实践",
+    "file": "cases__chapter-27__geely.json",
+    "chars": 5471,
+    "sha256": "016af38f3553c375c79fa8eaecae30152df56690a51a50351d99eeb2c7f388f2"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/chapter-27/tastien.html",
+    "title": "塔斯汀万店连锁的智能运维闭环实践",
+    "file": "cases__chapter-27__tastien.json",
+    "chars": 9078,
+    "sha256": "49bbd9eb59df057cf27ecf1807a37845e6a0dbc04069208988fda33df4d471d3"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/chapter-27/chanjet.html",
+    "title": "畅捷通的可观测与智能运维实践",
+    "file": "cases__chapter-27__chanjet.json",
+    "chars": 5506,
+    "sha256": "75ea897ec7e1a8acd40dd83c0465b85b441610833028373d9ba40ee3ce1eb4b5"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/chapter-28/",
+    "title": "第 28 章　客户、销售与运营",
+    "file": "cases__chapter-28.json",
+    "chars": 177,
+    "sha256": "b5b287027013cc3b08a407187a2f2bed56a7aa9d4541a7d24f8bf206845f2d7f"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/chapter-28/minimax.html",
+    "title": "MiniMax 构建海量长周期记忆数据底座的实践",
+    "file": "cases__chapter-28__minimax.json",
+    "chars": 2581,
+    "sha256": "3ef8dbc2ccc4f2b47e192df3dcafb879e35d71cb749d37f646c8fceeca3f9698"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/chapter-28/shinewing.html",
+    "title": "会计师事务所信永中和的办公提效探索",
+    "file": "cases__chapter-28__shinewing.json",
+    "chars": 3498,
+    "sha256": "e50f34dbe413b2e87216ac2a20d4f6e62cfd18fdb5d99c6bf8ae5877ef8a1464"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/chapter-28/bilibili.html",
+    "title": "哔哩哔哩构建全域内容洞察的实践",
+    "file": "cases__chapter-28__bilibili.json",
+    "chars": 2977,
+    "sha256": "b7053e886b3cd69ee7fa7bc9fe8152e714a93a2256598a1380e0f6729b028cc2"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/chapter-28/topsports.html",
+    "title": "从单点探索到规模化运营：滔搏体育的企业级智能体实践",
+    "file": "cases__chapter-28__topsports.json",
+    "chars": 4369,
+    "sha256": "f47c84759e403268bd088c5ce16ef8b7b7c29b8aae905ec2f53684f26bcfabd2"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/chapter-29.html",
+    "title": "第 29 章　GOAI Agent Infra 赛道：多 Agent 协同的前沿实践探索",
+    "file": "cases__chapter-29.json",
+    "chars": 8330,
+    "sha256": "dcfdf2ed25d9448d58b0ce67c91cb352bc02646e601b184332e54df3e0074425"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/jev/",
+    "title": "决策模型专题：结构化决策的实践",
+    "file": "cases__jev.json",
+    "chars": 1108,
+    "sha256": "59a4de6d15ad58174df65043dc9bd3368b61f41de29959af41df32fe1b7135a0"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/jev/deep-dive.html",
+    "title": "综述：深度解析 Jev 模型，如何快速做结构化决策",
+    "file": "cases__jev__deep-dive.json",
+    "chars": 12375,
+    "sha256": "f8db3206a4a7b56d3548a63b159c77b18a9affc07cdadd8d1c36a2b1426381ef"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/jev/harness-decisions.html",
+    "title": "决策模型接入高代码框架：开发框架：AgentScope + Jev",
+    "file": "cases__jev__harness-decisions.json",
+    "chars": 11744,
+    "sha256": "af893916714faad59793d8ffb9e6d22324bdafa16ef39df3f3d46bbb30a0261d"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/jev/agentcore-ticket-triage.html",
+    "title": "基于Jev 范式决策模型，构建智能工单分诊助手",
+    "file": "cases__jev__agentcore-ticket-triage.json",
+    "chars": 7464,
+    "sha256": "0ddba22f56e4ba7259fb829d6b19333998a16eb3b9d4ca07213e1bdf5094528e"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/jev/hiroute.html",
+    "title": "Jev 模型智能路由实践",
+    "file": "cases__jev__hiroute.json",
+    "chars": 15651,
+    "sha256": "ef726922a8e89906dec700f2fede9f491da5dba229df8ce822416e971539fce3"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/jev/hiroute-local-d3.html",
+    "title": "日常留在本地，难了再上云：本地 Qwen3.8-27B + d3 决策模型 + 云端 Qwen4-Max",
+    "file": "cases__jev__hiroute-local-d3.json",
+    "chars": 10165,
+    "sha256": "8e9432c07f04891101fc64caaea83033f1ef504c7f8fdb3f14e1c6bd4baaa922"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/jev/decision-model-evals.html",
+    "title": "决策模型实践：自动化评测",
+    "file": "cases__jev__decision-model-evals.json",
+    "chars": 19014,
+    "sha256": "1c37a90f7189c40a13ede6369db47808c9dd3328172a04734691e17c825aef20"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/jev/agenticops-decision-models.html",
+    "title": "AgenticOps 决策模型的能力实测",
+    "file": "cases__jev__agenticops-decision-models.json",
+    "chars": 21256,
+    "sha256": "04208f66125262f80c23315b4b4a3091a44c8a9641297d8d8dbae07ca3ef9921"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/personal-agent/",
+    "title": "Personal Agent 专题",
+    "file": "cases__personal-agent.json",
+    "chars": 628,
+    "sha256": "39ab4208cca779b8e3a7467134f8e7e011fc37f13d525e350b530ca546ff488b"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/personal-agent/observations.html",
+    "title": "Personal Agent 产品技术与商业观察",
+    "file": "cases__personal-agent__observations.json",
+    "chars": 18862,
+    "sha256": "86f43dcffb1571907c878a0f87de655815d63f1e6f071b68aee90bef691d6ef7"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/personal-agent/agentscope-aaas.html",
+    "title": "从 Personal Agent 到企业智能体：AgentScope 的 Agent as a Service 架构",
+    "file": "cases__personal-agent__agentscope-aaas.json",
+    "chars": 12364,
+    "sha256": "147a1d3af10bb04364c1eea359926660b2d2a8bcc5e71ba599265cd42401cc07"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/personal-agent/deepseek-superagent.html",
+    "title": "关于DeepSeek的SuperAgent，以及我们的实践",
+    "file": "cases__personal-agent__deepseek-superagent.json",
+    "chars": 14273,
+    "sha256": "9850c99544e03c8ec6f701f8ef632017a6b18fa66d0d19088d5c224f55ff8953"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/fde/",
+    "title": "FDE 专题",
+    "file": "cases__fde.json",
+    "chars": 264,
+    "sha256": "d57c2adf68af5f45487f571d1716c76dcf7947753ee6c2ab3fef56115093da6e"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/cases/fde/ai-coding-lifecycle.html",
+    "title": "AI Coding 全生命周期的企业级FDE工程实践",
+    "file": "cases__fde__ai-coding-lifecycle.json",
+    "chars": 19943,
+    "sha256": "c33233e3f01641bb5483ccce94bc59d90e87077a9e1b7f2a740f15057434e0df"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/outlook/",
+    "title": "总结与展望",
+    "file": "outlook.json",
+    "chars": 129,
+    "sha256": "10f2dcf0dfebc156822cebccbee182a703a92ca6d938b82f5198c5fafb4f8e9b"
+  },
+  {
+    "url": "https://aliyun.github.io/ai-agent-handbook/outlook/chapter-30.html",
+    "title": "第 30 章　从 Agentic Application 到 Agentic OS",
+    "file": "outlook__chapter-30.json",
+    "chars": 16492,
+    "sha256": "1999a32a8f0a1f8e6905a1ea3dd93eca518bd62e1b89966f07cd291935b89943"
+  }
+]

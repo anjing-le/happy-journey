@@ -1,0 +1,10 @@
+{
+  "url": "https://aliyun.github.io/ai-agent-handbook/cases/fde/",
+  "title": "FDE 专题",
+  "navTitle": "FDE 专题",
+  "capturedAt": "2026-11-30T06:56:09.825590+00:00",
+  "sha256": "d57c2adf68af5f45487f571d1716c76dcf7947753ee6c2ab3fef56115093da6e",
+  "text": "FDE 专题\n本专题收录 FDE 在企业项目中的工程实践，关注 AI Coding 从需求、设计、任务拆解到编码、测试、联调部署与复盘的完整交付过程。\n《AI Coding 全生命周期的企业级FDE工程实践》以一个已脱敏的 IPO 板块符合性对标平台项目为案例，介绍规格驱动开发、单一基线、阶段闸门、编号追溯、变更前置审核与分层验证，并记录项目中的问题、组织协作和适用边界。文中量化指标来自作者的项目复盘，项目仍有评审签署、性能参数签认等遗留项，不代表普遍交付效果。\n01AI Coding 全生命周期的企业级FDE工程实践 →",
+  "license": "Apache-2.0",
+  "attribution": "阿里云与社区贡献者"
+}

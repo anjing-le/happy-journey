@@ -1,0 +1,10 @@
+{
+  "url": "https://aliyun.github.io/ai-agent-handbook/cases/chapter-27/",
+  "title": "第 27 章　运维、安全与企业 IT",
+  "navTitle": "第 27 章 运维、安全与企业 IT",
+  "capturedAt": "2026-11-30T06:56:06.626416+00:00",
+  "sha256": "9f599dd33546056fcaeaada9bfda8fc7426acc0f319eb742422f800e6400f9ee",
+  "text": "第 27 章　运维、安全与企业 IT\n汽车、连锁零售和企业软件面对不同的运行环境。本章关注如何把观测、知识和受控行动连接起来，形成可以在业务现场持续工作的系统。\n01吉利汽车智能运维的落地实践 →\n02塔斯汀万店连锁的智能运维闭环实践 →\n03畅捷通的可观测与智能运维实践 →",
+  "license": "Apache-2.0",
+  "attribution": "阿里云与社区贡献者"
+}

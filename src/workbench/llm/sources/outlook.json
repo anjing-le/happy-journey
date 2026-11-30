@@ -1,0 +1,10 @@
+{
+  "url": "https://aliyun.github.io/ai-agent-handbook/outlook/",
+  "title": "总结与展望",
+  "navTitle": "本篇导读",
+  "capturedAt": "2026-11-30T06:56:10.014469+00:00",
+  "sha256": "10f2dcf0dfebc156822cebccbee182a703a92ca6d938b82f5198c5fafb4f8e9b",
+  "text": "总结与展望\n前面的篇章从单个 Agent 的构建走向持续运行、治理、调优与企业实践。本篇回到整体架构，讨论这些能力怎样汇聚为支撑多 Agent 与长任务的公共基础。\n继续阅读第 30 章 从 Agentic Application 到 Agentic OS。",
+  "license": "Apache-2.0",
+  "attribution": "阿里云与社区贡献者"
+}

@@ -1,8 +1,39 @@
-import { defineConfig } from 'vite';
+import { fileURLToPath } from 'node:url';
+import { defineConfig, type Plugin } from 'vite';
+
+function devHomePrerender(): Plugin {
+  return {
+    name: 'dev-home-prerender',
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        const url = req.url?.split('?')[0] ?? '';
+        if (url !== '/' && url !== '/index.html') return next();
+        try {
+          const fs = await import('node:fs/promises');
+          const rawHtml = await fs.readFile(new URL('./index.html', import.meta.url), 'utf8');
+          const transformed = await server.transformIndexHtml(url, rawHtml);
+          const { render } = await server.ssrLoadModule('/src/entry-server.tsx');
+          res.setHeader('Content-Type', 'text/html; charset=utf-8');
+          res.end(transformed.replace('<!--app-html-->', render()));
+        } catch (err) {
+          next(err);
+        }
+      });
+    },
+  };
+}
 
 export default defineConfig({
   base: process.env.BASE_PATH || '/',
+  plugins: [devHomePrerender()],
   build: {
     target: 'es2022',
+    rollupOptions: {
+      input: {
+        main: fileURLToPath(new URL('./index.html', import.meta.url)),
+        llm: fileURLToPath(new URL('./llm/index.html', import.meta.url)),
+        computer: fileURLToPath(new URL('./computer/index.html', import.meta.url)),
+      },
+    },
   },
 });

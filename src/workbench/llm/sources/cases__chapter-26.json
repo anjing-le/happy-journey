@@ -1,0 +1,10 @@
+{
+  "url": "https://aliyun.github.io/ai-agent-handbook/cases/chapter-26/",
+  "title": "第 26 章　设计工程",
+  "navTitle": "第 26 章 设计工程",
+  "capturedAt": "2026-11-30T06:56:06.632104+00:00",
+  "sha256": "9772315dbb6b3bfe65ef9fdf44f5c1d204e33e6f71ef69907d05619b27698473",
+  "text": "第 26 章　设计工程\n设计从表达意图开始，也需要把结果交付到真实界面。这两项实践分别讨论设计工作方式和生成式用户界面。\n01GenUI：让 Agent 从给出答案走向交付结果 →\n02Vibe Designing：意图驱动的AI设计范式进化 →",
+  "license": "Apache-2.0",
+  "attribution": "阿里云与社区贡献者"
+}
