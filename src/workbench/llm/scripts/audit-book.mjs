@@ -47,7 +47,7 @@ try{
   throw Error('Browser context unavailable after reload');
  };
  const waitFor=async expression=>{for(let i=0;i<160;i++){if(await evaluate(expression))return;await wait(25);}throw Error('Page readiness timeout: '+expression);};
- await call('Runtime.enable');await call('Page.enable');await call('Page.navigate',{url:'http://127.0.0.1:4187/llm/'});await waitFor("Boolean(document.querySelector('.llm-illustration'))");
+ await call('Runtime.enable');await call('Page.enable');await call('Page.navigate',{url:'http://127.0.0.1:4187/ai-agent/'});await waitFor("Boolean(document.querySelector('.llm-illustration'))");
  const key=await evaluate("Object.keys(localStorage).find(k=>k.includes('llm'))");
  if(!key)throw Error('Missing journey state key');
  for(const [width,height] of [[1440,900],[860,720]]){

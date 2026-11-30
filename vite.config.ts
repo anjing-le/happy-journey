@@ -31,7 +31,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
-        llm: fileURLToPath(new URL('./llm/index.html', import.meta.url)),
+        'ai-agent': fileURLToPath(new URL('./ai-agent/index.html', import.meta.url)),
         computer: fileURLToPath(new URL('./computer/index.html', import.meta.url)),
       },
     },

@@ -12,9 +12,9 @@ const computerHtml = await readFile(computerHtmlPath, 'utf8');
 if (!computerHtml.includes('<!--workbench-html-->')) throw new Error('Prerender marker missing in computer/index.html');
 await writeFile(computerHtmlPath, computerHtml.replace('<!--workbench-html-->', renderWorkbench()));
 
-const llmHtmlPath = new URL('../dist/llm/index.html', import.meta.url);
-const llmHtml = await readFile(llmHtmlPath, 'utf8');
-if (!llmHtml.includes('<!--llm-html-->')) throw new Error('Prerender marker missing in llm/index.html');
-await writeFile(llmHtmlPath, llmHtml.replace('<!--llm-html-->', renderLlmWorkbench()));
+const aiAgentHtmlPath = new URL('../dist/ai-agent/index.html', import.meta.url);
+const aiAgentHtml = await readFile(aiAgentHtmlPath, 'utf8');
+if (!aiAgentHtml.includes('<!--llm-html-->')) throw new Error('Prerender marker missing in ai-agent/index.html');
+await writeFile(aiAgentHtmlPath, aiAgentHtml.replace('<!--llm-html-->', renderLlmWorkbench()));
 
 await rm(new URL('../.ssr/', import.meta.url), { recursive: true, force: true });

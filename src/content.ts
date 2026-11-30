@@ -20,7 +20,7 @@ export const tracks: Track[] = [
     seriesTitle: '图解 AI Agent',
     scope: '7 篇 · 30 章',
     description: '沿着架构、构建、运行、治理与调优，理解 Agent 如何从原型走向生产',
-    href: 'llm/',
+    href: 'ai-agent/',
   },
   {
     id: 'computer',

@@ -33,7 +33,7 @@ node src/workbench/llm/scripts/verify-sealed.mjs
 BASE_PATH=/happy-journey/ npm run build && npm run build
 ```
 
-浏览器检查使用本地服务`http://127.0.0.1:4187/llm/`，依赖本机Google Chrome：
+浏览器检查使用本地服务`http://127.0.0.1:4187/ai-agent/`，依赖本机Google Chrome：
 
 ```sh
 LLM_QA_OUT=/tmp/llm-book-final-qa node src/workbench/llm/scripts/audit-book.mjs

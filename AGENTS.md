@@ -62,7 +62,7 @@
 ## 3. 多章节模块化组织与全书量产规范
 
 1. **按章模块化拆文件（严禁把整本书堆进单个几千行文件）**：
-   - 当赛道包含多个章节（如 `/llm/` 全书 30 章）时，必须将每章的数据与定制图解拆分为独立模块存放于 `src/workbench/<track>/chapters/chXX.tsx`（例如 `src/workbench/llm/chapters/ch01.tsx`、`ch02.tsx` … `ch30.tsx`，单文件控制在 350～750 行以内），再由 `src/workbench/<track>Data.ts` 与 `src/workbench/<track>Illustrations.tsx` 统一汇总注册。
+   - 当赛道包含多个章节（如 `/ai-agent/` 全书 30 章）时，必须将每章的数据与定制图解拆分为独立模块存放于 `src/workbench/<track>/chapters/chXX.tsx`（例如 `src/workbench/llm/chapters/ch01.tsx`、`ch02.tsx` … `ch30.tsx`，单文件控制在 350～750 行以内），再由 `src/workbench/<track>Data.ts` 与 `src/workbench/<track>Illustrations.tsx` 统一汇总注册。
 2. **多子页章节与案例篇的完整覆盖**：
    - **含子专题章节**（如第 09、10、17、18 章）：必须抓取该章主页面及子目录下全部专题文章（如 `overview.html`、路由实践、持久化实践、AgentLoop 数据飞轮系列等），转化为完整的 `本章导读 + 核心机制小节 + 工程实践小节`。
    - **一线案例章节**（如第 25–28 章及补充案例）：先做该章 `本章导读（共性场景与架构取舍地图）`，再把各企业真实案例提炼为“真实约束/痛点 → 架构方案与边界 → 踩坑教训与核验指标”的图解小节，并在 `lesson.sourceUrl` 指向具体案例原文，严禁只抄目录标题或漏读子页面。
