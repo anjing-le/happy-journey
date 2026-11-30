@@ -1,5 +1,5 @@
 import type {Lesson,LessonStep} from '../../types';
-import {Heading,Caption,Card,Arrow,Tiny,SourceLink,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
+import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const root='https://aliyun.github.io/ai-agent-handbook/run/';
 const overview=root+'chapter-10/overview.html';
 const durable=root+'chapter-10/durable-agent.html';
@@ -36,7 +36,7 @@ export const lessons:Lesson[]=[
     s('测试等二十分钟，要接回原执行而不是重跑','分离执行','executionId把意图、物理运行、结果和应用位置串起来。',[['原操作运行','按原身份查询，不启动第二份测试'],['结果已保存','补交原结果，接回原检查点'],['已应用确认','应用结果与新检查点一起提交'],['原操作未知','继续核实，业务失败与传输中断分别处理']],'ReAct负责推理，Harness组织信息，Durable延续执行。'),
   ]},
   {id:'ch10-runtime',title:'10.6 接管与持续服务',scene:'llm-ch10-runtime',sourceUrl:scope,steps:[
-    s('Brain可替换，Hands接回原Sandbox与结果','租约接管','两侧账本与稳定资源绑定让长工具独立推进。',[['Brain','通过Executor选择Java或Python工具环境'],['Hands','受理原执行并保存输出、结果与交付状态'],['三通道','commands、controls与updates分工'],['边界说明','唤醒MQ是提示，不承担工具结果传输']],'AgentCore细粒度分离在原文是演进设计，勿当全量现状。'),
+    s('Brain可替换，Hands接回原Sandbox与结果','租约接管','两侧账本与稳定资源绑定让长工具独立推进。',[['Brain','通过Executor选择Java或Python工具环境'],['Hands','受理原执行并保存输出、结果与交付状态'],['三通道','commands、controls与updates分工'],['边界说明','唤醒MQ是提示，不承担工具结果传输']],'Brain 与 Hands 细粒度分离属于演进架构，需核对实际版本支持。'),
     s('通知加速发现，租约决定谁能继续','持续服务','共享状态、兼容定义、执行权与原工作区缺一不可。',[['失联接管','旧租约到期，新实例认领原任务'],['拒绝旧写','Fencing阻止旧实例覆盖新进度'],['遗漏兜底','定期扫描权威状态，通知丢失仍可发现'],['版本条件','定义或状态不能兼容时保留阻塞原因']],'持久化重试与退避，不能每换实例就把重试额度清零。'),
     s('持续在线可以休眠，但每次行动都有来源','回到导读','事件入口、业务定时器和消息交付各有独立职责。',[['新工作','告警或巡检用稳定身份创建新的Turn'],['原工作','审批和测试结果接回未完成Turn'],['消息交付','业务消息Outbox与工具结果Outbox分开'],['通知节奏','任务完成和用户已收到通知分别记录']],'长期记忆解释背景，Durable记录进度；业务事实仍查询权威系统。'),
   ]},
@@ -48,7 +48,7 @@ function Index({select}:{select?:SelectLesson}) {
     <Heading title="五封邮件：前三封已确认，第四封结果未知" sub="进程在保存第四封回执前崩溃，第五封尚未开始；“重新运行”会重复吗？"/>
     {[1,2,3,4,5].map((n,i)=><Card key={n} x={45+i*150} y={110} w={110} h={60} title={`邮件${n}`} sub={n<4?'已确认':n===4?'未知':'未开始'} hue={n<4?'sage':n===4?'peach':'blue'}/>)}
     {q.map(([id,t,sub],i)=><Card key={id} x={45+i%3*250} y={225+Math.floor(i/3)*125} w={210} h={80} title={t} sub={sub} hue="yellow" active onClick={()=>select?.('ch10-'+id)}/>)}
-    <SourceLink x={400} y={475} url={durable}>三篇子文共同回答：任务怎样跨越连接与实例生命周期</SourceLink>
+    <text x="400" y="475" textAnchor="middle" fontSize="11.5" fill="#776981">三篇子文共同回答：任务怎样跨越连接与实例生命周期</text>
   </>;
 }
 function Authority() {
@@ -113,7 +113,7 @@ function Triggers() {
 }
 function Misfire() {
   return <>
-    <Heading title="调度器停机三小时：错过的巡检该怎样补？" sub="原文给出可选策略；支持范围和默认值需以具体调度系统实现为准"/>
+    <Heading title="调度器停机三小时：错过的巡检该怎样补？" sub="常见可选策略：支持范围和默认值需以具体调度系统实现为准"/>
     <Tiny x={130} y={115} w={130} label="09:00 漏触发"/><Tiny x={330} y={115} w={130} label="10:00 漏触发"/><Tiny x={530} y={115} w={130} label="11:00 漏触发"/>
     <path d="M80 155H720" stroke="#59446a" strokeWidth="2"/><Caption x={680} y={190}>12:00恢复</Caption>
     {[

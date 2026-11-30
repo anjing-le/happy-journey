@@ -28,7 +28,3 @@ export function Tiny({x,y,label,w=48,hue='#f2edf9'}:{x:number;y:number;label:str
     <text x={x} y={y+4} fontSize="12" fontWeight="650" textAnchor="middle" fill="#3e3347">{label}</text>
   </g>;
 }
-
-export function SourceLink({x,y,url,children}:{x:number;y:number;url:string;children:ReactNode}) {
-  return <a href={url} target="_blank" rel="noreferrer"><text x={x} y={y} textAnchor="middle" fontSize="10.5" fill="#8a7c94">{children} ↗</text></a>;
-}

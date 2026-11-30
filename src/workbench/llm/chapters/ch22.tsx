@@ -1,5 +1,5 @@
 import type {Lesson} from '../../types';
-import {Heading,Caption,Card,Arrow,Tiny,SourceLink,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
+import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const source='https://aliyun.github.io/ai-agent-handbook/optimization/chapter-22.html';
 const guide='https://aliyun.github.io/ai-agent-handbook/optimization/';
 export const sourceUrls:string[]=[source,guide];
@@ -88,7 +88,7 @@ function Evaluators() {
 
 function SeparateScores() {
  return <>
-  <Heading title="回答质量高，不会把业务失败平均成合格" sub="示意评分不是原文量化结果：关键业务条款应单独设门槛"/>
+  <Heading title="回答质量高，不会把业务失败平均成合格" sub="关键业务条款不能被语言流畅度平均，关键业务条款应单独设门槛"/>
   <Card x={45} y={120} w={710} h={65} title="退款任务：回答礼貌完整，但工具报错，业务系统没有申请记录" hue="peach"/>
   <DiagramZone x={45} y={270} w={330} h={145} title="回答质量" hue="blue">
    <Card x={65} y={310} w={290} h={65} title="语言与解释可以合格" sub="仍需依据材料检查事实是否准确" hue="blue"/>
@@ -175,7 +175,7 @@ function Numbers() {
    <Caption x={590} y={340}>还是题目标准和实际意图不匹配？</Caption>
   </DiagramZone>
   <Caption y={440}>代表失败例 + 边界正常例 + 人工发现的评估误判，分别留作后续材料</Caption>
-  <SourceLink x={400} y={477} url={source}>数字来自原文一次实验回测演示，不作一般效果承诺</SourceLink>
+  <text x="400" y="477" textAnchor="middle" fontSize="11.5" fill="#776981">数字来自单次实验回测演示，不作一般效果承诺</text>
  </>;
 }
 
@@ -331,7 +331,7 @@ export const pages:IllustrationPages={
  ],
  'llm-ch22-badcase':[
   {label:'低分真实遗漏评估误判执行问题条件不足四类证据分流',render:()=> <Review/>},
-  {label:'原文0.25与0.5回测分数的条件逐题解释与代表留样边界',render:()=> <Numbers/>},
+  {label:'0.25与0.5回测分数的条件逐题解释与代表留样边界',render:()=> <Numbers/>},
   {label:'新数据持续采样评估人工确认实验与误判校准反馈',render:p=> <Continuous paused={p}/>},
  ],
  'llm-ch22-experiment':[

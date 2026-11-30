@@ -29,7 +29,7 @@ export const lessons:Lesson[]=[
   s(
    '叫操作系统，不代表必须重新发明内核','两条演进','平台能力下沉与宿主承载增强，会合于环境授权证据。',[['上层下沉','公共Run、能力接口、身份与治理'],
     ['底层上托','创建回收、隔离、压力观测与资源调节'],
-    ['成熟度边界','现有工业探索多是服务增强与功能融合']],'原文列举预览、alpha与早期组件，不等于成熟通用实现。'),
+    ['成熟度边界','现有工业探索多是服务增强与功能融合']],'早期预览与实验组件众多，不等于成熟通用实现。'),
  ]},
  {id:'ch30-objects',
   title:'30.2 运行对象与租约',
@@ -158,7 +158,7 @@ function Evolution(){return <>
   <Card x={310} y={255} w={180} h={80} title="共享系统职责" sub="运行对象、边界与证据" hue="sage"/>
  <Caption y={403}>独立助手：通过既有OS接口使用系统</Caption>
   <Caption y={432}>服务增强与功能融合：已有工业探索；基础机制颠覆：仍以研究为主</Caption>
-  <Caption y={470}>原书的早期组件、预览与alpha样本，是组织方式证据而非稳定能力承诺</Caption>
+  <Caption y={470}>早期预览组件与实验样本，是组织方式证据而非稳定能力承诺</Caption>
   </>;}
 
 function Objects(){return <>
@@ -294,7 +294,7 @@ function Enforce(){return <>
   </>;}
 
 function ProductScope(){return <>
-  <Heading title="同一产品的不同能力，也要分别标注控制边界" sub="原书以ANOLISA作样本：安全钩子与eBPF观测承担不同职责"/>
+  <Heading title="同一产品的不同能力，也要分别标注控制边界" sub="以 ANOLISA 为例：安全钩子与eBPF观测承担不同职责"/>
  <Card x={55} y={125} w={320} h={90} title="Agent Sec Core：hook中介" sub="依赖运行时是否绕过钩子，需负向测试" hue="lavender"/>
   <Card x={425} y={125} w={320} h={90} title="AgentSight：eBPF观测" sub="独立采集行为，本身不负责阻断" hue="blue"/>
  <DiagramZone x={85} y={315} w={630} h={110} title="逐项说明纳管范围" hue="sage">
@@ -306,7 +306,7 @@ function ProductScope(){return <>
   </>;}
 
 function Questions(){return <>
-  <Heading title="未来进展先看：约定是否真的改变多个实现的行为" sub="原书开放问题没有公认答案，这里给的是判断信号，不是落地承诺"/>
+  <Heading title="未来进展先看：约定是否真的改变多个实现的行为" sub="前沿开放问题尚无唯一标准答案，这里给的是判断信号，不是落地承诺"/>
  {[
  ['Run语义','多框架采用同一任务对象','宿主可观测且可约束非合作框架'],['跨组织身份','委派凭证独立可验证','撤销机制可以跨域生效'],['副作用元数据','幂等、风险与重试声明','运行时实际据此改变恢复行为'],
  ].map((a,i)=>

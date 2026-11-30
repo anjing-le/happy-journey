@@ -1,5 +1,5 @@
 import type {Lesson} from '../../types';
-import {Heading,Caption,Card,Arrow,Tiny,SourceLink,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
+import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const hub='https://aliyun.github.io/ai-agent-handbook/optimization/chapter-17.html';
 const training='https://aliyun.github.io/ai-agent-handbook/optimization/chapter-17/overview.html';
 const inference='https://aliyun.github.io/ai-agent-handbook/optimization/chapter-17/inference.html';
@@ -141,7 +141,7 @@ function Overview({select}:{select?:SelectLesson}) {
 
 function Attribution() {
   return <>
-    <Heading title="先分清SQL错在哪，再决定训练还是修系统" sub="原文客户分析案例：字段语义、工具口径、查询服务与模型去重逻辑分别验证"/>
+    <Heading title="先分清SQL错在哪，再决定训练还是修系统" sub="客户分析案例：字段语义、工具口径、查询服务与模型去重逻辑分别验证"/>
     <Card x={275} y={108} w={250} h={61} title="现象：新增客户统计错了" sub="失败表象不能直接推出责任层" hue="peach"/>
     <DiagramZone x={45} y={285} w={210} h={138} title="执行环境" hue="blue"><Card x={65} y={325} w={170} h={65} title="直接调用也失败" sub="服务不可用、资源不足" hue="blue"/></DiagramZone>
     <DiagramZone x={295} y={285} w={210} h={138} title="Harness" hue="yellow"><Card x={315} y={325} w={170} h={65} title="信息接口不充分" sub="缺字典、含混说明、截断结果" hue="yellow"/></DiagramZone>
@@ -217,7 +217,7 @@ function SftEvaluation() {
 
 function RlEnvironment() {
   return <>
-    <Heading title="RL先建设能执行、能重置、能评分、能隔离的任务世界" sub="原文退款案例：query_order、check_policy、create_refund；状态和规则版本固定"/>
+    <Heading title="RL先建设能执行、能重置、能评分、能隔离的任务世界" sub="退款任务案例：query_order、check_policy、create_refund；状态和规则版本固定"/>
     <Card x={55} y={120} w={200} h={68} title="模型可见观察历史" sub="目标、工具、返回与剩余预算" hue="blue"/>
     <Card x={545} y={120} w={200} h={68} title="隔离环境真实状态" sub="订单、政策、退款记录与权限" hue="yellow"/>
     <Arrow points={[[255,154],[545,154]]} label="提出动作 → 执行 → 返回观察"/>
@@ -432,7 +432,6 @@ function Sampling() {
       <Card x={445} y={309} w={290} h={66} title="接受正确前缀，拒绝处重新生成" sub="匹配采样校正确保目标分布" hue="sage"/>
       <Arrow points={[[590,219],[590,309]]}/>
     </DiagramZone>
-    <SourceLink x={400} y={476} url={inference}>原文推理专题：采样、结构化输出、投机解码与适配边界</SourceLink>
   </>;
 }
 

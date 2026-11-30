@@ -1,5 +1,5 @@
 import type {Lesson,LessonStep} from '../../types';
-import {Heading,Caption,Card,Arrow,Tiny,SourceLink,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
+import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const source='https://aliyun.github.io/ai-agent-handbook/governance/chapter-16.html';
 const guide='https://aliyun.github.io/ai-agent-handbook/governance/';
 export const sourceUrls:string[]=[guide,source];
@@ -25,7 +25,7 @@ export const lessons:Lesson[]=[
   ]},
   {id:'ch16-scenario',title:'16.4 场景、时序与覆盖',scene:'llm-ch16-scenario',sourceUrl:source,steps:[
     st('撤回产生、Agent收到、在途事务生效分别记账','故障确认','交互流、控制流和证据流靠事件联动账协调。',[['三方时点','用户本地撤回，不等于Agent或后台已处理'],['四种时间','业务日历、仿真逻辑、单调时钟、墙钟分开'],['测量口径','虚拟加速不能替代真实推理耗时测量']],'用户界面显示撤回，不证明旧提交已经被阻止。'),
-    st('故障执行器说启动，不等于目标调用已命中','场景覆盖','计划、执行、生效与恢复都要留下独立事实。',[['注入位置','工具适配层与真实后端测试范围不同'],['四步记录','计划、执行器生效、目标命中、恢复验证'],['参考架构','ChaosBlade负责故障执行，Harness负责协调']],'原文ChaosBlade集成为参考设计，不能当已经验证的产品直连。'),
+    st('故障执行器说启动，不等于目标调用已命中','场景覆盖','计划、执行、生效与恢复都要留下独立事实。',[['注入位置','工具适配层与真实后端测试范围不同'],['四步记录','计划、执行器生效、目标命中、恢复验证'],['参考架构','ChaosBlade负责故障执行，Harness负责协调']],'ChaosBlade 集成为参考设计，不能当已经验证的产品直连。'),
     st('场景联合绑定实体，资产独立版本化','证据交付','用户口中的订单与后台记录必须指向同一实体。',[['联合约束','认知可不同，但各自事实与可见性必须一致'],['独立版本','场景、数据、工具、模拟器、评价规格分别演进'],['风险覆盖','按业务阶段、用户行为、权限与故障找缺口'],['生成约束','模板规则锁结构，模型建议经校验筛选']],'事故先核实根因再固化回归，不把未确诊表象当场景真相。'),
   ]},
   {id:'ch16-delivery',title:'16.5 证据、门禁与漂移',scene:'llm-ch16-delivery',sourceUrl:source,steps:[
@@ -46,8 +46,7 @@ function Index({select}:{select?:SelectLesson}) {
     <Arrow
       points={[[245,142],[310,142]]}/><Arrow points={[[500,142],[565,142]]}/>
     {q.map(([id,t,sub],i)=><Card key={id} x={i<3?45+i*250:170+(i-3)*250} y={i<3?230:355} w={210} h={80} title={t} sub={sub} hue="blue" active onClick={()=>select?.('ch16-'+id)}/>)}
-    <SourceLink
-      x={400} y={475} url={source}>本章用退款场景说明上线前行为验证的责任边界</SourceLink>
+    <text x="400" y="475" textAnchor="middle" fontSize="11.5" fill="#776981">本章用退款场景说明上线前行为验证的责任边界</text>
   </>;
 }
 
@@ -238,7 +237,7 @@ function Clocks() {
 function Fault() {
   return <>
     <Heading
-      title="故障注入四步取证：计划、执行、生效、恢复" sub="ChaosBlade在原文中作为参考执行后端；触发同步和清理由仿真引擎协调"/>
+      title="故障注入四步取证：计划、执行、生效、恢复" sub="以 ChaosBlade 作为故障执行后端示例；触发同步和清理由仿真引擎协调"/>
     {[
       {x:45,n:1,t:'计划注入',sub:'场景要求首次查询延迟'},
       {x:235,n:2,t:'执行器生效',sub:'后端报告实验已启动'},

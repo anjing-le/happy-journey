@@ -1,5 +1,5 @@
 import type {Lesson} from '../../types';
-import {Heading,Caption,Card,Arrow,Tiny,SourceLink,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
+import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const source='https://aliyun.github.io/ai-agent-handbook/run/chapter-12.html';
 const guide='https://aliyun.github.io/ai-agent-handbook/run/';
 export const sourceUrls:string[]=[source,guide];
@@ -316,7 +316,7 @@ function Selection() {
    <Caption x={155} y={350}>排队与持久化延迟</Caption>
    <Caption x={155} y={385}>幂等 / 保留 / 追踪 / 死信</Caption>
   </DiagramZone>
-  <SourceLink x={400} y={475} url={source}>按时长、断连要求、端点能力与运维成本逐段判断</SourceLink>
+  <text x="400" y="475" textAnchor="middle" fontSize="11.5" fill="#776981">按时长、断连要求、端点能力与运维成本逐段判断</text>
  </>;
 }
 

@@ -1,5 +1,5 @@
 import type {Lesson} from '../../types';
-import {Heading,Caption,Card,Arrow,Tiny,SourceLink,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
+import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const root='https://aliyun.github.io/ai-agent-handbook/run/';
 const source=root+'chapter-09.html';
 const overview=root+'chapter-09/overview.html';
@@ -213,7 +213,7 @@ function Bridge() {
    <Card x={435} y={340} w={300} h={55} title="上游请求重新构造" sub="不任意透传 Cookie、会话与认证头" hue="peach"/>
   </DiagramZone>
   <Caption y={460}>订阅与 Tasks 扩展需要显式支持；发现和调用可用不代表扩展全部可用</Caption>
-  <SourceLink x={400} y={488} url={overview}>实现方向与能力子集需按部署版本重新核验</SourceLink>
+  <text x="400" y="488" textAnchor="middle" fontSize="11.5" fill="#776981">实现方向与能力子集需按部署版本重新核验</text>
  </>;
 }
 
@@ -361,7 +361,7 @@ function Experiment() {
    <text x={b.x+85} y={360} textAnchor="middle" fontSize={14} fontWeight={700}>{b.cost}</text>
   </g>)}
   <Caption y={438}>分流更便宜，主力更快；3 次样本不足以推导所有仓库的成功率</Caption>
-  <SourceLink x={400} y={472} url={practice}>固定 API 费率估算，分流计入决策成本，不是订阅账单节省承诺</SourceLink>
+  <text x="400" y="472" textAnchor="middle" fontSize="11.5" fill="#776981">固定 API 费率估算，分流计入决策成本，不是订阅账单节省承诺</text>
  </>;
 }
 

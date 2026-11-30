@@ -1,5 +1,5 @@
 import type {Lesson} from '../../types';
-import {Heading,Caption,Card,Arrow,Tiny,SourceLink,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
+import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 
 const source='https://aliyun.github.io/ai-agent-handbook/build/chapter-04.html';
 export const sourceUrls:string[]=[
@@ -155,7 +155,7 @@ function Loop({paused}:{paused:boolean}) {
 
 function Authority() {
   return <>
-    <Heading title="权威状态：把进度从聊天记录里拿出来" sub="原文示例：payment-core 由 4.2.1 升级至 4.2.4"/>
+    <Heading title="权威状态：把进度从聊天记录里拿出来" sub="典型示例：payment-core 由 4.2.1 升级至 4.2.4"/>
     <DiagramZone x={45} y={110} w={255} h={310} title="只靠会话历史" hue="paper">
       <Card x={65} y={150} w={215} h={55} title="几百条消息" sub="模型说过 / 工具返回过"/>
       <Arrow points={[[172,205],[172,282]]} label="推测进度"/>
@@ -222,7 +222,7 @@ function PlanChoices() {
 
 function PlanMode() {
   return <>
-    <Heading title="“计划没批准不能改代码”要成为系统事实" sub="原文 AgentScope 示例：Plan Mode + Task List"/>
+    <Heading title="“计划没批准不能改代码”要成为系统事实" sub="AgentScope 示例：Plan Mode + Task List"/>
     <DiagramZone x={45} y={120} w={310} h={295} title="探索模式 · 只读代码" hue="blue">
       <Card x={65} y={159} w={270} h={55} title="读取仓库 / 影响分析" sub="只开放读取与计划工具" hue="blue"/>
       <Arrow points={[[200,214],[200,285]]}/>
@@ -362,7 +362,7 @@ function Continuation() {
 
 function ServiceBoundary() {
   return <>
-    <Heading title="SDK复用执行内核，服务仍要有任务控制层" sub="原文 Qoder SDK 与 Cloud Agents 路径；产品示例不构成平台能力通用保证"/>
+    <Heading title="SDK复用执行内核，服务仍要有任务控制层" sub="Qoder SDK 与 Cloud Agents 路径；产品示例不构成平台能力通用保证"/>
     <DiagramZone x={45} y={110} w={710} h={102} title="企业服务负责" hue="paper">
       <Card x={65} y={137} w={190} h={51} title="身份 / 任务队列" sub="租户边界与并发控制" hue="blue"/>
       <Card x={305} y={137} w={190} h={51} title="业务任务映射" sub="Task ↔ Session" hue="yellow"/>
@@ -454,7 +454,7 @@ function VerifyLoop({paused}:{paused:boolean}) {
 
 function Evidence() {
   return <>
-    <Heading title="同一补丁，两种目标，对应不同完成条件" sub="本章原文交付：change_ready_for_approval；剩余动作为审批与发布窗口"/>
+    <Heading title="同一补丁，两种目标，对应不同完成条件" sub="目标交付状态：change_ready_for_approval；剩余动作为审批与发布窗口"/>
     <DiagramZone x={45} y={110} w={710} h={145} title="共同证据包：能定位到真实产物" hue="paper">
       <Card x={65} y={147} w={200} h={62} title="依赖 / 授权差异" sub="无传递重引入；范围符合计划" hue="blue"/>
       <Card x={300} y={147} w={200} h={62} title="测试 / 扫描 / 评审" sub="强制项通过；无阻断问题" hue="sage"/>
@@ -465,7 +465,6 @@ function Evidence() {
     <Card x={435} y={333} w={300} h={80} title="目标：包含真实发布" sub="继续核验审批与真实部署状态" hue="peach"/>
     <Arrow points={[[215,255],[215,333]]}/><Arrow points={[[585,255],[585,333]]}/>
     <Caption y={459}>AgentCore等平台的观测与评估，不替企业定义业务完成语义</Caption>
-    <SourceLink x={400} y={487} url={source}>原文4.6：验证强度、完成证据与平台边界</SourceLink>
   </>;
 }
 

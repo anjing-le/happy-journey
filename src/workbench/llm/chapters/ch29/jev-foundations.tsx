@@ -1,11 +1,11 @@
 import type {Lesson} from '../../../types';
-import {Heading,Caption,Card,Arrow,Tiny,SourceLink,DiagramZone,VerdictBadge,type IllustrationPages,type SelectLesson} from '../../shared';
+import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,VerdictBadge,type IllustrationPages,type SelectLesson} from '../../shared';
 const base='https://aliyun.github.io/ai-agent-handbook/cases/jev/';
 export const sourceUrls:string[]=[base,base+'deep-dive.html',base+'harness-decisions.html',base+'agentcore-ticket-triage.html'];
 export const lessons:Lesson[]=[
   {id:'ch29-jev-index',title:'决策专题导读',scene:'llm-ch29-jev-index',sourceUrl:sourceUrls[0],isOverview:true,steps:[
-    {title:'把“小而快的判断”从长篇生成中拆出来',anchor:'判断地图',lead:'决策模型给结构化判断，代码和Harness决定如何采用。',points:[{label:'输出',text:'分类、评分和是否判断适合程序分支'},{label:'控制',text:'候选、阈值、权限、执行和验收仍由系统负责'},{label:'来源',text:'原站独立专题，按前沿实践归入本章扩展'}],takeaway:'类型正确不保证判断正确，概率与置信度也不是成功收据。'},
-    {title:'从原子判断到完整业务，哪里需要哪种证据？',anchor:'决策类型',lead:'模型机制、接入、路由与评测分别验证，不相互替代。',points:[{label:'起步',text:'理解类型化输入与概率含义，先接一个明确用途'},{label:'应用',text:'工单、模型路由和运维各用自身业务样本验证'},{label:'验收',text:'阈值、概率校准、回退与完整任务效果分开核对'}],takeaway:'原文各篇示意数据、小规模演示和完整实验的证据强度不同。'},
+    {title:'把“小而快的判断”从长篇生成中拆出来',anchor:'判断地图',lead:'决策模型给结构化判断，代码和Harness决定如何采用。',points:[{label:'输出',text:'分类、评分和是否判断适合程序分支'},{label:'控制',text:'候选、阈值、权限、执行和验收仍由系统负责'},{label:'来源',text:'将小而快的结构化判断从长生成链路中拆出'}],takeaway:'类型正确不保证判断正确，概率与置信度也不是成功收据。'},
+    {title:'从原子判断到完整业务，哪里需要哪种证据？',anchor:'决策类型',lead:'模型机制、接入、路由与评测分别验证，不相互替代。',points:[{label:'起步',text:'理解类型化输入与概率含义，先接一个明确用途'},{label:'应用',text:'工单、模型路由和运维各用自身业务样本验证'},{label:'验收',text:'阈值、概率校准、回退与完整任务效果分开核对'}],takeaway:'示意数据、小规模演示与完整实验的证据强度须严格区分。'},
   ]},
   {id:'ch29-jev-primitives',title:'决策类型与概率',scene:'llm-ch29-jev-primitives',sourceUrl:sourceUrls[1],steps:[
     {title:'共享state，独立问题，返回预定义答案空间内的判断',anchor:'概率边界',lead:'Choice选项、Score等级、Noul命题对应不同语义。',points:[{label:'输入',text:'state提供必要材料，问题ID关联标准和答案'},{label:'三类型',text:'单选给分布，分档给分数，是非给成立概率'},{label:'组合',text:'多题可一次请求，代码按各题含义组合'}],takeaway:'明确规则与日期计算交给代码；不要把算术多跳推理塞给分类器。'},
@@ -18,14 +18,14 @@ export const lessons:Lesson[]=[
   ]},
   {id:'ch29-jev-ticket',title:'工单分诊与部署',scene:'llm-ch29-jev-ticket',sourceUrl:sourceUrls[3],steps:[
     {title:'分诊只定类别和优先级，诊断报告仍要查询业务依据',anchor:'包与交付',lead:'决策模型分类，生成模型结合工单和手册给复核建议。',points:[{label:'分类',text:'按影响范围和企业标准决定类别优先级，校验枚举'},{label:'资料',text:'工单查询与手册检索补事实和操作依据'},{label:'边界',text:'演示数据实际调用不等于生产根因确诊或修复完成'}],takeaway:'所有用户登录失败与发票补开分别处理，类别不是根因结论。'},
-    {title:'代码包发布应用，Team再接任务归属与报告审核',anchor:'路由实践',lead:'平台就绪、服务调用与团队成果验收是不同证据层。',points:[{label:'打包',text:'应用运行依赖随JAR入ZIP，平台按启动配置运行'},{label:'更新',text:'OSS包覆盖不改运行快照，需显式更新Agent'},{label:'协作',text:'可信任务上下文传给Worker，Leader审核后用户验收'}],takeaway:'普通与流式调用都要验证，Team高代码协作原文为白名单开放。'},
+    {title:'代码包发布应用，Team再接任务归属与报告审核',anchor:'路由实践',lead:'平台就绪、服务调用与团队成果验收是不同证据层。',points:[{label:'打包',text:'应用运行依赖随JAR入ZIP，平台按启动配置运行'},{label:'更新',text:'OSS包覆盖不改运行快照，需显式更新Agent'},{label:'协作',text:'可信任务上下文传给Worker，Leader审核后用户验收'}],takeaway:'普通与流式调用都要验证，Team 高代码协作通常先按白名单受控开放。'},
   ]},
 ];
 
 function Index({select}:{select?:SelectLesson}) {
   const jump=(id:string)=>select?()=>select(id):undefined;
   return <>
-    <Heading title="模型长篇解释之前，很多环节只需要一个可消费的判断" sub="原站独立决策专题，作为本章前沿实践扩展；不归为GOAI参赛作品"/>
+    <Heading title="模型长篇解释之前，很多环节只需要一个可消费的判断" sub="将高频分类、评分与路由判断从长篇生成中解耦出来"/>
     <Card x={55} y={120} w={220} h={70} title="生成模型" sub="写内容、提出动作、复杂推导" hue="lavender"/>
     <Card x={525} y={120} w={220} h={70} title="决策模型" sub="选项、分档、命题概率" hue="blue"/>
     <Arrow points={[[275,155],[525,155]]} label="按问题选择适合职责"/>
@@ -96,7 +96,7 @@ function HarnessStages() {
 
 function InformationAndRevision() {
   return <>
-    <Heading title="信息处理和输出修订，不能悄悄重放已经执行的业务动作" sub="原文将压缩归档、证据处理、记忆准入、草稿修订与持续监督分别装配"/>
+    <Heading title="信息处理和输出修订，不能悄悄重放已经执行的业务动作" sub="将压缩归档、证据处理、记忆准入、草稿修订与持续监督分别装配"/>
     <DiagramZone x={45} y={115} w={710} h={141} title="进入模型之前" hue="paper">
       <Card x={65} y={151} w={200} h={70} title="压缩前必须归档" sub="不确定保留，失败不改当前历史" hue="blue"/>
       <Card x={300} y={151} w={200} h={70} title="检索先ACL" sub="保留能推翻用户前提的有用证据" hue="yellow"/>
@@ -134,7 +134,7 @@ function TicketTriage() {
     <Arrow points={[[245,155],[305,155]]}/><Arrow points={[[495,155],[555,155]]}/>
     <Card x={205} y={335} w={390} h={78} title="有来源与待确认项的分诊报告" sub="P1登录故障查上游与变更；P3发票查账期主体和状态" hue="lavender"/>
     <Arrow points={[[650,190],[650,266],[400,266],[400,335]]}/>
-    <Caption y={476}>原文调用真实接口，但工单和手册为演示数据；分诊类别不构成生产根因或授权修复</Caption>
+    <Caption y={476}>调用真实接口，但工单和手册为演示数据；分诊类别不构成生产根因或授权修复</Caption>
   </>;
 }
 
@@ -147,9 +147,9 @@ function TicketDelivery() {
     <Arrow points={[[245,156],[305,156]]}/><Arrow points={[[495,156],[555,156]]}/>
     <DiagramZone x={65} y={307} w={670} h={124} title="Team按需扩展：任务身份和报告交付另行验证" hue="paper">
       <Tiny x={165} y={354} w={180} label="可信任务上下文 → Worker"/><Tiny x={400} y={354} w={180} label="报告文件 → Leader审核"/><Tiny x={635} y={354} w={180} label="最终报告 → 用户验收"/>
-      <Caption y={411}>原文高代码协作为白名单；上传新OSS包不改变运行快照，显式更新才读取新包</Caption>
+      <Caption y={411}>高代码协作采用白名单机制；上传新OSS包不改变运行快照，显式更新才读取新包</Caption>
     </DiagramZone>
-    <SourceLink x={400} y={477} url={sourceUrls[3]}>工单实践：部署、调用、运行管理与协作接线</SourceLink>
+    <text x="400" y="477" textAnchor="middle" fontSize="11.5" fill="#776981">工单实践：部署、调用、运行管理与协作接线</text>
   </>;
 }
 

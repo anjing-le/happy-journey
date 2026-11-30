@@ -1,5 +1,5 @@
 import type {Lesson} from '../../types';
-import {Heading,Caption,Card,Arrow,Tiny,SourceLink,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
+import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const source='https://aliyun.github.io/ai-agent-handbook/optimization/chapter-21.html';
 export const sourceUrls:string[]=['https://aliyun.github.io/ai-agent-handbook/optimization/',source];
 export const lessons:Lesson[]=[
@@ -49,10 +49,10 @@ export const lessons:Lesson[]=[
       {label:'功能题',text:'要求能力覆盖、用途解释和无不准确承诺'},
       {label:'操作题',text:'要求入口、准备、评估器、字段映射与结果处理'},
       {label:'可变表达',text:'参考答案给样例，Rubric允许不同措辞完成要求'},
-    ],takeaway:'原文演示从共用评估器要求改为逐题rubric，使低分更可解释。'},
+    ],takeaway:'实验演示从共用评估器要求改为逐题rubric，使低分更可解释。'},
     {title:'四项各计分，编造能力另判不通过',anchor:'任务初态',lead:'分项得分说明缺什么，关键错误不靠其他得分抵消。',points:[
       {label:'四项',text:'准备数据、选评估器、字段映射、运行与处理结果'},
-      {label:'计分',text:'原文示例每项0.25分，逐项输出得分和缺失'},
+      {label:'计分',text:'典型示例每项0.25分，逐项输出得分和缺失'},
       {label:'硬判断',text:'编造产品能力或入口另标不通过并解释'},
     ],takeaway:'示例权重由业务按当期产品能力确认，不是所有任务固定四等份。'},
     {title:'操作任务先定初始状态，恢复题再复现失败检查点',anchor:'评分校准',lead:'旧轨迹错误用于分析，不能自动变成新任务的起点。',points:[
@@ -79,11 +79,11 @@ export const lessons:Lesson[]=[
     ],takeaway:'只有发布节奏或权限边界不同，才需要拆成不同数据集。'},
   ]},
   {id:'ch21-version',title:'21.5 版本与独立验证',scene:'llm-ch21-version',sourceUrl:source,steps:[
-    {title:'历史版本能看，不代表控制台可直接在历史快照上开实验',anchor:'独立题库',lead:'原文所述控制台从最新数据发起评估实验，比较期间要冻结。',points:[
+    {title:'历史版本能看，不代表控制台可直接在历史快照上开实验',anchor:'独立题库',lead:'部分评估控制台从最新数据发起评估实验，比较期间要冻结。',points:[
       {label:'留档',text:'创建版本记录题目、标准与当期文档依据'},
       {label:'比较',text:'独立准备本轮黄金集，确认后不追加不修改'},
       {label:'持续更新',text:'Pipeline继续写候选，新题复核后进入下一版'},
-    ],takeaway:'这是原文缓存中的产品限制，实际界面与版本能力需再核对。'},
+    ],takeaway:'这是特定控制台快照机制的限制，实际界面与版本能力需再核对。'},
     {title:'反复看验证题并据此修改，它就已经参与了调优',anchor:'持续更新',lead:'改提示、生成Skill、提炼经验的题，与最终验证题分开。',points:[
       {label:'开发',text:'允许反复分析并用于改进，保留修复依据'},
       {label:'独立检查',text:'未参与优化的题用于判断真实改进'},
@@ -137,7 +137,7 @@ function BadcaseGold() {
   return <>
     <Heading title="过去答错的题，更值得在下一次升级前再问一遍" sub="错误是候选材料，正确要求经过业务确认后才成为黄金标准"/>
     <Card x={55} y={122} w={190} h={70} title="旧回答漏了关键步骤" sub="只说创建评估任务" hue="peach"/>
-    <Card x={305} y={122} w={190} h={70} title="查原文与产品版本" sub="补评估器、字段映射、结果处理" hue="blue"/>
+    <Card x={305} y={122} w={190} h={70} title="核对文档与产品版本" sub="补评估器、字段映射、结果处理" hue="blue"/>
     <Card x={555} y={122} w={190} h={70} title="业务确认正确要求" sub="写入参考答案与Rubric字段" hue="sage"/>
     <Arrow points={[[245,157],[305,157]]}/><Arrow points={[[495,157],[555,157]]}/>
     <DiagramZone x={65} y={306} w={670} h={120} title="候选与黄金的分流" hue="paper">
@@ -190,7 +190,7 @@ function ReviewWorkflow() {
     <Heading title="先手工对齐少量样本，再用AI扩大整理范围" sub="预标注帮助分类和发现遗漏；题目标准的最终可信度来自业务复核"/>
     <Card x={55} y={121} w={190} h={72} title="典型好坏边界题讨论" sub="明确完整性、可执行性与来源要求" hue="blue"/>
     <Card x={305} y={121} w={190} h={72} title="AI预标注" sub="指定关注字段、分类规则与覆盖方式" hue="yellow"/>
-    <Card x={555} y={121} w={190} h={72} title="人工逐条复核" sub="争议看原文与标注历史再修订" hue="sage"/>
+    <Card x={555} y={121} w={190} h={72} title="人工逐条复核" sub="争议结合原始记录与标注历史再修订" hue="sage"/>
     <Arrow points={[[245,157],[305,157]]}/><Arrow points={[[495,157],[555,157]]}/>
     <DiagramZone x={65} y={304} w={670} h={124} title="操作选择影响已有判断" hue="paper">
       <Tiny x={225} y={353} w={270} label="只补缺失标签 → 跳过已有结果"/>
@@ -203,7 +203,7 @@ function ReviewWorkflow() {
 
 function PerQuestionRubric() {
   return <>
-    <Heading title="同一产品，不同问法，评分关注点也不同" sub="原文两道题：功能介绍看能力和用途，操作指导看能不能照着执行"/>
+    <Heading title="同一产品，不同问法，评分关注点也不同" sub="对比两道典型问题：功能介绍看能力和用途，操作指导看能不能照着执行"/>
     <DiagramZone x={45} y={115} w={330} h={309} title="有哪些功能？" hue="blue">
       <Card x={65} y={155} w={290} h={65} title="参考答案：能力与用途" sub="观测、数据处理、评估实验与经验使用" hue="blue"/>
       <Card x={65} y={310} w={290} h={65} title="逐题Rubric" sub="覆盖关注能力、解释用途、无不准确承诺" hue="yellow"/>
@@ -220,7 +220,7 @@ function PerQuestionRubric() {
 
 function ScoresAndGates() {
   return <>
-    <Heading title="操作题四项逐项打分，编造入口单独判不通过" sub="原文示例权重：每项满足0.25分，否则0；由业务按当期产品能力调整"/>
+    <Heading title="操作题四项逐项打分，编造入口单独判不通过" sub="典型示例权重：每项满足0.25分，否则0；由业务按当期产品能力调整"/>
     <Card x={55} y={120} w={290} h={65} title="准备并选择评估数据" sub="0 / 0.25，附满足或缺失内容" hue="blue"/>
     <Card x={455} y={120} w={290} h={65} title="选择或创建评估器" sub="0 / 0.25，附满足或缺失内容" hue="yellow"/>
     <Card x={55} y={258} w={290} h={65} title="映射输入、输出与轨迹" sub="0 / 0.25，不能遗漏映射要求" hue="sage"/>
@@ -290,7 +290,7 @@ function RegressionUse() {
 
 function FrozenComparison() {
   return <>
-    <Heading title="原文控制台历史快照用于查看，评估实验回最新数据发起" sub="为本轮比较建独立黄金集，确认后创建版本留档，期间停止追加和修改"/>
+    <Heading title="历史快照仅用于查看，评估实验回最新数据发起" sub="为本轮比较建独立黄金集，确认后创建版本留档，期间停止追加和修改"/>
     <DiagramZone x={45} y={115} w={330} h={309} title="持续采集不停止" hue="blue">
       <Card x={65} y={155} w={290} h={65} title="Pipeline → 候选工作集" sub="每天新增真实问题和低分回答" hue="blue"/>
       <Card x={65} y={310} w={290} h={65} title="人工确认后进入下一版" sub="新要求不改变本轮比较对象" hue="sage"/>
@@ -301,7 +301,7 @@ function FrozenComparison() {
       <Card x={445} y={310} w={290} h={65} title="同一份最新数据执行A/B" sub="比较期间不追加、不修改" hue="sage"/>
       <Arrow points={[[590,220],[590,310]]}/>
     </DiagramZone>
-    <Caption y={476}>这是原文描述的产品限制；实际控制台后续若变化，需要按新版本重新验证</Caption>
+    <Caption y={476}>面对快照只读限制时，实际控制台后续若变化，需要按新版本重新验证</Caption>
   </>;
 }
 
@@ -334,7 +334,6 @@ function EvolvingDataset() {
       <Tiny x={590} y={356} w={250} label="字段、参考答案、要求与来源齐不齐？"/>
       <Caption y={409}>接收方拿到一小段样本，不应被误报为已经收到完整黄金集</Caption>
     </DiagramZone>
-    <SourceLink x={400} y={477} url={source}>原文：黄金集建设、日常使用与版本比较边界</SourceLink>
   </>;
 }
 

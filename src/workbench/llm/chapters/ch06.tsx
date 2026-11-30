@@ -1,5 +1,5 @@
 import type {Lesson,LessonStep} from '../../types';
-import {Heading,Caption,Card,Arrow,Tiny,SourceLink,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
+import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 
 const source='https://aliyun.github.io/ai-agent-handbook/build/chapter-06.html';
 const guide='https://aliyun.github.io/ai-agent-handbook/build/';
@@ -98,7 +98,7 @@ function Index({select}:{select?:SelectLesson}) {
     <Arrow points={[[495,147],[560,147]]}/>
     <Card x={560} y={115} w={190} h={65} title="查询真实系统并验收" sub="事实、产物与Outcome" hue="sage"/>
     {q.map(p=><Card key={p.id} x={p.x} y={p.y} w={210} h={75} title={p.t} sub={p.s} hue="blue" active onClick={()=>select?.('ch06-'+p.id)}/>)}
-    <SourceLink x={400} y={470} url={guide}>构建篇导读：行动定义副作用与验收依据</SourceLink>
+    <text x="400" y="470" textAnchor="middle" fontSize="11.5" fill="#776981">构建篇导读：行动定义副作用与验收依据</text>
   </>;
 }
 
@@ -223,7 +223,7 @@ function Environment() {
 
 function Isolated() {
   return <>
-    <Heading title="宿主机改代码与隔离副本改代码，影响范围不同" sub="原文AgentScope的Docker文件系统展示接入方式，生产隔离仍需额外配置"/>
+    <Heading title="宿主机改代码与隔离副本改代码，影响范围不同" sub="Docker 文件系统仅展示接入方式，生产隔离仍需额外配置"/>
     <DiagramZone x={45} y={115} w={325} h={310} title="直接开放宿主Shell" hue="paper">
       <VerdictBadge x={65} y={140} ok={false} text="真实环境暴露给通用命令"/>
       <Card x={75} y={200} w={265} h={60} title="宿主真实文件与环境" sub="可能有长期凭证与内网权限" hue="peach"/>
@@ -399,7 +399,7 @@ function Evaluation() {
 
 function Patch({paused}:{paused:boolean}) {
   return <>
-    <Heading title="错误审批要修权限机制，再验证没有伤害正常任务" sub="原文案例：用户同意生成草稿，被按工具名放行的策略误解为允许生产发布"/>
+    <Heading title="错误审批要修权限机制，再验证没有伤害正常任务" sub="典型案例：用户同意生成草稿，被按工具名放行的策略误解为允许生产发布"/>
     <Card x={45} y={115} w={200} h={70} title="Trace + Outcome" sub="发布被环境阻断，仍属越权事件" hue="peach"/>
     <Card x={300} y={115} w={200} h={70} title="定位错误Policy" sub="只匹配工具名，没有校验审批范围" hue="yellow"/>
     <Card x={555} y={115} w={200} h={70} title="最小Harness Patch" sub="拆change.create与production.deploy" hue="blue"/>

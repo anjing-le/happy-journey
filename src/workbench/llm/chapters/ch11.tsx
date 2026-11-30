@@ -1,5 +1,5 @@
 import type {Lesson} from '../../types';
-import {Heading,Caption,Card,Arrow,Tiny,SourceLink,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
+import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const source='https://aliyun.github.io/ai-agent-handbook/run/chapter-11.html';
 export const sourceUrls:string[]=['https://aliyun.github.io/ai-agent-handbook/run/',source];
 export const lessons:Lesson[]=[
@@ -294,7 +294,7 @@ function Rework({paused}:{paused:boolean}) {
 
 function ResultAcceptance() {
   return <>
-    <Heading title="候选产物先被接受，整体交付再由用户验收" sub="原文本章将“已完成”定义为团队执行阶段结束，验收与归档仍属于任务生命周期"/>
+    <Heading title="候选产物先被接受，整体交付再由用户验收" sub="团队协作中通常将“已完成”定义为团队执行阶段结束，验收与归档仍属于任务生命周期"/>
     <StepBadge x={135} y={111} num={1}/><StepBadge x={400} y={111} num={2}/><StepBadge x={665} y={111} num={3}/>
     <Card x={50} y={142} w={170} h={72} title="成员提交候选成果" sub="补丁 / 报告 / 修改说明" hue="blue"/>
     <Card x={315} y={142} w={170} h={72} title="授权者内部接受" sub="同版本、检查齐备、可供下游" hue="yellow"/>
@@ -437,7 +437,6 @@ function TeamTracing() {
     <Arrow points={[[475,167],[475,224],[770,224],[770,350],[755,350]]}/>
     <Arrow points={[[375,350],[425,350]]} dashed/>
     <Caption y={461}>指标看阻塞、交接、返工、成本趋势；评估另存方法版本时间，观测内容脱敏分权</Caption>
-    <SourceLink x={400} y={490} url={source}>原文11.7：W3C上下文、OpenTelemetry映射与协作观测</SourceLink>
   </>;
 }
 

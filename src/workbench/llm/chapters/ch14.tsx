@@ -1,5 +1,5 @@
 import type {Lesson} from '../../types';
-import {Heading,Caption,Card,Arrow,Tiny,SourceLink,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
+import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const source='https://aliyun.github.io/ai-agent-handbook/governance/chapter-14.html';
 export const sourceUrls:string[]=['https://aliyun.github.io/ai-agent-handbook/governance/',source];
 export const lessons:Lesson[]=[
@@ -8,7 +8,7 @@ export const lessons:Lesson[]=[
       {label:'防护',text:'保护应用、模型、数据、供应链和运行环境'},
       {label:'管控',text:'身份、逐次授权、高危确认与出域检查约束行动'},
       {label:'闭环',text:'资产和行为证据联动网关、网络与任务处置'},
-    ],takeaway:'原文事件数字与产品宣传不作通用保证，机制效果仍需实测。'},
+    ],takeaway:'安全事件统计与产品宣传不作通用保证，机制效果仍需实测。'},
   ]},
   {id:'ch14-application',title:'14.1 应用与行动链安全',scene:'llm-ch14-application',sourceUrl:source,steps:[
     {title:'恶意内容可能沿摘要和工具返回变成新指令',anchor:'下游校验',lead:'外部数据保留来源，不能在转述中升级为授权。',points:[
@@ -73,7 +73,7 @@ export const lessons:Lesson[]=[
       {label:'出站',text:'每个模型、MCP、企业服务与SaaS分别校验授权'},
     ],takeaway:'泄漏短期受限令牌仍有风险；令牌交换不等于无条件安全。'},
     {title:'用户能下单，Agent也只能在本次授权条件内下单',anchor:'系统网络',lead:'实际调用前按用户、Agent、工具与任务上下文决策。',points:[
-      {label:'上下文条件',text:'原文示例：指定部门、订单Agent及金额范围'},
+      {label:'上下文条件',text:'典型示例：指定部门、订单Agent及金额范围'},
       {label:'最小范围',text:'On-Behalf-Of代办不超用户权限，撤销同意要收权'},
       {label:'审计',text:'关联用户、Agent、凭证获取与实际下游操作'},
     ],takeaway:'入站允许使用助手，不等于出站拥有用户全部资源的访问权。'},
@@ -202,7 +202,7 @@ function ModelSurfaces() {
 
 function GuardrailFunctions() {
   return <>
-    <Heading title="九类能力按风险分工，而不是给模型装一个万能开关" sub="原文产品能力按功能重组展示，效果与时延需要按实际场景验证"/>
+    <Heading title="九类能力按风险分工，而不是给模型装一个万能开关" sub="安全能力按风险职责重组展示，效果与时延需要按实际场景验证"/>
     <DiagramZone x={45} y={115} w={210} h={310} title="入口与资源" hue="blue">
       <Tiny x={150} y={166} w={170} label="提示词攻击检测"/><Tiny x={150} y={227} w={170} label="恶意文件检测"/>
       <Tiny x={150} y={288} w={170} label="恶意URL风险识别"/><Tiny x={150} y={349} w={170} label="异常知识爬取检测"/>
@@ -222,7 +222,7 @@ function GuardrailFunctions() {
 
 function BusinessDetector() {
   return <>
-    <Heading title="“允许退款”是否危险，要放回企业业务规则判断" sub="本图用退款示意业务审核机制；原文主张可自定义行业标签、提示与专用检测"/>
+    <Heading title="“允许退款”是否危险，要放回企业业务规则判断" sub="本图用退款示意业务审核机制；工程上可支持可自定义行业标签、提示与专用检测"/>
     <Card x={55} y={120} w={210} h={70} title="通用审核" sub="识别普遍风险内容与攻击特征" hue="blue"/>
     <Card x={535} y={120} w={210} h={70} title="企业场景定义" sub="风险标签、规则、适用条件" hue="yellow"/>
     <DiagramZone x={230} y={290} w={340} h={139} title="业务审核与执行检查分开" hue="paper">
@@ -248,7 +248,7 @@ function DataLifecycle() {
 
 function EncryptionUse() {
   return <>
-    <Heading title="加密不等于用途获批，解密后仍要约束谁能怎么用" sub="原文围绕推理、微调与RAG说明数据可控、用途透明、多方责任和审计"/>
+    <Heading title="加密不等于用途获批，解密后仍要约束谁能怎么用" sub="围绕推理、微调与 RAG 落实数据可控、用途透明、多方责任和审计"/>
     <DiagramZone x={45} y={115} w={330} h={306} title="数据保护手段" hue="blue">
       <Card x={65} y={152} w={290} h={60} title="传输与落盘加密" sub="网络保护、密钥托管与租户隔离" hue="blue"/>
       <Card x={65} y={309} w={290} h={62} title="召回或推理时使用必要明文" sub="限定范围和处理时间，不额外持久化" hue="yellow"/>
@@ -266,7 +266,7 @@ function EncryptionUse() {
 
 function DeleteControl() {
   return <>
-    <Heading title="用户有权删除，与Agent不应误删，都要做到" sub="原文产品示例覆盖删除与迁移；具体范围和生效机制以实际系统为准"/>
+    <Heading title="用户有权删除，与Agent不应误删，都要做到" sub="示例方案覆盖删除与迁移；具体范围和生效机制以实际系统为准"/>
     <Card x={55} y={118} w={220} h={65} title="授权删除请求" sub="明确目标、范围、用途与保留要求" hue="peach"/>
     <Card x={525} y={118} w={220} h={65} title="执行前检查与确认" sub="核对实际将影响的对象和数量" hue="yellow"/>
     <Arrow points={[[275,150],[525,150]]} label="批准内容绑定实际影响"/>
@@ -311,7 +311,7 @@ function TokenExchange() {
 
 function ContextAuthorization() {
   return <>
-    <Heading title="动态授权检查当前人、当前Agent、当前操作和当前范围" sub="原文示例：市场部用户通过订单Agent处理金额小于1000的订单"/>
+    <Heading title="动态授权检查当前人、当前Agent、当前操作和当前范围" sub="典型示例：市场部用户通过订单Agent处理金额小于1000的订单"/>
     <Card x={55} y={121} w={210} h={67} title="入站：可以使用订单助手" sub="只证明有权发起许可范围任务" hue="blue"/>
     <Card x={535} y={121} w={210} h={67} title="出站：申请实际下单" sub="调用前重新计算有效授权" hue="peach"/>
     <Arrow points={[[265,154],[535,154]]} label="入站不自动变成出站全权"/>
@@ -334,7 +334,7 @@ function PostureManagement() {
       <Tiny x={165} y={354} w={170} label="网关限流 / 拒绝调用"/><Tiny x={400} y={354} w={190} label="网络隔离 / 收敛暴露"/><Tiny x={635} y={354} w={170} label="编排暂停 / 停新行动"/>
       <Caption y={407}>风险可见性与阻断效果分别验证，不能互相替代</Caption>
     </DiagramZone>
-    <Caption y={476}>原文云安全中心等产品用于示意能力组合，不意味着接入后无需配置、验证与处置</Caption>
+    <Caption y={476}>云安全中心等组件用于示意能力组合，不意味着接入后无需配置、验证与处置</Caption>
   </>;
 }
 
@@ -399,7 +399,6 @@ function LayerValidation() {
       <Card x={445} y={248} w={290} h={58} title="目标、范围与影响确认" sub="高危操作绑定实际对象与参数" hue="yellow"/>
       <Card x={445} y={343} w={290} h={58} title="数据出域与任务处置" sub="异常时能阻断、暂停并留事实" hue="sage"/>
     </DiagramZone>
-    <SourceLink x={400} y={477} url={source}>原文：应用、模型、数据、身份与系统网络安全</SourceLink>
   </>;
 }
 

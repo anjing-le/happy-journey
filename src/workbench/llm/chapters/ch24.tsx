@@ -1,5 +1,5 @@
 import type {Lesson} from '../../types';
-import {Heading,Caption,Card,Arrow,Tiny,SourceLink,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
+import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const source='https://aliyun.github.io/ai-agent-handbook/optimization/chapter-24.html';
 export const sourceUrls:string[]=['https://aliyun.github.io/ai-agent-handbook/optimization/',source];
 export const lessons:Lesson[]=[
@@ -8,7 +8,7 @@ export const lessons:Lesson[]=[
       {label:'分层',text:'边缘处理合适的前置请求，权威任务状态仍受控'},
       {label:'衡量',text:'分区域体验、全路径成本与Region任务结果联合看'},
       {label:'演进',text:'按真实全球化需求选最低充分阶段，先验证再扩大'},
-    ],takeaway:'原文性能数字均为示例，产品能力状态也要按实际区域版本核对。'},
+    ],takeaway:'性能数字均为场景示例，产品能力状态也要按实际区域版本核对。'},
   ]},
   {id:'ch24-runtime',title:'24.1 边缘与中心分工',scene:'llm-ch24-runtime',sourceUrl:source,steps:[
     {title:'模型更快，补不了用户到Region的物理距离',anchor:'可就地条件',lead:'把端到端等待拆开，边缘主要改善网络接入与传输。',points:[
@@ -32,7 +32,7 @@ export const lessons:Lesson[]=[
       {label:'性能',text:'各区域TTFT分位数、边缘到源时延与建连时间'},
       {label:'体验安全',text:'流式完整性、断连恢复、拦截和识别质量'},
       {label:'联合准入',text:'Region任务正确性与全球交付SLO一起验收'},
-    ],takeaway:'指标阈值按业务SLO和实测设定，不能把原文假设延迟当产品保证。'},
+    ],takeaway:'指标阈值按业务SLO和实测设定，不能把示例假设延迟当成生产保证。'},
     {title:'Token少了，如果多付边缘费用，最终账单仍可能更高',anchor:'区域归因',lead:'模型、回源带宽与边缘请求一起计量，比较总成本。',points:[
       {label:'节省',text:'缓存节省Token、降低回源流量与重复处理'},
       {label:'新增',text:'边缘请求、计算、存储和治理运维也有成本'},
@@ -54,7 +54,7 @@ export const lessons:Lesson[]=[
       {label:'身份',text:'不同租户、权限域与地区不能错误复用同一答案'},
       {label:'版本',text:'模型、提示与知识变化时，旧答案适用范围重新判断'},
       {label:'时效',text:'TTL、来源标记与失效策略明确后才接受命中'},
-    ],takeaway:'原文缓存键与命中规则是企业参考实现，不能当作网关自动完成的保证。'},
+    ],takeaway:'缓存键与命中规则属于参考实现，不能当作网关自动完成的保证。'},
     {title:'政策改版、授权撤销或节点断网时，如何拒绝旧命中？',anchor:'资产分发',lead:'定义失效、版本激活与回源规则，安全降级比盲目命中重要。',points:[
       {label:'更新',text:'变更触发刷新，版本钉扎记录执行点生效状态'},
       {label:'异常',text:'拿不到有效版本时按策略回源或拒绝，不悄悄用旧权限'},
@@ -68,7 +68,7 @@ export const lessons:Lesson[]=[
       {label:'基线',text:'核心能力与治理统一，路由缓存等策略允许区域调整'},
     ],takeaway:'把资产复制到各处不等于完成一致激活，断网与并发写必须有规则。'},
     {title:'HTML转Markdown减少二次处理，结构化网站调用仍有实验边界',anchor:'安全分层',lead:'内容转换与工具调用是不同机制，权限不会因格式改变而放宽。',points:[
-      {label:'已述能力',text:'原文将HTML转Markdown列为ESA已发布能力'},
+      {label:'已述能力',text:'HTML 转 Markdown 可在边缘节点直接完成'},
       {label:'参考实现',text:'摘要生成、向量索引与部分分发策略需企业实现'},
       {label:'实验技术',text:'WebMCP由网站注册结构化能力，不能视为统一成熟授权规范'},
     ],takeaway:'WebMCP处于早期提案和试验，支付删除不自动套用同一强制确认规则。'},
@@ -125,7 +125,7 @@ function LatencyDecomposition() {
     <Card x={65} y={341} w={290} h={72} title="用户就近进入边缘节点" sub="降低首跳，复用连接与优化流式转发" hue="blue"/>
     <Card x={445} y={341} w={290} h={72} title="边缘到Region选择合适链路" sub="骨干选路、连接参数与缓冲配合" hue="sage"/>
     <Arrow points={[[355,377],[445,377]]}/>
-    <Caption y={476}>先测全球区域基线与各段占比；原文假设数值不是实际业务结论</Caption>
+    <Caption y={476}>先测全球区域基线与各段占比；示例假设数值不能替代实际业务压测</Caption>
   </>;
 }
 
@@ -147,7 +147,7 @@ function PlacementBoundary() {
 
 function TwoLevelRuntime() {
   return <>
-    <Heading title="两级运行时：近用户的轻量前置，近源的有状态深度任务" sub="原文以ESA EdgeFunction与RegionFunction举例，具体能力按运行环境与区域核对"/>
+    <Heading title="两级运行时：近用户的轻量前置，近源的有状态深度任务" sub="以边缘函数与区域函数协同为例，具体能力按运行环境与区域核对"/>
     <DiagramZone x={45} y={115} w={330} h={309} title="EdgeFunction · 第一跳" hue="blue">
       <Card x={65} y={155} w={290} h={65} title="鉴权 / 路由 / 请求预处理" sub="低延迟前置逻辑与安全初筛" hue="blue"/>
       <Card x={65} y={311} w={290} h={65} title="允许的缓存命中直接返回" sub="不承担任意权威状态更新" hue="sage"/>
@@ -174,7 +174,7 @@ function GlobalMetrics() {
     <Card x={65} y={352} w={290} h={72} title="Region准入" sub="回答正确、任务完成、状态连续" hue="sage"/>
     <Card x={445} y={352} w={290} h={72} title="全球交付准入" sub="各区域SLO与边缘策略达标" hue="blue"/>
     <Tiny x={400} y={387} w={52} label="同时"/>
-    <Caption y={479}>全球基线与最低门槛按真实业务设定，不能从原文示例延迟直接推出上线资格</Caption>
+    <Caption y={479}>全球基线与最低门槛按真实业务设定，不能从典型示例延迟直接推出上线资格</Caption>
   </>;
 }
 
@@ -211,7 +211,7 @@ function RegionalAttribution() {
 
 function CacheEligibility() {
   return <>
-    <Heading title="相似问法只能触发候选，能否复用答案还要先判范围" sub="原文客服示例：公开退货政策可以考虑缓存，实际订单查询必须另行授权"/>
+    <Heading title="相似问法只能触发候选，能否复用答案还要先判范围" sub="客服场景示例：公开退货政策可以考虑缓存，实际订单查询必须另行授权"/>
     <DiagramZone x={45} y={115} w={330} h={309} title="公开、幂等、低风险" hue="sage">
       <Card x={65} y={155} w={290} h={65} title="本地区公开退货政策" sub="有明确知识版本与有效期" hue="sage"/>
       <Card x={65} y={311} w={290} h={65} title="授权范围内缓存命中" sub="附来源与版本，直接返回可用内容" hue="blue"/>
@@ -268,10 +268,10 @@ function AssetDistribution() {
 
 function ContentWebMcp() {
   return <>
-    <Heading title="内容更适合机器读取，与网站可以被结构化调用，是两件事" sub="能力状态按原文区分，不把企业参考实现和实验技术一并说成已成熟交付"/>
+    <Heading title="内容更适合机器读取，与网站可以被结构化调用，是两件事" sub="区分已成熟能力与参考实现，不把企业参考实现和实验技术一并说成已成熟交付"/>
     <DiagramZone x={45} y={115} w={330} h={310} title="内容转换" hue="blue">
-      <Card x={65} y={156} w={290} h={65} title="HTML → Markdown" sub="原文列为ESA已发布，减少二次解析" hue="blue"/>
-      <Card x={65} y={312} w={290} h={65} title="摘要与向量索引" sub="原文作为企业参考实现，仍需建设" hue="yellow"/>
+      <Card x={65} y={156} w={290} h={65} title="HTML → Markdown" sub="边缘侧直接转换，减少二次解析" hue="blue"/>
+      <Card x={65} y={312} w={290} h={65} title="摘要与向量索引" sub="属于参考实现，仍需建设" hue="yellow"/>
       <Arrow points={[[210,221],[210,312]]}/>
     </DiagramZone>
     <DiagramZone x={425} y={115} w={330} h={310} title="WebMCP · 实验技术" hue="lavender">
@@ -302,7 +302,7 @@ function SecurityLayers() {
 
 function SimulationFeedback({paused}:{paused:boolean}) {
   return <>
-    <Heading title="仿真覆盖假设场景，生产边缘观测补充真实区域分布" sub="本图不沿用原文假设百分比和毫秒数，实际参数来自企业生产基线"/>
+    <Heading title="仿真覆盖假设场景，生产边缘观测补充真实区域分布" sub="具体阈值不套用固定假设数字，实际参数来自企业生产基线"/>
     <Card x={55} y={122} w={190} h={72} title="上线前仿真" sub="用户、工具、网络环境与模型回放" hue="blue"/>
     <Card x={305} y={122} w={190} h={72} title="受控发布" sub="按预定任务与全球SLO验收" hue="yellow"/>
     <Card x={555} y={122} w={190} h={72} title="真实边缘观测" sub="区域请求、断连、攻击、缓存" hue="sage"/>
@@ -344,7 +344,6 @@ function MaturityStages() {
       <Card x={565} y={156} w={170} h={73} title="边缘前置、中心重计算" sub="状态、版本、降级与故障切换契约" hue="sage"/>
       <Caption x={650} y={304}>按规模和SLO决定</Caption><Caption x={650} y={366}>正确性优先于边缘占比</Caption>
     </DiagramZone>
-    <SourceLink x={400} y={477} url={source}>原文24.8–24.9：能力状态、限制与企业决策</SourceLink>
   </>;
 }
 

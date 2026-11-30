@@ -1,5 +1,5 @@
 import type {Lesson,LessonStep} from '../../types';
-import {Heading,Caption,Card,Arrow,Tiny,SourceLink,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
+import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const source='https://aliyun.github.io/ai-agent-handbook/optimization/chapter-23.html';
 const guide='https://aliyun.github.io/ai-agent-handbook/optimization/';
 export const sourceUrls:string[]=[guide,source];
@@ -48,8 +48,6 @@ function Index({select}:{select?:SelectLesson}) {
       points={[[500,142],[565,142]]}/>
     <Card x={565} y={110} w={190} h={65} title="新任务实际采用" sub="效果、成本与退化可检查" hue="sage"/>
     {q.map(([id,t,sub],i)=><Card key={id} x={i<3?45+i*250:170+(i-3)*250} y={i<3?230:350} w={210} h={80} title={t} sub={sub} hue="lavender" active onClick={()=>select?.('ch23-'+id)}/>)}
-    <SourceLink
-      x={400} y={475} url={source}>原文实践：经验库、运行召回、资产固化与受控采用</SourceLink>
   </>;
 }
 
@@ -254,7 +252,7 @@ function Statistics() {
 function Sheet() {
   return <>
     <Heading
-      title="工作表与公式失败，修成三条能被证据逐项核对的动作" sub="原文演示案例；候选可由SkillForge生成，但保留有效方法与采用由维护者检查"/>
+      title="工作表与公式失败，修成三条能被证据逐项核对的动作" sub="实验演示案例；候选可由SkillForge生成，但保留有效方法与采用由维护者检查"/>
     {[
       {x:45,t:'写入不存在工作表',action:'先查询并确认目标',check:'避免先失败再找列表',h:'blue' as const},
       {x:295,t:'公式括号不完整',action:'提交前检查公式',check:'参数完整后再执行写入',h:'yellow' as const},

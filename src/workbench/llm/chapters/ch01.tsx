@@ -1,6 +1,6 @@
 import type {Lesson} from '../../types';
 import {llmFrontMatterSources} from '../../llmIndex';
-import {Heading,Caption,Card,Arrow,Tiny,SourceLink,DiagramZone,StepBadge,VerdictBadge,type SelectLesson,type IllustrationPages} from '../shared';
+import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type SelectLesson,type IllustrationPages} from '../shared';
 
 export const llmChapterSource = {
   title: '第 01 章 AI 原生应用的新阶段',
@@ -379,9 +379,9 @@ function LongHorizon() {
     <DiagramZone x={305} y={115} w={455} h={310} title="长程：任务记录独立于实例存在" hue="yellow">
       <Card x={330} y={155} w={165} h={60} title="实例 A" sub="研究资料，保存检查点" hue="blue"/>
       <Card x={565} y={155} w={170} h={60} title="实例 B" sub="取回进度，继续写报告" hue="sage"/>
-      <path d="M495 185H519M541 185H565" stroke="#65596c" strokeWidth="1.8" strokeDasharray="4 4"/>
-      <path d="M533 170l-8 12 12 11-8 9" stroke="#aa8862" strokeWidth="2" fill="none" data-symbol-label="进程重启 / 跨会话中断"/>
-      <Caption x={532} y={235}>进程重启 / 跨会话中断</Caption>
+      <path d="M495 185H565" stroke="#8c7d70" strokeWidth="1.8" strokeDasharray="4 4"/>
+      <Tiny x={530} y={185} w={56} label="✕ 断开" hue="#fde4db"/>
+      <Caption x={530} y={228}>进程重启 / 换新会话</Caption>
       <Card x={330} y={308} w={215} h={70} title="持久任务状态与检查点" sub="目标 / 进度 / 记录 / 工作区" hue="yellow"/>
       <Card x={590} y={308} w={145} h={70} title="恢复调度" sub="核对结果，确定续跑点" hue="peach"/>
       <Arrow points={[[412,215],[412,308]]}/><Arrow points={[[545,343],[590,343]]}/><Arrow points={[[662,308],[662,215]]}/>
@@ -536,7 +536,7 @@ function Maturity() {
     {x:575,y:120,h:320,fill:'#fdf6df',level:'L4',name:'规模运营',scene:'多任务 / 多租户',lines:['多任务 / 多租户资源','统一策略 / 权限预算','可观测与质量评估','回归 / 灰度 / 回滚','平台与组织共同治理']},
   ];
   return <>
-    <Heading title="最低充分架构：在够用的台阶落脚" sub="本书用来分析应用的参考模型，不是企业评级，也不是必经关卡"/>
+    <Heading title="最低充分架构：在够用的台阶落脚" sub="分析应用成熟度的参考标尺，不是企业评级，也不是必经关卡"/>
     {levels.map(l=><g key={l.level}>
       <path d={`M${l.x} ${l.y}h150v${l.h}h-150Z`} fill={l.fill} stroke="#594d40" strokeWidth="1.8"/>
       <text x={l.x+75} y={l.y+26} textAnchor="middle" fontSize="21" fontWeight="750" fill="#59446a">{l.level}</text>

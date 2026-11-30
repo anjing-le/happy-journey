@@ -1,5 +1,5 @@
 import type {Lesson} from '../../types';
-import {Heading,Caption,Card,Arrow,Tiny,SourceLink,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
+import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 
 const source='https://aliyun.github.io/ai-agent-handbook/run/chapter-08.html';
 export const sourceUrls:string[]=['https://aliyun.github.io/ai-agent-handbook/run/',source];
@@ -141,7 +141,7 @@ function Overview({select}:{select?:SelectLesson}) {
 
 function StorageMap() {
   return <>
-    <Heading title="统一的是对象契约，不是把所有内容塞进同一种库" sub="原文以Lakebase参考架构说明能力组合；各层保证仍需分别验证"/>
+    <Heading title="统一的是对象契约，不是把所有内容塞进同一种库" sub="以 Lakebase 参考架构说明能力组合；各层保证仍需分别验证"/>
     <DiagramZone x={45} y={112} w={710} h={123} title="先确认对象各自怎样才算正确" hue="paper">
       <Card x={65} y={146} w={145} h={65} title="运行事实" sub="顺序 / 原子 / 幂等" hue="blue"/>
       <Card x={240} y={146} w={145} h={65} title="工作成果" sub="版本 / 快照 / 引用" hue="yellow"/>
@@ -353,7 +353,7 @@ function GraphRag() {
       <Tiny x={590} y={278} w={130} label="同一高管身份"/>
       <Arrow points={[[490,189],[490,239],[550,239],[550,265]]}/>
       <Arrow points={[[630,265],[630,239],[690,239],[690,189]]}/>
-      <Caption x={590} y={334}>关联路径附原文出处与有效时间</Caption>
+      <Caption x={590} y={334}>关联路径需附原始依据与有效时间</Caption>
       <Card x={445} y={365} w={290} h={41} title="关系证据 + 文档事实 → 合并排序" hue="sage"/>
     </DiagramZone>
     <Caption y={472}>仅按验证过的规则启用图路径；抽取关系和模型推断都保留来源并核验</Caption>
@@ -460,7 +460,6 @@ function DisasterRecovery() {
       <Tiny x={590} y={347} w={285} label="跨组件恢复，副作用会不会重复？"/>
     </DiagramZone>
     <Caption y={439}>近期热存、低频温冷、审计归档；去重与增量控制衍生规模，成本按任务归因</Caption>
-    <SourceLink x={400} y={477} url={source}>原文8.7：组件组合、一体化服务与容灾验收</SourceLink>
   </>;
 }
 

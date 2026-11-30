@@ -1,5 +1,5 @@
 import type {Lesson} from '../../types';
-import {Heading,Caption,Card,Arrow,Tiny,SourceLink,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
+import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 
 const source='https://aliyun.github.io/ai-agent-handbook/build/chapter-03.html';
 const guide='https://aliyun.github.io/ai-agent-handbook/build/';
@@ -40,7 +40,7 @@ export const lessons:Lesson[]=[
       {title:'CLI、SDK、工作区助手，交付入口不同',anchor:'权限回调',lead:'复用成熟工作方式，同时明确谁发起和保存状态。',points:[{label:'CLI',text:'人直接在工作区发起任务并查看过程'},{label:'SDK',text:'宿主应用发起、消费事件并处理权限'},{label:'工作区助手',text:'跨入口延续Memory、Skill与工作区'}],takeaway:'它们都不能凭产品Session直接宣布企业Task完成。'},
       {title:'SDK嵌入：预授权读取，修改交给审批',anchor:'状态拆分',lead:'权限回调必须挡住实际调用，而不只是弹提示。',points:[{label:'工具集合',text:'tools限制可用能力，读取可预授权'},{label:'审批回调',text:'展示真实输入，拒绝、取消、超时均拒绝'},{label:'环境约束',text:'工作区不注入生产凭证，并阻断发布网络'},{label:'结果验收',text:'result保存为运行结果，补丁测试另行核验'}],takeaway:'“不要发布”的文字要求，应落实为权限与网络限制。'},
       {title:'Session可续接，文件和业务状态未必可恢复',anchor:'工作区助手',lead:'会话记录只是恢复材料之一，不能当完整检查点。',points:[{label:'会话存储',text:'保存历史，不包含认证、文件快照或Task状态'},{label:'独立保存',text:'任务、产物、快照、凭证和Outcome分别管理'},{label:'失效恢复',text:'核对已执行动作与外部状态，再决定续跑'}],takeaway:'历史读得出来，不意味着最后一次工具调用可以重放。'},
-      {title:'工作区的连续体验，不等于企业强隔离',anchor:'托管执行',lead:'多入口共享记忆便利，也扩大了状态和凭证边界。',points:[{label:'复用内容',text:'QwenPaw工作区承载配置、Memory和Skill'},{label:'实际限制',text:'原文提示后台子Agent不可恢复'},{label:'隔离条件',text:'沙箱要启用约束，Hub不等于强多租户'},{label:'企业补齐',text:'身份、审批、Task、审计与Outcome控制'}],takeaway:'可部署云端只说明部署位置，不等于企业托管服务。'},
+      {title:'工作区的连续体验，不等于企业强隔离',anchor:'托管执行',lead:'多入口共享记忆便利，也扩大了状态和凭证边界。',points:[{label:'复用内容',text:'QwenPaw工作区承载配置、Memory和Skill'},{label:'实际限制',text:'后台子 Agent 中断后不支持自动恢复'},{label:'隔离条件',text:'沙箱要启用约束，Hub不等于强多租户'},{label:'企业补齐',text:'身份、审批、Task、审计与Outcome控制'}],takeaway:'可部署云端只说明部署位置，不等于企业托管服务。'},
     ],
   },
   {
@@ -78,7 +78,7 @@ function Overview({select}:{select?:SelectLesson}) {
       <Tiny x={410} y={145} w={110} label="变更文件"/><Tiny x={535} y={145} w={110} label="测试 / 扫描"/><Tiny x={660} y={145} w={110} label="授权 / 验收"/>
     </DiagramZone>
     {questions.map(q=><Card key={q.id} x={q.x} y={q.y} w={q.w} h={75} title={q.title} sub={q.sub} hue={q.hue} active onClick={()=>select?.(q.id)}/>)}
-    <SourceLink x={400} y={465} url={guide}>依据构建篇导读，点击问题进入对应机制</SourceLink>
+    <text x="400" y="465" textAnchor="middle" fontSize="11.5" fill="#776981">依据构建篇导读，点击问题进入对应机制</text>
   </>;
 }
 
@@ -147,7 +147,7 @@ function Contract() {
 
 function Framework() {
   return <>
-    <Heading title="高代码：框架提供抽象，企业实现任务语义" sub="AgentScope为原文示例；价值在可改Loop、Context和状态规则"/>
+    <Heading title="高代码：框架提供抽象，企业实现任务语义" sub="以 AgentScope 为例：价值在可改Loop、Context和状态规则"/>
     <DiagramZone x={45} y={115} w={260} h={285} title="Framework提供的材料" hue="blue">
       <Card x={70} y={155} w={210} h={55} title="模型 / 消息 / 工具" hue="blue"/>
       <Card x={70} y={240} w={210} h={55} title="状态与编排接口" hue="yellow"/>
@@ -227,7 +227,7 @@ function Entrances() {
 
 function Permission() {
   return <>
-    <Heading title="SDK的审批回调，必须卡在真实工具调用前" sub="以Qoder Agent SDK原文示例为依据：可用工具与预授权工具是两层范围"/>
+    <Heading title="SDK的审批回调，必须卡在真实工具调用前" sub="以 Qoder Agent SDK 为例：可用工具与预授权工具是两层范围"/>
     <Card x={55} y={115} w={180} h={65} title="模型提出调用" sub="Read / Edit / Bash" hue="lavender"/>
     <Card x={310} y={115} w={180} h={65} title="宿主权限回调" sub="展示工具与实际参数" hue="yellow"/>
     <Card x={565} y={115} w={180} h={65} title="受控CLI组件" sub="执行成熟Harness" hue="blue"/>
@@ -264,7 +264,7 @@ function StateSplit() {
 
 function Workspace() {
   return <>
-    <Heading title="工作区助手：连续状态与隔离责任一起增长" sub="QwenPaw是原文案例；下方企业封装属于目标设计，不是产品现成能力"/>
+    <Heading title="工作区助手：连续状态与隔离责任一起增长" sub="以 QwenPaw 为例：下方企业封装属于目标设计，不是产品现成能力"/>
     <Tiny x={120} y={120} w={130} label="Web / 桌面"/><Tiny x={340} y={120} w={130} label="CLI / TUI"/><Tiny x={560} y={120} w={130} label="消息Channel"/>
     <path d="M120 133V160H560V133M340 133V190" fill="none" stroke="#59446a" strokeWidth="2"/>
     <DiagramZone x={60} y={190} w={420} h={210} title="同一Agent Workspace" hue="sage">
@@ -276,8 +276,8 @@ function Workspace() {
     <DiagramZone x={520} y={190} w={230} h={210} title="企业外围控制" hue="peach">
       <Caption x={635} y={240}>身份 / 租户 / Task</Caption><Caption x={635} y={293}>凭证 / 审批 / 审计</Caption><Caption x={635} y={346}>Verifier / Outcome</Caption>
     </DiagramZone>
-    <Caption y={445}>原文限制：后台Subagent不可恢复，Sandbox约束需启用</Caption>
-    <SourceLink x={400} y={474} url={source}>Hub早期共享部署，不构成陌生用户强多租户边界</SourceLink>
+    <Caption y={445}>运行限制：后台Subagent不可恢复，Sandbox约束需启用</Caption>
+    <text x="400" y="474" textAnchor="middle" fontSize="11.5" fill="#776981">Hub早期共享部署，不构成陌生用户强多租户边界</text>
   </>;
 }
 
@@ -319,7 +319,7 @@ function Objects() {
 
 function Events({paused}:{paused:boolean}) {
   return <>
-    <Heading title="可靠事件消费：先建连接，再发任务，处理后记游标" sub="原文说明新SSE连接只收建连后的事件；历史漏项用列表接口补读"/>
+    <Heading title="可靠事件消费：先建连接，再发任务，处理后记游标" sub="机制要点：新SSE连接只收建连后的事件；历史漏项用列表接口补读"/>
     <StepBadge x={125} y={112} num={1}/><StepBadge x={400} y={112} num={2}/><StepBadge x={675} y={112} num={3}/>
     <Card x={45} y={145} w={160} h={65} title="建立SSE订阅" sub="确认连接成功" hue="blue"/>
     <Card x={320} y={145} w={160} h={65} title="发送user.message" sub="目标进入Session" hue="lavender"/>
@@ -416,7 +416,6 @@ function Choice() {
       <Caption x={590} y={359}>模型、配置与资源版本可追溯</Caption>
     </DiagramZone>
     <Caption y={450}>后续三章展开：任务怎样推进 → 每轮看什么 → 行动怎样获准与验证</Caption>
-    <SourceLink x={400} y={480} url={source}>原文3.1—3.7：构建路径与责任边界</SourceLink>
   </>;
 }
 

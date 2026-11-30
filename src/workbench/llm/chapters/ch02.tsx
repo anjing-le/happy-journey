@@ -1,5 +1,5 @@
 import type {Lesson} from '../../types';
-import {Heading,Caption,Card,Arrow,Tiny,SourceLink,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
+import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 
 const source='https://aliyun.github.io/ai-agent-handbook/architecture/chapter-02.html';
 const guide='https://aliyun.github.io/ai-agent-handbook/architecture/';
@@ -293,7 +293,7 @@ function SixGates() {
     <Arrow points={[[665,205],[665,250],[180,250],[180,330]]}/>
     <Arrow points={[[215,362],[320,362]]}/><Arrow points={[[480,362],[585,362]]}/>
     <Caption y={450}>三类常见错认：发现当授权、参数合法当意图正确、成功当安全</Caption>
-    <SourceLink x={400} y={478} url={source}>六环节来自本章受控行动边界</SourceLink>
+    <text x="400" y="478" textAnchor="middle" fontSize="11.5" fill="#776981">六环节来自本章受控行动边界</text>
   </>;
 }
 
@@ -472,7 +472,7 @@ function Redesign() {
     <Arrow points={[[305,240],[200,240],[200,350]]} label="局部失误"/>
     <Arrow points={[[495,240],[600,240],[600,350]]} label="结构风险"/>
     <Caption y={465}>权限边界选错，继续加 Prompt 往往只会把风险藏得更深</Caption>
-    <SourceLink x={400} y={490} url={guide}>架构篇：为自主性建立对等保障</SourceLink>
+    <text x="400" y="490" textAnchor="middle" fontSize="11.5" fill="#776981">架构篇：为自主性建立对等保障</text>
   </>;
 }
 

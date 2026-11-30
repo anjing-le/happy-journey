@@ -1,5 +1,5 @@
 import type {Lesson} from '../../types';
-import {Heading,Caption,Card,Arrow,Tiny,SourceLink,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
+import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 import {lessons as foundationLessons,pages as foundationPages,sourceUrls as foundationSources} from './ch29/jev-foundations';
 import {lessons as practiceLessons,pages as practicePages,sourceUrls as practiceSources} from './ch29/jev-practices';
 import {lessons as personalLessons,pages as personalPages,sourceUrls as personalSources} from './ch29/personal';
@@ -17,9 +17,9 @@ const coreLessons:Lesson[]=[
     {title:'多Agent能做高风险流程，但谁签字、什么才算成功？',anchor:'专题扩展',lead:'具体场景定义正确，分工、授权与证据让执行可控。',points:[
       {label:'正文范围',text:'正文列15项决赛作品，详细展开其中9项设计'},
       {label:'工程主线',text:'执行与确认分离，精确授权、确定性计算与合法拒绝'},
-      {label:'证据边界',text:'多数作品尚非日常生产产品，各按原文验证范围呈现'},
+      {label:'证据边界',text:'多数作品尚非日常生产产品，按实际验证范围客观评估'},
     ],takeaway:'篇导读旧口径写9项；本章按正文区分15项总览与9项详解。'},
-    {title:'决策模型与Personal Agent，是原站独立专题扩展',anchor:'确定性责任',lead:'按主题归入前沿实践，不冒充GOAI作品或原章子页。',points:[
+    {title:'决策模型与 Personal Agent 前沿架构专题',anchor:'确定性责任',lead:'小模型结构化判断与跨会话持续委托互补演进。',points:[
       {label:'决策专题',text:'8页来源涵盖原理、接入、路由、校准与运维实测'},
       {label:'个人专题',text:'4页来源涵盖产品观察、服务架构与协同实践'},
       {label:'阅读边界',text:'具体文章分别标来源，示意、演示、实测不混用'},
@@ -30,7 +30,7 @@ const coreLessons:Lesson[]=[
       {label:'约束',text:'负荷、光伏、储能、电价与生产条件持续变化'},
       {label:'机制',text:'感知核状态，规划调优化器，独立审计和人工批准后模拟执行'},
       {label:'核验范围',text:'公开园区数据、数字孪生与模拟设备，基线对照和独立复算'},
-    ],takeaway:'原文演示闭环不等于真实现场自动调度上线，BMS等保护系统继续负责安全。'},
+    ],takeaway:'实验演示闭环不等于真实现场自动调度上线，BMS等保护系统继续负责安全。'},
     {title:'FinFlux：结构没变，业务含义也可能已经漂移',anchor:'多专业会审',lead:'数据准入需要证据、影响评估与签署，三条路径都说清依据。',points:[
       {label:'约束',text:'字段口径漂移沿血缘传入计算、风控与分析'},
       {label:'机制',text:'采证、影响评估、结论签署独立分工，复用画像和口径Skill'},
@@ -123,7 +123,7 @@ function ChapterGuide({select}:{select?:SelectLesson}) {
 function ExtensionGuide({select}:{select?:SelectLesson}) {
   const jump=(id:string)=>select?()=>select(id):undefined;
   return <>
-    <Heading title="把独立专题放在前沿实践一起读，但保留原来的来源边界" sub="原站独立专题，按主题归入本章扩展；不冒充GOAI作品或第29章原生子页"/>
+    <Heading title="把结构化决策模型与个人持续委托助手放在前沿实践对照理解" sub="聚焦小而快的结构化判断与跨会话个人委托架构"/>
     <DiagramZone x={45} y={115} w={330} h={229} title="决策模型专题 · 8页来源" hue="blue">
       <Card x={65} y={154} w={290} h={70}
       title="如何用小判断组织可控的大流程？"
@@ -336,7 +336,7 @@ function CommonPatterns() {
     <Card x={535} y={332} w={200} h={81}
       title="OrgRebase / OpenXnet"
       sub="组织规则与跨平台恢复的定位" hue="sage"/>
-    <Caption y={476}>总览为15项、详解为9项；不复述报名成绩数字，不把原文探索评价当作生产实效证明</Caption>
+    <Caption y={476}>总览为15项、详解为9项；不复述报名成绩数字，不把赛题探索直接等同于生产实效</Caption>
   </>;
 }
 
@@ -362,7 +362,7 @@ function CyberGuard() {
       title="重新规划与重新人工授权"
       sub="已执行动作保留并按需回滚" hue="peach"/>
     <Arrow points={[[355,379],[445,379]]}/>
-    <Caption y={476}>验证边界：原文完整运行串七职能，含服务异常恢复、目标修正、动作回滚与两轮独立复测</Caption>
+    <Caption y={476}>验证边界：完整演练串联七项职能，含服务异常恢复、目标修正、动作回滚与两轮独立复测</Caption>
   </>;
 }
 
@@ -383,14 +383,13 @@ function OpsKeeper() {
       <Tiny x={145} y={357} w={145} label="故障工单"/><Tiny x={315} y={357} w={145} label="处置提案"/><Tiny x={485} y={357} w={145} label="目标对象"/><Tiny x={655} y={357} w={145} label="具体指令"/>
       <text x={400} y={410} textAnchor="middle" fontSize="13">任一不匹配 → 拒绝；人工批准正确目标后重新派发，留下故障时间线与审计</text>
     </DiagramZone>
-    <SourceLink x={400} y={477} url={source}>原文29.3.9：连接池耗尽演示，重点验证拒绝错误目标</SourceLink>
   </>;
 }
 
 export const pages:IllustrationPages={
   'llm-ch29-overview':[
     {label:'GOAI九个详细案例的具体约束与可点击问题入口',render:(_paused,select)=><ChapterGuide select={select}/>},
-    {label:'原站独立Jev和Personal专题按前沿实践归入扩展的来源地图',render:(_paused,select)=><ExtensionGuide select={select}/>},
+    {label:'结构化决策与Personal Agent前沿实践导览地图',render:(_paused,select)=><ExtensionGuide select={select}/>},
   ],
   'llm-ch29-goai-precision':[
     {label:'EnergyMesh确定性调度独立审计授权版本模拟回读与设备保护',render:()=> <EnergyMesh/>},

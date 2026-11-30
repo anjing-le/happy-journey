@@ -1,5 +1,5 @@
 import type {Lesson,LessonStep} from '../../../types';
-import {Heading,Caption,Card,Arrow,Tiny,SourceLink,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../../shared';
+import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../../shared';
 const hub='https://aliyun.github.io/ai-agent-handbook/cases/personal-agent/';
 const observations=hub+'observations.html';
 const aaas=hub+'agentscope-aaas.html';
@@ -8,11 +8,11 @@ export const sourceUrls:string[]=[hub,observations,aaas,superagent];
 const st=(title:string,anchor:string,lead:string,p:[string,string][],takeaway:string):LessonStep=>({title,anchor,lead,points:p.map(([label,text])=>({label,text})),takeaway});
 export const lessons:Lesson[]=[
   {id:'ch29-personal-index',title:'个人助手导读',scene:'llm-ch29-personal-index',isOverview:true,sourceUrl:hub,steps:[
-    st('关掉窗口，谁还记得这项委托？','资料边界','个人助手的持续性来自任务、身份、状态与触发协作。',[['持续委托','跨多次执行和等待，仍接续同一个目标'],['三篇来源','产品观察、服务架构与SuperAgent实践互补'],['归类说明','原站独立专题，在本书第29章扩展收录']],'后台一直有进程不等于持续交付，任务完成仍需外部事实。'),
+    st('关掉窗口，谁还记得这项委托？','资料边界','个人助手的持续性来自任务、身份、状态与触发协作。',[['持续委托','跨多次执行和等待，仍接续同一个目标'],['三篇来源','产品观察、服务架构与SuperAgent实践互补'],['归类说明','围绕任务、身份、状态与触发机制实现跨会话延续']],'后台一直有进程不等于持续交付，任务完成仍需外部事实。'),
     st('读产品资料、架构设计和原型分析，证据等级不同','产品路线','产品发布描述、作者判断、实现证据与规划分别阅读。',[['观察文章','含厂商资料、社区反馈和作者商业观点'],['架构文章','建设路径与平台后续方向不能混同现有功能'],['原型实践','区分DSH原理、开源原型和Flock作者实践']],'本专题解释机制，不把文章中的产品时点或排名当当前实测推荐。'),
   ]},
   {id:'ch29-personal-observations',title:'个人产品路线',scene:'llm-ch29-personal-observations',sourceUrl:observations,steps:[
-    st('十款产品的区别，先看身份、执行与责任归属','持续委托','原文用四种路线比较产品，不代表当前版本能力一致。',[['独立身份','Cue、Fo、Instinct强调邮箱电话等外部身份'],['生态接入','dots、Muse、Spark连接应用和执行环境'],['角色协作','Grok Bot与Manus组织分工和任务'],['用户控制','OpenClaw、Today侧重部署或记忆管理入口']],'产品资料截至文章时点，用户体验与厂商演示不等于统一基准结果。'),
+    st('十款产品的区别，先看身份、执行与责任归属','持续委托','按四种架构路线对比产品，不代表当前版本能力一致。',[['独立身份','Cue、Fo、Instinct强调邮箱电话等外部身份'],['生态接入','dots、Muse、Spark连接应用和执行环境'],['角色协作','Grok Bot与Manus组织分工和任务'],['用户控制','OpenClaw、Today侧重部署或记忆管理入口']],'产品资料截至文章时点，用户体验与厂商演示不等于统一基准结果。'),
     st('持续跟进采购，不是把一次模型调用拖两天','权限记忆','长期任务靠持久状态，在事件和批准到达时继续。',[['外置状态','委托目标、待办、触发器和外部动作记录'],['按需运行','邮件延期后唤醒，待批时保存进度'],['停止语义','主任务、子任务和未来计划分别控制']],'暂停当前工作不一定取消未来触发，界面应分别说明。'),
     st('独立邮箱和电脑不会自动带来可撤销的安全','商业判断','身份、凭证、记忆来源和完成证据都要可管理。',[['逐次授权','绑定实际动作和最终资源，撤权影响在途任务'],['凭证隔离','真实凭证尽量留执行侧，不进入模型Context'],['记忆治理','来源、范围、更新、更正和删除可见'],['完成验证','查订单、邮件、文件或PR事实，而非Agent自述']],'会记得某条事实与行为上遵守约束，是两种不同测试。'),
     st('免费入口与数字员工，是作者的商业路线判断','服务架构','能否节省用户操心，需要扣除纠错、审批和接管负担。',[['作者观点','C端佣金广告与B端成果付费是文中推演'],['利益边界','商业推荐应透明，不因佣金牺牲用户目标'],['测试范围','厂商模拟完成率不能推成真实客户成功率'],['验证问题','任务效果、隐私、总成本与用户返工共同看']],'十款产品并未经过统一独立测评，不用宣传数字给产品排名。'),
@@ -21,10 +21,10 @@ export const lessons:Lesson[]=[
     st('Agent IN Sandbox与Sandbox as Tool按循环位置区分','两类切换','框架、SDK、托管是构建入口，部署边界要另判断。',[['放在里面','完整Harness与任务环境在同一沙箱运行'],['作为工具','Harness在外，通过远程工具调用隔离环境'],['各有代价','前者耦合恢复，后者增加网络与交接协议']],'SDK在外发起不证明Loop也在外，实际运行位置才决定归类。'),
     st('切换本地远端Harness，与切换Hands不是同一种迁移','挂起恢复','一类交接推理执行权，另一类只改变后续工具路由。',[['Harness切换','兼容状态与检查点，撤销旧权再认领'],['Hands切换','核对依赖、工作区与权限，后续调用改路由'],['原调用','已派发执行仍按原ID查询结算，不重发']],'Brain可以留原处而调用本地Hands；本机离线时相应步骤需要等待。'),
     st('长测试先持久等待，再释放推理资源','托管边界','任务状态、工具状态与就绪条件各自保存并关联。',[['派发之前','固定参数、身份和executionId，保存意图'],['等待期间','检查点与等待工具集合确认保存后再挂起'],['恢复之时','结果先持久，取得执行权后应用匹配结果'],['未知处理','超时保留未知，查原操作或转人工']],'Outbox与平台去重不创造外部系统没有提供的幂等能力。'),
-    st('AgentScope组织行为，服务层持续交付，平台承载应用','路由协作','自建服务协议不能因部署到AgentCore就自动补齐。',[['AgentScope','工作区、Context、Memory、Skill与交互机制'],['自建服务','受理、持久状态、执行权、调度和工具交接'],['AgentCore','原文以高代码镜像入口承载自建应用'],['后续方向','独立状态服务与统一生命周期管理含演进设想']],'部署健康证明承载，不证明恢复、业务验收或工具副作用已正确。'),
+    st('AgentScope组织行为，服务层持续交付，平台承载应用','路由协作','自建服务协议不能因部署到AgentCore就自动补齐。',[['AgentScope','工作区、Context、Memory、Skill与交互机制'],['自建服务','受理、持久状态、执行权、调度和工具交接'],['AgentCore','通过高代码镜像入口承载自建应用'],['后续方向','独立状态服务与统一生命周期管理含演进设想']],'部署健康证明承载，不证明恢复、业务验收或工具副作用已正确。'),
   ]},
   {id:'ch29-personal-superagent',title:'路由协作实践',scene:'llm-ch29-personal-superagent',sourceUrl:superagent,steps:[
-    st('Router保持对人连续，Worker分开任务上下文','上下文响应','中心处理任务间关系，不深入每个任务的实现。',[['事件过滤','规则处理简单情况，复杂判断才找模型'],['订阅直通','已有Thread后续事件直接送已订阅Worker'],['并发隔离','每项工作独立Session，结论由中心统一交付']],'原文压测是合成负载，调度尾延迟收益不能直接外推真实研发效率。'),
+    st('Router保持对人连续，Worker分开任务上下文','上下文响应','中心处理任务间关系，不深入每个任务的实现。',[['事件过滤','规则处理简单情况，复杂判断才找模型'],['订阅直通','已有Thread后续事件直接送已订阅Worker'],['并发隔离','每项工作独立Session，结论由中心统一交付']],'压测基于合成负载，调度尾延迟收益不能直接外推真实研发效率。'),
     st('Inline、Spill与异步工具，把窗口和响应时机拆开','持久授权','近期相关内容入窗口，低频内容留引用，耗时操作后台化。',[['按需召回','沿事件、Thread、Worker等引用逐跳展开'],['短推理步','start返回身份，结果成事件，允许stop'],['在线条件','本地执行保原环境，代价是依赖设备在线'],['能力界限','近期链式召回不等于已解决跨月记忆']],'插话能进来与何时被处理不同，后台化也不代表模型同时推理两件事。'),
     st('Ticket记工作，Mandate记凭什么可做，程序裁决写入','协同责任','持久任务与授权分开，外部动作先记账再派发。',[['独立对象','状态结束不自动决定旧授权是否仍有效'],['确定核心','Router仅提议，程序检查规则、参数和当前状态'],['Outbox','状态与待发动作一起记录，后台补发需确认'],['原型限制','单机单仓库，命令包装不是安全边界']],'文中Watchdog与投机执行属原理描述，作者未在当前原型找到实现。'),
     st('Flock用Quest承载责任，@沟通不自动变委派','回到导读','控制面保存归属和验收，执行会话可替换。',[['责任与验收','Quest有目标、标准、唯一负责人，提交后待验收'],['空间边界','Channel限制上下文与权限，跨空间授权后建任务'],['主动约束','状态变化唤醒，抄送不唤醒，限制连续互叫'],['记忆检索','沿任务关系找证据，长内容保头尾和取回路径']],'文章中的Flock是作者实践；规划的文件记忆接口不等于全部落地。'),
@@ -38,10 +38,9 @@ function Index({select}:{select?:SelectLesson}) {
     {x:545,id:'superagent',title:'并行做很多事，谁负责到底？',sub:'Router / Worker、任务授权与验收',h:'sage' as const},
   ];
   return <>
-    <Heading title="把一项持续委托，接过多次会话、等待与设备切换" sub="原站独立Personal Agent专题，在第29章作扩展收录；并非原始章内的GOAI案例"/>
+    <Heading title="把一项持续委托，接过多次会话、等待与设备切换" sub="聚焦身份独立、记忆连续与多端接力的个人委托架构"/>
     <Card x={55} y={115} w={690} h={70} title="持续跟进采购：收到延期就准备替代方案，换供应商前必须问我" sub="跨两天与多次执行，任务和限制不能随窗口关闭而消失" hue="lavender"/>
     {routes.map(p=><Card key={p.id} x={p.x} y={285} w={210} h={95} title={p.title} sub={p.sub} hue={p.h} active onClick={()=>select?.('ch29-personal-'+p.id)}/>)}
-    <SourceLink x={400} y={470} url={hub}>专题hub：产品观察、AgentScope服务架构与SuperAgent实践</SourceLink>
   </>;
 }
 
@@ -63,7 +62,7 @@ function EvidenceLevel() {
 
 function Products() {
   return <>
-    <Heading title="十款产品按责任路线读，不把名称列表当功能承诺" sub="下方归纳自原文时点；不是对当前版本、价格和可用范围的独立核实"/>
+    <Heading title="十款产品按责任路线读，不把名称列表当功能承诺" sub="产品形态随时间快速演进；不是对当前版本、价格和可用范围的独立核实"/>
     {[
       {x:45,y:125,t:'外部可寻址身份',a:'Cue / Fo / Instinct',b:'邮箱、电话、支付或跨主体协调',h:'yellow' as const},
       {x:435,y:125,t:'应用生态与环境',a:'dots / Muse / Spark',b:'应用授权、工作区和持续任务',h:'blue' as const},
@@ -185,7 +184,7 @@ function Suspend() {
 
 function Hosting() {
   return <>
-    <Heading title="框架、服务层与平台各自交付一层，不相互代替" sub="原文以自建AgentScope服务通过高代码镜像部署AgentCore为实施路径"/>
+    <Heading title="框架、服务层与平台各自交付一层，不相互代替" sub="以自建 AgentScope 服务通过高代码镜像部署AgentCore为实施路径"/>
     <DiagramZone x={45} y={120} w={710} h={90} title="AgentScope · Agent如何工作" hue="lavender">
       <Caption x={400} y={170}>Context、Memory、工作区、Skill、子任务、文件系统与交互</Caption>
     </DiagramZone>
@@ -273,7 +272,7 @@ export const pages:IllustrationPages={
     {label:'产品观察 服务架构 原型实践三种证据层次',render:()=> <EvidenceLevel/>},
   ],
   'llm-ch29-personal-observations':[
-    {label:'原文十款Personal产品四类路线与时点边界',render:()=> <Products/>},
+    {label:'十款 Personal Agent 产品四类路线与时点边界',render:()=> <Products/>},
     {label:'采购委托事件唤醒等待与三种独立停止范围',render:()=> <Delegation/>},
     {label:'记忆可管理和逐次授权 外部完成事实的边界',render:()=> <Trust/>},
     {label:'C端与B端商业路线作者判断 厂商测试和真实收益边界',render:()=> <Business/>},

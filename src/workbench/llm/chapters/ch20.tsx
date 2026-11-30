@@ -1,5 +1,5 @@
 import type {Lesson,LessonStep} from '../../types';
-import {Heading,Caption,Card,Arrow,Tiny,SourceLink,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
+import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const source='https://aliyun.github.io/ai-agent-handbook/optimization/chapter-20.html';
 const guide='https://aliyun.github.io/ai-agent-handbook/optimization/';
 export const sourceUrls:string[]=[guide,source];
@@ -44,7 +44,6 @@ function Index({select}:{select?:SelectLesson}) {
     <Arrow points={[[355,142],[445,142]]}/>
     <Card x={445} y={110} w={300} h={65} title="Agent：退款申请已经提交" sub="这组矛盾要保留成可复核样本" hue="yellow"/>
     {q.map(([id,t,sub],i)=><Card key={id} x={i<3?45+i*250:170+(i-3)*250} y={i<3?230:355} w={210} h={75} title={t} sub={sub} hue="blue" active onClick={()=>select?.('ch20-'+id)}/>)}
-    <SourceLink x={400} y={475} url={source}>原文以退款质检讲解Pipeline到Dataset的可用交付</SourceLink>
   </>;
 }
 
@@ -75,7 +74,7 @@ function Grain() {
 function Sources() {
   return <>
     <Heading
-      title="从信息够用的入口开始，避免后续反复补日志" sub="AgentSpace数据处理或创建Dataset的轨迹导入入口，是原文产品操作路径"/>
+      title="从信息够用的入口开始，避免后续反复补日志" sub="AgentSpace数据处理或创建Dataset的轨迹导入入口，是典型的轨迹导入路径"/>
     <Card x={55} y={120} w={230} h={70} title="已有标准Agent轨迹" sub="选择轨迹样本提取方案" hue="blue"/>
     <Card x={515} y={120} w={230} h={70} title="只有调用日志与Span" sub="选择Trace数据并配置提取" hue="yellow"/>
     <Arrow points={[[170,190],[170,275],[400,275],[400,315]]}/>

@@ -808,17 +808,6 @@ export default function WorkbenchApp({
               </svg>
             </button>
             <h1 className="wb-lesson-heading">{currentLesson.title}</h1>
-            {currentItem.sourceUrl && (
-              <a
-                className="wb-source-link"
-                href={currentItem.sourceUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="查看原文出处"
-              >
-                原文 ↗
-              </a>
-            )}
           </div>
 
           <div className="wb-stage-card__controls">

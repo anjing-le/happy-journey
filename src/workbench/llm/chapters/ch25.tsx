@@ -1,5 +1,5 @@
 import type {Lesson} from '../../types';
-import {Heading,Caption,Card,Arrow,Tiny,SourceLink,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
+import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const base='https://aliyun.github.io/ai-agent-handbook/';
 const guide=base+'cases/';
 const source=base+'cases/chapter-25/';
@@ -10,7 +10,7 @@ export const sourceUrls:string[]=[guide,source,survey,base+'cases/fde/',fde,...[
 export const lessons:Lesson[]=[
  {id:'ch25-guide',title:'本章导读',scene:'llm-ch25-guide',isOverview:true,sourceUrl:source,steps:[
   {title:'生成代码快了，为什么审查、测试和值班反而更忙？',anchor:'组织协作',lead:'先看单项能力如何形成可验证产物，再看交付如何围绕结果组织。',points:[{label:'内核质量',text:'定向抵达、领域评审与补丁交付分别解决不同瓶颈'},{label:'运维答疑',text:'评测答案需要独立证据，诊断回复要能持续纠正'},{label:'阅读方法',text:'每例对照真实约束、具体机制和统计成立条件'}],takeaway:'案例报告的是各自阶段成果，不能用一个数字推导所有团队收益。'},
-  {title:'多个 Agent 做完各自一步，谁来保证最后真的交付？',anchor:'调研起点',lead:'协作的核心是共享结果标准、版本交接和贯穿责任。',points:[{label:'组织案例',text:'安全、数据库、云通信与研发小队有不同接管边界'},{label:'工作项',text:'原问题、提交版本、评审意见与测试证据连续核对'},{label:'主题扩展',text:'调研提供背景，FDE 独立专题按研发主题归入本站'}],takeaway:'角色数量、执行成功与工作项完成都不能替代业务签收。'},
+  {title:'多个 Agent 做完各自一步，谁来保证最后真的交付？',anchor:'调研起点',lead:'协作的核心是共享结果标准、版本交接和贯穿责任。',points:[{label:'组织案例',text:'安全、数据库、云通信与研发小队有不同接管边界'},{label:'工作项',text:'原问题、提交版本、评审意见与测试证据连续核对'},{label:'主题扩展',text:'结合行业调研背景与 FDE 规格驱动工程方法'}],takeaway:'角色数量、执行成功与工作项完成都不能替代业务签收。'},
  ]},
  {id:'ch25-survey',title:'25.0 调研背景',scene:'llm-ch25-survey',sourceUrl:survey,steps:[
   {title:'1906 份有效问卷里，投入与生产化仍有明显距离',anchor:'工程缺口',lead:'这是线下沙龙受访者的调查分布，不能直接当成全行业普查。',points:[{label:'对象',text:'北京深圳广州上海杭州等沙龙，技术与产品角色为主'},{label:'阶段',text:'已开发或开发中合计 46%，真正部署生产 18%'},{label:'架构',text:'单体40%、多体42%、人在回路15%，非替代链'}],takeaway:'问卷为描述性统计，不能据此证明工程配套是所有失败的唯一原因。'},
@@ -26,7 +26,7 @@ export const lessons:Lesson[]=[
  ]},
  {id:'ch25-patch',title:'25.3 补丁交付',scene:'llm-ch25-patch',sourceUrl:caseUrl('patchpilot'),steps:[
   {title:'PatchPilot：先分流可行性，再按代码状态找必要依赖',anchor:'交付回检',lead:'Git 无冲突不代表原补丁意图仍然保留。',points:[{label:'双层漏斗',text:'启发式快速筛，只有模糊任务再用模型精判'},{label:'状态优先',text:'检查函数、结构体和签名演化，不只补缺失符号'},{label:'事实约束',text:'依赖 SHA 由 Git 精确枚举，失败方案范围结构化保存'}],takeaway:'高风险与不确定任务升级工程师，不让模型凭直觉编前置提交。'},
-  {title:'从入队到 PR 合入持续回检，才叫补丁交付闭环',anchor:'运维评测',lead:'冲突残留、代码漂移与语义偏差分别检查，任务状态外置可恢复。',points:[{label:'校验',text:'按 hunk 解冲突后核对残留、漂移和原始语义'},{label:'回检',text:'创建检测轮次，关联 PR、审查结论、日志与最终产物'},{label:'恢复',text:'去重、超时、调度与持久状态避免中间任务丢失'}],takeaway:'原文未给量化交付增益，不能编造自动成功率或节省时间。'},
+  {title:'从入队到 PR 合入持续回检，才叫补丁交付闭环',anchor:'运维评测',lead:'冲突残留、代码漂移与语义偏差分别检查，任务状态外置可恢复。',points:[{label:'校验',text:'按 hunk 解冲突后核对残留、漂移和原始语义'},{label:'回检',text:'创建检测轮次，关联 PR、审查结论、日志与最终产物'},{label:'恢复',text:'去重、超时、调度与持久状态避免中间任务丢失'}],takeaway:'未建立基线对照前，不能编造自动成功率或节省时间。'},
  ]},
  {id:'ch25-aiops',title:'25.4 运维评测',scene:'llm-ch25-aiops',sourceUrl:caseUrl('aiops-agent-evaluation'),steps:[
   {title:'STAROps：注入成功不等于故障生效，标准答案必须有证据',anchor:'数据核验',lead:'场景、环境、构建与监督分工，人定目标、验收和最终准入。',points:[{label:'场景',text:'能力域乘难度找空白，线上问题先保全再等价重放'},{label:'构建',text:'干净基线、真实流量与观测，注入后核信号和因果链'},{label:'复核',text:'程序查数字与字段，独立取证复核后再由人终审'}],takeaway:'同窗混入其他故障使归因不清时，数据应作废而非强写答案。'},
@@ -34,7 +34,7 @@ export const lessons:Lesson[]=[
  ]},
  {id:'ch25-support',title:'25.5 客服答疑',scene:'llm-ch25-support',sourceUrl:caseUrl('customer-support'),steps:[
   {title:'一个托管 Agent 支持八领域，领域方法与共享查询工具分层',anchor:'纠错沉淀',lead:'多入口共用诊断能力，后端保存会话与运行事实。',points:[{label:'能力',text:'领域技能与运行手册选查法，共享查询工具负责取证'},{label:'托管',text:'平台托管统一智能体，NAS存文件，包规则版本发布'},{label:'接入',text:'后端核验权限存快照，协议传事件，刷新与停止分开'}],takeaway:'生产默认只读；Ready、工具结束、运行结束都不能代替实际业务验证。'},
-  {title:'复盘先选定一条业务答复，撤回错误解释，再形成知识候选',anchor:'安全协作',lead:'证据层级和仓库交付、部署生效、实际命中需要分别验收。',points:[{label:'证据纠错',text:'日志时间不等于接收时间，中间服务账号不等于发起者'},{label:'沉淀',text:'人工判定绑定具体答复，成功查询可复用，未知项仍保留'},{label:'发布',text:'候选经授权、评审、合并与发布，相似工单再验证收益'}],takeaway:'NLB案例两仓合并不证明部署或效果；原文没有前后收益对照统计。'},
+  {title:'复盘先选定一条业务答复，撤回错误解释，再形成知识候选',anchor:'安全协作',lead:'证据层级和仓库交付、部署生效、实际命中需要分别验收。',points:[{label:'证据纠错',text:'日志时间不等于接收时间，中间服务账号不等于发起者'},{label:'沉淀',text:'人工判定绑定具体答复，成功查询可复用，未知项仍保留'},{label:'发布',text:'候选经授权、评审、合并与发布，相似工单再验证收益'}],takeaway:'NLB案例两仓合并不证明部署或效果；未做前后对照统计前不能推定量化收益。'},
  ]},
  {id:'ch25-soc',title:'25.6 安全结果负责',scene:'llm-ch25-soc',sourceUrl:caseUrl('agentic-soc-organization'),steps:[
   {title:'A 攻击 B 却被写反：修共享判定，不只改一段报告',anchor:'组织责任',lead:'报告、时间线和处置建议复用同一结构化角色事实。',points:[{label:'修复',text:'统一生成攻击者、受害者与判定结果，三个模块读取'},{label:'验证',text:'原例角色与模块一致性复测，再跑独立题和灰度'},{label:'基线',text:'阶段题集含211真实任务、16类、9维、5阶段'}],takeaway:'单例86分43查询28分钟不等于全量平均，质量成本时间一起解释。'},
@@ -57,7 +57,7 @@ export const lessons:Lesson[]=[
   {title:'问答、批准继续与真人接管，是三种不同状态迁移',anchor:'FDE扩展',lead:'审批绑定本次尝试与产物，产物变了旧批准不能复用。',points:[{label:'等待',text:'步骤内问答和人工审批都不自动更换原执行与负责人'},{label:'发布门禁',text:'发布安排在门禁之后，并在发布系统落实实际权限'},{label:'交回',text:'测试通过但部署失败保留结论，失败阶段与待办交真人'}],takeaway:'工作项已发布或节点升级通过，都不能替代业务签收或生产授权。'},
  ]},
  {id:'ch25-fde',title:'扩展 FDE交付',scene:'llm-ch25-fde',sourceUrl:fde,steps:[
-  {title:'FDE 独立专题：本站按研发主题归入扩展，保留原出处',anchor:'变更追溯',lead:'脱敏IPO项目以需求、设计、任务三产物和三闸门约束交付。',points:[{label:'规格驱动',text:'需求定义做什么，设计确定实现，任务每步都带验证'},{label:'事实锚点',text:'原材料、条件组、编码阈值与页码支撑业务规则'},{label:'人工边界',text:'AND/OR等复杂口径专家背书，未签认参数留白'}],takeaway:'这是原站FDE专题，不是原书第25章的第11个案例。'},
+  {title:'FDE 独立专题：以规格驱动把生成约束成可交付',anchor:'变更追溯',lead:'脱敏IPO项目以需求、设计、任务三产物和三闸门约束交付。',points:[{label:'规格驱动',text:'需求定义做什么，设计确定实现，任务每步都带验证'},{label:'事实锚点',text:'原材料、条件组、编码阈值与页码支撑业务规则'},{label:'人工边界',text:'AND/OR等复杂口径专家背书，未签认参数留白'}],takeaway:'规格、设计与任务三道闸门共同约束复杂项目交付。'},
   {title:'一次二元评分决议，沿单一基线联动约25处详设引用',anchor:'验证层级',lead:'先定位影响，再源头升版，再更新衍生物并用差异自证。',points:[{label:'追溯',text:'需求到设计任务测试双向编号，120条故事脚本清点'},{label:'写审分离',text:'方案前置审边界，只读独立复核，实际源码校验规范'},{label:'编码护栏',text:'验证模板壳固定骨架，逐任务验证，变更回灌规格'}],takeaway:'具体项目规范可迁移为方法，不把其视觉能力判断推广为所有工具上限。'},
   {title:'88.3%实现与97.4%整体水位，是作者项目复盘口径',anchor:'回到导读',lead:'静态核验、测试、联调、部署与签署分层报告，遗留项仍明确存在。',points:[{label:'质量前移',text:'评审7阻断16重要，联调前静态发现13接口缺陷'},{label:'验证',text:'静态、单元接口、浏览器跨角色状态验证分别留证据'},{label:'未完成',text:'正式评审签署、性能参数签认和两代基线关系仍有遗留'}],takeaway:'两人项目结果不能承诺普遍工期；一次性脚本与探索Demo不宜照搬重规格。'},
  ]},
@@ -78,15 +78,15 @@ function Guide({part,select}:{part:number;select?:SelectLesson}) {
   ['ch25-cloud','上下游要的东西不同，Agent怎样可靠交接？','云通信：正式产物驱动九工序契约链','yellow'],
   ['ch25-team','代码测试绿了，方案方向错了由谁打回？','研发小队：独立验证与内外双回环','sage'],
   ['ch25-wonder','返工后评审的是哪版，还有哪些原问题？','AutoWonder：工作项、版本与编号核销','lavender'],
-  ['ch25-fde','一个AND/OR错误，怎样不被放大到全系统？','主题扩展：原站独立FDE专题','peach'],
+  ['ch25-fde','一个AND/OR错误，怎样不被放大到全系统？','规格驱动：三产物与三闸门','peach'],
  ];
  return <>
-  <Heading title={part===0?'代码供给上来了，质量与诊断能力怎样跟上？':'多个角色各完成一步，离最终结果还差什么？'} sub={part===0?'先看五个专用智能体如何给出可验证的结果，再用调研理解工程缺口':'五个协作案例保留各自约束；FDE为本站按研发主题归入的独立专题扩展'}/>
+  <Heading title={part===0?'代码供给上来了，质量与诊断能力怎样跟上？':'多个角色各完成一步，离最终结果还差什么？'} sub={part===0?'先看五个专用智能体如何给出可验证的结果，再用调研理解工程缺口':'五个协作案例与规格驱动专题，各自对应不同的接管与验收边界扩展'}/>
   <DiagramZone x={45} y={100} w={710} h={75} title={part===0?'能力机制与证据要一起读':'共同标准、交付版本、结果责任必须连起来'} hue="paper">
    <Caption y={145}>{part===0?'跑过测试 ≠ 抵达变更；模型判对 ≠ 有证据；仓库合并 ≠ 部署生效':'多Agent不是升级目标：先找到真实交接瓶颈，再给每个角色定义输入、产物与停止边界'}</Caption>
   </DiagramZone>
   {entries.map(([id,title,sub,hue],i)=><Card key={id} x={45+(i%2)*375} y={215+Math.floor(i/2)*90} w={335} h={65} title={title} sub={sub} hue={hue as 'blue'} onClick={jump(id)}/>)}
-  <SourceLink x={400} y={489} url={guide}>实践篇案例是不同阶段的报告，不把单例、相关性与普遍因果混为一谈</SourceLink>
+  <text x="400" y="489" textAnchor="middle" fontSize="11.5" fill="#776981">实践篇案例是不同阶段的报告，不把单例、相关性与普遍因果混为一谈</text>
  </>;
 }
 
@@ -118,7 +118,7 @@ function SurveyGaps() {
    <text x={260+value*6.5} y={130+i*45} fontSize={14} fontWeight={700}>{value}%</text>
   </g>)}
   <Caption y={430}>28%尚无系统评估；有评估群体的较高成功率是相关观察，不能直接当作因果实验</Caption>
-  <SourceLink x={400} y={475} url={survey}>调研提供背景与待验证问题，企业收益还需自身任务和一致口径验证</SourceLink>
+  <text x="400" y="475" textAnchor="middle" fontSize="11.5" fill="#776981">调研提供背景与待验证问题，企业收益还需自身任务和一致口径验证</text>
  </>;
 }
 
@@ -139,7 +139,7 @@ function AbaciMechanism({paused}:{paused:boolean}) {
 
 function AbaciEvidence() {
  return <>
-  <Heading title="100个真实合入PR，同节点对照一小时预算" sub="ANCK devel-5.10与devel-6.6各50个，按子系统分布采样；原文内部评测口径"/>
+  <Heading title="100个真实合入PR，同节点对照一小时预算" sub="ANCK devel-5.10与devel-6.6各50个，按子系统分布采样；内部同节点评测口径"/>
   <DiagramZone x={45} y={110} w={330} h={290} title="ABACI" hue="sage">
    <text x={210} y={190} textAnchor="middle" fontSize={42} fontWeight={750}>54.1%</text><Caption x={210} y={225}>目标函数到达率</Caption>
    <Tiny x={210} y={285} w={260} label="30分钟分析构建 + 30分钟测试"/>
@@ -172,7 +172,7 @@ function KittaFlow() {
 
 function KittaEvidence() {
  return <>
-  <Heading title="Kitta统计分三层，不能拿采纳率替代整体交付质量" sub="原文说明数据来自内部评测与生产统计；已合入PR回溯有选择范围"/>
+  <Heading title="Kitta统计分三层，不能拿采纳率替代整体交付质量" sub="机制要点：数据来自内部评测与生产统计；已合入PR回溯有选择范围"/>
   <Tiny x={165} y={125} w={190} label="审查规模：7万+补丁"/><Tiny x={400} y={125} w={190} label="门禁准确率：97%"/><Tiny x={635} y={125} w={190} label="代码合入率：62%"/>
   <DiagramZone x={45} y={235} w={710} h={180} title="已合入PR的线上意见回溯统计" hue="paper">
    <text x={180} y={280} textAnchor="middle" fontSize={14} fontWeight={700}>场景</text><text x={430} y={280} textAnchor="middle" fontSize={14} fontWeight={700}>意见采纳率</text><text x={650} y={280} textAnchor="middle" fontSize={14} fontWeight={700}>意见准确率</text>
@@ -202,7 +202,7 @@ function PatchState() {
 
 function PatchDelivery() {
  return <>
-  <Heading title="命令执行成功之后，还要跟到检测、PR和交付状态" sub="原文没有给量化成功率或时长收益，价值机制需从端到端记录核验"/>
+  <Heading title="命令执行成功之后，还要跟到检测、PR和交付状态" sub="缺少端到端量化基线时，价值机制需从端到端记录核验"/>
   <Card x={45} y={130} w={160} h={75} title="按hunk解冲突" sub="保留本轮方案与失败记忆" hue="lavender"/>
   <Card x={320} y={130} w={160} h={75} title="质量守护" sub="残留冲突 / 漂移 / 语义偏差" hue="peach"/>
   <Card x={595} y={130} w={160} h={75} title="检测轮次与PR回检" sub="任务日志审查与产物关联" hue="sage"/>
@@ -211,7 +211,7 @@ function PatchDelivery() {
    <Caption y={360}>去重 / 超时处置 / 调度恢复 / 失败可见 / 人工升级 / 外部结果核对</Caption>
    <Caption y={400}>中断换实例可接回进度，不把不可见中间状态当作完成</Caption>
   </DiagramZone>
-  <Caption y={475}>可观察效率、成本、交付率、升级与返工；原文阶段性介绍不等于这些指标已报告</Caption>
+  <Caption y={475}>可观察效率、成本、交付率、升级与返工；阶段性能力跑通不等于效率指标已达标</Caption>
  </>;
 }
 
@@ -231,7 +231,7 @@ function AiopsBuild() {
 
 function AiopsQuality() {
  return <>
-  <Heading title="评测集也要被评估：无效数据会把正确诊断误判成能力不足" sub="原文截至9月的统计；总条目含在建，已复核根因数据不含淘汰条目"/>
+  <Heading title="评测集也要被评估：无效数据会把正确诊断误判成能力不足" sub="阶段性样本统计：总条目含在建，已复核根因数据不含淘汰条目"/>
   <Tiny x={165} y={120} w={190} label="1400+：已复核与在建总量"/><Tiny x={400} y={120} w={190} label="838：有效根因数据"/><Tiny x={635} y={120} w={190} label="500+：取数任务数据"/>
   <DiagramZone x={45} y={225} w={710} h={100} title="标准答案七字段" hue="yellow">
    <Caption y={267}>根因实体 / 故障机制 / 因果链 / 鉴别点 / 告警锚点</Caption>
@@ -272,7 +272,7 @@ function SupportKnowledge() {
   <Card x={595} y={310} w={160} h={80} title="评审合并发布再复测" sub="分层读回交付与生效" hue="sage"/>
   <Arrow points={[[205,350],[320,350]]}/><Arrow points={[[480,350],[595,350]]}/>
   <Caption y={445}>NLB复盘完成两仓合并回读，脚本修复与部署后实际收益仍待验证</Caption>
-  <Caption y={480}>原文没有查询路径、时延和质量的前后对照收益，不能编成“已节省百分比”</Caption>
+  <Caption y={480}>缺少查询路径、时延与质量的前后对照时，不能编成“已节省百分比”</Caption>
  </>;
 }
 
@@ -324,7 +324,7 @@ function DbEvidence() {
   <Card x={320} y={130} w={160} h={75} title="同条件修复后通过" sub="固化复现用例并跑完整回归" hue="sage"/>
   <Card x={595} y={130} w={160} h={75} title="研发先审复现证据" sub="再审修改，按既有流程合并" hue="blue"/>
   <Arrow points={[[205,167],[320,167]]}/><Arrow points={[[480,167],[595,167]]}/>
-  <DiagramZone x={45} y={315} w={710} h={110} title="原文半年实践的范围" hue="yellow">
+  <DiagramZone x={45} y={315} w={710} h={110} title="半年落地实践覆盖范围" hue="yellow">
    <Caption y={355}>所有报警先做首轮分析；上万次报警识别并记录200多个缺陷</Caption>
    <Caption y={397}>其中超过70%可稳定复现，由Agent修复后进入代码评审</Caption>
   </DiagramZone>
@@ -423,7 +423,7 @@ function WonderHuman() {
 
 function FdeSdd() {
  return <>
-  <Heading title="FDE扩展：一个脱敏IPO项目，用规格驱动把生成约束成可交付" sub="原站独立FDE专题，本站按研发主题归入扩展；不冒充第25章原有第11例"/>
+  <Heading title="FDE扩展：一个脱敏IPO项目，用规格驱动把生成约束成可交付" sub="通过需求、设计与任务三层规格锚定业务规则与交付边界"/>
   <StepBadge x={135} y={105} num={1}/><StepBadge x={400} y={105} num={2}/><StepBadge x={665} y={105} num={3}/>
   <Card x={55} y={140} w={160} h={80} title="Requirement需求" sub="做什么 / 为谁 / 怎样算对" hue="blue"/>
   <Card x={320} y={140} w={160} h={80} title="Design设计" sub="架构 / 数据 / API / 决策" hue="sage"/>
@@ -432,7 +432,7 @@ function FdeSdd() {
   <Card x={320} y={345} w={425} h={70} title="G3任务可执行 → 实现、验证、变更回灌" sub="带阻断项不编码；上游歧义回提，不在下游私自圆场" hue="lavender"/>
   <Arrow points={[[665,220],[665,345]]}/>
   <Tiny x={150} y={365} w={200} label="复杂AND/OR由领域专家背书"/>
-  <Caption y={475}>参数要有原文条件组与页码；性能、并发、RPO/RTO未签认就留白，不能臆造</Caption>
+  <Caption y={475}>参数须绑定需求条件组与明确依据；性能、并发、RPO/RTO未签认就留白，不能臆造</Caption>
  </>;
 }
 
@@ -461,14 +461,14 @@ function FdeEvidence() {
   </DiagramZone>
   <Caption y={415}>遗留：正式评审签署、性能参数签认、两代产物基线关系确认</Caption>
   <Caption y={450}>重规格适合规则密集与强追溯项目，一次性脚本、探索Demo或极小变更不宜照搬</Caption>
-  <SourceLink x={400} y={485} url={fde}>单项目数字与作者复盘口径，不作为普遍交付效率或合规验收承诺</SourceLink>
+  <text x="400" y="485" textAnchor="middle" fontSize="11.5" fill="#776981">单项目数字与作者复盘口径，不作为普遍交付效率或合规验收承诺</text>
  </>;
 }
 
 export const pages:IllustrationPages={
  'llm-ch25-guide':[
   {label:'五项专用智能体机制证据追问与开发者调研可点击导读',render:(_p,s)=><Guide part={0} select={s}/>},
-  {label:'五项组织协作追问与原站独立FDE主题扩展可点击导读',render:(_p,s)=><Guide part={1} select={s}/>},
+  {label:'组织协作与规格驱动交付可点击导读',render:(_p,s)=><Guide part={1} select={s}/>},
  ],
  'llm-ch25-survey':[
   {label:'1906份沙龙调研的开发生产化与架构形态比例及样本边界',render:()=> <SurveyStage/>},
@@ -515,7 +515,7 @@ export const pages:IllustrationPages={
   {label:'AutoWonder步骤问答特定产物批准真人接管与实际发布权限分界',render:()=> <WonderHuman/>},
  ],
  'llm-ch25-fde':[
-  {label:'FDE原站独立专题扩展三阶段三产物三闸门与业务权威锚点',render:()=> <FdeSdd/>},
+  {label:'FDE规格驱动三阶段三产物三闸门与业务权威锚点',render:()=> <FdeSdd/>},
   {label:'FDE单一基线25处变更回灌双向编号Plan写审分离与模板壳',render:()=> <FdeTrace/>},
   {label:'FDE实现率完成水位项目条件与分层验证正式签认遗留边界',render:()=> <FdeEvidence/>},
  ],

@@ -388,23 +388,6 @@ html, body, #workbench-root {
   text-overflow: ellipsis;
 }
 
-.wb-source-link {
-  flex-shrink: 0;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--ink-muted);
-  text-decoration: none;
-  padding: 3px 8px;
-  border-radius: 99px;
-  background-color: #f3efe6;
-  transition: color 150ms ease, background-color 150ms ease;
-}
-
-.wb-source-link:hover {
-  color: var(--ink);
-  background-color: #e8e1d4;
-}
-
 .wb-stage-card__controls {
   display: flex;
   align-items: center;

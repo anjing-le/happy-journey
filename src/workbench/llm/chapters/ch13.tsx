@@ -1,5 +1,5 @@
 import type {Lesson,LessonStep} from '../../types';
-import {Heading,Caption,Card,Arrow,Tiny,SourceLink,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
+import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const source='https://aliyun.github.io/ai-agent-handbook/governance/chapter-13.html';
 const guide='https://aliyun.github.io/ai-agent-handbook/governance/';
 export const sourceUrls:string[]=[guide,source];
@@ -45,8 +45,7 @@ function Index({select}:{select?:SelectLesson}) {
     <Arrow points={[[255,142],[325,142]]}/>
     <Card x={325} y={110} w={420} h={65} title="任务却反复检索、重复调用、产物缺字段" sub="单次技术成功不能解释整项任务的真实质量" hue="peach"/>
     {q.map(([id,t,sub],i)=><Card key={id} x={i<3?45+i*250:170+(i-3)*250} y={i<3?230:350} w={210} h={75} title={t} sub={sub} hue="blue" active onClick={()=>select?.('ch13-'+id)}/>)}
-    <SourceLink
-      x={400} y={470} url={guide}>治理篇导读：可信观测是安全、资产与验证的共同基础</SourceLink>
+    <text x="400" y="470" textAnchor="middle" fontSize="11.5" fill="#776981">治理篇导读：可信观测是安全、资产与验证的共同基础</text>
   </>;
 }
 

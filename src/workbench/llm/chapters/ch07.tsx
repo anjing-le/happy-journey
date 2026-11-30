@@ -1,5 +1,5 @@
 import type {Lesson} from '../../types';
-import {Heading,Caption,Card,Arrow,Tiny,SourceLink,DiagramZone,StepBadge,VerdictBadge,type SelectLesson,type IllustrationPages} from '../shared';
+import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type SelectLesson,type IllustrationPages} from '../shared';
 
 const source='https://aliyun.github.io/ai-agent-handbook/run/chapter-07.html';
 const guide='https://aliyun.github.io/ai-agent-handbook/run/';
@@ -384,7 +384,7 @@ function Validation() {
       <Card x={535} y={315} w={200} h={60} title="新版本恢复旧任务" sub="核对状态兼容与存量快照" hue="sage"/>
     </DiagramZone>
     <Caption y={453}>费用包含失败、重试、状态存储、网络与预热；整应用对比还需同口径模型费</Caption>
-    <SourceLink x={400} y={483} url={source}>新建路径通过，不能替代恢复路径与旧快照升级验证</SourceLink>
+    <text x="400" y="483" textAnchor="middle" fontSize="11.5" fill="#776981">新建路径通过，不能替代恢复路径与旧快照升级验证</text>
   </>;
 }
 
