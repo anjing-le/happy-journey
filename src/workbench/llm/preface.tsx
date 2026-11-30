@@ -40,35 +40,31 @@ export const llmBookOverview: Lesson = {
 
 function PrefaceWhy() {
   const gaps=[
-    {y:130,title:'✕ 工程化断层',sub:'概率智能 → 能承担关键任务的可靠生产力'},
-    {y:188,title:'✕ 规模化断层',sub:'单点试验 → 安全、稳定、低成本基础设施'},
-    {y:246,title:'✕ 组织化断层',sub:'Agent 孤岛 → 融入核心业务流程与权责'},
+    {y:134,title:'工程化',from:'生成了答案',to:'交付能核验',example:'改文件 → 跑测试 → 留下结果'},
+    {y:210,title:'规模化',from:'单点能跑通',to:'低成本可靠运行',example:'并发配额 / 故障恢复 / 权限边界'},
+    {y:286,title:'组织化',from:'个人 Agent 孤岛',to:'进入业务责任链',example:'谁批准 → 谁执行 → 谁承担结果'},
   ];
-  const values=[
-    {x:35,w:170,title:'自洽的共同语言',sub:'跨团队说同一种话'},
-    {x:225,w:170,title:'真实的选型判断',sub:'按目标和风险作取舍'},
-    {x:415,w:170,title:'一线生产经验',sub:'多方依赖里走过的路'},
-    {x:605,w:160,title:'显式的失败教训',sub:'把不该做的事写下来'},
-  ];
+  const values=['共同语言','选型判断','一线经验','失败教训'];
   return <>
-    <Heading title="智以致用：廉价的思考 ≠ 可靠的结果" sub="AI 一分钟能生成十份方案，为什么生产落地依然频频受阻？"/>
-    <DiagramZone x={35} y={112} w={140} h={198} title="智" hue="lavender">
-      <Card x={50} y={160} w={110} h={65} title="模型认知" sub="理解 / 推理 / 生成" hue="lavender"/>
-      <Caption x={105} y={268}>供给 ↑ 成本 ↓</Caption><Caption x={105} y={292}>思考更充沛</Caption>
+    <Heading title="思考便宜了，可靠的结果仍需工程兑现" sub="生成一份建议，与把一次真实变更安全交付，是两种完成标准"/>
+    <DiagramZone x={35} y={118} w={145} h={260} title="智 · 概率输出" hue="lavender">
+      <text x={107} y={167} textAnchor="middle" fontSize={14} fontWeight={750}>候选答案很多</text>
+      {[0,1,2].map(i=><g key={i}><rect x={60+i*8} y={193+i*24} width={79} height={58} rx={5} fill="#f4eef9" stroke="#7f6b8e"/><text x={99+i*8} y={222+i*24} textAnchor="middle" fontSize={12}>{`方案 ${i+1}`}</text></g>)}
+      <text x={107} y={345} textAnchor="middle" fontSize={12}>供给增加 · 成本下降</text>
     </DiagramZone>
-    <DiagramZone x={625} y={112} w={140} h={198} title="用" hue="sage">
-      <Card x={640} y={160} w={110} h={65} title="任务成功" sub="可核验的业务结果" hue="sage"/>
-      <Caption x={695} y={268}>可靠 / 安全</Caption><Caption x={695} y={292}>低成本 / 有责任</Caption>
+    <DiagramZone x={620} y={118} w={145} h={260} title="用 · 业务结果" hue="sage">
+      <text x={692} y={167} textAnchor="middle" fontSize={14} fontWeight={750}>变更收据</text>
+      {['✓ 目标已达成','✓ 测试可复核','✓ 权限有边界','✓ 结果有责任人'].map((v,i)=><g key={v}><rect x={634} y={190+i*35} width={117} height={28} rx={5} fill="#edf3e5"/><text x={692} y={209+i*35} textAnchor="middle" fontSize={11.5}>{v}</text></g>)}
     </DiagramZone>
-    <text x="400" y="114" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#8b5a4d">直接调模型，横亘着三道现实断层</text>
     {gaps.map(g=><g key={g.title}>
-      <path d={`M175 ${g.y+23}H220M580 ${g.y+23}H625`} stroke="#b5a6ad" strokeWidth="1.6" strokeDasharray="4 4"/>
-      <Card x={222} y={g.y} w={356} h={46} title={g.title} sub={g.sub} hue="peach"/>
+      <text x={208} y={g.y+7} fontSize={12} fontWeight={750} fill="#795c45">{`${g.title}断层`}</text>
+      <text x={208} y={g.y+31} fontSize={12}>{g.from}</text><text x={586} y={g.y+31} textAnchor="end" fontSize={12} fontWeight={700}>{g.to}</text>
+      <Arrow points={[[333,g.y+27],[430,g.y+27]]}/>
+      <text x={400} y={g.y+55} textAnchor="middle" fontSize={11.5} fill="#6e6365">{g.example}</text>
     </g>)}
-    <Card x={185} y={326} w={430} h={50} title="✓ 以 = Harness 工程体系（破局之桥）" sub="把智能组织起来、约束起来，再可靠交付出去" hue="yellow"/>
-    <Arrow points={[[105,310],[105,351],[185,351]]}/><Arrow points={[[615,351],[695,351],[695,310]]}/>
-    <Caption x={400} y={404}>生成文字容易，仍需长期沉淀的四种稀缺工程价值</Caption>
-    {values.map(v=><Card key={v.title} x={v.x} y={418} w={v.w} h={52} title={v.title} sub={v.sub}/>)}
+    <Card x={210} y={371} w={380} h={49} title="以 = Harness 工程体系" sub="把候选智能变成有约束、有证据的持续交付" hue="yellow"/>
+    <text x={400} y={447} textAnchor="middle" fontSize={12}>生成再快，也替代不了长期打磨的工程价值</text>
+    {values.map((value,i)=><g key={value}><rect x={35+i*187} y={460} width={169} height={27} rx={8} fill="#eee7d8" stroke="#645b55"/><text x={119+i*187} y={478} textAnchor="middle" fontSize={12} fontWeight={700}>{value}</text></g>)}
   </>;
 }
 
@@ -85,7 +81,9 @@ function BookOverview({onSelectLesson}:{onSelectLesson?:SelectLesson}) {
     <Card x={40} y={250} w={230} h={70} title="从轨迹找到问题并改进" sub="调优篇 · 17–24" hue="yellow" active onClick={()=>onSelectLesson?.(firstLesson(17)!)}/>
     <Card x={40} y={370} w={230} h={70} title="用一线案例检验取舍" sub="实践篇 · 25–29" hue="blue" active onClick={()=>onSelectLesson?.(firstLesson(25)!)}/>
     <Card x={300} y={410} w={200} h={55} title="回看共享平台的长期边界" sub="总结与展望 · 30" hue="lavender" active onClick={()=>onSelectLesson?.(firstLesson(30)!)}/>
-    <Card x={300} y={220} w={200} h={85} title="一项任务的成功交付" sub="目标 / 状态 / 行动 / 核验" hue="yellow"/>
+    <DiagramZone x={300} y={220} w={200} h={92} title="任务收据" hue="yellow">
+      {['目标：修复缺陷','行动：受控改动','证据：测试已通过'].map((v,i)=><text key={v} x={400} y={244+i*25} textAnchor="middle" fontSize={12}>{v}</text>)}
+    </DiagramZone>
     <Arrow points={[[270,145],[400,145],[400,220]]} label="定边界"/>
     <Arrow points={[[645,180],[645,203],[450,203],[450,220]]}/>
     <Arrow points={[[530,278],[500,278]]}/>
@@ -109,7 +107,7 @@ function ReadingRoutes({onSelectLesson}:{onSelectLesson?:SelectLesson}) {
         <Arrow points={[[330,y+29],[360,y+29]]}/>
         {r.route.map((label,j)=>{
           const n=label==='调研报告'?25:label==='相关案例'||label==='行业实践'?25:Number(label.match(/\d+/)?.[0]);
-          const target=label==='调研报告'?chapterModules.find(m=>m.number===25)?.lessons.find(l=>l.sourceUrl?.endsWith('/survey.html'))?.id:firstLesson(n);
+          const target=label==='调研报告'?chapterModules.find(m=>m.number===25)?.lessons.find(l=>l.id.includes('survey'))?.id:firstLesson(n);
           const open=Boolean(target);const x=360+j*100;
           return <g key={label}>
             <Card x={x} y={y} w={85} h={58} title={label} sub={open?'点击进入':undefined} hue={open?'sage':'muted'} active={open} dimmed={!open}

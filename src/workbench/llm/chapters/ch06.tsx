@@ -1,3 +1,4 @@
+import {isoScenes} from './ch06/stages';
 import type {Lesson,LessonStep} from '../../types';
 import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 
@@ -8,12 +9,12 @@ const step=(title:string,anchor:string,lead:string,points:[string,string][],take
   title,anchor,lead,points:points.map(([label,text])=>({label,text})),takeaway,...(animated?{animated:true}:{}),
 });
 export const lessons:Lesson[]=[
-  {id:'ch06-overview',title:'本章导读',scene:'llm-ch06-overview',isOverview:true,sourceUrl:guide,steps:[
+  {id:'ch06-overview',title:'本章导读',scene:'llm-ch06-overview',isOverview:true,steps:[
     step('工具调用成功，为什么还不能宣布发布完成？','行动链路','意图、授权、执行、业务生效是四种不同事实。',[
       ['行动链','先校验和授权，再执行并保留证据'],['反馈链','用户能干预，失败能定位并改进下一版'],['案例','漏洞补丁可测试，生产发布仍需明确审批'],
     ],'不让模型的一句“成功”，跨过企业执行与验收边界。'),
   ]},
-  {id:'ch06-action',title:'6.1 意图变成受控行动',scene:'llm-ch06-action',sourceUrl:source,steps:[
+  {id:'ch06-action',title:'6.1 意图变成受控行动',scene:'llm-ch06-action',steps:[
     step('注册、披露、授权，三个集合不能混同','请求契约','知道工具存在，不代表本次有权执行。',[
       ['注册','系统知道调用方法、版本和返回格式'],['披露','只把当前任务相关工具放入模型输入'],['授权','按身份、资源、阶段与策略检查本次调用'],
     ],'最小权限必须作用于实际执行，而不只作用于描述。'),
@@ -24,7 +25,7 @@ export const lessons:Lesson[]=[
       ['结果状态','成功、失败、未知和部分完成分别表达'],['观察材料','摘要给模型，原始证据与产物保留引用'],['状态写入','Tool给候选Patch，Harness统一提交状态'],['结果不明','先核对外部事实，再决定重试或补偿'],
     ],'Task取消后，已提交Action可能仍需查询结果并补偿。'),
   ]},
-  {id:'ch06-capabilities',title:'6.2 能力连接',scene:'llm-ch06-capabilities',sourceUrl:source,steps:[
+  {id:'ch06-capabilities',title:'6.2 能力连接',scene:'llm-ch06-capabilities',steps:[
     step('Function Calling、MCP、A2A在不同位置','工具契约','表达意图、连接能力、委派远程任务是不同层次。',[
       ['意图接口','Function Calling让模型给出结构化调用'],['能力连接','MCP帮助Host发现并连接工具和资源'],['远程协作','A2A传递独立Agent的任务、状态与产物'],
     ],'任何协议都不会自动提供企业授权、租户隔离与验收。'),
@@ -35,7 +36,7 @@ export const lessons:Lesson[]=[
       ['最少输入','只发必要上下文，并限制数据用途'],['状态映射','关联本地与远程任务、事件、错误与产物'],['父方验收','外部结果先检查，再决定是否采用'],
     ],'Skill提供方法；Subagent和Remote Agent才有独立循环。'),
   ]},
-  {id:'ch06-environment',title:'6.3 约束实际执行环境',scene:'llm-ch06-environment',sourceUrl:source,steps:[
+  {id:'ch06-environment',title:'6.3 约束实际执行环境',scene:'llm-ch06-environment',steps:[
     step('环境不能靠模型猜：先声明，再准备','隔离工作区','Harness声明需要什么，Runtime与Sandbox兑现。',[
       ['运行条件','固定镜像、依赖、资源和超时'],['影响边界','挂载目录、读写范围、网络和短时身份'],['生命周期','快照、恢复、产物转存、清理与销毁'],
     ],'环境无法满足应提前失败或请求降级，不能悄悄放宽。'),
@@ -46,7 +47,7 @@ export const lessons:Lesson[]=[
       ['凭证','按Action和身份发放短时凭证，不进入Context'],['网络','限制出站域名、协议、数据量与敏感传输'],['清理','转存产物证据后撤销凭证、销毁临时层'],
     ],'托管编排可接自托管执行，长期Secret不应复制到控制侧。'),
   ]},
-  {id:'ch06-control',title:'6.4 权限与人工干预',scene:'llm-ch06-control',sourceUrl:source,steps:[
+  {id:'ch06-control',title:'6.4 权限与人工干预',scene:'llm-ch06-control',steps:[
     step('同一个工具，也要看参数、对象和目的','四步提交','ALLOW、DENY、ASK由系统决策，模型不能自批。',[
       ['三种身份','用户、Agent版本、实际执行身份分别记录'],['决定范围','租户、参数、资源、阶段与可逆性共同参与'],['减少盲批','窄工具、预览和沙箱先降低风险，再请求审批'],
     ],'读取一条测试数据与导出生产库，不能只按工具名放行。'),
@@ -57,7 +58,7 @@ export const lessons:Lesson[]=[
       ['安全中断','阻止新Action，可中断行动尽快停止'],['恢复检查','新要求写入Task，重查计划、权限和后台任务'],['防注入','网页和工具返回不能改写系统策略与Tool集合'],
     ],'分类器提供风险信号，确定权限和资源边界靠代码实施。'),
   ]},
-  {id:'ch06-interaction',title:'6.5 事件驱动交互',scene:'llm-ch06-interaction',sourceUrl:source,steps:[
+  {id:'ch06-interaction',title:'6.5 事件驱动交互',scene:'llm-ch06-interaction',steps:[
     step('用户需要状态和证据，不需要隐藏推理','界面协议','事件要能驱动进度、审批、恢复和产物交付。',[
       ['可见信息','Text、Progress、Tool与State说明过程'],['可操作项','Approval、Artifact和Error支持干预与检查'],['渠道适配','Channel映射身份、线程、Task与事件视图'],
     ],'Channel不能当唯一状态存储，内部Trace不能原样广播。'),
@@ -68,7 +69,7 @@ export const lessons:Lesson[]=[
       ['可靠续传','先订阅后发送，处理后存ID，重连补读去重'],['等待判断','idle带requires_action时读取关联事件'],['正确响应','内置工具确认与自定义工具结果分别回传'],['背压取消','保留审批和终态，收到取消不等于底层已停'],
     ],'普通user.message不能替代工具确认或自定义工具结果。'),
   ]},
-  {id:'ch06-quality',title:'6.6 从证据改进下一版',scene:'llm-ch06-quality',sourceUrl:source,steps:[
+  {id:'ch06-quality',title:'6.6 从证据改进下一版',scene:'llm-ch06-quality',steps:[
     step('Trace连因果，而不只是按时间排日志','两套门禁','每次判断依据、行动与状态变化都要能相互关联。',[
       ['版本来源','关联版本与本轮Context Manifest'],['执行证据','Action、审批、环境、产物与Verifier串联'],['业务结果','Outcome说明实际效果，保留成本和错误'],
     ],'记录敏感内容可脱敏，但不能缺少版本、身份和因果ID。'),
@@ -376,7 +377,7 @@ function Trace() {
     <Card x={310} y={320} w={180} h={70} title="Verifier与状态变更" sub="如何决定继续或完成" hue="sage"/>
     <Card x={45} y={320} w={180} h={70} title="业务Outcome" sub="效果、成本与用户反馈" hue="blue"/>
     <Arrow points={[[665,190],[665,320]]}/><Arrow points={[[575,355],[490,355]]}/><Arrow points={[[310,355],[225,355]]}/>
-    <Caption y={470}>保留错误、高风险和长尾样本；敏感原文分级脱敏并控制保留期</Caption>
+    <Caption y={470}>保留错误、高风险和长尾样本；敏感源材料分级脱敏并控制保留期</Caption>
   </>;
 }
 
@@ -413,36 +414,22 @@ function Patch({paused}:{paused:boolean}) {
   </>;
 }
 
-export const pages:IllustrationPages={
+const flatPages:IllustrationPages={
   'llm-ch06-overview':[{label:'行动意图到发布生效的断层与六个可点击问题',render:(_paused,select)=><Index select={select}/>}],
   'llm-ch06-action':[
     {label:'已注册 当前披露 本次授权的三层收窄边界',render:()=> <Sets/>},
     {label:'函数 Shell 远程委派转统一Action Request的内部字段',render:()=> <Request/>},
     {label:'结果未知先查证 与Observation 状态Patch证据拆分',render:()=> <Result/>},
   ],
-  'llm-ch06-capabilities':[
-    {label:'Function Calling MCP A2A在模型 Host 远程任务间的不同层次',render:()=> <Protocols/>},
-    {label:'change.create的输入输出契约 目录与网关分工',render:()=> <ToolContract/>},
-    {label:'独立远程任务最小委派 状态关联 结果验收结构',render:()=> <Remote/>},
-  ],
-  'llm-ch06-environment':[
-    {label:'环境契约的运行条件 资源生命周期与影响范围',render:()=> <Environment/>},
-    {label:'宿主Shell与隔离工作区的生产凭证 网络影响对照',render:()=> <Isolated/>},
-    {label:'短时凭证执行侧注入 与产物转存撤权销毁顺序',render:()=> <Secrets/>},
-  ],
-  'llm-ch06-control':[
-    {label:'身份 目标 参数 阶段风险共同决定ALLOW ASK DENY',render:()=> <Policy/>},
-    {label:'Preview Approve Commit Verify的对象版本与失败处置',render:()=> <Approval/>},
-    {label:'高优先级干预事件更新权威状态 与外部不可信数据边界',render:()=> <Steering/>},
-  ],
-  'llm-ch06-interaction':[
-    {label:'Harness语义事件与按接收身份生成Channel安全视图',render:()=> <SemanticEvents/>},
-    {label:'AG-UI交换事件 A2UI受信组件声明式界面分层',render:()=> <UIProtocols/>},
-    {label:'QCA idle requires_action与两类工具响应关联方式',render:()=> <Resume/>},
-  ],
-  'llm-ch06-quality':[
-    {label:'上下文 模型决策 Action 环境 Verifier Outcome因果证据链',render:()=> <Trace/>},
-    {label:'单次任务Verifier与跨版本Evaluation的输入和判断边界',render:()=> <Evaluation/>},
-    {label:'错误审批根因定位 最小Policy修复 回归与发布证据闭环',render:paused=> <Patch paused={paused}/>},
-  ],
 };
+
+// Chapter-local isometric stages preserve the lesson's spatial identities.
+export const pages:IllustrationPages={...flatPages};
+for (const lesson of lessons) {
+ const renderStage=isoScenes[lesson.scene];
+ if (!renderStage) continue;
+ lesson.steps.forEach(step=>{step.animated=true;step.anchor=step.anchor.slice(0,6);});
+ pages[lesson.scene]=lesson.steps.map((step,index)=>({
+  label:step.title,canvas:'iso' as const,render:paused=>renderStage(index,paused),
+ }));
+}

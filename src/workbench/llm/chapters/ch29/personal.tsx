@@ -7,23 +7,23 @@ const superagent=hub+'deepseek-superagent.html';
 export const sourceUrls:string[]=[hub,observations,aaas,superagent];
 const st=(title:string,anchor:string,lead:string,p:[string,string][],takeaway:string):LessonStep=>({title,anchor,lead,points:p.map(([label,text])=>({label,text})),takeaway});
 export const lessons:Lesson[]=[
-  {id:'ch29-personal-index',title:'个人助手导读',scene:'llm-ch29-personal-index',isOverview:true,sourceUrl:hub,steps:[
+  {id:'ch29-personal-index',title:'个人助手导读',scene:'llm-ch29-personal-index',isOverview:true,steps:[
     st('关掉窗口，谁还记得这项委托？','资料边界','个人助手的持续性来自任务、身份、状态与触发协作。',[['持续委托','跨多次执行和等待，仍接续同一个目标'],['三篇来源','产品观察、服务架构与SuperAgent实践互补'],['归类说明','围绕任务、身份、状态与触发机制实现跨会话延续']],'后台一直有进程不等于持续交付，任务完成仍需外部事实。'),
     st('读产品资料、架构设计和原型分析，证据等级不同','产品路线','产品发布描述、作者判断、实现证据与规划分别阅读。',[['观察文章','含厂商资料、社区反馈和作者商业观点'],['架构文章','建设路径与平台后续方向不能混同现有功能'],['原型实践','区分DSH原理、开源原型和Flock作者实践']],'本专题解释机制，不把文章中的产品时点或排名当当前实测推荐。'),
   ]},
-  {id:'ch29-personal-observations',title:'个人产品路线',scene:'llm-ch29-personal-observations',sourceUrl:observations,steps:[
+  {id:'ch29-personal-observations',title:'个人产品路线',scene:'llm-ch29-personal-observations',steps:[
     st('十款产品的区别，先看身份、执行与责任归属','持续委托','按四种架构路线对比产品，不代表当前版本能力一致。',[['独立身份','Cue、Fo、Instinct强调邮箱电话等外部身份'],['生态接入','dots、Muse、Spark连接应用和执行环境'],['角色协作','Grok Bot与Manus组织分工和任务'],['用户控制','OpenClaw、Today侧重部署或记忆管理入口']],'产品资料截至文章时点，用户体验与厂商演示不等于统一基准结果。'),
     st('持续跟进采购，不是把一次模型调用拖两天','权限记忆','长期任务靠持久状态，在事件和批准到达时继续。',[['外置状态','委托目标、待办、触发器和外部动作记录'],['按需运行','邮件延期后唤醒，待批时保存进度'],['停止语义','主任务、子任务和未来计划分别控制']],'暂停当前工作不一定取消未来触发，界面应分别说明。'),
     st('独立邮箱和电脑不会自动带来可撤销的安全','商业判断','身份、凭证、记忆来源和完成证据都要可管理。',[['逐次授权','绑定实际动作和最终资源，撤权影响在途任务'],['凭证隔离','真实凭证尽量留执行侧，不进入模型Context'],['记忆治理','来源、范围、更新、更正和删除可见'],['完成验证','查订单、邮件、文件或PR事实，而非Agent自述']],'会记得某条事实与行为上遵守约束，是两种不同测试。'),
     st('免费入口与数字员工，是作者的商业路线判断','服务架构','能否节省用户操心，需要扣除纠错、审批和接管负担。',[['作者观点','C端佣金广告与B端成果付费是文中推演'],['利益边界','商业推荐应透明，不因佣金牺牲用户目标'],['测试范围','厂商模拟完成率不能推成真实客户成功率'],['验证问题','任务效果、隐私、总成本与用户返工共同看']],'十款产品并未经过统一独立测评，不用宣传数字给产品排名。'),
   ]},
-  {id:'ch29-personal-aaas',title:'持续服务架构',scene:'llm-ch29-personal-aaas',sourceUrl:aaas,steps:[
+  {id:'ch29-personal-aaas',title:'持续服务架构',scene:'llm-ch29-personal-aaas',steps:[
     st('Agent IN Sandbox与Sandbox as Tool按循环位置区分','两类切换','框架、SDK、托管是构建入口，部署边界要另判断。',[['放在里面','完整Harness与任务环境在同一沙箱运行'],['作为工具','Harness在外，通过远程工具调用隔离环境'],['各有代价','前者耦合恢复，后者增加网络与交接协议']],'SDK在外发起不证明Loop也在外，实际运行位置才决定归类。'),
     st('切换本地远端Harness，与切换Hands不是同一种迁移','挂起恢复','一类交接推理执行权，另一类只改变后续工具路由。',[['Harness切换','兼容状态与检查点，撤销旧权再认领'],['Hands切换','核对依赖、工作区与权限，后续调用改路由'],['原调用','已派发执行仍按原ID查询结算，不重发']],'Brain可以留原处而调用本地Hands；本机离线时相应步骤需要等待。'),
     st('长测试先持久等待，再释放推理资源','托管边界','任务状态、工具状态与就绪条件各自保存并关联。',[['派发之前','固定参数、身份和executionId，保存意图'],['等待期间','检查点与等待工具集合确认保存后再挂起'],['恢复之时','结果先持久，取得执行权后应用匹配结果'],['未知处理','超时保留未知，查原操作或转人工']],'Outbox与平台去重不创造外部系统没有提供的幂等能力。'),
     st('AgentScope组织行为，服务层持续交付，平台承载应用','路由协作','自建服务协议不能因部署到AgentCore就自动补齐。',[['AgentScope','工作区、Context、Memory、Skill与交互机制'],['自建服务','受理、持久状态、执行权、调度和工具交接'],['AgentCore','通过高代码镜像入口承载自建应用'],['后续方向','独立状态服务与统一生命周期管理含演进设想']],'部署健康证明承载，不证明恢复、业务验收或工具副作用已正确。'),
   ]},
-  {id:'ch29-personal-superagent',title:'路由协作实践',scene:'llm-ch29-personal-superagent',sourceUrl:superagent,steps:[
+  {id:'ch29-personal-superagent',title:'路由协作实践',scene:'llm-ch29-personal-superagent',steps:[
     st('Router保持对人连续，Worker分开任务上下文','上下文响应','中心处理任务间关系，不深入每个任务的实现。',[['事件过滤','规则处理简单情况，复杂判断才找模型'],['订阅直通','已有Thread后续事件直接送已订阅Worker'],['并发隔离','每项工作独立Session，结论由中心统一交付']],'压测基于合成负载，调度尾延迟收益不能直接外推真实研发效率。'),
     st('Inline、Spill与异步工具，把窗口和响应时机拆开','持久授权','近期相关内容入窗口，低频内容留引用，耗时操作后台化。',[['按需召回','沿事件、Thread、Worker等引用逐跳展开'],['短推理步','start返回身份，结果成事件，允许stop'],['在线条件','本地执行保原环境，代价是依赖设备在线'],['能力界限','近期链式召回不等于已解决跨月记忆']],'插话能进来与何时被处理不同，后台化也不代表模型同时推理两件事。'),
     st('Ticket记工作，Mandate记凭什么可做，程序裁决写入','协同责任','持久任务与授权分开，外部动作先记账再派发。',[['独立对象','状态结束不自动决定旧授权是否仍有效'],['确定核心','Router仅提议，程序检查规则、参数和当前状态'],['Outbox','状态与待发动作一起记录，后台补发需确认'],['原型限制','单机单仓库，命令包装不是安全边界']],'文中Watchdog与投机执行属原理描述，作者未在当前原型找到实现。'),
@@ -270,23 +270,5 @@ export const pages:IllustrationPages={
   'llm-ch29-personal-index':[
     {label:'持续采购委托与三篇Personal专题可点击入口',render:(_p,select)=><Index select={select}/>},
     {label:'产品观察 服务架构 原型实践三种证据层次',render:()=> <EvidenceLevel/>},
-  ],
-  'llm-ch29-personal-observations':[
-    {label:'十款 Personal Agent 产品四类路线与时点边界',render:()=> <Products/>},
-    {label:'采购委托事件唤醒等待与三种独立停止范围',render:()=> <Delegation/>},
-    {label:'记忆可管理和逐次授权 外部完成事实的边界',render:()=> <Trust/>},
-    {label:'C端与B端商业路线作者判断 厂商测试和真实收益边界',render:()=> <Business/>},
-  ],
-  'llm-ch29-personal-aaas':[
-    {label:'Agent IN Sandbox与Sandbox as Tool实际Loop位置对照',render:()=> <Deployment/>},
-    {label:'Harness执行权交接与Hands后续调用路由的独立切换',render:()=> <Switching/>},
-    {label:'长工具意图持久化 等待挂起 结果恢复与未知核实',render:()=> <Suspend/>},
-    {label:'AgentScope行为 自建服务协议 AgentCore承载三层职责',render:()=> <Hosting/>},
-  ],
-  'llm-ch29-personal-superagent':[
-    {label:'Router连续性 Worker独立并发 规则和订阅事件直通',render:()=> <Router/>},
-    {label:'Inline Spill链式引用与异步工具保持短推理步',render:()=> <Window/>},
-    {label:'Ticket Mandate确定核心 Outbox和主动规则试运行',render:()=> <Ticket/>},
-    {label:'Flock Quest责任验收 控制执行分离 Channel与@语义',render:()=> <Flock/>},
   ],
 };

@@ -1,3 +1,5 @@
+import {upgradeChapter} from './ch16-30-stage';
+import {scenes} from './ch19/sandbox';
 import type {Lesson} from '../../types';
 
 import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
@@ -9,10 +11,10 @@ export const sourceUrls:string[]=[
 ];
 
 export const lessons:Lesson[]=[
- {id:'ch19-guide',title:'本章导读',scene:'llm-ch19-guide',isOverview:true,sourceUrl:guide,steps:[
+ {id:'ch19-guide',title:'本章导读',scene:'llm-ch19-guide',isOverview:true,steps:[
   {title:'用户说没解决，是模型不行，还是根本没拿到材料？',anchor:'核对采集',lead:'先用轨迹核对实际过程，再把问题落到可验证的改进对象。',points:[{label:'看过程',text:'输入、行动、工具反馈与最终输出放到同一条证据链'},{label:'分对象',text:'排除采集和环境问题，再看信息、控制与模型能力'},{label:'变样本',text:'有依据的记录先入候选集，确认判据后再做实验'}],takeaway:'轨迹帮助解释发生了什么，不会自动证明任务成功或根因。'},
  ]},
- {id:'ch19-first',title:'19.1 先核对一条真任务',scene:'llm-ch19-first',sourceUrl:source,steps:[
+ {id:'ch19-first',title:'19.1 先核对一条真任务',scene:'llm-ch19-first',steps:[
   {title:'从自己执行过的一条任务，核对数据确实到达',anchor:'排查空表',lead:'开关已开不等于新执行已经进入轨迹中心。',points:[{
  label:'记现场',
  text:'执行时间、原问题和回答，能取得时保存追踪标识',
@@ -24,25 +26,25 @@ export const lessons:Lesson[]=[
  text:'发新任务后核对输入输出，工具调用和返回确实可见',
 }],takeaway:'先有自己认识的基准记录，才知道列表展示是否可信。'},
   {title:'列表为空，先查空间、时间与采集，不反复发业务请求',anchor:'覆盖类型',lead:'没有记录可能是采集问题，不能直接说 Agent 没执行。',points:[{label:'前端条件',text:'核对空间、时间窗口和筛选条件'},{label:'采集链',text:'核对清洗采集状态，再看观测新请求是否上报'},{label:'定位方法',text:'一次只改变一项条件，保留可复核的时间与标识'}],takeaway:'反复重发有副作用的任务，既不能定位采集，还可能重复执行。'},
-  {title:'正常、失败、多轮各核对一次，确认分析入口可用',anchor:'检索方式',lead:'第一条看对后，还要确认失败反馈和用户补充不会被丢掉。',points:[{label:'正常记录',text:'问题原文与最终回答对应，工具入参结果可展开'},{label:'失败记录',text:'错误与失败后的处理步骤保留，区别缺失返回'},{label:'多轮记录',text:'补充的信息能在相关记录中找到，并有可靠关联'}],takeaway:'记录完整度需要验证，不能只凭一个总步骤数判断。'},
+  {title:'正常、失败、多轮各核对一次，确认分析入口可用',anchor:'检索方式',lead:'第一条看对后，还要确认失败反馈和用户补充不会被丢掉。',points:[{label:'正常记录',text:'问题实际文字与最终回答对应，工具入参结果可展开'},{label:'失败记录',text:'错误与失败后的处理步骤保留，区别缺失返回'},{label:'多轮记录',text:'补充的信息能在相关记录中找到，并有可靠关联'}],takeaway:'记录完整度需要验证，不能只凭一个总步骤数判断。'},
  ]},
- {id:'ch19-search',title:'19.2 检索与样本分组',scene:'llm-ch19-search',sourceUrl:source,steps:[
+ {id:'ch19-search',title:'19.2 检索与样本分组',scene:'llm-ch19-search',steps:[
   {title:'有标识先精确找，没有再逐步加筛选',anchor:'语义检索',lead:'按问题选择范围，比同时堆满条件更容易定位。',points:[{label:'单次执行',text:'已知追踪标识优先精确定位，投诉配合发生时间'},{label:'连续交互',text:'会话标识查用户补充，应用工具时间查特定能力'},{label:'为空',text:'撤回最近增加条件，而非同时改所有设置'}],takeaway:'输入框查用户需求，输出框查回答，按调查目标选择。'},
   {title:'关键字找原话，语义搜索找相似意图',anchor:'意图分组',lead:'相似度只产生候选，不能当作回答质量分。',points:[{label:'关键字',text:'原话、产品名称与特定错误表述更容易精确定位'},{label:'语义',text:'不同措辞的操作指导意图可成为同一调查候选'},{label:'确认',text:'先读代表记录，再判断是否同场景同难度同错误'}],takeaway:'保留默认设置看结果，再依据真实匹配调整，不用分数替代阅读。'},
   {title:'问概念和要操作步骤，不能用同一完整性标准',anchor:'读懂过程',lead:'先分用户真正要什么，再比较答案是否充分。',points:[{label:'概念理解',text:'简短定性可能已经满足需求'},{label:'操作指导',text:'需要可执行步骤，泛泛介绍即使流畅也可能无用'},{label:'分组',text:'分别保留样本和期望行为，避免混合评分误判'}],takeaway:'同一评估关键词，不代表同一业务意图和验收标准。'},
  ]},
- {id:'ch19-read',title:'19.3 关键步骤',scene:'llm-ch19-read',sourceUrl:source,steps:[
+ {id:'ch19-read',title:'19.3 关键步骤',scene:'llm-ch19-read',steps:[
   {title:'先看目标与答案，再展开真正影响结论的步骤',anchor:'相邻事实',lead:'从结果回到关键行动，比逐字翻全部记录更有方向。',points:[{label:'概览',text:'用户最终要求、输出、步骤工具、耗时和用量'},{label:'定位',text:'搜索工具名、内容或错误，展开入参和执行结果'},{label:'委派',text:'沿关联子轨迹核对交出去的目标和收到的返回'}],takeaway:'并行显示不证明先后依赖，子 Agent 结束也不证明主目标达成。'},
   {title:'把结论写成相邻事实，而不是一句质量不好',anchor:'三个对象',lead:'用户要求、检索内容与最终回答的差异，才能指向修改位置。',points:[{label:'需求',text:'用户明确要求完整的操作流程'},{label:'过程',text:'检索词针对流程，工具已返回完整步骤'},{label:'结果',text:'最终答案只讲概念，说明材料没有被正确使用'}],takeaway:'材料根本没有、检索没有找到、找到却未使用，是不同改进对象。'},
   {title:'Trace、Session 和 Trajectory 组织范围不同',anchor:'错误处理',lead:'记录边界不自动等于业务任务边界。',points:[{label:'Trace',text:'追踪关联的一组调用，范围受实际采集限制'},{label:'Session',text:'连续交互可含多条追踪，也可能包含多个任务'},{label:'Trajectory',text:'整理行为步骤工具与指标，仍要核对覆盖了哪些任务部分'}],takeaway:'ATIF 统一交换材料；可靠任务关联不能靠时间接近或措辞相似猜测。'},
  ]},
- {id:'ch19-diagnose',title:'19.4 归因到可执行改进',scene:'llm-ch19-diagnose',sourceUrl:source,steps:[
+ {id:'ch19-diagnose',title:'19.4 归因到可执行改进',scene:'llm-ch19-diagnose',steps:[
   {title:'工具说缺退款原因，Agent 为什么却说已提交？',anchor:'恢复策略',lead:'沿入参、失败反馈与后续动作，区分工具契约和编排错误。',points:[{label:'工具入参',text:'确认哪个字段未传，用户是否已提供必要内容'},{label:'失败反馈',text:'确认工具明确表达失败，Agent 实际收到什么'},{label:'后续处理',text:'追问补参或修正调用，不能把错误回报写成成功'}],takeaway:'实际退款申请是否产生，还要核对业务系统，不能只看轨迹输出。'},
   {title:'失败后修参成功，与原样重试三次不是同一种行为',anchor:'消耗分析',lead:'保留真实重试过程，才能判断是否具备恢复能力。',points:[{label:'有效恢复',text:'利用错误补齐参数，再次调用并核对结果'},{label:'无效循环',text:'输入和错误未变却反复重试，需要停止或转人工'},{label:'数据完整',text:'清洗压掉重复历史，不应抹去真实重复调用'}],takeaway:'两条轨迹都有失败步骤，调优建议仍可能完全不同。'},
   {title:'高 Token 先找多出来的工作，不能先删必要验证',anchor:'业务核验',lead:'在相近任务间比较步骤、返回和结果，再提出节省候选。',points:[{label:'分组比较',text:'同应用同意图，按耗时用量找偏高记录'},{label:'重复价值',text:'后一次检索是否带来新信息，工具返回是否过量'},{label:'实验',text:'复用结果、截短无关返回或限重试后，验证答案仍完整'}],takeaway:'Token 不是金额；模型费率、质量、时延与返工都要一起看。'},
   {title:'回答完成、工具接收、执行结束与业务目标达成分别确认',anchor:'样本入库',lead:'质检需要产物或业务状态，材料不足先记待确认。',points:[{label:'内容任务',text:'检查关键能力覆盖或操作流程是否真正可用'},{label:'行动任务',text:'生成文件看最终制品，提交变更核对实际系统状态'},{label:'数据问题',text:'缺失记录先补采集，不直接归为 Agent 的错误样本'}],takeaway:'补知识、修工具、改策略或先补数据，下一步必须具体且可验证。'},
  ]},
- {id:'ch19-dataset',title:'19.5 留样与管线加工',scene:'llm-ch19-dataset',sourceUrl:source,steps:[
+ {id:'ch19-dataset',title:'19.5 留样与管线加工',scene:'llm-ch19-dataset',steps:[
   {title:'加入数据集后读回字段，别把答案和完整轨迹接反',anchor:'候选确认',lead:'详情单条加入或列表批量加入，都要核对实际入库内容。',points:[{label:'最小字段',text:'用户输入、最终输出、轨迹内容，按需增加来源和消耗'},{label:'映射',text:'写已有数据集时保持字段语义，长轨迹保留必要判断材料'},{label:'读回',text:'题目、回答、过程在同一条目标记录中对应'}],takeaway:'任务已创建只是后台受理，必须追踪运行并检查实际样本。'},
   {title:'轨迹先是候选样本，业务确认后才进入黄金集',anchor:'重复加工',lead:'确认问题、补期望行为，也保留正常例防止修一处坏一片。',points:[{label:'明确问题',text:'按功能覆盖、操作指导等业务场景分别确认'},{label:'期望行为',text:'保留证据和判据，说明正确动作或答案应该是什么'},{label:'防退化',text:'失败例和正常例一起用于后续评估对比'}],takeaway:'历史轨迹记录实际行为；重新实验还需要题目、入口、环境和评分标准。'},
   {title:'单条复盘发现规则，Pipeline 把规则重复应用到同类数据',anchor:'回到导读',lead:'带着明确业务目标和真实预览样本，建立可复用加工流程。',animated:true,points:[{label:'范围',text:'确定应用、时间、意图条件与目标候选数据集'},{label:'加工',text:'提取问题、检索内容、答案、工具状态与来源，去重分流'},{label:'确认',text:'先预览代表样本，再提交后台任务并读回目标数据'}],takeaway:'没有评估所需的过程材料，自动导入再多记录也无法判断问题。'},
@@ -66,14 +68,14 @@ function Guide({select}:{select?:SelectLesson}) {
 
 function FirstRecord() {
  return <>
-  <Heading title="选自己执行过的任务，给轨迹入口一把可信标尺" sub="示例：向客服 Agent 问“如何做评估”，记住时间、原文与返回"/>
+  <Heading title="选自己执行过的任务，给轨迹入口一把可信标尺" sub="示例：向客服 Agent 问“如何做评估”，记住时间、实际文字与返回"/>
   <StepBadge x={135} y={105} num={1}/><StepBadge x={400} y={105} num={2}/><StepBadge x={665} y={105} num={3}/>
   <Card x={55} y={140} w={160} h={75} title="记现场" sub="执行时间 / 问题 / 回答 / 标识" hue="peach"/>
   <Card x={320} y={140} w={160} h={75} title="配置轨迹入口" sub="AgentSpace / 接入 / 清洗采集" hue="blue"/>
   <Card x={585} y={140} w={160} h={75} title="发一条新任务" sub="实际请求形成采集验证" hue="lavender"/>
   <Arrow points={[[215,177],[320,177]]}/><Arrow points={[[480,177],[585,177]]}/>
   <DiagramZone x={55} y={315} w={690} h={110} title="打开对应记录读回，而非只确认开关亮着" hue="sage">
-   <Caption y={360}>输入原文 = 刚才的问题，输出 = 刚才的回答</Caption>
+   <Caption y={360}>输入实际文字 = 刚才的问题，输出 = 刚才的回答</Caption>
    <Caption y={400}>如果做了知识检索，能展开看到那次调用和实际返回</Caption>
   </DiagramZone>
   <Arrow points={[[665,215],[665,315]]}/>
@@ -321,32 +323,8 @@ function Pipeline({paused}:{paused:boolean}) {
  </>;
 }
 
-export const pages:IllustrationPages={
+const flatPages:IllustrationPages={
  'llm-ch19-guide':[{label:'第19章从用户投诉到轨迹证据与可验证改进导读',render:(_p,s)=><Guide select={s}/>}],
- 'llm-ch19-first':[
-  {label:'熟悉任务记现场配置采集发新请求并读回真实记录',render:()=> <FirstRecord/>},
-  {label:'空列表按空间时间筛选采集观测路径定位',render:()=> <EmptyList/>},
-  {label:'正常失败多轮三类执行验证轨迹覆盖完整性',render:()=> <Coverage/>},
- ],
- 'llm-ch19-search':[
-  {label:'按单次追踪会话关联特定工具问题选择筛选入口',render:()=> <Filters/>},
-  {label:'关键字原话与语义意图候选的检索边界',render:()=> <Search/>},
-  {label:'概念理解和操作指导按真实意图区分验收分组',render:()=> <Intent/>},
- ],
- 'llm-ch19-read':[
-  {label:'目标输出概览关键步骤入参结果子轨迹的阅读路径',render:()=> <Reading/>},
-  {label:'用户要求检索返回答案遗漏相邻事实指向改进对象',render:()=> <Adjacent/>},
-  {label:'Trace Session Trajectory三对象ATIF与任务覆盖边界',render:()=> <Objects/>},
- ],
- 'llm-ch19-diagnose':[
-  {label:'退款缺参错误反馈与假成功回复的工具编排分层归因',render:()=> <RefundFailure/>},
-  {label:'利用错误补参核验成功和原样循环失败的恢复对照',render:()=> <Recovery/>},
-  {label:'相近任务比较新增信息价值并实验验证节省候选',render:()=> <Consumption/>},
-  {label:'Agent输出工具受理执行结束业务验收四层事实区别',render:()=> <Outcome/>},
- ],
- 'llm-ch19-dataset':[
-  {label:'用户输入最终输出轨迹来源到Dataset字段映射与读回',render:()=> <Mapping/>},
-  {label:'候选轨迹业务确认期望行为正常失败样本与黄金判据',render:()=> <Candidates/>},
-  {label:'业务目标加工规则真实预览后台任务读回评估反馈闭环',render:p=> <Pipeline paused={p}/>},
- ],
 };
+
+export const pages=upgradeChapter(lessons,flatPages,scenes,[]);

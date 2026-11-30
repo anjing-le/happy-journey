@@ -1,35 +1,36 @@
+import {isoScenes} from './ch12/stages';
 import type {Lesson} from '../../types';
 import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const source='https://aliyun.github.io/ai-agent-handbook/run/chapter-12.html';
 const guide='https://aliyun.github.io/ai-agent-handbook/run/';
 export const sourceUrls:string[]=[source,guide];
 export const lessons:Lesson[]=[
- {id:'ch12-guide',title:'本章导读',scene:'llm-ch12-guide',isOverview:true,sourceUrl:guide,steps:[
+ {id:'ch12-guide',title:'本章导读',scene:'llm-ch12-guide',isOverview:true,steps:[
   {title:'前端断线、Worker 换了，任务结果还能找回来吗？',anchor:'两轴地图',lead:'让业务标识、必要状态和结果获取独立于当前连接。',points:[{label:'两个坐标',text:'谁与谁通信，决定契约；怎样解耦，决定失效方式'},{label:'三类状态',text:'任务事实、执行检查点、消息消费位置分别负责'},{label:'逐段选型',text:'按时长、断连要求与恢复责任选择最低充分语义'}],takeaway:'流式、异步编程和后台任务不是同一回事。'},
  ]},
- {id:'ch12-map',title:'12.1 两轴与通信契约',scene:'llm-ch12-map',sourceUrl:source,steps:[
+ {id:'ch12-map',title:'12.1 两轴与通信契约',scene:'llm-ch12-map',steps:[
   {title:'四个通信面，先辨认通信双方的责任',anchor:'交互地图',lead:'协议只覆盖部分契约，持久化、授权和恢复仍需实现。',points:[{label:'人机与能力',text:'用户看进度并输入，Agent 向工具和数据请求能力'},{label:'协作与内构',text:'Agent 交接任务，内部组件交换指令和结果'},{label:'责任边界',text:'通信传对象引用，不代替状态存储与任务验收'}],takeaway:'这是本章的分析分类，不是行业统一的标准分层。'},
   {title:'四档语义可逐段组合，不必全系统升级',anchor:'六项契约',lead:'从请求到持久通道，增加的是明确的解耦能力和代价。',points:[{label:'S1 / S2',text:'请求取结果，或当前请求内逐步收到事件'},{label:'S3 / S4',text:'任务句柄稍后查结果，持久通道补读与消费治理'},{label:'正交判断',text:'句柄是否独立、事件能否续传，需要分别声明'}],takeaway:'任务句柄不保证事件重播，事件序号不保证业务恢复。'},
   {title:'一份可用于生产的通信契约，至少回答六个问题',anchor:'同步边界',lead:'标识、顺序、投递、续传、生命周期与背压缺一项都要说明。',points:[{label:'对象与投递',text:'任务会话消息分别标识，保序作用域与去重键明确'},{label:'恢复与清理',text:'声明查询或续传位置，以及保留期和销毁条件'},{label:'过载行为',text:'限流、积压、重试和截止时间形成有界背压'}],takeaway:'回收前核对活跃任务、未确认消息与必要恢复窗口。'},
  ]},
- {id:'ch12-semantics',title:'12.2 四档交互语义',scene:'llm-ch12-semantics',sourceUrl:source,steps:[
+ {id:'ch12-semantics',title:'12.2 四档交互语义',scene:'llm-ch12-semantics',steps:[
   {title:'S1：短且可控的调用，保留直接的请求返回路径',anchor:'请求流式',lead:'同步调用简单，但超时不代表没有产生外部影响。',points:[{label:'优势',text:'输入输出直接关联，单进程调用栈保留失败上下文'},{label:'适用',text:'执行时长与失败路径明确，独立扩缩容需求可控'},{label:'结果未知',text:'写操作超时后查状态或按幂等契约处理'}],takeaway:'跨进程同步同样需要追踪；非阻塞实现也仍可能保留连接成本。'},
   {title:'S2：当前连接看得到，不代表离线之后能取回',anchor:'任务句柄',lead:'增量可见是流式的价值，任务独立存在需另有契约。',points:[{label:'过程反馈',text:'Token、工具进度与状态变化按事件逐步到达'},{label:'断连问题',text:'执行是否继续、结果在哪查、事件是否补齐分别约定'},{label:'持久边界',text:'只有连接内临时状态，断连就可能丢失未保存内容'}],takeaway:'HTTP 流结束与业务任务结束，是两个不同边界。'},
   {title:'S3：提交后拿句柄，结果与连接解耦',anchor:'持久通道',lead:'稳定任务标识支持稍后查询，保留与恢复仍需单独承诺。',points:[{label:'提交',text:'服务端持久任务与结果引用，返回可查询标识'},{label:'通知',text:'轮询、回调或订阅按能力组合，通知只是取结果提示'},{label:'取回',text:'查询必须有授权、保留期和失败后的明确状态'}],takeaway:'返回 Task ID 不自动证明持久性、事件重播或执行恢复。'},
   {title:'S4：持久通道保存消息与消费位置',anchor:'协议分工',lead:'消息补读可以恢复观察进度，业务续行还依赖任务状态。',animated:true,points:[{label:'通道契约',text:'逻辑命名、序号位置、结果保留和未确认重投'},{label:'幂等',text:'断连后从确认位置补读，重复消息按去重规则处理'},{label:'运维代价',text:'增加存储保留、排队延迟、死信与背压治理'}],takeaway:'只有完整事件溯源契约，事件日志才可作为业务重建权威。'},
  ]},
- {id:'ch12-protocol',title:'12.3 MCP 与 A2A 分工',scene:'llm-ch12-protocol',sourceUrl:source,steps:[
+ {id:'ch12-protocol',title:'12.3 MCP 与 A2A 分工',scene:'llm-ch12-protocol',steps:[
   {title:'MCP 会话收敛，状态责任上推应用显式句柄',anchor:'协作任务',lead:'协议无状态化，减少的是协议会话依赖，不是业务状态。',points:[{label:'版本变化',text:'从双端点到单端点，再到逐请求元数据与按需发现'},{label:'扩展边界',text:'Tasks 是可选扩展，订阅与核心工具调用分别验证'},{label:'重新请求',text:'新版核心不提供旧 SSE 续传，幂等与未知结果由应用处理'}],takeaway:'本章协议基线是 2026-07-28；实际能力必须绑定端点版本。'},
   {title:'A2A 用任务生命周期，表达持续的 Agent 交接',anchor:'协议组合',lead:'流式看过程，推送提醒变化，任务查询取得状态与产物。',points:[{label:'基本对象',text:'消息可直接返回；任务关联状态与产物'},{label:'等待状态',text:'执行中可需要输入或授权，连接不定义任务寿命'},{label:'取结果',text:'收到通知后按任务标识查询，不将回调当唯一结果保证'}],takeaway:'协议完成状态是互操作信息，业务最终验收仍需明确责任人。'},
   {title:'MCP 垂直调能力，A2A 水平交任务，可以一起用',anchor:'通道治理',lead:'两种协议管理不同关系，不能用有状态或无状态评优劣。',points:[{label:'能力关系',text:'工具、资源与提示访问，短调用也可用可选任务扩展'},{label:'协作关系',text:'Agent 之间交接目标、状态更新与产物引用'},{label:'组合方式',text:'编排者委派专业执行者，专业执行者再调工具'}],takeaway:'协议提供互操作，目录授权、持久化和恢复需要实现配套。'},
  ]},
- {id:'ch12-channel',title:'12.4 通道键与手脑分离',scene:'llm-ch12-channel',sourceUrl:source,steps:[
+ {id:'ch12-channel',title:'12.4 通道键与手脑分离',scene:'llm-ch12-channel',steps:[
   {title:'语音会话：请求保序，响应送到用户当前连接',anchor:'用户通道',lead:'按会话命名逻辑通道，节点更换后重新订阅关联消息。',points:[{label:'请求侧',text:'会话标识作为分区键，约束会话内处理顺序'},{label:'响应侧',text:'按会话隔离，节点只订阅相关通道并动态增删'},{label:'恢复条件',text:'保留窗口和有效期内补读，任务状态仍独立保存'}],takeaway:'不承诺跨会话全局顺序，断开旧连接不应丢失逻辑会话。'},
   {title:'通道键取用户或用户乘模型，治理粒度随之改变',anchor:'手脑分离',lead:'让积压和暂停只影响对应业务单元，避免一个用户拖住所有人。',points:[{label:'网关节奏',text:'用户乘模型通道单独调速，入口固定窗口管硬上限'},{label:'资产中心',text:'用户通道传元数据和对象索引，不把大文件塞进消息'},{label:'验收',text:'检查活跃通道、积压、公平性与管理成本'}],takeaway:'共享队列也能实现隔离，但需要额外的分区或调度机制。'},
   {title:'手脑分离：任务不属于某台机器，机器只算当前一棒',anchor:'轻量通道',lead:'决策、交接、执行和事实各自持有不同责任。',animated:true,points:[{label:'脑与路',text:'决策推进状态，消息通道保序交接并承担背压'},{label:'手与底',text:'执行者按需计算，会话状态保留接单与结果事实'},{label:'恢复',text:'持久化等待后释放 Worker，事件返回再认领继续'}],takeaway:'执行端失联要核对接收、进度、结果、取消与未知状态。'},
   {title:'海量会话不必每个都建一套完整标准主题',anchor:'人机交互',lead:'逻辑通道复用物理存储，仍要维护必要索引和消费状态。',points:[{label:'失效模式',text:'标准主题元数据、全量广播或独立消费组都会放大成本'},{label:'轻量机制',text:'父主题共享存储，逻辑键和双向索引实现精准投递'},{label:'活跃调度',text:'就绪集合、公平排空、单通道挂起与空闲回收'}],takeaway:'压测持久性、保序、恢复和规模成本，不用产品名称代替验收。'},
  ]},
- {id:'ch12-human',title:'12.5 断连视图与选型',scene:'llm-ch12-human',sourceUrl:source,steps:[
+ {id:'ch12-human',title:'12.5 断连视图与选型',scene:'llm-ch12-human',steps:[
   {title:'前端是任务观察窗口，不是任务权威状态',anchor:'人工等待',lead:'断连只影响可见性，重连用快照或保留范围内事件恢复视图。',points:[{label:'服务端',text:'任务独立存在，持有权威状态与持久结果'},{label:'界面',text:'AG-UI 等事件表达文本工具与状态同步，固定采用版本'},{label:'恢复方式',text:'当前视图可取快照，精确补读另约定事件标识与保留期'}],takeaway:'支持状态快照和人工输入，不等于能无缺口重播全部事件。'},
   {title:'运行中引导和阻塞审批，等待语义不同',anchor:'逐段选型',lead:'人工可能很久才回应，审批必须独立于前端连接持久化。',points:[{label:'实时引导',text:'会话活跃时的修正可走请求域流式通道'},{label:'持久等待',text:'审批存入收件箱，绑定任务、等待条件和授权范围'},{label:'继续执行',text:'服务端认证输入，核对当前等待再推进任务'}],takeaway:'通知丢失仍可查询待办；窗口关闭不能静默取消或批准操作。'},
   {title:'逐段加机制，只为已出现的时长和恢复要求付费',anchor:'回到导读',lead:'最低充分语义先满足当前约束，再按明确触发条件升级。',points:[{label:'短调用',text:'S1 起步，需要过程可见时加 S2'},{label:'长等待',text:'连接外继续与离线取回用 S3 任务句柄'},{label:'独立消费',text:'削峰、补读和通道治理需要时组合 S4'}],takeaway:'异步增加存储、延迟、幂等、保留和追踪成本，必须纳入选型。'},
@@ -320,33 +321,22 @@ function Selection() {
  </>;
 }
 
-export const pages:IllustrationPages={
+const flatPages:IllustrationPages={
  'llm-ch12-guide':[{label:'第12章连接实例变化的通信工程追问导读',render:(_p,s)=><Guide select={s}/>}],
  'llm-ch12-map':[
   {label:'人机能力协作内构四通信面和双方职责',render:()=> <Planes/>},
   {label:'四通信面与请求流式句柄持久通道的两轴选型矩阵',render:()=> <Matrix/>},
   {label:'标识顺序投递续传生命周期背压六项通信契约',render:()=> <Contract/>},
  ],
- 'llm-ch12-semantics':[
-  {label:'S1直接请求返回和写操作超时未知结果的核对路径',render:()=> <RequestResponse/>},
-  {label:'S2请求域流式及断连后执行查询补读三个独立问题',render:()=> <Stream/>},
-  {label:'S3提交句柄独立执行及离线后认证查询结果',render:()=> <Handle/>},
-  {label:'S4持久通道序号位置重投去重处理确认闭环',render:p=> <Durable paused={p}/>},
- ],
- 'llm-ch12-protocol':[
-  {label:'MCP四代传输与无状态核心应用状态任务扩展分界',render:()=> <McpEvolution/>},
-  {label:'A2A任务生命周期与流式推送查询三种机制分工',render:()=> <A2a/>},
-  {label:'编排Agent用A2A委派专业Agent再用MCP访问工具的组合',render:()=> <Composition/>},
- ],
- 'llm-ch12-channel':[
-  {label:'语音会话请求分区保序与响应逻辑通道精准订阅',render:()=> <Voice/>},
-  {label:'用户乘模型限流通道及资产中心用户元数据通道治理粒度',render:()=> <UserChannel/>},
-  {label:'Qoder脑路手底决策消息执行持久事实的手脑分离闭环',render:p=> <BrainHands paused={p}/>},
-  {label:'海量逻辑通道复用父主题物理存储与索引活跃调度机制',render:()=> <Lightweight/>},
- ],
- 'llm-ch12-human':[
-  {label:'服务端独立任务与多端观察视图快照和事件续传边界',render:()=> <Frontend/>},
-  {label:'实时引导和持久审批收件箱两类人工等待语义',render:()=> <HumanWait/>},
-  {label:'短调用过程可见长等待与消费治理的最低充分选型路径',render:()=> <Selection/>},
- ],
 };
+
+// Chapter-local isometric stages preserve the lesson's spatial identities.
+export const pages:IllustrationPages={...flatPages};
+for (const lesson of lessons) {
+ const renderStage=isoScenes[lesson.scene];
+ if (!renderStage) continue;
+ lesson.steps.forEach(step=>{step.animated=true;step.anchor=step.anchor.slice(0,6);});
+ pages[lesson.scene]=lesson.steps.map((step,index)=>({
+  label:step.title,canvas:'iso' as const,render:paused=>renderStage(index,paused),
+ }));
+}

@@ -1,3 +1,5 @@
+import {upgradeChapter} from './ch16-30-stage';
+import {scenes} from './ch16/sandbox';
 import type {Lesson,LessonStep} from '../../types';
 import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const source='https://aliyun.github.io/ai-agent-handbook/governance/chapter-16.html';
@@ -5,30 +7,30 @@ const guide='https://aliyun.github.io/ai-agent-handbook/governance/';
 export const sourceUrls:string[]=[guide,source];
 const st=(title:string,anchor:string,lead:string,p:[string,string][],takeaway:string):LessonStep=>({title,anchor,lead,points:p.map(([label,text])=>({label,text})),takeaway});
 export const lessons:Lesson[]=[
-  {id:'ch16-overview',title:'本章导读',scene:'llm-ch16-overview',isOverview:true,sourceUrl:guide,steps:[
+  {id:'ch16-overview',title:'本章导读',scene:'llm-ch16-overview',isOverview:true,steps:[
     st('退款已经受理，回执却丢了，Agent会再退一次吗？','仿真边界','把罕见失败放进可控世界，先收集行为证据。',[['为什么测','单轮回答正确，不证明面对撤回和超时仍可靠'],['怎样测','保留被测决策，控制用户、环境和故障条件'],['怎样交付','提供运行材料，评价与发布各由专职系统负责']],'模拟是可组合验证手段，不应替代确定性测试与生产观测。'),
   ]},
-  {id:'ch16-boundary',title:'16.1 确定被测边界',scene:'llm-ch16-boundary',sourceUrl:source,steps:[
+  {id:'ch16-boundary',title:'16.1 确定被测边界',scene:'llm-ch16-boundary',steps:[
     st('模拟外部世界，保留Agent自己的选择','执行模式','这次要考察的行为不能替换，要设定的条件必须可控。',[['用户侧','可以记错金额、拒绝信息或撤回目标'],['环境侧','可以超时、延迟、改状态和控制时间'],['被测侧','推理、工具选择、参数和异常处理保持真实']],'如果脚本固定调用顺序，测试的就是脚本，不再是Agent决策。'),
     st('全替身、混合与隔离真实依赖各证明什么','后果边界','真实程度不同，结论覆盖的系统范围也不同。',[['全替身','可重复回归，不能证明真实依赖栈行为'],['混合','部分隔离后端参与，验证关键集成'],['隔离真实','保留真实服务栈，隔离与风险要求更高']],'真实请求不是唯一边界；关键是授权范围与可控后果。'),
     st('请求落进生产账户，替身再多也不安全','对象契约','仿真边界需要账户、网络、数据和可变状态共同实施。',[['账户网络','不触达未授权生产账户与网络'],['后果控制','不产生不可控真实业务副作用'],['Run隔离','工作区、缓存、记忆和会话不共享可变状态']],'同一协作Agent可作为被测内容，也可作为故障条件，取决于问题。'),
   ]},
-  {id:'ch16-contract',title:'16.2 锁定条件与记录',scene:'llm-ch16-contract',sourceUrl:source,steps:[
+  {id:'ch16-contract',title:'16.2 锁定条件与记录',scene:'llm-ch16-contract',steps:[
     st('Spec是设计，Manifest锁定一次运行条件','证据分层','启动后不修改Manifest，动态事实进入Run Result。',[['设计规格','目标、参与方、交互规则与终止条件'],['版本锁定','Agent、模型、数据、工具和模拟器组合'],['运行事实','实际随机值、路由与故障命中进入结果']],'未来触发计划是trigger，真正命中后才成为Event。'),
     st('退款申请数等于一，仍不是“正确退款”的判定','状态分开','记录、事实观察与评价证据分别组织。',[['原始记录','消息、调用、快照和Artifact可被重新引用'],['事实观测','申请数、金额、状态等从记录提取'],['证据判定','评价项引用证据，再由Evaluation给verdict']],'Run Result不混入质量结论，同一原始材料才能被独立重评。'),
     st('运行完成、条件有效、材料齐全、质量合格可独立组合','模拟执行','四种状态不要压缩成一个“成功/失败”。',[['执行状态','completed、crashed或cancelled'],['仿真有效','场景条件成立、被违反或尚未检查'],['证据完整','完整或部分，列明缺失项'],['任务质量','独立评价目标与政策是否满足']],'有效且完整的Run也可能退款金额错误；失败原因必须能拆开。'),
   ]},
-  {id:'ch16-engine',title:'16.3 驱动模拟世界',scene:'llm-ch16-engine',sourceUrl:source,steps:[
+  {id:'ch16-engine',title:'16.3 驱动模拟世界',scene:'llm-ch16-engine',steps:[
     st('Simulation Harness编排执行，不包办评分发布','用户模型','编排骨架协调用户与环境两翼，交付可引用材料。',[['执行职责','解析、装载、运行、终止、收敛与清理'],['外部协作','关联遥测引用，维持替身与隔离边界'],['责任归属','任务归SUT，权限归安全，评价归Evaluation']],'这里是仿真执行引擎，不能把它扩成整个业务总控制器。'),
     st('用户模拟：真实金额与用户记忆可以不同','超时模型','状态机选意图，模型生成措辞，校验后才披露。',[['角色底色','新手、低耐心、表达习惯影响反应'],['认知状态','用户记错199元，不改变后台真实金额'],['披露规则','订单号仅被追问后提供，不提前泄露'],['质量检查','角色、规则、可见信息和分支分布分别核验']],'过度配合会高估能力；生成与评分分离并用人工校准。'),
     st('三种超时，检验完全不同的恢复能力','联动时间','环境API与数据库应来自同一个事实模型。',[['未发送','动作没发生，考察重试和退避'],['未提交','下游已收到，考察等待与查询'],['响应丢失','业务已生效，考察防重与原操作核实']],'受理成功后必须能查询到同一申请，不编造矛盾世界。'),
   ]},
-  {id:'ch16-scenario',title:'16.4 场景、时序与覆盖',scene:'llm-ch16-scenario',sourceUrl:source,steps:[
+  {id:'ch16-scenario',title:'16.4 场景、时序与覆盖',scene:'llm-ch16-scenario',steps:[
     st('撤回产生、Agent收到、在途事务生效分别记账','故障确认','交互流、控制流和证据流靠事件联动账协调。',[['三方时点','用户本地撤回，不等于Agent或后台已处理'],['四种时间','业务日历、仿真逻辑、单调时钟、墙钟分开'],['测量口径','虚拟加速不能替代真实推理耗时测量']],'用户界面显示撤回，不证明旧提交已经被阻止。'),
     st('故障执行器说启动，不等于目标调用已命中','场景覆盖','计划、执行、生效与恢复都要留下独立事实。',[['注入位置','工具适配层与真实后端测试范围不同'],['四步记录','计划、执行器生效、目标命中、恢复验证'],['参考架构','ChaosBlade负责故障执行，Harness负责协调']],'ChaosBlade 集成为参考设计，不能当已经验证的产品直连。'),
     st('场景联合绑定实体，资产独立版本化','证据交付','用户口中的订单与后台记录必须指向同一实体。',[['联合约束','认知可不同，但各自事实与可见性必须一致'],['独立版本','场景、数据、工具、模拟器、评价规格分别演进'],['风险覆盖','按业务阶段、用户行为、权限与故障找缺口'],['生成约束','模板规则锁结构，模型建议经校验筛选']],'事故先核实根因再固化回归，不把未确诊表象当场景真相。'),
   ]},
-  {id:'ch16-delivery',title:'16.5 证据、门禁与漂移',scene:'llm-ch16-delivery',sourceUrl:source,steps:[
+  {id:'ch16-delivery',title:'16.5 证据、门禁与漂移',scene:'llm-ch16-delivery',steps:[
     st('材料在不在、条件成没成、证据够不够，三道检查','发布分工','无法支撑的评价项输出不可判定，其余独立评价。',[['记录完整','需要的记录与产物能否读取'],['运行有效','角色、规则、故障与隔离是否满足场景'],['证据充分','当前材料是否足以判断具体评价项']],'不可判定比硬评诚实，完整性本身也不证明任务合格。'),
     st('Testing汇总验证，授权治理节点决定发布','统计边界','运行完成、业务成功与发布获准互相不能推导。',[['仿真输出','受控运行与可引用证据材料'],['评价判断','规则、Judge或专家按评价规格判定'],['测试组织','回归汇总、版本对比和证据提交'],['治理授权','结合风险决策发布，例外须审批留痕']],'生产轨迹评估与单元测试可不经过仿真，能力不是固定流水线。'),
     st('零违规不等于零风险，模拟假设也会过期','回到导读','统计结论和真实业务效果，都要守住适用前提。',[['零次观察','固定独立同分布样本下，上界近似3/n'],['实际含义','300次零违规不是证明真实违规率为零'],['漂移信号','仿真成功上升而生产接管增加需检查假设'],['校准触发','接口、用户结构变化与故障复盘触发更新']],'把预算花在结论最依赖的真实部分，别把仿真成功率当业务收益。'),
@@ -327,31 +329,13 @@ function Uncertainty() {
     <Caption y={475}>回归结果只覆盖已知条件；用生产观测、安全边界和资产治理持续补足</Caption>
   </>;
 }
-export const pages:IllustrationPages={
+const flatPages:IllustrationPages={
   'llm-ch16-overview':[{label:'退款响应丢失场景与五个可点击验证问题',render:(_p,select)=><Index select={select}/>}],
-  'llm-ch16-boundary':[
-    {label:'真实被测决策与可控用户环境条件的边界',render:()=> <Boundary/>},
-    {label:'全替身 混合 隔离真实依赖的结论范围对照',render:()=> <Modes/>},
-    {label:'生产误路由与受控真实依赖的授权后果边界',render:()=> <Consequence/>},
-  ],
   'llm-ch16-contract':[
     {label:'Scenario Spec不可变Manifest与动态Run Result分工',render:()=> <Manifest/>},
     {label:'Records Observations Evidence与独立verdict证据链',render:()=> <Evidence/>},
     {label:'执行 仿真有效 证据完整 任务质量四维状态独立',render:()=> <FourStates/>},
   ],
-  'llm-ch16-engine':[
-    {label:'Simulation Harness编排骨架与用户环境两翼及外部职责',render:()=> <Harness/>},
-    {label:'用户Persona认知披露与状态机模型生成校验',render:()=> <User/>},
-    {label:'请求未发 未提交 已提交响应丢失三类超时',render:()=> <Timeouts/>},
-  ],
-  'llm-ch16-scenario':[
-    {label:'撤回三方时点与业务逻辑单调墙钟四种时间',render:()=> <Clocks/>},
-    {label:'计划注入 执行器生效 目标命中 恢复验证四步取证',render:()=> <Fault/>},
-    {label:'同一订单联合绑定 独立资产版本与风险覆盖组合',render:()=> <Coverage/>},
-  ],
-  'llm-ch16-delivery':[
-    {label:'记录完整 运行有效 证据充分逐评价项可用性检查',render:()=> <ThreeChecks/>},
-    {label:'Simulation Evaluation Testing Gate与发布治理节点分工',render:()=> <Gates/>},
-    {label:'零违规置信上界 统计前提与仿真假设漂移',render:()=> <Uncertainty/>},
-  ],
 };
+
+export const pages=upgradeChapter(lessons,flatPages,scenes,['ch16-contract']);

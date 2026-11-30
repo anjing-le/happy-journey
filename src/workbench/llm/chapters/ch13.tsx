@@ -1,3 +1,4 @@
+import {isoScenes} from './ch13/stages';
 import type {Lesson,LessonStep} from '../../types';
 import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const source='https://aliyun.github.io/ai-agent-handbook/governance/chapter-13.html';
@@ -5,30 +6,30 @@ const guide='https://aliyun.github.io/ai-agent-handbook/governance/';
 export const sourceUrls:string[]=[guide,source];
 const st=(title:string,anchor:string,lead:string,points:[string,string][],takeaway:string):LessonStep=>({title,anchor,lead,points:points.map(([label,text])=>({label,text})),takeaway});
 export const lessons:Lesson[]=[
-  {id:'ch13-overview',title:'本章导读',scene:'llm-ch13-overview',isOverview:true,sourceUrl:guide,steps:[
+  {id:'ch13-overview',title:'本章导读',scene:'llm-ch13-overview',isOverview:true,steps:[
     st('服务绿灯，Agent为什么仍交付失败？','观测边界','看懂任务，要把应用语义与真实运行事实关联。',[['现象','慢、贵、失败都可能来自不同层次'],['证据','指标发现趋势，Trace定位，日志事件补细节'],['治理基础','安全、资产影响与上线验证都依赖可信观测']],'技术执行成功不能替代业务成功，可观测材料也不是天然结论。'),
   ]},
-  {id:'ch13-model',title:'13.1 观测对象与链路',scene:'llm-ch13-model',sourceUrl:source,steps:[
+  {id:'ch13-model',title:'13.1 观测对象与链路',scene:'llm-ch13-model',steps:[
     st('看什么与看哪里，是两条不同坐标','采集架构','任务、执行与基础设施三层要相互印证。',[['任务交互','请求、轮次、会话和业务任务'],['执行步骤','Agent、模型、检索、工具与上下文'],['基础设施','网关、推理引擎、沙箱、Pod与GPU']],'生产运行观测不同于训练监控，也不同于用AI做传统运维。'),
     st('多入口采集，公共语义汇合，数据分流存储','链路寿命','统一采集不要求所有对象使用同一种探针。',[['接入','应用埋点、Hook、服务遥测与运行时采集组合'],['处理','OTLP等入口批处理、归一化、采样与脱敏'],['存储','指标、Trace、日志分别存储，靠共同标识联查']],'多来源保留来源和估算口径，不能重复建Span或累计Token。'),
     st('Session可以跨天，Trace跟随一次活跃执行','采集方式','跨请求等待结束当前Trace，恢复创建新Trace并链接。',[['Session','聚合连续交互，不强制创建一个Session Span'],['Trace','覆盖输入触发到返回、等待或中断'],['Span','真实操作的起止、状态及父子因果关系']],'同一活跃执行中的重试仍在原Trace，流式消费结束才收尾。'),
   ]},
-  {id:'ch13-ingest',title:'13.2 接入不同Agent',scene:'llm-ch13-ingest',sourceUrl:source,steps:[
+  {id:'ch13-ingest',title:'13.2 接入不同Agent',scene:'llm-ch13-ingest',steps:[
     st('手动补语义，自动探针采通用调用','旁路采集','应用语义与自动插桩互补，重复覆盖需要去重。',[['手动埋点','Entry、Agent、Step和业务结果由代码说明'],['自动探针','覆盖受支持SDK，依赖版本和启动顺序'],['集群注入','统一交付探针，采集边界仍由探针决定']],'进程内一套有效Provider；流式函数返回迭代器不等于调用结束。'),
     st('Hook唤醒Daemon，按原生ID重建完整调用','运行事实','通知、记录完整性和后端交付是三种不同保证。',[['来源融合','插件、Hook、transcript或数据库互补'],['可靠配对','请求响应和并行工具按原生调用ID关联'],['读取恢复','完整记录后推进游标，处理轮转与半条记录'],['交付限制','游标保存不证明远端已收到，缺失用量非零']],'Pilot默认采内容仍需生产显式选择范围；不要无条件保留全文。'),
     st('eBPF证明实际影响，不能独自解释业务授权','执行语义','内核事件补进程、文件和网络证据，应用补目的。',[['系统入口','网络往返、进程树、文件读写和连接'],['关联转换','解析协议，再按连接与进程关系还原轨迹'],['边界限制','加密协议可见性有限，也缺用户目标与授权']],'旁路观测应与Hook、网关和应用埋点互证，不能凭时序认定越权。'),
   ]},
-  {id:'ch13-analysis',title:'13.3 语义、延迟与成本',scene:'llm-ch13-analysis',sourceUrl:source,steps:[
+  {id:'ch13-analysis',title:'13.3 语义、延迟与成本',scene:'llm-ch13-analysis',steps:[
     st('真实调用决定树形，语义不能强套模板','定位慢点','TOOL表示实际执行，模型生成tool call只是意图。',[['真实拓扑','子Agent在实际派发工具下，并行操作并列'],['准确语义','STEP只用于可靠识别的ReAct迭代'],['补充操作','压缩、记忆、Guardrail与中断分别记录']],'被策略拦截只记判定，不能伪造已执行的工具或命令Span。'),
     st('先看P95异常，再下钻关键路径','用量质量','整体等待、步骤耗时与首输出延迟不能混成一个数。',[['错误分类','模型、参数、权限、工具、超时和用户中断'],['延迟边界','用户首可见输出与模型TTFT分别测量'],['并行路径','总耗时看关键路径，不能把并行Span简单相加']],'预期用户中断未必是系统故障，但也不能标记正常完成。'),
     st('Token、费用与质量，要保留各自计算依据','行为审计','用量有口径，成本有计价版本，任务质量另行评价。',[['防止双算','输入含缓存时不再相加，片段和多源只计一次'],['可重算','记录模型、供应商、Token类型、币种与价版'],['质量关联','结果、步骤与轨迹评估关联实际Trace或Span'],['指标维度','高基数ID留在Trace和日志，不作为指标标签']],'缺失用量不等于零；实际、估算、计费用量分别标注。'),
   ]},
-  {id:'ch13-audit',title:'13.4 审计与处置',scene:'llm-ch13-audit',sourceUrl:source,steps:[
+  {id:'ch13-audit',title:'13.4 审计与处置',scene:'llm-ch13-audit',steps:[
     st('审计沿授权查外部影响，而不是搜危险词','分层判断','同一命令风险取决于主体、任务、环境与授权。',[['授权来源','用户、Agent、服务身份与当时策略版本'],['执行事实','参数结果与进程、文件、网络副作用'],['证据保护','原始事实追加，派生结论引用证据而非改写'],['数据边界','最小采集、脱敏、租户隔离、访问与保留期限']],'审计不能撤销已泄漏的数据，Guardrail负责执行前或执行中控制。'),
     st('可疑信号不等于已确认风险','调查闭环','上下文研判要允许“关键证据不足”的结论。',[['候选信号','规则、敏感识别与异常检测先发现疑点'],['关联研判','查来源、授权、实际动作与扩散范围'],['结论区分','确认风险、风险不成立、暂时无法判断'],['分别排序','严重性看影响，置信度看证据充分程度']],'审计材料也可能含注入；模型解释是待核验输出，不能当唯一证据。'),
     st('关闭事件后，再验证旧凭证与同类风险','基础设施','观测事实到处置再到策略验证，才形成治理闭环。',[['调查分派','按影响、置信度、资产与业务重要性排序'],['处置记录','明确负责人、状态、动作、证据和关闭原因'],['验证效果','检查撤权生效、同类复发与误报漏报'],['拦截分离','低延迟可解释策略经影子、灰度与回滚上线']],'上下文不足的语义判断适合异步调查，不应全变同步阻断。'),
   ]},
-  {id:'ch13-infra',title:'13.5 网关、引擎与沙箱',scene:'llm-ch13-infra',sourceUrl:source,steps:[
+  {id:'ch13-infra',title:'13.5 网关、引擎与沙箱',scene:'llm-ch13-infra',steps:[
     st('网关观测路由与策略，不替代任务语义','推理现场','请求模型与实际模型、重试与Fallback都应可查。',[['代理路径','认证、策略、路由、缓存与上游调用'],['上下文传播','接Agent Trace，再传到引擎或MCP服务'],['分开口径','网关首Chunk不是引擎内部排队与Prefill'],['工具协议','初始化和发现不是每一次都归为TOOL']],'Agent Span说明任务作用，网关Span说明代理过程，二者不同义。'),
     st('一条慢Trace不够，还要还原同批请求竞争','沙箱执行','指标、链路、并发和Pod/GPU资源联合验证瓶颈。',[['TTFT上升','优先查队列、长输入和Prefill'],['TPOT上升','检查Decode受扰、并发及计算或显存带宽'],['同批影响','大Prefill可能拖慢其他请求的Decode'],['优化验证','相同流量与长度分布比较吞吐和尾延迟']],'盲目加并发可能恶化尾延迟；示例监控数值不能当生产基线。'),
     st('命令退出码之外，还要追进程和外部副作用','回到导读','工具Span解释目的，运行时证据证明真实发生。',[['分段延迟','区分审批、排队、冷启动、执行与远程依赖'],['实际终止','记录退出码、信号、OOM、超时与取消'],['关键影响','查子进程、文件变更、网络访问和资源峰值'],['关联标识','Trace、调用ID、Sandbox、Pod与进程联合关联']],'细粒度高频行为用关联事件与日志，不无差别创建大量Span。'),
@@ -322,31 +323,22 @@ function Sandbox() {
   </>;
 }
 
-export const pages:IllustrationPages={
+const flatPages:IllustrationPages={
   'llm-ch13-overview':[{label:'服务绿灯任务失败断层与可点击问题入口',render:(_p,select)=><Index select={select}/>}],
   'llm-ch13-model':[
     {label:'任务 执行 基础设施三层观测对象与判断维度',render:()=> <Coordinates/>},
     {label:'多入口采集 统一处理与Metrics Trace日志分流架构',render:()=> <Pipeline/>},
     {label:'Session跨等待 Trace活跃边界与恢复Trace Link',render:()=> <TraceBoundary/>},
   ],
-  'llm-ch13-ingest':[
-    {label:'手动语义 自动插桩 K8s注入的覆盖与去重边界',render:()=> <Instrument/>},
-    {label:'CLI Hook Daemon多来源配对 游标与后端交付区别',render:()=> <Daemon/>},
-    {label:'eBPF进程文件网络事件解析及语义互证',render:()=> <Kernel/>},
-  ],
-  'llm-ch13-analysis':[
-    {label:'真实ENTRY AGENT STEP TOOL子Agent调用关系',render:()=> <Semantics/>},
-    {label:'并行工具关键路径与整体 步骤 首输出延迟',render:()=> <Latency/>},
-    {label:'缓存Token防双算 费用依据与质量评估关联',render:()=> <Cost/>},
-  ],
-  'llm-ch13-audit':[
-    {label:'审计主体授权与真实外部影响的可复核证据链',render:()=> <Evidence/>},
-    {label:'候选信号上下文核验 三种结论与严重性置信度',render:()=> <Triage/>},
-    {label:'调查 处置 生效复查与策略影子灰度门禁',render:()=> <Response/>},
-  ],
-  'llm-ch13-infra':[
-    {label:'Agent任务语义与网关路由策略Span关联',render:()=> <Gateway/>},
-    {label:'并发时间轴大Prefill干扰Decode与槽位满后排队',render:()=> <Engine/>},
-    {label:'工具到Sandbox进程 文件 网络和资源真实副作用',render:()=> <Sandbox/>},
-  ],
 };
+
+// Chapter-local isometric stages preserve the lesson's spatial identities.
+export const pages:IllustrationPages={...flatPages};
+for (const lesson of lessons) {
+ const renderStage=isoScenes[lesson.scene];
+ if (!renderStage) continue;
+ lesson.steps.forEach(step=>{step.animated=true;step.anchor=step.anchor.slice(0,6);});
+ pages[lesson.scene]=lesson.steps.map((step,index)=>({
+  label:step.title,canvas:'iso' as const,render:paused=>renderStage(index,paused),
+ }));
+}

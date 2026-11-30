@@ -1,3 +1,4 @@
+import {isoScenes} from './ch03/stages';
 import type {Lesson} from '../../types';
 import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 
@@ -7,7 +8,7 @@ export const sourceUrls:string[]=[guide,source];
 
 export const lessons:Lesson[]=[
   {
-    id:'ch03-overview',title:'本章导读',scene:'llm-ch03-overview',isOverview:true,sourceUrl:guide,
+    id:'ch03-overview',title:'本章导读',scene:'llm-ch03-overview',isOverview:true,
     steps:[{
       title:'模型会修漏洞，谁负责把修复交付？',anchor:'职责边界',
       lead:'四类入口分配实现责任，不代表成熟度高低。',
@@ -19,7 +20,7 @@ export const lessons:Lesson[]=[
     }],
   },
   {
-    id:'ch03-boundaries',title:'3.1 Harness 负责什么',scene:'llm-ch03-boundaries',sourceUrl:source+'#_3-1-agent-model-harness',
+    id:'ch03-boundaries',title:'3.1 Harness 负责什么',scene:'llm-ch03-boundaries',
     steps:[
       {title:'长提示词，补不上工程边界',anchor:'拆开职责',lead:'Harness 把模型判断接入可执行、可验证的过程。',points:[{label:'模型局限',text:'窗口有限，不能证明外部动作已经完成'},{label:'新增保障',text:'权威状态、执行检查、恢复与完成验证'},{label:'任务例子',text:'修复漏洞必须交出补丁、测试与扫描证据'}],takeaway:'提示词可以表达限制，系统仍要实际实施限制。'},
       {title:'一个产品可以覆盖多层，责任仍要拆开',anchor:'任务契约',lead:'编排决定怎么做，运行承载过程，沙箱限制影响。',points:[{label:'Harness',text:'准备信息、选择能力、推进步骤并验证'},{label:'Runtime',text:'调度进程，承载等待和故障恢复'},{label:'Sandbox',text:'限制文件、进程、网络、凭证与资源'}],takeaway:'同一SDK提供多层能力，也要说明每层由谁负责。'},
@@ -27,7 +28,7 @@ export const lessons:Lesson[]=[
     ],
   },
   {
-    id:'ch03-framework',title:'3.2 高代码自主构建',scene:'llm-ch03-framework',sourceUrl:source+'#_3-2-基于高代码框架自主构建-harness',
+    id:'ch03-framework',title:'3.2 高代码自主构建',scene:'llm-ch03-framework',
     steps:[
       {title:'框架给零件，团队定义任务语义',anchor:'组合能力',lead:'需要改循环或上下文策略时，代码级控制更有价值。',points:[{label:'最小起点',text:'模型、工作区、用户与Session身份'},{label:'团队控制',text:'审批时机、重试规则、状态迁移与成功证据'},{label:'框架不包办',text:'隔离、恢复、安全、评估仍需明确实现'}],takeaway:'自主构建指团队实现Harness，不是Agent自己造框架。'},
       {title:'按成功标准叠加能力，而非全部开启',anchor:'服务化',lead:'新增部件应补上具体缺口，并能单独验证。',points:[{label:'先计划',text:'Plan Mode配合审批，未批准不写代码'},{label:'控信息',text:'压缩消息，大结果卸载到工作区'},{label:'控执行',text:'命令进入沙箱，策略限制网络与凭证'}],takeaway:'确定步骤沉淀为工具或策略，判断留在模型循环。'},
@@ -35,7 +36,7 @@ export const lessons:Lesson[]=[
     ],
   },
   {
-    id:'ch03-productized',title:'3.3 产品复用',scene:'llm-ch03-productized',sourceUrl:source+'#_3-3-复用产品化的-harness',
+    id:'ch03-productized',title:'3.3 产品复用',scene:'llm-ch03-productized',
     steps:[
       {title:'CLI、SDK、工作区助手，交付入口不同',anchor:'权限回调',lead:'复用成熟工作方式，同时明确谁发起和保存状态。',points:[{label:'CLI',text:'人直接在工作区发起任务并查看过程'},{label:'SDK',text:'宿主应用发起、消费事件并处理权限'},{label:'工作区助手',text:'跨入口延续Memory、Skill与工作区'}],takeaway:'它们都不能凭产品Session直接宣布企业Task完成。'},
       {title:'SDK嵌入：预授权读取，修改交给审批',anchor:'状态拆分',lead:'权限回调必须挡住实际调用，而不只是弹提示。',points:[{label:'工具集合',text:'tools限制可用能力，读取可预授权'},{label:'审批回调',text:'展示真实输入，拒绝、取消、超时均拒绝'},{label:'环境约束',text:'工作区不注入生产凭证，并阻断发布网络'},{label:'结果验收',text:'result保存为运行结果，补丁测试另行核验'}],takeaway:'“不要发布”的文字要求，应落实为权限与网络限制。'},
@@ -44,7 +45,7 @@ export const lessons:Lesson[]=[
     ],
   },
   {
-    id:'ch03-managed',title:'3.4 托管任务与验收',scene:'llm-ch03-managed',sourceUrl:source+'#_3-4-基于模型构建-agent',
+    id:'ch03-managed',title:'3.4 托管任务与验收',scene:'llm-ch03-managed',
     steps:[
       {title:'托管减少Worker维护，保留企业责任',anchor:'托管对象',lead:'服务承担约定范围的循环与环境，企业定义成功。',points:[{label:'平台承担',text:'基础Loop、Session推进与隔离运行资源'},{label:'企业承担',text:'身份、工具、业务状态、审批与验收'},{label:'适用条件',text:'异步、批量和计划任务，可接受托管边界'}],takeaway:'托管范围要按约定确认，不能把责任整体交出去。'},
       {title:'四个对象，把定义与一次执行分开',anchor:'事件恢复',lead:'Agent可复用，Session把定义、环境与本次目标绑定。',points:[{label:'Agent',text:'模型、指令、工具和Skill等版本化定义'},{label:'Environment',text:'依赖、资源、启动配置与受控凭证'},{label:'Session',text:'一次执行关联业务task_id'},{label:'Event',text:'输入、工具、状态和结果回传应用'}],takeaway:'企业Task与云Session保存映射，产物和审批才能追溯。'},
@@ -52,7 +53,7 @@ export const lessons:Lesson[]=[
     ],
   },
   {
-    id:'ch03-platform',title:'3.5 云入口与多源平台',scene:'llm-ch03-platform',sourceUrl:source+'#_3-5-使用云产品快速构建-agent',
+    id:'ch03-platform',title:'3.5 云入口与多源平台',scene:'llm-ch03-platform',
     steps:[
       {title:'云产品装配资源，也要从任务反推',anchor:'发布门禁',lead:'创建入口减少集成成本，但不替企业决定权限。',points:[{label:'组合资源',text:'模型、知识、工具、凭证和环境按需引用'},{label:'保留层次',text:'编排、执行基础与控制面职责分开'},{label:'版本核实',text:'地域、版本与隔离恢复能力逐项确认'}],takeaway:'页面里可以配置，不代表生产条件已经满足。'},
       {title:'发布可调用，与任务完成是两道门',anchor:'多源接入',lead:'版本准入验证定义，业务验收验证本次实际结果。',points:[{label:'发布之前',text:'固定定义、资源和策略版本，经评估准入'},{label:'运行之后',text:'关联Task、Trace和Artifact，核对真实结果'},{label:'改版之后',text:'回归、安全检查、灰度与回滚约束上线'}],takeaway:'平台发布状态证明可调用，Outcome还需业务Verifier。'},
@@ -419,33 +420,22 @@ function Choice() {
   </>;
 }
 
-export const pages:IllustrationPages={
+const flatPages:IllustrationPages={
   'llm-ch03-overview':[{label:'漏洞修复交付断层与五个可点击工程问题',render:(_paused,select)=><Overview select={select}/>}],
   'llm-ch03-boundaries':[
     {label:'一次模型调用与Harness执行证据链对照',render:()=> <PromptGap/>},
     {label:'Harness Runtime Sandbox三层责任解剖',render:()=> <Responsibility/>},
     {label:'报告 补丁 生产发布三种任务契约与授权范围',render:()=> <Contract/>},
   ],
-  'llm-ch03-framework':[
-    {label:'框架基础抽象与企业任务语义的内部组成',render:()=> <Framework/>},
-    {label:'按缺口组合计划门禁 信息卸载与执行隔离',render:()=> <Compose/>},
-    {label:'自建服务的租约 共享状态与租户工作区边界',render:()=> <Distributed/>},
-  ],
-  'llm-ch03-productized':[
-    {label:'CLI SDK 工作区助手的发起者 状态与事件边界',render:()=> <Entrances/>},
-    {label:'SDK权限回调与拒绝 超时 环境约束机制',render:()=> <Permission/>},
-    {label:'Session历史与任务 文件 凭证 外部事实拆分',render:()=> <StateSplit/>},
-    {label:'QwenPaw工作区复用 企业外围控制与已知限制',render:()=> <Workspace/>},
-  ],
-  'llm-ch03-managed':[
-    {label:'Managed Agents平台托管与企业保留责任',render:()=> <Managed/>},
-    {label:'Agent Environment Session Event绑定关系',render:()=> <Objects/>},
-    {label:'SSE订阅 发送 消费 保存游标与断线续接闭环',render:paused=> <Events paused={paused}/>},
-  ],
-  'llm-ch03-platform':[
-    {label:'云Agent从定义装配编排 执行与控制面资源',render:()=> <CloudAssembly/>},
-    {label:'版本发布准入与本次任务Outcome的双门禁',render:()=> <Gates/>},
-    {label:'多源Agent保留内部实现 共享平台公共对象',render:()=> <Federation/>},
-    {label:'四类入口责任选择与全部入口共同交付物',render:()=> <Choice/>},
-  ],
 };
+
+// Chapter-local isometric stages preserve the lesson's spatial identities.
+export const pages:IllustrationPages={...flatPages};
+for (const lesson of lessons) {
+ const renderStage=isoScenes[lesson.scene];
+ if (!renderStage) continue;
+ lesson.steps.forEach(step=>{step.animated=true;step.anchor=step.anchor.slice(0,6);});
+ pages[lesson.scene]=lesson.steps.map((step,index)=>({
+  label:step.title,canvas:'iso' as const,render:paused=>renderStage(index,paused),
+ }));
+}

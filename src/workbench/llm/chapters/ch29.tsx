@@ -1,3 +1,5 @@
+import {upgradeChapter} from './ch16-30-stage';
+import {scenes} from './ch29/sandbox';
 import type {Lesson} from '../../types';
 import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 import {lessons as foundationLessons,pages as foundationPages,sourceUrls as foundationSources} from './ch29/jev-foundations';
@@ -13,7 +15,7 @@ export const sourceUrls:string[]=[
   ...personalSources,
 ];
 const coreLessons:Lesson[]=[
-  {id:'ch29-overview',title:'本章导读',scene:'llm-ch29-overview',isOverview:true,sourceUrl:source,steps:[
+  {id:'ch29-overview',title:'本章导读',scene:'llm-ch29-overview',isOverview:true,steps:[
     {title:'多Agent能做高风险流程，但谁签字、什么才算成功？',anchor:'专题扩展',lead:'具体场景定义正确，分工、授权与证据让执行可控。',points:[
       {label:'正文范围',text:'正文列15项决赛作品，详细展开其中9项设计'},
       {label:'工程主线',text:'执行与确认分离，精确授权、确定性计算与合法拒绝'},
@@ -25,7 +27,7 @@ const coreLessons:Lesson[]=[
       {label:'阅读边界',text:'具体文章分别标来源，示意、演示、实测不混用'},
     ],takeaway:'先看约束与机制，再看证据能支持到哪一层，不用作品数量证明成熟度。'},
   ]},
-  {id:'ch29-goai-precision',title:'29.1 计算与语义准入',scene:'llm-ch29-goai-precision',sourceUrl:source,steps:[
+  {id:'ch29-goai-precision',title:'29.1 计算与语义准入',scene:'llm-ch29-goai-precision',steps:[
     {title:'EnergyMesh：Agent组织调度，优化器负责算，设备保护仍独立',anchor:'语义闸门',lead:'模型治理层不替代确定性优化和设备级安全控制。',points:[
       {label:'约束',text:'负荷、光伏、储能、电价与生产条件持续变化'},
       {label:'机制',text:'感知核状态，规划调优化器，独立审计和人工批准后模拟执行'},
@@ -37,7 +39,7 @@ const coreLessons:Lesson[]=[
       {label:'核验范围',text:'期货行情资产跑通放行、暂缓、拦截及人工签署回放'},
     ],takeaway:'暂缓和拦截不是流程失败，API正常与Schema通过不能代替业务语义核验。'},
   ]},
-  {id:'ch29-goai-acceptance',title:'29.2 独立确认与裁决',scene:'llm-ch29-goai-acceptance',sourceUrl:source,steps:[
+  {id:'ch29-goai-acceptance',title:'29.2 独立确认与裁决',scene:'llm-ch29-goai-acceptance',steps:[
     {title:'总工之眼：专业意见冲突，不做“平均答案”',anchor:'设备与食品',lead:'多专业审查关联到同一工程对象，关键分歧交真人裁决。',points:[
       {label:'约束',text:'各专业各自合规，不代表跨专业条件能同时成立'},
       {label:'机制',text:'协调分派可追溯事实，专业会审后独立核验证据'},
@@ -49,7 +51,7 @@ const coreLessons:Lesson[]=[
       {label:'核验范围',text:'六类正常异常场景覆盖误报、审批超时与维修查询异常'},
     ],takeaway:'风险或证据缺口仍在，就保持停售并拒绝关闭，这本身是正确结果。'},
   ]},
-  {id:'ch29-goai-controlled',title:'29.3 修复与金额边界',scene:'llm-ch29-goai-controlled',sourceUrl:source,steps:[
+  {id:'ch29-goai-controlled',title:'29.3 修复与金额边界',scene:'llm-ch29-goai-controlled',steps:[
     {title:'SceneGuard：原件只读，白名单修复，复验不过零发布',anchor:'佣金结算',lead:'可追溯受控修改优先于“总得发布一个结果”。',points:[
       {label:'约束',text:'格式、材质、网格和贴图缺陷影响导入渲染与性能'},
       {label:'机制',text:'协调、审计、计划、修复、回归分工，关键步留检查点'},
@@ -61,7 +63,7 @@ const coreLessons:Lesson[]=[
       {label:'核验范围',text:'八标准用例覆盖典型异议，审批写入反向冲销和轨迹可查'},
     ],takeaway:'写入失败进入反向冲销，完成状态依据台账与独立验证，不是语言模型报出的数字。'},
   ]},
-  {id:'ch29-goai-pipeline',title:'29.4 数据交付与共性',scene:'llm-ch29-goai-pipeline',sourceUrl:source,steps:[
+  {id:'ch29-goai-pipeline',title:'29.4 数据交付与共性',scene:'llm-ch29-goai-pipeline',steps:[
     {title:'DataFlow-Agent：不是给一段脚本，而是给能修改复跑的流水线',anchor:'共性边界',lead:'先复用已有算子，缺能力才生成新算子，围绕统一流水线状态协作。',points:[
       {label:'约束',text:'临时脚本难沉淀，依赖不透明，失败难定位'},
       {label:'机制',text:'需求解析、算子检索和执行分工，修改前后都校验'},
@@ -73,7 +75,7 @@ const coreLessons:Lesson[]=[
       {label:'可回放',text:'同次运行的角色调用、人工决定、产物和状态可关联'},
     ],takeaway:'其余六项正文主要给定位与片段机制，不能补编它们的生产指标或完整验证链。'},
   ]},
-  {id:'ch29-goai-operations',title:'29.5 精确授权与恢复',scene:'llm-ch29-goai-operations',sourceUrl:source,steps:[
+  {id:'ch29-goai-operations',title:'29.5 精确授权与恢复',scene:'llm-ch29-goai-operations',steps:[
     {title:'CyberGuard：授权一次具体提案，独立复测还可以推翻结论',anchor:'生产操作',lead:'执行者不能扩大处置范围，目标修正后重走规划与授权。',points:[
       {label:'约束',text:'封禁隔离禁账号会影响生产，也可能污染证据'},
       {label:'机制',text:'分诊情报取证遏制验证恢复审计七职能，审批绑定提案和目标'},
@@ -386,32 +388,14 @@ function OpsKeeper() {
   </>;
 }
 
-export const pages:IllustrationPages={
+const flatPages:IllustrationPages={
   'llm-ch29-overview':[
     {label:'GOAI九个详细案例的具体约束与可点击问题入口',render:(_paused,select)=><ChapterGuide select={select}/>},
     {label:'结构化决策与Personal Agent前沿实践导览地图',render:(_paused,select)=><ExtensionGuide select={select}/>},
-  ],
-  'llm-ch29-goai-precision':[
-    {label:'EnergyMesh确定性调度独立审计授权版本模拟回读与设备保护',render:()=> <EnergyMesh/>},
-    {label:'FinFlux字段语义血缘漂移的证据评估签署三路径准入',render:()=> <FinFlux/>},
-  ],
-  'llm-ch29-goai-acceptance':[
-    {label:'总工之眼跨专业同对象条件冲突独立证据与真人裁决',render:()=> <ChiefEngineer/>},
-    {label:'店巡Agent先停售设备恢复和商品安全独立双路通过',render:()=> <StorePatrol/>},
-  ],
-  'llm-ch29-goai-controlled':[
-    {label:'SceneGuard原件只读白名单检查点批准恢复复验回滚零发布',render:()=> <SceneGuard/>},
-    {label:'RevGuard政策时点匹配十进制规则精算审批写账与反向冲销',render:()=> <RevGuard/>},
-  ],
-  'llm-ch29-goai-pipeline':[
-    {label:'DataFlow先算子复用后生成共享可编辑状态与可复跑数据交付',render:()=> <DataFlow/>},
-    {label:'赛题必选与独立验收精确授权确定性计算及其余作品证据边界',render:()=> <CommonPatterns/>},
-  ],
-  'llm-ch29-goai-operations':[
-    {label:'CyberGuard七职能提案目标绑定审批独立复测与重新授权',render:()=> <CyberGuard/>},
-    {label:'OpsKeeper工单提案目标指令四类标识匹配与独立业务恢复验证',render:()=> <OpsKeeper/>},
   ],
   ...foundationPages,
   ...practicePages,
   ...personalPages,
 };
+
+export const pages=upgradeChapter(lessons,flatPages,scenes);

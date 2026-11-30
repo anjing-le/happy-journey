@@ -1,3 +1,4 @@
+import {isoScenes,ApplicationPlatform} from './ch01/stages';
 import type {Lesson} from '../../types';
 import {llmFrontMatterSources} from '../../llmIndex';
 import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type SelectLesson,type IllustrationPages} from '../shared';
@@ -9,7 +10,7 @@ export const llmChapterSource = {
 };
 const chapterGuide: Lesson = {
   id: 'llm-ch01-index', title: '本章导读', scene: 'llm-ch01-index', isOverview: true,
-  sourceUrl: llmFrontMatterSources.architecture,
+
   steps: [{
     title: '既想让 AI 真干活，又怕把系统做失控', anchor: '内容到任务',
     lead: '自主性每增加一分，就要有对应的执行与控制能力。',
@@ -643,20 +644,8 @@ function Summary() {
   </>;
 }
 
-export const pages:IllustrationPages={
+const flatPages:IllustrationPages={
 'llm-ch01-index': [{label:'第一章可点击知识递进路线图',render:(_paused,select)=><ChapterIndex onSelectLesson={select}/>}],
-'llm-tasks': [
-    {label:'交付内容与执行任务的验收对照',render:()=> <Generations/>},
-    {label:'Coding Agent 编号闭环流转图',render:paused=> <CodingLoop paused={paused}/>},
-    {label:'跨业务复用的工程保障解剖图',render:()=> <SharedCapabilities/>},
-  ],
-'llm-forms': [
-    {label:'问答检索 工作流 辅助工具的控制权区别',render:()=> <HumanDirectedForms/>},
-    {label:'Single-Agent 的上下文 工具权限与反馈循环基准',render:()=> <SingleAgent/>},
-    {label:'Long-Horizon 对照单次会话基准的持久状态 检查点与恢复调度',render:()=> <LongHorizon/>},
-    {label:'Multi-Agent 的独立上下文 受限工具集与评审退回权',render:()=> <MultiAgent/>},
-    {label:'固定流程与受限 Agent 的 Hybrid 结构',render:()=> <Hybrid/>},
-  ],
 'llm-agent': [
     {label:'Agent Model Harness 全景职责解剖图',render:()=> <Anatomy/>},
     {label:'六个观察面之一至三 目标 调整 外部行动',render:()=> <TaskLenses/>},
@@ -671,3 +660,23 @@ export const pages:IllustrationPages={
   ],
 'llm-summary': [{label:'按任务选择最低充分架构的回顾图',render:()=> <Summary/>}]
 };
+
+// Chapter-local isometric stages preserve the lesson's spatial identities.
+export const pages:IllustrationPages={...flatPages};
+for (const lesson of lessons) {
+ const renderStage=isoScenes[lesson.scene];
+ if (!renderStage) continue;
+ lesson.steps.forEach(step=>{step.animated=true;step.anchor=step.anchor.slice(0,6);});
+ pages[lesson.scene]=lesson.steps.map((step,index)=>({
+  label:step.title,canvas:'iso' as const,render:paused=>renderStage(index,paused),
+ }));
+}
+
+// Capability anatomy and the L1–L4 ruler remain concrete 2D explanations.
+// The responsibility page instead follows one application's shared execution path.
+pages['llm-production'][0]=flatPages['llm-production'][0];
+const maturityLesson=lessons.find(lesson=>lesson.scene==='llm-production');
+if(maturityLesson) maturityLesson.steps[0].animated=false;
+pages['llm-agent'][3]={label:'业务、框架与共享平台的运行责任',canvas:'iso',render:paused=><ApplicationPlatform paused={paused}/>};
+const applicationLesson=lessons.find(lesson=>lesson.scene==='llm-agent');
+if(applicationLesson) applicationLesson.steps[3].animated=true;

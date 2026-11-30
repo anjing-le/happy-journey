@@ -1,16 +1,17 @@
+import {isoScenes} from './ch11/stages';
 import type {Lesson} from '../../types';
 import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const source='https://aliyun.github.io/ai-agent-handbook/run/chapter-11.html';
 export const sourceUrls:string[]=['https://aliyun.github.io/ai-agent-handbook/run/',source];
 export const lessons:Lesson[]=[
-  {id:'ch11-overview',title:'本章导读',scene:'llm-ch11-overview',isOverview:true,sourceUrl:sourceUrls[0],steps:[
+  {id:'ch11-overview',title:'本章导读',scene:'llm-ch11-overview',isOverview:true,steps:[
     {title:'Agent各自干完了，为什么整体任务还没交付？',anchor:'异构接入',lead:'团队要组织共同目标、责任、依赖与结果接受。',points:[
       {label:'接入组织',text:'保留成员执行方式，明确团队与任务责任'},
       {label:'持续协作',text:'按依赖调度，版本一致的成果共同覆盖目标'},
       {label:'边界治理',text:'最小共享、协议映射、授权与跨运行观测'},
     ],takeaway:'专业分工与并行收益必须覆盖沟通、合并和运行成本。'},
   ]},
-  {id:'ch11-access',title:'11.1 异构成员接入',scene:'llm-ch11-access',sourceUrl:source,steps:[
+  {id:'ch11-access',title:'11.1 异构成员接入',scene:'llm-ch11-access',steps:[
     {title:'接入已有Agent，不必重写它的执行内核',anchor:'本地成员',lead:'按可控制接口选择SDK、插件或外部适配程序。',points:[
       {label:'可改代码',text:'保留框架逻辑，加入任务与成果接口'},
       {label:'可控启动',text:'插件装配协作能力，适配器管理进程与状态映射'},
@@ -27,7 +28,7 @@ export const lessons:Lesson[]=[
       {label:'交付控制',text:'接收方读到对应产物；声明的取消恢复实测'},
     ],takeaway:'协作接通不证明补丁解决漏洞，业务效果仍按任务验收。'},
   ]},
-  {id:'ch11-organization',title:'11.2 团队组织与决策',scene:'llm-ch11-organization',sourceUrl:source,steps:[
+  {id:'ch11-organization',title:'11.2 团队组织与决策',scene:'llm-ch11-organization',steps:[
     {title:'属于团队，不等于负责每项任务或有审核权',anchor:'集中协调',lead:'成员关系、任务参与、执行责任与审核责任分别记录。',points:[
       {label:'组织',text:'团队可持续承接任务，成员身份不随一次执行结束'},
       {label:'专业角色',text:'擅长代码不等于主管，角色取决于团队关系'},
@@ -44,7 +45,7 @@ export const lessons:Lesson[]=[
       {label:'通信',text:'直接沟通不改变归属，也不自动扩大决定权'},
     ],takeaway:'分层会带来信息损耗、汇报延迟与跨层协调成本。'},
   ]},
-  {id:'ch11-task',title:'11.3 任务与验收',scene:'llm-ch11-task',sourceUrl:source,steps:[
+  {id:'ch11-task',title:'11.3 任务与验收',scene:'llm-ch11-task',steps:[
     {title:'Task保持目标，Task Run记录某次执行',anchor:'依赖调度',lead:'重试、恢复或改派可以产生新Run，不必重建任务。',points:[
       {label:'Task',text:'持有目标、责任、范围、依赖与验收标准'},
       {label:'Task Run',text:'记录执行者、输入输出、起止与结束原因'},
@@ -66,7 +67,7 @@ export const lessons:Lesson[]=[
       {label:'最终完结',text:'用户取得成果并确认接受后归档，未通过沿原任务修订'},
     ],takeaway:'本章“已完成”是团队执行结束，用户验收与归档仍在其后。'},
   ]},
-  {id:'ch11-information',title:'11.4 信息共享与交接',scene:'llm-ch11-information',sourceUrl:source,steps:[
+  {id:'ch11-information',title:'11.4 信息共享与交接',scene:'llm-ch11-information',steps:[
     {title:'共享来源，不共享一个无限增长的上下文窗口',anchor:'对象边界',lead:'每个成员按角色、任务、权限和阶段形成局部视图。',points:[
       {label:'共同来源',text:'目标、任务状态、已确认事实与正式产物'},
       {label:'局部视图',text:'研究、实现、测试只取当前决策必需信息'},
@@ -83,7 +84,7 @@ export const lessons:Lesson[]=[
       {label:'稳定引用',text:'引用Task、数据和产物，保留来源和适用范围'},
     ],takeaway:'有效方法与决策背景经验证后才进团队记忆，保留维护者和失效规则。'},
   ]},
-  {id:'ch11-protocol',title:'11.5 协议与混合路由',scene:'llm-ch11-protocol',sourceUrl:source,steps:[
+  {id:'ch11-protocol',title:'11.5 协议与混合路由',scene:'llm-ch11-protocol',steps:[
     {title:'协议Task与业务Task同名，也需要显式映射',anchor:'能力路由',lead:'A2A管Agent协作，MCP接外部能力，消息传播事件。',points:[
       {label:'A2A对象',text:'能力卡、任务、消息、产物与上下文标识各有语义'},
       {label:'适配',text:'协议标识映射业务任务、会话、产物与来源权限'},
@@ -95,7 +96,7 @@ export const lessons:Lesson[]=[
       {label:'通信',text:'直接交接、共享讨论、事件订阅按需组合'},
     ],takeaway:'普通消息队列不是任务账本；权威事件重建需完整顺序保留契约。'},
   ]},
-  {id:'ch11-governance',title:'11.6 授权与协作观测',scene:'llm-ch11-governance',sourceUrl:source,steps:[
+  {id:'ch11-governance',title:'11.6 授权与协作观测',scene:'llm-ch11-governance',steps:[
     {title:'谁在行动、为何能代办、用什么证明，需要分开',anchor:'出入权限',lead:'主体、委托和凭证分别标识责任、范围和证明载体。',points:[
       {label:'主体',text:'人员服务发起，Agent稳定身份，执行实例实际访问'},
       {label:'委托',text:'记录授权方、受托方、目的、范围、审批和到期'},
@@ -440,36 +441,24 @@ function TeamTracing() {
   </>;
 }
 
-export const pages:IllustrationPages={
+const flatPages:IllustrationPages={
   'llm-ch11-overview':[{label:'共同交付痛点与异构协作六个可点击入口',render:(_paused,select)=><Overview select={select}/>}],
-  'llm-ch11-access':[
-    {label:'按代码插件远端API控制范围接入不同Harness',render:()=> <AccessPaths/>},
-    {label:'个人工作区资源权限可用性与跨机交付边界',render:()=> <LocalBoundary/>},
-    {label:'指定成员连续交互状态控制与产物读取的交接验收',render:()=> <AcceptanceProbe/>},
-  ],
-  'llm-ch11-organization':[
-    {label:'团队成员身份与任务参与执行审核业务验收分别记录',render:()=> <Membership/>},
-    {label:'主管集中协调与成员局部自主执行的责任结构',render:()=> <Supervisor/>},
-    {label:'对等直接协商与专业小组分层交付的内部结构对照',render:()=> <Topologies/>},
-  ],
-  'llm-ch11-task':[
-    {label:'同一Task跨多个Task Run与Session的任务身份模型',render:()=> <TaskModel/>},
-    {label:'编码测试并行准备与固定补丁输入的依赖调度',render:()=> <DependencySchedule/>},
-    {label:'V1失败反馈到V2修订验证与团队返工停止边界',render:paused=><Rework paused={paused}/>},
-    {label:'提交内部接受团队完成用户验收归档的分层语义',render:()=> <ResultAcceptance/>},
-  ],
   'llm-ch11-information':[
     {label:'同一共享来源按成员角色任务权限阶段编译局部上下文',render:()=> <SharedSources/>},
     {label:'Context Memory Task State Artifact Workspace Environment职责边界',render:()=> <InformationObjects/>},
     {label:'目标事实待处理引用四类交接信息与经验证团队记忆',render:()=> <Handoff/>},
   ],
-  'llm-ch11-protocol':[
-    {label:'A2A协议对象与业务任务会话产物显式映射',render:()=> <ProtocolMapping/>},
-    {label:'语义能力候选与确定性策略约束的混合路由',render:()=> <HybridRouting/>},
-  ],
-  'llm-ch11-governance':[
-    {label:'人员Agent执行主体与委托授权临时凭证责任链',render:()=> <IdentityChain/>},
-    {label:'Agent入站出站分别校验与多策略权限交集',render:()=> <InboundOutbound/>},
-    {label:'根任务关联多次运行跨Trace因果和结果接受的协作观测',render:()=> <TeamTracing/>},
-  ],
 };
+
+// Chapter-local isometric stages preserve the lesson's spatial identities.
+const expansion = lessons.find(lesson => lesson.scene === "llm-ch11-protocol");
+if (expansion) expansion.steps.push({"title":"交回结果之前，验收不能交给协议完成状态","anchor":"交付核验","lead":"协议成功只能证明交换完成，采用结果仍由父任务决定。","points":[{"label":"映射","text":"保留远程 Task 与本地委派任务的稳定关联"},{"label":"证据","text":"产物版本、输入条件和评审结论一起返回"},{"label":"失败","text":"缺少验收依据时保留未知，不猜成成功"}],"takeaway":"路由选对成员，仍不代表他已经交付正确结果。"});
+export const pages:IllustrationPages={...flatPages};
+for (const lesson of lessons) {
+ const renderStage=isoScenes[lesson.scene];
+ if (!renderStage) continue;
+ lesson.steps.forEach(step=>{step.animated=true;step.anchor=step.anchor.slice(0,6);});
+ pages[lesson.scene]=lesson.steps.map((step,index)=>({
+  label:step.title,canvas:'iso' as const,render:paused=>renderStage(index,paused),
+ }));
+}

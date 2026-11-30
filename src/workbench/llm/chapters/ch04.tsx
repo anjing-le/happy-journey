@@ -1,3 +1,4 @@
+import {isoScenes} from './ch04/stages';
 import type {Lesson} from '../../types';
 import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 
@@ -7,14 +8,14 @@ export const sourceUrls:string[]=[
   source,
 ];
 export const lessons:Lesson[]=[
-  {id:'ch04-overview',title:'本章导读',scene:'llm-ch04-overview',isOverview:true,sourceUrl:sourceUrls[0],steps:[
+  {id:'ch04-overview',title:'本章导读',scene:'llm-ch04-overview',isOverview:true,steps:[
     {title:'模型说完了，生产修复却还没结束',anchor:'进入循环',lead:'一次输出不能承载跨步骤、等待与验收的任务。',points:[
       {label:'推进',text:'用循环、权威状态与预算组织离散判断'},
       {label:'控制',text:'计划门禁、受控委派与中断续行'},
       {label:'交付',text:'用目标相关的环境证据提交完成'},
     ],takeaway:'本章定义任务契约；物理执行与落盘由运行层承载。'},
   ]},
-  {id:'ch04-loop',title:'4.1 循环与权威状态',scene:'llm-ch04-loop',sourceUrl:source,steps:[
+  {id:'ch04-loop',title:'4.1 循环与权威状态',scene:'llm-ch04-loop',steps:[
     {title:'五个阶段，把结果重新变成下一步输入',anchor:'权威状态',lead:'模型提出意图，循环负责行动、观察与验收。',animated:true,points:[
       {label:'准备判断',text:'Prepare装配任务视图，Model选择意图'},
       {label:'行动观察',text:'Act受控执行，Observe更新任务事实'},
@@ -31,7 +32,7 @@ export const lessons:Lesson[]=[
       {label:'多维预算',text:'步数、时长、费用、并发与风险共同约束'},
     ],takeaway:'接近阈值先收敛；耗尽时交代终态与未完成项。'},
   ]},
-  {id:'ch04-plan',title:'4.2 计划与阶段门禁',scene:'llm-ch04-plan',sourceUrl:source,steps:[
+  {id:'ch04-plan',title:'4.2 计划与阶段门禁',scene:'llm-ch04-plan',steps:[
     {title:'计划是可修改的控制对象',anchor:'先读后写',lead:'计划外部化目标、依赖、当前项与验收证据。',points:[
       {label:'轻量Todo',text:'目标明确、步骤少时只记可交付事项'},
       {label:'计划模式',text:'先只读探索，计划确认后再执行'},
@@ -48,7 +49,7 @@ export const lessons:Lesson[]=[
       {label:'发布准备',text:'变更单具备证据与责任人审批入口'},
     ],takeaway:'阶段要说清输出、证据位置与确认人，本章不自动发布。'},
   ]},
-  {id:'ch04-delegate',title:'4.3 委派与责任流转',scene:'llm-ch04-delegate',sourceUrl:source,steps:[
+  {id:'ch04-delegate',title:'4.3 委派与责任流转',scene:'llm-ch04-delegate',steps:[
     {title:'增加角色之前，先问究竟隔离了什么',anchor:'委派契约',lead:'子代理以隔离与并行收益抵消交接合并成本。',points:[
       {label:'上下文',text:'分析只读依赖，评审只看固定差异和报告'},
       {label:'能力权限',text:'修改者可写隔离分支，评审者不可改代码'},
@@ -65,7 +66,7 @@ export const lessons:Lesson[]=[
       {label:'共享写入',text:'使用隔离分支、对象锁或补丁合并'},
     ],takeaway:'子代理不默认继承父任务全部上下文与权限。'},
   ]},
-  {id:'ch04-continue',title:'4.4 异步与跨窗续行',scene:'llm-ch04-continue',sourceUrl:source,steps:[
+  {id:'ch04-continue',title:'4.4 异步与跨窗续行',scene:'llm-ch04-continue',steps:[
     {title:'断开的是连接，继续存在的是任务',anchor:'恢复核对',lead:'稳定任务身份让执行跨越请求、进程与模型窗口。',animated:true,points:[
       {label:'提交',text:'返回task_id与事件游标，客户端可断开'},
       {label:'等待',text:'保存等待状态与续行点，释放当前计算资源'},
@@ -82,7 +83,7 @@ export const lessons:Lesson[]=[
       {label:'托管路径',text:'映射业务任务与平台Session，保留审批验收责任'},
     ],takeaway:'本地SDK进程不等于分布式服务，平台托管也不代业务验收。'},
   ]},
-  {id:'ch04-kernel',title:'4.5 扩展与内核测试',scene:'llm-ch04-kernel',sourceUrl:source,steps:[
+  {id:'ch04-kernel',title:'4.5 扩展与内核测试',scene:'llm-ch04-kernel',steps:[
     {title:'新增能力挂在生命周期，不把循环改成条件森林',anchor:'契约测试',lead:'内核统一迁移状态，扩展返回结构化决策或补丁。',points:[
       {label:'明确时机',text:'准备、模型、行动、状态与验收各有挂接点'},
       {label:'明确约束',text:'声明执行顺序、读写范围、冲突与失败规则'},
@@ -94,7 +95,7 @@ export const lessons:Lesson[]=[
       {label:'预算',text:'步骤、时长、费用与风险达到阈值能收敛'},
     ],takeaway:'固定样本或回放测试控制逻辑，真实模型效果另做评估。'},
   ]},
-  {id:'ch04-verify',title:'4.6 可靠性与完成验收',scene:'llm-ch04-verify',sourceUrl:source,steps:[
+  {id:'ch04-verify',title:'4.6 可靠性与完成验收',scene:'llm-ch04-verify',steps:[
     {title:'失败先分类，尤其别重放结果不明的写操作',anchor:'验证回路',lead:'超时可能只是响应丢失，重试前先查是否已执行。',points:[
       {label:'按因处理',text:'瞬时退避、参数修正、环境重建、拒权等待'},
       {label:'有副作用',text:'记录幂等键与请求结果，先查状态再决定'},
@@ -468,35 +469,24 @@ function Evidence() {
   </>;
 }
 
-export const pages:IllustrationPages={
+const flatPages:IllustrationPages={
   'llm-ch04-overview':[{label:'任务持续过程的痛点与六个可点击问题入口',render:(_paused,select)=><Overview select={select}/>}],
-  'llm-ch04-loop':[
-    {label:'五阶段任务循环与实际反馈路径',render:paused=><Loop paused={paused}/>},
-    {label:'聊天历史与权威任务对象的内部对照',render:()=> <Authority/>},
-    {label:'可恢复等待状态与多维预算终态边界',render:()=> <StateBudget/>},
-  ],
   'llm-ch04-plan':[
     {label:'Todo计划模式与规划执行分离的适用机制',render:()=> <PlanChoices/>},
     {label:'只读探索到人工确认和可写执行的权限切换',render:()=> <PlanMode/>},
     {label:'五阶段修复产物及进入下一阶段的门禁',render:()=> <StageGates/>},
   ],
-  'llm-ch04-delegate':[
-    {label:'分析修复评审的上下文权限与先后依赖',render:()=> <RoleIsolation/>},
-    {label:'父子任务委派契约与Handoff责任转移',render:()=> <DelegationContract/>},
-    {label:'子结果合并校验与四类失败传播策略',render:()=> <MergeResults/>},
-  ],
-  'llm-ch04-continue':[
-    {label:'后台扫描跨连接和实例的异步恢复流',render:paused=><AsyncTask paused={paused}/>},
-    {label:'一致续行点内部内容与恢复核对机制',render:()=> <Continuation/>},
-    {label:'SDK共享会话和平台托管的企业服务边界',render:()=> <ServiceBoundary/>},
-  ],
-  'llm-ch04-kernel':[
-    {label:'稳定循环内核与生命周期扩展挂点',render:()=> <Middleware/>},
-    {label:'固定模型输入后在安全点强制中断的契约测试',render:()=> <KernelTests/>},
-  ],
-  'llm-ch04-verify':[
-    {label:'按失败类型恢复与副作用结果不明时先查证',render:()=> <Reliability/>},
-    {label:'申请完成到验收失败反馈和证据通过的闭环',render:paused=><VerifyLoop paused={paused}/>},
-    {label:'可审批变更与真实发布的不同完成证据',render:()=> <Evidence/>},
-  ],
 };
+
+// Chapter-local isometric stages preserve the lesson's spatial identities.
+const expansion = lessons.find(lesson => lesson.scene === "llm-ch04-kernel");
+if (expansion) expansion.steps.push({"title":"恢复后，旧实例不能继续写入","anchor":"恢复核验","lead":"恢复同一任务之前，先阻止过期执行主体继续提交。","points":[{"label":"故障窗口","text":"补丁已写入但测试回执尚未保存"},{"label":"恢复动作","text":"读取原调用状态和接点，不再重复修改文件"},{"label":"控制底线","text":"旧代写入被拒绝，预算与终态迁移仍由内核控制"}],"takeaway":"中断测试通过，才说明扩展没有破坏恢复契约。"});
+export const pages:IllustrationPages={...flatPages};
+for (const lesson of lessons) {
+ const renderStage=isoScenes[lesson.scene];
+ if (!renderStage) continue;
+ lesson.steps.forEach(step=>{step.animated=true;step.anchor=step.anchor.slice(0,6);});
+ pages[lesson.scene]=lesson.steps.map((step,index)=>({
+  label:step.title,canvas:'iso' as const,render:paused=>renderStage(index,paused),
+ }));
+}

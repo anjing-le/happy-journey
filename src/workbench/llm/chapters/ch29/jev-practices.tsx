@@ -3,21 +3,21 @@ import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,VerdictBadge,type Illustrati
 const base='https://aliyun.github.io/ai-agent-handbook/cases/jev/';
 export const sourceUrls:string[]=[base+'hiroute.html',base+'hiroute-local-d3.html',base+'decision-model-evals.html',base+'agenticops-decision-models.html'];
 export const lessons:Lesson[]=[
-  {id:'ch29-jev-hiroute',title:'HiRoute阶段路由',scene:'llm-ch29-jev-hiroute',sourceUrl:sourceUrls[0],steps:[
+  {id:'ch29-jev-hiroute',title:'HiRoute阶段路由',scene:'llm-ch29-jev-hiroute',steps:[
     {title:'当前做什么、有多难、上阶段怎样，分成独立问题',anchor:'阶段证据',lead:'分类找分支，程度选能力，历史评价触发接力。',points:[{label:'当前',text:'Choice区分类别，类内Score评估需要多强能力'},{label:'历史',text:'独立评上阶段目标与产出，新增要求不倒扣旧分'},{label:'采用',text:'一次请求多题，返回后由HiRoute按阈值选择模型组'}],takeaway:'同轮工具续接通常沿用模型以保缓存，新消息等决策点再判断。'},
     {title:'“没做好”和“看不清”，不能都拿来触发低分保护',anchor:'实测范围',lead:'评分要绑定完整的目标阶段与当时标准，证据不足时弃用评分。',points:[{label:'定位',text:'stage、branch、turn和原目标标明评哪段工作'},{label:'证据',text:'目标记录完整与整体历史有缺口分别记录'},{label:'接力',text:'有效低分且问题仍相关时，简单工作也可升级主力'}],takeaway:'completed只表示一轮结束，粗粒度工具状态不等于测试或任务验收。'},
     {title:'节约成本与无人执行演示，要分别保留任务和对照范围',anchor:'本地决策',lead:'公开实验支持具体路由组合，不承诺任意任务同样收益。',points:[{label:'实操',text:'先测连接，再发布绑定决策版本的计划，观察实际模型'},{label:'扩展',text:'自定义服务转换决策格式，阈值选组仍归HiRoute'},{label:'验证',text:'对照质量成本耗时，计入决策调用重试与最终执行'}],takeaway:'路由评价不是执行验收；报错、无阶段和不完整证据各走明确回退。'},
   ]},
-  {id:'ch29-jev-local',title:'本地d3与云端接力',scene:'llm-ch29-jev-local',sourceUrl:sourceUrls[1],steps:[
+  {id:'ch29-jev-local',title:'本地d3与云端接力',scene:'llm-ch29-jev-local',steps:[
     {title:'路由也留在内网，避免为问“要不要上云”先把内容上云',anchor:'演示边界',lead:'本地决策与工作模型分开部署，困难轮次才调云端主力。',points:[{label:'拓扑',text:'HiRoute调用本地d3，常规Qwen本地，主力在云端'},{label:'边界',text:'一旦升级，发送的历史可包含此前本地内容'},{label:'成本',text:'决策模型常驻显存与工作模型分别占资源，不是免费判断'}],takeaway:'此处“本地”指内网 GPU 节点，不代表笔记本可部署，也不构成隐私隔离。'},
     {title:'门禁失败看起来简单，历史低分仍可以触发升级',anchor:'自动评测',lead:'小规模脚本演示跑通逐轮接力，不等同无人值守系统评测。',points:[{label:'触发',text:'简单概率与上阶段胜任分独立，低分保护优先补不足'},{label:'证据范围',text:'十一轮演示由人工逐条消息推进，最终测试和诊断门禁通过'},{label:'缺口',text:'部分升级缺记录原因，d3-mini只测接口未测会话路由'}],takeaway:'阶段内多请求沿用一次决策；能降回本地不证明全部真实工作均适用。'},
   ]},
-  {id:'ch29-jev-evals',title:'阈值与概率校准',scene:'llm-ch29-jev-evals',sourceUrl:sourceUrls[2],steps:[
+  {id:'ch29-jev-evals',title:'阈值与概率校准',scene:'llm-ch29-jev-evals',steps:[
     {title:'默认0.5阈值，不代表业务误报漏报的最优平衡',anchor:'校准与排序',lead:'先定查准率和召回率底线，再用独立折验证工作点。',points:[{label:'业务',text:'查准率控误报，召回率控漏报，权重随风险选择'},{label:'交叉验证',text:'训练折选阈值，未参与选择的验证折报告结果'},{label:'不达标',text:'整条曲线达不到双门槛就报告无解，不偷偷放宽'}],takeaway:'P/R都达到某百分比，不等于把单题概率阈值设为该百分比。'},
     {title:'概率数字准，与把坏样本排在前面，是不同能力',anchor:'原子聚合',lead:'单调校准改读数，不改善样本顺序或整条PR曲线。',points:[{label:'排序',text:'看PR与业务工作点，区分好坏能否拉开'},{label:'校准',text:'分桶对照真实频率，交叉验证校准后看Brier是否改善'},{label:'训练',text:'正常评分规则有理想条件，有限容量和数据漂移仍需验证'}],takeaway:'Platt并不总改善；标签平滑、极端奖励和归一化可改变校准目标。'},
     {title:'原子问题分别读出，不意味着真实错误事件相互独立',anchor:'运维实测',lead:'多项错误相关时，不能直接用独立乘积当总失败概率。',points:[{label:'拆细',text:'分别检查漏转人工、漏预订和报价冲突等失效模式'},{label:'告警',text:'各自校准阈值后，在轨迹级验收整体P/R'},{label:'总风险',text:'保留全部子分数用带标签聚合校准，防止漏掉未知错误类型'}],takeaway:'共享前缀降开销是架构条件，不从一次多问自动推导具体成本收益。'},
   ]},
-  {id:'ch29-jev-ops',title:'运维接入实测',scene:'llm-ch29-jev-ops',sourceUrl:sourceUrls[3],steps:[
+  {id:'ch29-jev-ops',title:'运维接入实测',scene:'llm-ch29-jev-ops',steps:[
     {title:'先拆判断，再测输入与读出，别把一个平均排名套所有任务',anchor:'回退净收益',lead:'筛对象、读信息、选行动、留上下文、查结果各有合适模型。',points:[{label:'材料',text:'长度分组题型不同，同题补证据删噪声更能说明影响'},{label:'读出',text:'分档取最高概率档，与连续score取整可能得出不同结论'},{label:'误判方向',text:'低估可能删有用证据，高估可能误停回读，后果不同'}],takeaway:'单题总耗时包含网络与外部服务等待，不是纯推理速度的硬件公平对照。'},
     {title:'回退价值看修正减改错，还要超过较强单模型',anchor:'完整RCA',lead:'置信度分组验证有互补的题，更多回退不必然更准。',points:[{label:'选择',text:'按案例分折，训练折选阈值，测试折核净增正确'},{label:'基准',text:'同时比较原模型与两者较强者，防把转交当组合优势'},{label:'代价',text:'分任务阈值多一层策略，核额外调用、时间与Token'}],takeaway:'错误不重合且信号能识别才有组合收益；部分任务应保留单模型。'},
     {title:'选型单位是“模型加接入位置”，单题优势仍要回到完整调查',anchor:'回看探索',lead:'固定主调查模型，每次只改一个位置，比较同批RCA质量与开销。',points:[{label:'位置',text:'对象、分派、进展、上下文、根因校验分别试，不整包替换'},{label:'逐题',text:'平均增分可能由单个案例拉动，也要查退步题'},{label:'证据缺口',text:'异常需追到发起工作负载，机制查清不等于对象已定位'}],takeaway:'十题小样本接入实验仅用于筛选候选组合，不能推断普适生产收益。'},
@@ -193,8 +193,4 @@ function OpsIntegration() {
 }
 
 export const pages:IllustrationPages={
-  'llm-ch29-jev-hiroute':[{label:'任务分类当前复杂度历史胜任度三类独立问题',render:()=> <RoutingQuestions/>},{label:'阶段原目标记录充分性与低分保护的采用条件',render:()=> <StageAssessment/>},{label:'公开路由实践的配置扩展真实产物与全成本范围',render:()=> <RoutingEvidence/>}],
-  'llm-ch29-jev-local':[{label:'内网d3工作模型和云端主力拓扑及历史出网边界',render:()=> <LocalTopology/>},{label:'门禁反馈历史低分保护与人工小规模脚本演示局限',render:()=> <LocalLimits/>}],
-  'llm-ch29-jev-evals':[{label:'业务查准召回双约束与交叉验证选阈值',render:()=> <ThresholdValidation/>},{label:'概率刻度校准与分类排序PR边界对照',render:()=> <CalibrationRanking/>},{label:'原子Judge相关性与告警或多变量风险聚合校准',render:()=> <RiskAggregation/>}],
-  'llm-ch29-jev-ops':[{label:'摘要价值最高概率档与连续分数取整不同读出后果',render:()=> <OpsReadout/>},{label:'低置信回退净修正收益与较强单模型基线',render:()=> <FallbackValue/>},{label:'五接入位置单因素完整RCA质量时延用量和逐题证据',render:()=> <OpsIntegration/>}],
 };

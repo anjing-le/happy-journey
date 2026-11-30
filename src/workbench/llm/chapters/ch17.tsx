@@ -1,3 +1,5 @@
+import {upgradeChapter} from './ch16-30-stage';
+import {scenes} from './ch17/sandbox';
 import type {Lesson} from '../../types';
 import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const hub='https://aliyun.github.io/ai-agent-handbook/optimization/chapter-17.html';
@@ -5,14 +7,14 @@ const training='https://aliyun.github.io/ai-agent-handbook/optimization/chapter-
 const inference='https://aliyun.github.io/ai-agent-handbook/optimization/chapter-17/inference.html';
 export const sourceUrls:string[]=['https://aliyun.github.io/ai-agent-handbook/optimization/',hub,training,inference];
 export const lessons:Lesson[]=[
-  {id:'ch17-overview',title:'本章导读',scene:'llm-ch17-overview',isOverview:true,sourceUrl:hub,steps:[
+  {id:'ch17-overview',title:'本章导读',scene:'llm-ch17-overview',isOverview:true,steps:[
     {title:'Agent做错了，什么时候才该动模型权重？',anchor:'先做归因',lead:'先定位缺口，再决定训练方法与推理交付方案。',points:[
       {label:'归因',text:'环境能执行、信息接口充分，才判断模型能力'},
       {label:'训练',text:'示范、环境反馈、教师信号对应不同方法'},
       {label:'交付',text:'完整Agent验收与灰度，推理框架承载效率'},
     ],takeaway:'训练损失、奖励上升或单次价格下降，都不能单独证明任务收益。'},
   ]},
-  {id:'ch17-attribution',title:'17.1 归因与方法选择',scene:'llm-ch17-attribution',sourceUrl:training,steps:[
+  {id:'ch17-attribution',title:'17.1 归因与方法选择',scene:'llm-ch17-attribution',steps:[
     {title:'同样是SQL错，可能错在三个不同责任层',anchor:'学习信号',lead:'先排除独立环境故障，再查信息与控制，最后查决策。',points:[
       {label:'环境',text:'绕过模型直接调用仍失败，优先修服务或资源'},
       {label:'Harness',text:'缺字段语义、工具描述含混、反馈截断先修输入接口'},
@@ -24,7 +26,7 @@ export const lessons:Lesson[]=[
       {label:'蒸馏',text:'教师稳定领先，学生需匹配规模时延与部署预算'},
     ],takeaway:'频率低或分布变得快，训练投入可能不如轻量Harness调整经济。'},
   ]},
-  {id:'ch17-sft',title:'17.2 监督微调',scene:'llm-ch17-sft',sourceUrl:training,steps:[
+  {id:'ch17-sft',title:'17.2 监督微调',scene:'llm-ch17-sft',steps:[
     {title:'监督单位是“当时可见条件→经过验证的动作”',anchor:'损失掩码',lead:'只给决策时已经可见的信息，不把未来答案偷放进前缀。',points:[
       {label:'当前条件',text:'目标、工具、历史动作与已返回观察构成输入'},
       {label:'正确动作',text:'工具时机、参数、澄清、修正、求助或结束'},
@@ -41,7 +43,7 @@ export const lessons:Lesson[]=[
       {label:'指标',text:'任务成功、波动、全链路成本与安全回归共同报告'},
     ],takeaway:'训练损失下降只证明拟合监督内容，不能替代端到端任务验收。'},
   ]},
-  {id:'ch17-rl',title:'17.3 环境反馈与RL',scene:'llm-ch17-rl',sourceUrl:training,steps:[
+  {id:'ch17-rl',title:'17.3 环境反馈与RL',scene:'llm-ch17-rl',steps:[
     {title:'先有能重置的环境与可靠验证器，才谈探索策略',anchor:'奖励边界',lead:'模型依据局部观察历史行动，训练环境不能泄漏隐藏状态。',points:[
       {label:'环境',text:'工具可执行、状态可重置、种子版本可复现、探索隔离'},
       {label:'基础策略',text:'先能产生有效轨迹，格式不稳可先SFT'},
@@ -58,7 +60,7 @@ export const lessons:Lesson[]=[
       {label:'版本独立',text:'开发调任务奖励，验证选版本，冻结后留出集验收'},
     ],takeaway:'历史失败可分析或构造SFT恢复样本，不能无限复用为近似在策略梯度。'},
   ]},
-  {id:'ch17-distill',title:'17.4 教师学生蒸馏',scene:'llm-ch17-distill',sourceUrl:training,steps:[
+  {id:'ch17-distill',title:'17.4 教师学生蒸馏',scene:'llm-ch17-distill',steps:[
     {title:'迁移职责先定边界，再决定教师、学生与监督信号',anchor:'学生状态',lead:'教师必须稳定会做，学生容量与预算必须装得下目标能力。',points:[
       {label:'职责',text:'从稳定技能级迁移起步，也可评估完整行为迁移'},
       {label:'黑盒',text:'文本动作轨迹验证后SFT，可跨厂商词表'},
@@ -75,7 +77,7 @@ export const lessons:Lesson[]=[
       {label:'投入产出',text:'固定训练迁移投入与失败损失纳入盈亏比较'},
     ],takeaway:'部分替代可以有价值：学生不确定时升级教师，路由也要独立验证。'},
   ]},
-  {id:'ch17-release',title:'17.5 完整系统上线',scene:'llm-ch17-release',sourceUrl:training,steps:[
+  {id:'ch17-release',title:'17.5 完整系统上线',scene:'llm-ch17-release',steps:[
     {title:'比较模型之前，先把参与比较的系统条件锁定',anchor:'硬门禁',lead:'模型、Harness、环境与评测配置共同组成可追溯发布单元。',points:[
       {label:'纯模型对照',text:'同Harness同环境同预算，只换权重判断训练收益'},
       {label:'部署组合',text:'适配后组合与生产比较，单独报告提示重试等成本'},
@@ -92,7 +94,7 @@ export const lessons:Lesson[]=[
       {label:'回滚',text:'模型与Prompt工具协议一起恢复，外部写入另做补偿'},
     ],takeaway:'下一轮按模型、Harness和环境归因触发，不把所有线上数据自动灌入训练。'},
   ]},
-  {id:'ch17-inference',title:'17.6 推理内部机制',scene:'llm-ch17-inference',sourceUrl:inference,steps:[
+  {id:'ch17-inference',title:'17.6 推理内部机制',scene:'llm-ch17-inference',steps:[
     {title:'推理框架把固定权重变成在线服务，不负责组织业务任务',anchor:'显存缓存',lead:'预填充并行读输入，解码逐Token生成，两阶段瓶颈不同。',points:[
       {label:'位置',text:'Harness调模型服务，推理框架在模型与硬件之间'},
       {label:'预填充',text:'Prefill处理输入，通常更依赖计算吞吐'},
@@ -435,37 +437,13 @@ function Sampling() {
   </>;
 }
 
-export const pages:IllustrationPages={
+const flatPages:IllustrationPages={
   'llm-ch17-overview':[{label:'模型训练与推理交付的六个痛点问题入口',render:(_paused,select)=><Overview select={select}/>}],
-  'llm-ch17-attribution':[
-    {label:'SQL失败环境Harness与模型三层可验证归因',render:()=> <Attribution/>},
-    {label:'SFT环境反馈RL与教师蒸馏的学习信号差异',render:()=> <MethodSignals/>},
-  ],
   'llm-ch17-sft':[
     {label:'当前可见前缀到正确动作的因果监督边界',render:()=> <CausalSft/>},
     {label:'角色掩码质量掩码与错误后恢复监督样本',render:()=> <LossMask/>},
     {label:'标准历史单步续写与独立闭环泛化验收对照',render:()=> <SftEvaluation/>},
   ],
-  'llm-ch17-rl':[
-    {label:'部分可观察退款任务的可重置可验证隔离环境',render:()=> <RlEnvironment/>},
-    {label:'训练奖励独立评测与系统硬约束三重控制边界',render:()=> <RewardBoundaries/>},
-    {label:'Rollout轨迹验证器优势分配策略更新与版本循环',render:paused=><RlLoop paused={paused}/>},
-  ],
-  'llm-ch17-distill':[
-    {label:'职责矩阵黑盒硬目标与白盒概率监督路线',render:()=> <TeacherSignals/>},
-    {label:'离线教师状态与学生采样在线蒸馏状态分布对照',render:()=> <OnPolicyDistillation/>},
-    {label:'教师兜底全部尝试与真实成功数的全链路成本核算',render:()=> <SuccessCost/>},
-  ],
-  'llm-ch17-release':[
-    {label:'四类配置发布单元与纯模型部署组合两组对照',render:()=> <ComparableRelease/>},
-    {label:'接口能力预算安全硬门槛及准入三种判断',render:()=> <ReleaseGates/>},
-    {label:'影子低风险扩量稳定替换与完整组合回滚边界',render:()=> <RolloutRelease/>},
-  ],
-  'llm-ch17-inference':[
-    {label:'推理框架位置与Prefill Decode计算带宽瓶颈',render:()=> <PrefillDecode/>},
-    {label:'KV缓存分页稳定前缀多级承载与量化',render:()=> <KvCache/>},
-    {label:'连续批处理分块预填充与集群实例两层调度',render:()=> <ContinuousBatch/>},
-    {label:'张量流水数据专家并行与PD分离集群',render:()=> <ParallelCluster/>},
-    {label:'结构化采样确定性模式与草稿目标模型投机验证',render:()=> <Sampling/>},
-  ],
 };
+
+export const pages=upgradeChapter(lessons,flatPages,scenes,['ch17-sft']);

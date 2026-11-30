@@ -1,3 +1,4 @@
+import {isoScenes} from './ch10/stages';
 import type {Lesson,LessonStep} from '../../types';
 import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const root='https://aliyun.github.io/ai-agent-handbook/run/';
@@ -7,35 +8,35 @@ const scope=root+'chapter-10/agentscope-durable.html';
 export const sourceUrls:string[]=[root,root+'chapter-10.html',overview,durable,scope];
 const s=(title:string,anchor:string,lead:string,points:[string,string][],takeaway:string):LessonStep=>({title,anchor,lead,points:points.map(([label,text])=>({label,text})),takeaway});
 export const lessons:Lesson[]=[
-  {id:'ch10-overview',title:'本章导读',scene:'llm-ch10-overview',isOverview:true,sourceUrl:overview,steps:[
+  {id:'ch10-overview',title:'本章导读',scene:'llm-ch10-overview',isOverview:true,steps:[
     s('第四封邮件发出后崩溃，继续会不会重发？','完成分层','异步让请求先返回，Durable让任务有依据地恢复。',[['真实断点','前三封完成，第四封未确认，第五封未开始'],['核心分工','业务状态、调度租约、工具事实分别持久化'],['覆盖范围','异步、定时、工作流与两篇Durable实践']],'不会凭空补回外部事实的机制，不能承诺恰好一次。'),
   ]},
-  {id:'ch10-task',title:'10.1 任务事实与完成',scene:'llm-ch10-task',sourceUrl:overview,steps:[
+  {id:'ch10-task',title:'10.1 任务事实与完成',scene:'llm-ch10-task',steps:[
     s('Task跨越请求和Session，状态有自己的权威','结果层次','Task是业务单元，Session只组织相关交互。',[['业务权威','业务应用定义Task状态、目标与合法转换'],['执行承载','Harness推进，Runtime维护资源和租约'],['恢复条件','新Session显式加载授权状态和外部操作记录']],'Session之间不会天然共享上下文，也不会天然提供隔离。'),
     s('进程跑完、材料齐全与业务成功逐层判断','异步队列','succeeded只说明执行结果，不直接形成Outcome。',[['运行信号','Worker健康与执行状态用于调度'],['证据材料','日志和产物先核验来源与完整性'],['业务判定','授权Verifier按成功标准形成Outcome']],'运维强制标记成功只改变执行状态，不能越层判业务成功。'),
     s('异步受理要可靠，繁忙时要停止拉取','定时触发','队列缓冲、调度分配与状态机各管一件事。',[['任务接收','可靠受理后返回稳定Task ID'],['资源分配','按优先级、FIFO与可用槽位调度'],['背压控制','队列水位、并发配额与租约约束过载'],['状态同步','回调和Watch只是信号，丢失后查权威状态']],'请求超时不证明后台停止，轮询失败也不证明Worker失效。'),
   ]},
-  {id:'ch10-schedule',title:'10.2 触发、等待与预算',scene:'llm-ch10-schedule',sourceUrl:overview,steps:[
+  {id:'ch10-schedule',title:'10.2 触发、等待与预算',scene:'llm-ch10-schedule',steps:[
     s('定时与事件触发，共享同一条执行链','错过策略','触发决定何时产生Task，不接管业务State。',[['时间入口','Cron、指定时间与固定频率'],['事件入口','Webhook、MQ和内部事件'],['统一执行','都进入任务队列，复用重试与对账']],'发生标识绑定调度ID与计划时间，并明确时区。'),
     s('调度停机错过三次，补跑几次必须事先定','持久等待','错过策略与并发阻塞策略，回答不同问题。',[['错过处理','最新一次、全部、跳过或交人工选择'],['并发已满','排队、跳过或按约定合并为最新任务'],['补跑约束','限制数量、速率、并发和副作用次数']],'外置调度降低重复触发概率，不提供外部动作恰好一次。'),
     s('等审批可以释放算力，但保留状态仍有成本','工作流','能否休眠取决于恢复能力，不取决于内置或外置。',[['持久等待','保存等待对象、版本和恢复位置'],['审批唤醒','接收方校验身份、Task、版本和事件有效性'],['完整预算','算力外还有存储、网络、重试与人工成本']],'审批超时不是批准；恢复时重查授权，预算耗尽应暂停。'),
   ]},
-  {id:'ch10-workflow',title:'10.3 工作流依赖与重跑',scene:'llm-ch10-workflow',sourceUrl:overview,steps:[
+  {id:'ch10-workflow',title:'10.3 工作流依赖与重跑',scene:'llm-ch10-workflow',steps:[
     s('固定DAG可以嵌入动态Agent节点','汇聚语义','编排结构、触发方式与异步执行可以独立组合。',[['固定依赖','DAG保持无环，按依赖驱动节点就绪'],['局部自主','单个节点内部可以运行完整Agent循环'],['有界迭代','集合动态展开；真正带环业务改用状态机']],'多个业务节点和依赖边已能表达并行，不必强加控制节点。'),
     s('AND等哪些终态，OR赢后怎样收尾','检查点','汇聚必须定义失败与迟到分支的处置。',[['AND','全部到终态后，按全成功或阈值策略继续'],['OR','任一满足条件即继续，显式取消未选分支'],['迟到结果','归档审计，不改变已经就绪的下游']],'取消请求不一定瞬间消除已发生副作用，还要处理收尾。'),
     s('Checkpoint可复用计算，不自动去重外部写入','持久任务','外部提交与本地检查点之间仍存在故障窗口。',[['可复用','版本匹配的步骤结果可直接读取'],['危险窗口','邮件已发送，节点检查点尚未提交'],['按需组合','幂等、账本、Outbox、围栏、对账与补偿']],'围栏拒绝旧执行者，不替代跨系统事务或业务对账。'),
   ]},
-  {id:'ch10-durable',title:'10.4 持久执行内核',scene:'llm-ch10-durable',sourceUrl:durable,steps:[
+  {id:'ch10-durable',title:'10.4 持久执行内核',scene:'llm-ch10-durable',steps:[
     s('从保存消息，到保存可恢复的任务阶段','原子提交','恢复依据是已提交逻辑边界，不是旧程序某一行。',[['持久对象','Entry记录历史，Document保存结构化状态'],['任务阶段','Task保存类型、版本、checkpoint与等待'],['受理身份','Submission与requestId关联原输入及结果']],'async/await不创造跨进程等待关系，数据库名也不决定可靠性。'),
     s('记录、文档与任务一起提交后，才允许推进','逐封恢复','同一Commit原子保存相关事实与下一执行位置。',[['一起保存','回执Entry、邮件Document和子Task终态'],['提交之外','模型请求和真实工具操作不占存储事务'],['持久后可见','先Storage确认，再更新内存视图并唤醒']],'原子性覆盖内核数据，发邮件本身仍需要外部确认契约。'),
     s('第四封查原操作，第五封才开始执行','交互任务','逐封操作身份与外部可查询性决定恢复粒度。',[['已确认','前三封读取回执，不重新发送'],['结果未知','第四封按原操作ID查询，确认后补记'],['未执行','第五封从初始阶段运行'],['前提限制','邮件服务须支持幂等受理与原操作查询']],'没有查询与幂等能力时保留未知，交业务核实，不能猜。'),
   ]},
-  {id:'ch10-scope',title:'10.5 会话任务交互',scene:'llm-ch10-scope',sourceUrl:scope,steps:[
+  {id:'ch10-scope',title:'10.5 会话任务交互',scene:'llm-ch10-scope',steps:[
     s('submit排后续工作，steer调整当前任务','断线回放','Session含Thread，Thread有队列，Turn标识任务。',[['顺序请求','调查之后写报告，submit创建后续Turn'],['运行插话','不要改生产配置，steer送到原Turn'],['独立工作','另开Thread审查固定补丁，结论显式转交']],'Thread隔离上下文，不自动隔离文件、凭证或Sandbox。'),
     s('页面回放只观察原任务，不再发起模型调用','异步工具','保存Session、Thread、Turn身份与消费游标。',[['提交重试','相同requestId和原输入找回同一Turn'],['重新观察','读取状态、历史与持久事件'],['游标失效','用快照替换视图，再接后续事件']],'关闭订阅不取消后台工作，实时文字预览不是恢复唯一依据。'),
     s('测试等二十分钟，要接回原执行而不是重跑','分离执行','executionId把意图、物理运行、结果和应用位置串起来。',[['原操作运行','按原身份查询，不启动第二份测试'],['结果已保存','补交原结果，接回原检查点'],['已应用确认','应用结果与新检查点一起提交'],['原操作未知','继续核实，业务失败与传输中断分别处理']],'ReAct负责推理，Harness组织信息，Durable延续执行。'),
   ]},
-  {id:'ch10-runtime',title:'10.6 接管与持续服务',scene:'llm-ch10-runtime',sourceUrl:scope,steps:[
+  {id:'ch10-runtime',title:'10.6 接管与持续服务',scene:'llm-ch10-runtime',steps:[
     s('Brain可替换，Hands接回原Sandbox与结果','租约接管','两侧账本与稳定资源绑定让长工具独立推进。',[['Brain','通过Executor选择Java或Python工具环境'],['Hands','受理原执行并保存输出、结果与交付状态'],['三通道','commands、controls与updates分工'],['边界说明','唤醒MQ是提示，不承担工具结果传输']],'Brain 与 Hands 细粒度分离属于演进架构，需核对实际版本支持。'),
     s('通知加速发现，租约决定谁能继续','持续服务','共享状态、兼容定义、执行权与原工作区缺一不可。',[['失联接管','旧租约到期，新实例认领原任务'],['拒绝旧写','Fencing阻止旧实例覆盖新进度'],['遗漏兜底','定期扫描权威状态，通知丢失仍可发现'],['版本条件','定义或状态不能兼容时保留阻塞原因']],'持久化重试与退避，不能每换实例就把重试额度清零。'),
     s('持续在线可以休眠，但每次行动都有来源','回到导读','事件入口、业务定时器和消息交付各有独立职责。',[['新工作','告警或巡检用稳定身份创建新的Turn'],['原工作','审批和测试结果接回未完成Turn'],['消息交付','业务消息Outbox与工具结果Outbox分开'],['通知节奏','任务完成和用户已收到通知分别记录']],'长期记忆解释背景，Durable记录进度；业务事实仍查询权威系统。'),
@@ -334,36 +335,22 @@ function AlwaysOn() {
     <Caption x={400} y={483}>任务完成 ≠ 用户已收到通知；Memory解释背景，Durable保存执行进度</Caption>
   </>;
 }
-export const pages:IllustrationPages={
+const flatPages:IllustrationPages={
   'llm-ch10-overview':[{label:'五封邮件中断现场与六个可点击工程追问',render:(_p,select)=><Index select={select}/>}],
-  'llm-ch10-task':[
-    {label:'Task权威状态跨Session与Worker的显式接续',render:()=> <Authority/>},
-    {label:'运维 执行 候选材料 Evidence Verifier Outcome分层',render:()=> <Completion/>},
-    {label:'异步受理 队列调度 槽位背压与权威状态对账',render:()=> <Queue/>},
-  ],
-  'llm-ch10-schedule':[
-    {label:'定时和事件触发汇入统一Task执行路径',render:()=> <Triggers/>},
-    {label:'停机错过触发的四种处理与并发阻塞策略',render:()=> <Misfire/>},
-    {label:'审批持久等待 释放Worker 与恢复有效性校验',render:()=> <Waiting/>},
-  ],
   'llm-ch10-workflow':[
     {label:'无环固定依赖与内部动态Agent节点组合',render:()=> <Dag/>},
     {label:'AND终态策略和OR先到取消迟到处理对照',render:()=> <Joins/>},
     {label:'外部发送提交与本地Checkpoint之间的故障窗口',render:()=> <Gap/>},
   ],
-  'llm-ch10-durable':[
-    {label:'持久Entry Document Task Submission与逻辑恢复边界',render:()=> <Persistent/>},
-    {label:'回执记录 业务文档 子任务状态的原子Commit提交顺序',render:()=> <Commit/>},
-    {label:'五封邮件逐封复用 查原操作与启动未执行工作的恢复',render:()=> <Emails/>},
-  ],
-  'llm-ch10-scope':[
-    {label:'Session Thread Turn的submit排队与steer安全插话',render:()=> <Turns/>},
-    {label:'原任务身份查询 事件游标续传与快照替换观察',render:()=> <Replay/>},
-    {label:'工具意图 原执行结果 上下文应用的三次持久交接',render:()=> <Handoff/>},
-  ],
-  'llm-ch10-runtime':[
-    {label:'Brain Hands两侧账本 三通道与原Sandbox资源绑定',render:()=> <BrainHands/>},
-    {label:'实例失联 新租约接管 与Fencing拒绝旧写机制',render:()=> <Lease/>},
-    {label:'事件收件箱 持久Turn 业务定时器与用户消息交付',render:()=> <AlwaysOn/>},
-  ],
 };
+
+// Chapter-local isometric stages preserve the lesson's spatial identities.
+export const pages:IllustrationPages={...flatPages};
+for (const lesson of lessons) {
+ const renderStage=isoScenes[lesson.scene];
+ if (!renderStage) continue;
+ lesson.steps.forEach(step=>{step.animated=true;step.anchor=step.anchor.slice(0,6);});
+ pages[lesson.scene]=lesson.steps.map((step,index)=>({
+  label:step.title,canvas:'iso' as const,render:paused=>renderStage(index,paused),
+ }));
+}

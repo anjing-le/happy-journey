@@ -1,3 +1,5 @@
+import {upgradeChapter} from './ch16-30-stage';
+import {scenes} from './ch30/sandbox';
 import type {Lesson,LessonStep} from '../../types';
 import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const source='https://aliyun.github.io/ai-agent-handbook/outlook/chapter-30.html';
@@ -8,7 +10,7 @@ export const lessons:Lesson[]=[
  {id:'ch30-overview',
   title:'本章导读',
   scene:'llm-ch30-overview',isOverview:true,
-  sourceUrl:source,steps:[
+  steps:[
   s(
    '每个团队都重造权限、恢复与审计，何时该下沉？','系统职责','Agentic OS讨论共享系统职责，尚非成熟通用品类。',[['组织痛点','多框架多租户重复实现，任务语义却各不相同'],
     ['下沉标准','可复用且需外部强制或独立验证'],
@@ -17,7 +19,7 @@ export const lessons:Lesson[]=[
  {id:'ch30-descent',
   title:'30.1 什么应该下沉',
   scene:'llm-ch30-descent',
-  sourceUrl:source,steps:[
+  steps:[
   s(
    '六种重复工程，汇成同一个组织问题','重复代价','缺少共享层时，每个Agent都要重做边界与证据。',[['对象分散','Run语义不一，Context被当权威状态'],
     ['执行分散','环境闲置与峰值拥塞，能力副作用描述不足'],
@@ -34,7 +36,7 @@ export const lessons:Lesson[]=[
  {id:'ch30-objects',
   title:'30.2 运行对象与租约',
   scene:'llm-ch30-objects',
-  sourceUrl:source,steps:[
+  steps:[
   s(
    '系统管理什么，先把九类对象说清','对象边界','系统管理公共运行对象，不代替应用决定任务怎么做。',[['执行主体','身份与Run独立，Session不等同任务'],
     ['工作能力','Workspace、Skill、Tool与MCP各自版本化'],
@@ -51,7 +53,7 @@ export const lessons:Lesson[]=[
  {id:'ch30-layers',
   title:'30.3 三层怎样分工',
   scene:'llm-ch30-layers',
-  sourceUrl:source,steps:[
+  steps:[
   s(
    '应用之下三层职责，不是三步调用顺序','三层责任','公共运行、承载效率与治理证据分别解决不同约束。',[['运行服务','管理Run生命周期、状态接口与资源租约'],
     ['系统承载','创建、恢复、回收、共享与压力调节'],
@@ -68,7 +70,7 @@ export const lessons:Lesson[]=[
  {id:'ch30-interfaces',
   title:'30.4 替换要付出什么',
   scene:'llm-ch30-interfaces',
-  sourceUrl:source,steps:[
+  steps:[
   s(
    '接口没变，模型换了却开始漏掉中间约束','四个接口','协议兼容不能证明完整任务的行为等价。',[['模型与编排','工具调用合法仍可能做错多步任务'],
     ['编排与承载','Run语义不可绑定某进程内存布局'],
@@ -85,7 +87,7 @@ export const lessons:Lesson[]=[
  {id:'ch30-autonomy',
   title:'30.5 自治必须可收回',
   scene:'llm-ch30-autonomy',
-  sourceUrl:source,steps:[
+  steps:[
   s(
    '从建议到跨组织自治，每一步都要补边界与证据','自治阶梯','自主性上限由可撤销范围与可证明范围共同决定。',[['L1–L2','建议与单步批准，动作资源和授权一一对应'],
     ['L3–L4','预算租约与长任务，恢复记录可区分操作阶段'],
@@ -102,7 +104,7 @@ export const lessons:Lesson[]=[
  {id:'ch30-future',
   title:'30.6 怎样判断进展',
   scene:'llm-ch30-future',
-  sourceUrl:source,steps:[
+  steps:[
   s(
    '开放问题不能只听新名词，要看什么证据出现','可检验进展','Run语义、跨域授权与副作用声明都需要多实现验证。',[['统一运行','多个框架共享状态语义且宿主可观测约束'],
     ['委派身份','第三方可验证凭证与配套撤销机制'],
@@ -325,36 +327,9 @@ function Future(){return <>
  <Tiny x={400} y={440} w={660} label="全书落点：不配合仍能强制 / 效果有独立证据 / 版本演进可维护"/>
   </>;
 }
-export const pages:IllustrationPages={
+const flatPages:IllustrationPages={
  'llm-ch30-overview':[{label:'系统职责问题导读',render:(_,select)=>
   <Overview select={select}/>}],
- 'llm-ch30-descent':[
-  {label:'六类重复工程的组织矛盾',render:()=> <Repetition/>},
-  {label:'系统能力下沉三判据',render:()=> <Criteria/>},
-  {label:'平台下沉与宿主增强两条演进',render:()=> <Evolution/>},
- ],
- 'llm-ch30-objects':[
-  {label:'九类公共管理对象',render:()=> <Objects/>},
-  {label:'随任务派生与撤销预算租约',render:()=> <Lease/>},
-  {label:'计划发出确认三态恢复证据',render:()=> <Evidence/>},
- ],
- 'llm-ch30-layers':[
-  {label:'三层职责与应用任务语义边界',render:()=> <Layers/>},
-  {label:'承载密度与成功任务成本',render:()=> <Density/>},
-  {label:'平台宿主和应用职责归属',render:()=> <Owners/>},
- ],
- 'llm-ch30-interfaces':[
-  {label:'四个解耦面的行为兼容',render:()=> <Interfaces/>},
-  {label:'独立版本组合和验证矩阵',render:()=> <Matrix/>},
-  {label:'三层互操作与六类标准接口',render:()=> <Standards/>},
- ],
- 'llm-ch30-autonomy':[
-  {label:'自治阶梯与新增边界证据',render:()=> <Autonomy/>},
-  {label:'强制观测边界负向测试',render:()=> <Enforce/>},
-  {label:'同产品不同路径的纳管范围',render:()=> <ProductScope/>},
- ],
- 'llm-ch30-future':[
-  {label:'运行身份和动作语义开放信号',render:()=> <Questions/>},
-  {label:'成本共享评估和自进化开放信号',render:()=> <Future/>},
- ],
 };
+
+export const pages=upgradeChapter(lessons,flatPages,scenes);

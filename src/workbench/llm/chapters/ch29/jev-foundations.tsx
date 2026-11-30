@@ -3,20 +3,20 @@ import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,VerdictBadge,type Illustrati
 const base='https://aliyun.github.io/ai-agent-handbook/cases/jev/';
 export const sourceUrls:string[]=[base,base+'deep-dive.html',base+'harness-decisions.html',base+'agentcore-ticket-triage.html'];
 export const lessons:Lesson[]=[
-  {id:'ch29-jev-index',title:'决策专题导读',scene:'llm-ch29-jev-index',sourceUrl:sourceUrls[0],isOverview:true,steps:[
+  {id:'ch29-jev-index',title:'决策专题导读',scene:'llm-ch29-jev-index',isOverview:true,steps:[
     {title:'把“小而快的判断”从长篇生成中拆出来',anchor:'判断地图',lead:'决策模型给结构化判断，代码和Harness决定如何采用。',points:[{label:'输出',text:'分类、评分和是否判断适合程序分支'},{label:'控制',text:'候选、阈值、权限、执行和验收仍由系统负责'},{label:'来源',text:'将小而快的结构化判断从长生成链路中拆出'}],takeaway:'类型正确不保证判断正确，概率与置信度也不是成功收据。'},
     {title:'从原子判断到完整业务，哪里需要哪种证据？',anchor:'决策类型',lead:'模型机制、接入、路由与评测分别验证，不相互替代。',points:[{label:'起步',text:'理解类型化输入与概率含义，先接一个明确用途'},{label:'应用',text:'工单、模型路由和运维各用自身业务样本验证'},{label:'验收',text:'阈值、概率校准、回退与完整任务效果分开核对'}],takeaway:'示意数据、小规模演示与完整实验的证据强度须严格区分。'},
   ]},
-  {id:'ch29-jev-primitives',title:'决策类型与概率',scene:'llm-ch29-jev-primitives',sourceUrl:sourceUrls[1],steps:[
+  {id:'ch29-jev-primitives',title:'决策类型与概率',scene:'llm-ch29-jev-primitives',steps:[
     {title:'共享state，独立问题，返回预定义答案空间内的判断',anchor:'概率边界',lead:'Choice选项、Score等级、Noul命题对应不同语义。',points:[{label:'输入',text:'state提供必要材料，问题ID关联标准和答案'},{label:'三类型',text:'单选给分布，分档给分数，是非给成立概率'},{label:'组合',text:'多题可一次请求，代码按各题含义组合'}],takeaway:'明确规则与日期计算交给代码；不要把算术多跳推理塞给分类器。'},
     {title:'置信度高，是分布集中，不是“这题正确率就是这么高”',anchor:'接入内核',lead:'校准谈大量预测与实际频率，单次仍可能选错。',points:[{label:'概率',text:'反映候选结果倾向，目标业务需检查实际频率'},{label:'置信度',text:'Choice和Score概括分布集中度，不直接表示本题正确率'},{label:'结构',text:'选项内仍可能误判，不同原语问同题也可能不一致'}],takeaway:'RLCD具体架构与训练细节未完整公开，速度宣传不作为通用收益。'},
   ]},
-  {id:'ch29-jev-harness',title:'Harness决策接线',scene:'llm-ch29-jev-harness',sourceUrl:sourceUrls[2],steps:[
+  {id:'ch29-jev-harness',title:'Harness决策接线',scene:'llm-ch29-jev-harness',steps:[
     {title:'工具适用、调用放行、操作成功，是三个检查点',anchor:'信息与修订',lead:'工具筛选只改变候选目录，不改变权限和业务事实。',points:[{label:'筛选',text:'逐工具可多选，不确定或服务失败回退原目录'},{label:'防护',text:'具体调用执行前检查，强制模式失败拒绝保护动作'},{label:'事实',text:'原权限参数幂等仍校验，成功还需业务系统收据'}],takeaway:'路由先排不合格候选，阶段显式切换；语义通过不能当授权。'},
     {title:'压缩先归档，检索先ACL，修订只改文字不重放工具',anchor:'模式与故障',lead:'语义判断嵌入各位置，但每处保留原有安全与状态契约。',points:[{label:'信息',text:'不确定材料保留，归档失败不压缩，恢复不重执行'},{label:'证据',text:'先过滤权限，保留可纠正错误前提的事实'},{label:'输出',text:'最终稿有限次纯文本修订，不带工具，不重跑业务'}],takeaway:'监督与轨迹评估只观察建议，不能自行停止任务或提交完成。'},
     {title:'影子模式先收样本，各用途失败时的回退方向不同',anchor:'工单落地',lead:'通过、失败、证据不足与调用故障不能混成一个低分。',points:[{label:'状态',text:'区分明确不通过、证据不足与接口故障'},{label:'模式',text:'默认关闭，SHADOW记录建议，ENFORCE按用途采用'},{label:'预算',text:'单次超时不等于总预算，重试退避也计算入判断耗时'}],takeaway:'代码评审监督和在线轨迹评估仅OFF/SHADOW，离线脚本不证明模型效果。'},
   ]},
-  {id:'ch29-jev-ticket',title:'工单分诊与部署',scene:'llm-ch29-jev-ticket',sourceUrl:sourceUrls[3],steps:[
+  {id:'ch29-jev-ticket',title:'工单分诊与部署',scene:'llm-ch29-jev-ticket',steps:[
     {title:'分诊只定类别和优先级，诊断报告仍要查询业务依据',anchor:'包与交付',lead:'决策模型分类，生成模型结合工单和手册给复核建议。',points:[{label:'分类',text:'按影响范围和企业标准决定类别优先级，校验枚举'},{label:'资料',text:'工单查询与手册检索补事实和操作依据'},{label:'边界',text:'演示数据实际调用不等于生产根因确诊或修复完成'}],takeaway:'所有用户登录失败与发票补开分别处理，类别不是根因结论。'},
     {title:'代码包发布应用，Team再接任务归属与报告审核',anchor:'路由实践',lead:'平台就绪、服务调用与团队成果验收是不同证据层。',points:[{label:'打包',text:'应用运行依赖随JAR入ZIP，平台按启动配置运行'},{label:'更新',text:'OSS包覆盖不改运行快照，需显式更新Agent'},{label:'协作',text:'可信任务上下文传给Worker，Leader审核后用户验收'}],takeaway:'普通与流式调用都要验证，Team 高代码协作通常先按白名单受控开放。'},
   ]},
@@ -155,7 +155,4 @@ function TicketDelivery() {
 
 export const pages:IllustrationPages={
   'llm-ch29-jev-index':[{label:'决策专题的独立定位与三个可点击机制入口',render:(_p,s)=><Index select={s}/>},{label:'判断接口业务采用和完整任务收益的不同证据层',render:(_p,s)=><TopicEvidence select={s}/>}],
-  'llm-ch29-jev-primitives':[{label:'共享state下Choice Score Noul类型化决策输入输出',render:()=> <Primitives/>},{label:'单次分布置信度与跨样本业务概率校准的边界',render:()=> <Confidence/>}],
-  'llm-ch29-jev-harness':[{label:'工具候选具体调用授权业务收据分开的执行链',render:()=> <HarnessStages/>},{label:'压缩归档ACL证据记忆准入与纯文本修订边界',render:()=> <InformationAndRevision/>},{label:'四类Judge状态与不同用途影子强制失败回退方向',render:()=> <ModesAndErrors/>}],
-  'llm-ch29-jev-ticket':[{label:'结构化分诊工具查询生成报告与人工确认事项',render:()=> <TicketTriage/>},{label:'代码包服务调用任务归属报告审核与用户验收分层',render:()=> <TicketDelivery/>}],
 };

@@ -1,3 +1,4 @@
+import {isoScenes} from './ch02/stages';
 import type {Lesson} from '../../types';
 import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 
@@ -6,14 +7,14 @@ const guide='https://aliyun.github.io/ai-agent-handbook/architecture/';
 export const sourceUrls:string[]=[source,guide];
 
 export const lessons:Lesson[]=[
-  {id:'ch02-guide',title:'本章导读',scene:'llm-ch02-guide',isOverview:true,sourceUrl:guide,steps:[
+  {id:'ch02-guide',title:'本章导读',scene:'llm-ch02-guide',isOverview:true,steps:[
     {title:'组件都买齐了，为什么仍然不可靠？',anchor:'三种视图',lead:'架构先划清责任，再为自主性补齐保障。',points:[
       {label:'能力遗漏',text:'组件图回答有什么，不能替代责任分工'},
       {label:'责任混乱',text:'平台图明确执行、资源和策略分别归谁'},
       {label:'演示陷阱',text:'生命周期图把发布、证据与改进连起来'},
     ],takeaway:'按任务风险选择最低充分架构，不以组件数量判成熟。'},
   ]},
-  {id:'ch02-views',title:'2.1 三视图定责任',scene:'llm-ch02-views',sourceUrl:source,steps:[
+  {id:'ch02-views',title:'2.1 三视图定责任',scene:'llm-ch02-views',steps:[
     {title:'同一个状态库，要回答三个不同问题',anchor:'责任全景',lead:'三个视图互补，不能由一个推导出另一个。',points:[
       {label:'组件视图',text:'状态库保存任务事实，支持恢复'},
       {label:'平台视图',text:'资源方管理一致性、租户与保留期'},
@@ -30,7 +31,7 @@ export const lessons:Lesson[]=[
       {label:'调优验证',text:'用安全评估、红队和仿真检查措施有效性'},
     ],takeaway:'增加工具和凭证时，同时检查影响范围与验证能力。'},
   ]},
-  {id:'ch02-core',title:'2.2 编排与信息边界',scene:'llm-ch02-core',sourceUrl:source,steps:[
+  {id:'ch02-core',title:'2.2 编排与信息边界',scene:'llm-ch02-core',steps:[
     {title:'模型可替换，整套任务行为仍要回归',anchor:'任务循环',lead:'协议能兼容，不代表多步任务能力等价。',points:[
       {label:'路由依据',text:'任务类型、预算、数据边界与负载'},
       {label:'评估维度',text:'任务能力、上下文、工具稳定性和运营边界'},
@@ -52,7 +53,7 @@ export const lessons:Lesson[]=[
       {label:'Skill',text:'任务方法作为版本化资产，可验证与回滚'},
     ],takeaway:'按需把有用资产送入上下文，而非整库塞入窗口。'},
   ]},
-  {id:'ch02-action',title:'2.3 行动与恢复边界',scene:'llm-ch02-action',sourceUrl:source,steps:[
+  {id:'ch02-action',title:'2.3 行动与恢复边界',scene:'llm-ch02-action',steps:[
     {title:'发现能力，到真正执行之间有六道关',anchor:'隔离边界',lead:'工具描述、连接协议和执行环境各负不同责任。',points:[
       {label:'请求前',text:'选能力，再检查身份权限与参数'},
       {label:'执行后',text:'隔离执行后校验结果，记录状态与审计'},
@@ -69,7 +70,7 @@ export const lessons:Lesson[]=[
       {label:'恢复',text:'新实例读取进度，核对外部结果后继续'},
     ],takeaway:'重启进程解决可用性，正确续跑还要理解任务状态。'},
   ]},
-  {id:'ch02-platform',title:'2.4 平台落位与选型',scene:'llm-ch02-platform',sourceUrl:source,steps:[
+  {id:'ch02-platform',title:'2.4 平台落位与选型',scene:'llm-ch02-platform',steps:[
     {title:'执行、资源、控制，三面分工才能明确',anchor:'策略分发',lead:'集中定义策略，分布执行判定，异步汇回审计。',points:[
       {label:'执行面',text:'Worker、队列、沙箱和网关数据路径'},
       {label:'数据资源',text:'保存任务事实，并提供模型、工具和知识'},
@@ -86,7 +87,7 @@ export const lessons:Lesson[]=[
       {label:'自行运营',text:'全自托管可控性强，需要长期平台团队投入'},
     ],takeaway:'平台提供安全默认路径，应用保留业务组合选择权。'},
   ]},
-  {id:'ch02-lifecycle',title:'2.5 发布与证据闭环',scene:'llm-ch02-lifecycle',sourceUrl:source,steps:[
+  {id:'ch02-lifecycle',title:'2.5 发布与证据闭环',scene:'llm-ch02-lifecycle',steps:[
     {title:'发布的不只是代码，而是一套可追溯组合',anchor:'五阶段',lead:'Agent Release 绑定影响行为的六类要素。',points:[
       {label:'认知与编排',text:'模型路由预算、编排代码配置和终止条件'},
       {label:'信息与能力',text:'提示词知识技能版本、工具权限与凭证范围'},
@@ -476,33 +477,22 @@ function Redesign() {
   </>;
 }
 
-export const pages:IllustrationPages={
+const flatPages:IllustrationPages={
   'llm-ch02-guide':[{label:'第02章痛点与工程追问跳转地图',render:(_p,select)=><Overview select={select}/>}],
   'llm-ch02-views':[
     {label:'同一状态库在组件平台生命周期三个视图中的不同责任',render:()=> <ThreeViews/>},
     {label:'业务构建运行治理调优五责任域的主线与横向控制',render:()=> <Domains/>},
     {label:'安全横跨五个责任域的具体工程责任',render:()=> <Security/>},
   ],
-  'llm-ch02-core':[
-    {label:'模型路由降级与完整编排回归验证机制',render:()=> <ModelRouting/>},
-    {label:'编排语义循环与Runtime持续执行的任务状态接口',render:p=> <Orchestration paused={p}/>},
-    {label:'单次上下文视野与持久任务状态的分流及重建',render:()=> <ContextState/>},
-    {label:'Memory Knowledge Skill三类资产的来源治理与按需披露',render:()=> <Assets/>},
-  ],
-  'llm-ch02-action':[
-    {label:'能力选择授权校验隔离验证审计六个受控行动环节',render:()=> <SixGates/>},
-    {label:'沙箱技术可达范围与授权审批结果验证的分界',render:()=> <Sandbox/>},
-    {label:'事件检查点工作区制品的持久职责与跨实例恢复',render:()=> <Recovery/>},
-  ],
-  'llm-ch02-platform':[
-    {label:'执行面数据资源面控制面的分工策略下发与异步审计',render:()=> <Planes/>},
-    {label:'LLM MCP Agent三种网关粒度与高风险撤权补强',render:()=> <Gateways/>},
-    {label:'内嵌托管私有执行自托管四种部署拓扑的边界取舍',render:()=> <Deployment/>},
-  ],
-  'llm-ch02-lifecycle':[
-    {label:'Agent Release绑定六类行为要素并关联生产任务',render:()=> <Release/>},
-    {label:'五阶段证据闭环以及调优治理返回架构的反馈',render:p=> <Lifecycle paused={p}/>},
-    {label:'生产轨迹实验候选补丁门禁灰度回滚的受控改进闭环',render:p=> <EvidenceLoop paused={p}/>},
-    {label:'局部候选补丁与结构性架构重设计的分支判断',render:()=> <Redesign/>},
-  ],
 };
+
+// Chapter-local isometric stages preserve the lesson's spatial identities.
+export const pages:IllustrationPages={...flatPages};
+for (const lesson of lessons) {
+ const renderStage=isoScenes[lesson.scene];
+ if (!renderStage) continue;
+ lesson.steps.forEach(step=>{step.animated=true;step.anchor=step.anchor.slice(0,6);});
+ pages[lesson.scene]=lesson.steps.map((step,index)=>({
+  label:step.title,canvas:'iso' as const,render:paused=>renderStage(index,paused),
+ }));
+}

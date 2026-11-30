@@ -1,3 +1,5 @@
+import {upgradeChapter} from './ch16-30-stage';
+import {scenes} from './ch28/sandbox';
 import type {Lesson,LessonStep} from '../../types';
 import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const guide='https://aliyun.github.io/ai-agent-handbook/cases/';
@@ -9,28 +11,28 @@ const topsports=hub+'topsports.html';
 export const sourceUrls:string[]=[guide,hub,minimax,shinewing,bilibili,topsports];
 const st=(title:string,anchor:string,lead:string,p:[string,string][],takeaway:string):LessonStep=>({title,anchor,lead,points:p.map(([label,text])=>({label,text})),takeaway});
 export const lessons:Lesson[]=[
-  {id:'ch28-overview',title:'本章导读',scene:'llm-ch28-overview',isOverview:true,sourceUrl:hub,steps:[
+  {id:'ch28-overview',title:'本章导读',scene:'llm-ch28-overview',isOverview:true,steps:[
     st('客户、内容、办公与门店，四种约束不能用同一套答案','海量写入','业务目标不同，底座、能力组织和验收口径也不同。',[['记忆数据','MiniMax聚焦对话数据存取与潮汐负载'],['企业协同','信永中和连接统一入口、专业Agent与系统'],['内容零售','B站提取群体洞察，滔搏交付可执行经营动作']],'以下机制来自四篇案例，报告数字受限于各自场景边界，不推成普遍收益。'),
   ]},
-  {id:'ch28-minimax',title:'28.1 长周期记忆底座',scene:'llm-ch28-minimax',sourceUrl:minimax,steps:[
+  {id:'ch28-minimax',title:'28.1 长周期记忆底座',scene:'llm-ch28-minimax',steps:[
     st('多模态对话越存越多，单主写入与大字段同时承压','弹性计算','MiniMax案例先解决数据承载，不直接等于记忆推理质量。',[['业务压力','角色模板、对话、音视频等数据持续增长'],['写入扩展','PolarDB Limitless多主把写入分散到Shard'],['在线迭代','分布式DDL支持不停服的表结构演进']],'数据能保存和快速读取，不证明Agent已正确选择、遗忘或理解记忆。'),
     st('计算所有权变化，不必每次搬走物理数据','大字段','共享存储让弹性主要调整计算与分区所有权。',[['峰谷矛盾','峰值保障与低谷闲置成本需要同时处理'],['解耦机制','PolarStore承载共享数据，计算节点按负载调整'],['状态迁移','保留元数据与事务边界，避免把扩容当零成本']],'秒级扩缩容属于特定架构陈述，正式采用需按负载和实例条件验证。'),
     st('大字段优化与冷热分层，处理两类不同瓶颈','收益边界','活跃对话要快，低频历史可用另一种成本与延迟。',[['大字段','列存布局、局部更新与网络优化减少处理开销'],['高频点查','按用户拉对话流依赖异步执行与缓存'],['冷热区分','热数据响应与冷历史检索不应混成一个SLO']],'注意区分已落地实践与后续演进方向，不能把展望全部当上线完成。'),
     st('外部案例的性能与成本报告，不能替代自己的压测基线','办公协同','报告收益受限于特定业务负载，测试条件仍需补齐。',[['报告性能','案例实测千亿级对话表读写提升超3倍'],['报告成本','案例实测计算降50%、存储降75%'],['口径缺口','缺少完整压测配置、窗口与对照条件'],['建议验收','相同数据规模与流量下核延迟、事务和总成本']],'数据库收益与业务记忆正确率是两层结论，不用一个百分比代替。'),
   ]},
-  {id:'ch28-shinewing',title:'28.2 办公多智能体',scene:'llm-ch28-shinewing',sourceUrl:shinewing,steps:[
+  {id:'ch28-shinewing',title:'28.2 办公多智能体',scene:'llm-ch28-shinewing',steps:[
     st('专业服务员工需要统一入口，也需要专业能力分工','系统连接','AgentCore组织专业Agent，业务方负责场景与集成。',[['角色分工','知识制度、OA、企业查询和文档辅助分别承担任务'],['统一入口','管理Agent识别任务，复杂时拆解和汇总'],['责任边界','企业规划知识与系统，平台方提供技术支持']],'统一管理不意味着各类Agent共享全部企业数据或相同权限。'),
     st('从制度问答到工时填报，读与写需要不同核验','模型治理','系统通过MCP开放能力，动作仍在授权范围内发生。',[['只读查询','制度知识、工时和企业信息各有来源'],['写入服务','工时填报要关联员工身份、目标与操作记录'],['实际验收','建议读回OA结果，不能用对话回执代替成功']],'案例未给每种业务动作的完整协议，读回与审批是建议核验项。'),
     st('AI网关统一模型入口，集中处理稳定性与成本','实施范围','路由、认证、限流、敏感防护与用量归因共同实施。',[['多模型','主模型延迟或异常时按策略选择备用'],['用量成本','按部门、Agent与模型统计调用和Token'],['安全审计','身份权限、数据保护与过程记录关联']],'模型Fallback只是调用连续性机制，备用模型仍需验证业务效果。'),
     st('最后一周联调上线，不代表整个项目只花一周','内容洞察','实施时间与业务收益需分清前期准备与最终联调阶段。',[['已报告','一周指最终上线阶段的联调、配置与测试'],['已有结果','统一企业入口和多类办公能力逐步形成'],['后续方向','跨系统协同、经营分析等仍含探索计划'],['指标范围','缺少统一节时比例时，需按场景另验']],'不要把上线受理、使用便利和专业服务质量提升混为已量化事实。'),
   ]},
-  {id:'ch28-bilibili',title:'28.3 全域内容洞察',scene:'llm-ch28-bilibili',sourceUrl:bilibili,steps:[
+  {id:'ch28-bilibili',title:'28.3 全域内容洞察',scene:'llm-ch28-bilibili',steps:[
     st('内容中的品牌反馈，不会自动变成标准商业实体','模型协同','视频与互动先结构化，再形成群体层面的商业洞察。',[['多模态','ASR、关键帧OCR与多模态模型提取语义'],['标签体系','类目、属性、属性值和品牌SPU共同描述'],['实体挂靠','非标准名称对齐到标准产品库']],'去标识化群体分析不同于个人画像，不能把讨论意向当真实购买。'),
     st('大小模型分工：大模型探索语义，小模型处理高频任务','过滤流水','按内容体裁与商业标签形成M×N洞察矩阵。',[['大模型','挖掘标签体系与处理复杂多模态语义'],['小模型','在实体抽取、过滤和匹配等任务控制成本延迟'],['底座服务','训练推理调度与数据库模型算子各有层次']],'模型组合不是固定优劣顺序，需分别校验准确率、召回与成本。'),
     st('评论先过滤，再关联实体，最后挖意图和属性','数据边界','减少无关内容进入昂贵分析，把预算用到相关材料。',[['商业过滤','轻量NLP筛可能涉及品牌与产品的文本'],['语义关联','识别类目、品牌、SPU及其关系'],['高阶挖掘','群体兴趣、购买意愿与关注属性结构化'],['错误传播','建议检查过滤漏召回与下游误识别']],'案例实测多数互动非商业内容，但不能据此无条件采用相同过滤阈值。'),
     st('库内模型算子减少搬运，不代表整条链路无出域','洞察验收','标准实体对齐与群体洞察应分别验证。',[['库内路径','SQL调用模型算子完成产品类目与实体挂靠'],['外部协同','案例也联动通用大模型，需核实具体数据流'],['落地应用','哔哩指数、选UP主、洞察报告等使用此体系'],['收益边界','仍需结合自身转化复算 ROI，建议核验业务结果']],'内容讨论、营销触达与真实转化有不同证据，不能一条语义推完因果。'),
   ]},
-  {id:'ch28-topsports',title:'28.4 零售能力运营',scene:'llm-ch28-topsports',sourceUrl:topsports,steps:[
+  {id:'ch28-topsports',title:'28.4 零售能力运营',scene:'llm-ch28-topsports',steps:[
     st('平台管资源与协作，零售经验决定专业能力','训练归因','资源、Skill、专业Agent与Team Leader逐层组织。',[['共用底座','知识、数据、MCP与API避免每项目重接'],['岗位能力','经营、商品、陪练、会员、营销各有职责'],['资源边界','Workspace、角色和凭证限定本店授权范围'],['业务责任','什么算合格、何时人确认仍由企业定义']],'多个Agent能独立运行，不意味着一起就能完成业务协作。'),
     st('销量偏差不等于员工不会卖，练货前先核实原因','经营动作','先确认真实训练需求，再让商品和陪练能力接力。',[['分析提示','经营Agent发现销售偏差，现场确认需求'],['训练依据','商品Agent提供资料、卖点与搭配'],['练习反馈','陪练互动后安排补练，并观察实际服务表现'],['规模边界','案例单月练货数与商品数只代表使用规模']],'训练次数多不能证明能力提升，销售问题也可能来自库存或其他因素。'),
     st('线索与周末经营，交给店长的是准备好的行动','持续运营','AI串联分析准备，人确认并执行，业务反馈回到下一轮。',[['线索准备','经营会员筛顾客，商品匹配，营销备沟通'],['门店计划','结合经营、库存与会员，允许追问修改'],['权限限制','共享能力不等于跨门店共享数据'],['报告范围','2 小时缩短至约 20 分钟为单次经营分析表现']],'顾客维护由店长确认跟进；不能把分析节时当成交或利润提升。'),
@@ -337,30 +339,8 @@ function Operate() {
     <Caption y={475}>上线后共同负责有效性；调用量增加不等于自动进化，关键执行责任仍由人承担</Caption>
   </>;
 }
-export const pages:IllustrationPages={
+const flatPages:IllustrationPages={
   'llm-ch28-overview':[{label:'四类客户运营约束与案例可点击问题入口',render:(_p,select)=><Index select={select}/>}],
-  'llm-ch28-minimax':[
-    {label:'MiniMax海量对话多主Shard写入与数据承载边界',render:()=> <Writes/>},
-    {label:'PolarStore共享数据与计算所有权弹性调整',render:()=> <Elastic/>},
-    {label:'大字段实时访问与长周期冷热数据成本延迟区别',render:()=> <Fields/>},
-    {label:'读写性能与成本收益与测试条件缺口 建议迁移核验',render:()=> <MiniMetrics/>},
-  ],
-  'llm-ch28-shinewing':[
-    {label:'信永中和统一入口管理Agent与四类专业能力',render:()=> <OfficeTeam/>},
-    {label:'制度信息检索与OA写入的权限和验收层次',render:()=> <OA/>},
-    {label:'统一AI网关主备模型 成本归因与安全审计',render:()=> <OfficeGateway/>},
-    {label:'前期建设 最后一周联调 正式上线与未来探索分界',render:()=> <OfficeScope/>},
-  ],
-  'llm-ch28-bilibili':[
-    {label:'B站多模态提取 商业标签实体与标准产品库对齐',render:()=> <Entity/>},
-    {label:'商业标签乘内容体裁矩阵与大小模型任务分工',render:()=> <Matrix/>},
-    {label:'轻量过滤 实体关联 意图属性挖掘三级成本漏斗',render:()=> <Filter/>},
-    {label:'PolarDB for AI库内SQL模型挂靠与全链路数据边界',render:()=> <InDatabase/>},
-  ],
-  'llm-ch28-topsports':[
-    {label:'滔搏资源 Skill 专业Agent Team Leader与治理层次',render:()=> <RetailLayers/>},
-    {label:'销售偏差现场核实 商品依据 陪练反馈与效果归因',render:()=> <Training/>},
-    {label:'顾客维护准备到店长确认 本店权限与单次节时范围',render:()=> <ActionReady/>},
-    {label:'Business Loop与AgentLoop 三方持续运营和退出机制',render:()=> <Operate/>},
-  ],
 };
+
+export const pages=upgradeChapter(lessons,flatPages,scenes);

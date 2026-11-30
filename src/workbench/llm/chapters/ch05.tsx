@@ -1,45 +1,46 @@
+import {isoScenes} from './ch05/stages';
 import type {Lesson} from '../../types';
 import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const source='https://aliyun.github.io/ai-agent-handbook/build/chapter-05.html';
 export const sourceUrls=['https://aliyun.github.io/ai-agent-handbook/build/',source];
 
 export const lessons:Lesson[]=[
-  {id:'ch05-overview',title:'本章导读',scene:'llm-ch05-overview',isOverview:true,sourceUrl:source,steps:[
+  {id:'ch05-overview',title:'本章导读',scene:'llm-ch05-overview',isOverview:true,steps:[
     {title:'窗口装不下任务世界，哪些信息绝不能丢？',anchor:'信息边界',lead:'窗口是本轮工作视图，不是任务的权威数据库。',points:[{label:'窗口有限',text:'日志越塞越多，审批与目标反而被淹没'},{label:'事实外置',text:'先保存真实状态，再压缩叙述历史'},{label:'资产复用',text:'经验、企业事实与方法各有治理责任'}],takeaway:'看过、记住、获准执行，是三件不同的事。'},
   ]},
-  {id:'ch05-context',title:'5.1 本轮该看见什么',scene:'llm-ch05-context',sourceUrl:source,steps:[
+  {id:'ch05-context',title:'5.1 本轮该看见什么',scene:'llm-ch05-context',steps:[
     {title:'先隔离身份，再找相关材料',anchor:'先过滤',lead:'越权材料进入候选上下文时，隔离就已经失败。',points:[{label:'错误顺序',text:'跨租户召回，再要求模型不要泄漏'},{label:'正确顺序',text:'身份定作用域，权限过滤后才做相关排序'},{label:'信任分层',text:'外部网页是数据，不能覆盖平台政策'}],takeaway:'相似度不能决定读取权限。'},
     {title:'给关键约束留位置，而非平均分配窗口',anchor:'留出预算',lead:'上下文预算随任务阶段变化，输出空间也要预留。',points:[{label:'固定底线',text:'规则、目标、状态和验收条件不得挤掉'},{label:'动态额度',text:'实施期偏重工具，验收期偏重证据'},{label:'重复材料',text:'去重、摘要或换成按需读取的引用'}],takeaway:'更长的窗口也不能代替选择信息。'},
     {title:'同一段文本，来源与版本可能完全不同',anchor:'输入清单',lead:'Manifest解释模型为何看见这些材料。',points:[{label:'来源证据',text:'记录稳定ID、作用域、版本和内容摘要'},{label:'选择依据',text:'记录权限、信任等级与选中原因'},{label:'变换证据',text:'保留Token数及摘要、截断、引用方式'}],takeaway:'排查错误先核对模型是否看见正确材料。'},
   ]},
-  {id:'ch05-compact',title:'5.2 压缩后还能接着做',scene:'llm-ch05-compact',sourceUrl:source,steps:[
+  {id:'ch05-compact',title:'5.2 压缩后还能接着做',scene:'llm-ch05-compact',steps:[
     {title:'审批藏在旧消息里，截断就会制造事故',anchor:'先落事实',lead:'影响后续行动的事实，必须先进入权威状态。',points:[{label:'先提交',text:'保存审批、对象ID、工具结果和预算消耗'},{label:'后压缩',text:'摘要覆盖事件范围，事实与推测分开'},{label:'再验证',text:'重建后检查目标、阻塞、权限和证据'}],takeaway:'摘要不能重新决定已经发生的业务事实。'},
-    {title:'三万行扫描结果，别让每轮都重复搬运',anchor:'结果卸载',lead:'大结果退出窗口，但必须留下稳定可查的引用。',points:[{label:'完整原件',text:'扫描文件保留版本、权限与校验摘要'},{label:'活动窗口',text:'只保留漏洞摘要、阻断项和范围读取入口'},{label:'再次取用',text:'需要某项证据时，按范围取回原文'}],takeaway:'过期临时URL不能充当恢复依据。'},
+    {title:'三万行扫描结果，别让每轮都重复搬运',anchor:'结果卸载',lead:'大结果退出窗口，但必须留下稳定可查的引用。',points:[{label:'完整原件',text:'扫描文件保留版本、权限与校验摘要'},{label:'活动窗口',text:'只保留漏洞摘要、阻断项和范围读取入口'},{label:'再次取用',text:'需要某项证据时，按范围取回源材料'}],takeaway:'过期临时URL不能充当恢复依据。'},
     {title:'换一个窗口，不必让任务重新开工',anchor:'交接验证',lead:'重置依靠一致继续点，不靠重放整段聊天。',points:[{label:'交接包',text:'目标、计划、事实、产物、等待项和预算'},{label:'重新装配',text:'交接包结合当前Task状态与环境事实'},{label:'质量指标',text:'检查事实保留、续行成功、矛盾与引用可用'}],takeaway:'压缩省下的Token，要扣除额外读取与压缩成本。'},
   ]},
-  {id:'ch05-state',title:'5.3 状态放在哪一层',scene:'llm-ch05-state',sourceUrl:source,steps:[
+  {id:'ch05-state',title:'5.3 状态放在哪一层',scene:'llm-ch05-state',steps:[
     {title:'用户换手机，修复任务不该换一个身份',anchor:'三种边界',lead:'Call、Session、Task分别标记请求、交互和目标。',points:[{label:'Call',text:'一次请求，携带当前身份与临时凭证'},{label:'Session',text:'交互连续性，一条会话可以含多个任务'},{label:'Task',text:'可跨会话和节点，保留目标与验收证据'}],takeaway:'把Task ID等同聊天线程，会卡住后台与跨端续接。'},
     {title:'存了快照，不代表能安全重放动作',anchor:'恢复位置',lead:'事件、快照、检查点各回答不同的恢复问题。',points:[{label:'事件日志',text:'解释发生经过，支持审计与状态重建'},{label:'状态快照',text:'快速读取当前聚合视图'},{label:'安全检查点',text:'另含继续点、幂等信息与环境依赖'}],takeaway:'工具事务未完成时，不能把任意保存点叫检查点。'},
     {title:'文件写出来，只完成了产物生命周期的起点',anchor:'产物验收',lead:'Workspace承载工作过程，Ready仍需独立验收。',points:[{label:'输入与草稿',text:'保留来源，临时探索按期清理'},{label:'状态与证据',text:'计划和继续点可查，测试证据单独保留'},{label:'发布门槛',text:'Draft经验证才Ready，发布另需授权'}],takeaway:'Framework、SDK、托管路径都要交代状态由谁保存。'},
   ]},
-  {id:'ch05-assets',title:'5.4 经验与事实分开',scene:'llm-ch05-assets',sourceUrl:source,steps:[
+  {id:'ch05-assets',title:'5.4 经验与事实分开',scene:'llm-ch05-assets',steps:[
     {title:'一次成功，不该自动变成全公司的通用规律',anchor:'经验门禁',lead:'Memory是选择性经验，不是无限追加的聊天仓库。',points:[{label:'先判价值',text:'未来是否会复用，是否有结果证据'},{label:'绑定条件',text:'租户、项目、时效、来源与适用前提'},{label:'冲突处理',text:'保留来源版本，高影响冲突需复核'}],takeaway:'未验证猜测不固化；过时经验要衰减、纠正或删除。'},
     {title:'历史修复经验，不能覆盖今天生效的发布制度',anchor:'事实归属',lead:'Knowledge提供权威事实，Memory提供有条件的经验。',points:[{label:'知识责任',text:'制度与业务数据由内容所有者维护'},{label:'记忆责任',text:'任务经验由用户、项目或Harness治理'},{label:'读取时机',text:'实时强一致事实优先查询权威工具'}],takeaway:'检索命中不是事实有效，更不是操作授权。'},
     {title:'四类记忆应该去不同的位置',anchor:'复用位置',lead:'当前状态、历史结果、稳定事实和行动方法不要混存。',points:[{label:'当前工作',text:'Working放Task，Episodic保留条件与结果'},{label:'稳定事实',text:'Semantic记来源与更新时间'},{label:'成熟方法',text:'Procedural验证稳定后升级为Skill'}],takeaway:'原始记忆流水保留来源，长期记忆另行合并与去重。'},
   ]},
-  {id:'ch05-skills',title:'5.5 方法按需加载',scene:'llm-ch05-skills',sourceUrl:source,steps:[
+  {id:'ch05-skills',title:'5.5 方法按需加载',scene:'llm-ch05-skills',steps:[
     {title:'几百个Skill，不必每轮把说明书全部塞进来',anchor:'渐进披露',lead:'发现、选择、执行三层披露，减少误选与窗口开销。',points:[{label:'发现',text:'只暴露名称、适用条件与主要风险'},{label:'选择',text:'核对依赖、版本、环境与当前权限'},{label:'执行',text:'真正需要才读具体脚本、模板和参考'}],takeaway:'发现一个Skill，不等于它在当前任务可以执行。'},
     {title:'Tool是动作，Skill是如何正确组合动作',anchor:'方法边界',lead:'稳定步骤交给脚本，模糊判断留给模型。',points:[{label:'确定步骤',text:'格式校验、依赖查询与测试由工具执行'},{label:'语义判断',text:'比较方案、解释异常、根据证据调整'},{label:'权限不变',text:'脚本仍经过行动检查、沙箱与审批'}],takeaway:'“按Skill执行”不能突破只读模式或生产权限。'},
     {title:'一次修复成功，还差测试和发布才是可复用资产',anchor:'版本治理',lead:'Skill的版本、依赖与回归结果必须随任务可追溯。',points:[{label:'提取方法',text:'去掉一次性路径和任务ID，补齐测试'},{label:'受控发布',text:'领域与安全评审后进入允许作用域'},{label:'效果复核',text:'比较成功率、成本、错误与人工修改量'}],takeaway:'线上绑定明确版本，不能依赖不可追溯的latest。'},
   ]},
-  {id:'ch05-govern',title:'5.6 资产撤回与回归',scene:'llm-ch05-govern',sourceUrl:source,steps:[
-    {title:'删掉向量，摘要和缓存里可能还留着秘密',anchor:'彻底撤回',lead:'删除必须沿稳定资产ID追踪整个派生链。',points:[{label:'先止读',text:'停止新读取与上下文注入'},{label:'清派生',text:'原文、切片、向量、摘要和缓存一起处理'},{label:'改引用',text:'更新Manifest与Skill，验证受影响版本'}],takeaway:'降低检索权重是遗忘策略，不等于数据已经撤回。'},
+  {id:'ch05-govern',title:'5.6 资产撤回与回归',scene:'llm-ch05-govern',steps:[
+    {title:'删掉向量，摘要和缓存里可能还留着秘密',anchor:'彻底撤回',lead:'删除必须沿稳定资产ID追踪整个派生链。',points:[{label:'先止读',text:'停止新读取与上下文注入'},{label:'清派生',text:'源材料、切片、向量、摘要和缓存一起处理'},{label:'改引用',text:'更新Manifest与Skill，验证受影响版本'}],takeaway:'降低检索权重是遗忘策略，不等于数据已经撤回。'},
     {title:'只改了一份知识，也可能让线上Agent退化',anchor:'资产回归',lead:'信息资产的更新与代码一样需要分层回归。',points:[{label:'变更分析',text:'结构权限校验，定位受影响任务与Agent'},{label:'灰度比较',text:'按场景、租户、风险比较成本与效果'},{label:'监测回滚',text:'检查引用、泄漏、记忆误用和上下文膨胀'}],takeaway:'托管Session与执行环境，不替企业治理知识和经验。'},
   ]},
 ];
 
 function Overview({select}:{select?:SelectLesson}) {
-  const qs=[['ch05-context','看见了相似材料，为什么仍不能读？','身份过滤先于相关性排序'],['ch05-compact','窗口满了，怎样不把审批一起忘掉？','权威事实先提交，再重建窗口'],['ch05-state','会话还在，任务为何仍无法恢复？','请求、交互、任务各有状态'],['ch05-assets','昨天的成功，今天能直接照搬吗？','经验条件与权威事实分开'],['ch05-skills','几百种方法，如何只拿当前这一种？','渐进披露与可测试版本'],['ch05-govern','原文删了，怎么确认所有副本撤回？','沿派生链删除并做反退化']];
+  const qs=[['ch05-context','看见了相似材料，为什么仍不能读？','身份过滤先于相关性排序'],['ch05-compact','窗口满了，怎样不把审批一起忘掉？','权威事实先提交，再重建窗口'],['ch05-state','会话还在，任务为何仍无法恢复？','请求、交互、任务各有状态'],['ch05-assets','昨天的成功，今天能直接照搬吗？','经验条件与权威事实分开'],['ch05-skills','几百种方法，如何只拿当前这一种？','渐进披露与可测试版本'],['ch05-govern','源材料删了，怎么确认所有副本撤回？','沿派生链删除并做反退化']];
   return <>
     <Heading title="有限窗口，面对持续增长的任务世界" sub="同一漏洞修复：公告、代码、扫描、审批、补丁都在增长，模型不能每轮全带走"/>
     <DiagramZone x={55} y={105} w={690} h={85} title="先立住边界" hue="lavender">
@@ -93,7 +94,7 @@ function Manifest() {
     <Card x={55} y={235} w={240} h={70} title="候选：无关用户记忆" sub="作用域不匹配" hue="muted"/>
     <Arrow points={[[295,145],[400,145]]} label="选中"/>
     <Arrow points={[[295,270],[400,270]]} label="排除"/>
-    <DiagramZone x={400} y={110} w={345} h={300} title="本轮Manifest：不存敏感原文" hue="lavender">
+    <DiagramZone x={400} y={110} w={345} h={300} title="本轮Manifest：不存敏感源材料" hue="lavender">
       <Tiny x={573} y={158} w={290} label="source_id / scope / version / hash"/>
       <Tiny x={573} y={217} w={290} label="权限依据 / 信任等级 / 选择原因"/>
       <Tiny x={573} y={276} w={290} label="实际Token数 / 摘要或引用化"/>
@@ -286,7 +287,7 @@ function SkillRelease() {
 }
 function Delete() {
   return <>
-    <Heading title="真正撤回一条资料，要沿派生关系把它收干净" sub="稳定资产ID让原文、切片、向量、缓存、总结与Skill引用能够互相追踪"/>
+    <Heading title="真正撤回一条资料，要沿派生关系把它收干净" sub="稳定资产ID让源材料、切片、向量、缓存、总结与Skill引用能够互相追踪"/>
     <Tiny x={400} y={110} w={300} label="先禁止新读取与Context注入"/>
     <Card x={70} y={185} w={175} h={65} title="原始文档 / Memory" sub="稳定ID、来源与保留期限" hue="blue"/>
     <Card x={330} y={185} w={165} h={65} title="切片 / 向量 / 缓存" sub="删除或隔离派生副本" hue="lavender"/>
@@ -315,7 +316,7 @@ function Regression() {
     </>;
 }
 
-export const pages:IllustrationPages={
+const flatPages:IllustrationPages={
   'llm-ch05-overview':[{label:'信息边界问题导读',render:(_,select)=>
     <Overview select={select}/>}],
   'llm-ch05-context':[
@@ -323,28 +324,17 @@ export const pages:IllustrationPages={
     {label:'按阶段分配上下文预算',render:()=> <Budget/>},
     {label:'输入来源版本清单',render:()=> <Manifest/>},
   ],
-  'llm-ch05-compact':[
-    {label:'先提交事实再压缩',render:()=> <Commit/>},
-    {label:'工具大结果按需卸载',render:()=> <Evict/>},
-    {label:'窗口继续点与质量验证',render:()=> <Continuation/>},
-  ],
-  'llm-ch05-state':[
-    {label:'请求会话任务独立关联',render:()=> <Identities/>},
-    {label:'日志快照检查点区别',render:()=> <Checkpoint/>},
-    {label:'外部工作区与产物状态',render:()=> <Workspace/>},
-  ],
-  'llm-ch05-assets':[
-    {label:'记忆写入验证门禁',render:()=> <MemoryGate/>},
-    {label:'企业事实与经验权威边界',render:()=> <Knowledge/>},
-    {label:'四类记忆各自归位',render:()=> <MemoryTypes/>},
-  ],
-  'llm-ch05-skills':[
-    {label:'能力渐进式披露三层',render:()=> <Disclosure/>},
-    {label:'模型判断与确定性脚本',render:()=> <SkillParts/>},
-    {label:'方法资产测试发布回归',render:()=> <SkillRelease/>},
-  ],
-  'llm-ch05-govern':[
-    {label:'信息撤回派生清理链',render:()=> <Delete/>},
-    {label:'信息资产反退化发布',render:()=> <Regression/>},
-  ],
 };
+
+// Chapter-local isometric stages preserve the lesson's spatial identities.
+const expansion = lessons.find(lesson => lesson.scene === "llm-ch05-govern");
+if (expansion) expansion.steps.push({"title":"旧引用清除后，仍要验证新装配是否退化","anchor":"回归确认","lead":"删除完成与新版本可用需要分别证明。","points":[{"label":"清理核验","text":"确认切片、摘要、缓存和运行注入入口均失效"},{"label":"行为核验","text":"同一任务集核对事实保留、权限与输出质量"},{"label":"回退条件","text":"不复活已撤回数据，回退到仍获授权的组合"}],"takeaway":"回滚应用版本不能顺便恢复已被删除的秘密。"});
+export const pages:IllustrationPages={...flatPages};
+for (const lesson of lessons) {
+ const renderStage=isoScenes[lesson.scene];
+ if (!renderStage) continue;
+ lesson.steps.forEach(step=>{step.animated=true;step.anchor=step.anchor.slice(0,6);});
+ pages[lesson.scene]=lesson.steps.map((step,index)=>({
+  label:step.title,canvas:'iso' as const,render:paused=>renderStage(index,paused),
+ }));
+}

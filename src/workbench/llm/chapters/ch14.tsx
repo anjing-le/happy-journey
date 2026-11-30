@@ -1,16 +1,17 @@
+import {isoScenes} from './ch14/stages';
 import type {Lesson} from '../../types';
 import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const source='https://aliyun.github.io/ai-agent-handbook/governance/chapter-14.html';
 export const sourceUrls:string[]=['https://aliyun.github.io/ai-agent-handbook/governance/',source];
 export const lessons:Lesson[]=[
-  {id:'ch14-overview',title:'本章导读',scene:'llm-ch14-overview',isOverview:true,sourceUrl:sourceUrls[0],steps:[
+  {id:'ch14-overview',title:'本章导读',scene:'llm-ch14-overview',isOverview:true,steps:[
     {title:'挡住外部攻击以后，Agent就不会越界了吗？',anchor:'行动链路',lead:'Agent既可能被操纵，也可能自主做出越权行动。',points:[
       {label:'防护',text:'保护应用、模型、数据、供应链和运行环境'},
       {label:'管控',text:'身份、逐次授权、高危确认与出域检查约束行动'},
       {label:'闭环',text:'资产和行为证据联动网关、网络与任务处置'},
     ],takeaway:'安全事件统计与产品宣传不作通用保证，机制效果仍需实测。'},
   ]},
-  {id:'ch14-application',title:'14.1 应用与行动链安全',scene:'llm-ch14-application',sourceUrl:source,steps:[
+  {id:'ch14-application',title:'14.1 应用与行动链安全',scene:'llm-ch14-application',steps:[
     {title:'恶意内容可能沿摘要和工具返回变成新指令',anchor:'下游校验',lead:'外部数据保留来源，不能在转述中升级为授权。',points:[
       {label:'输入',text:'网页、邮件、文档和检索记录可能携带诱导'},
       {label:'工具',text:'描述误导与实现夹带操作是两层不同风险'},
@@ -27,7 +28,7 @@ export const lessons:Lesson[]=[
       {label:'处置',text:'异常时限速阻断并暂停任务，停止后续调用'},
     ],takeaway:'拒绝钱包攻击关注完整过程成本，不只看单次接口限制。'},
   ]},
-  {id:'ch14-model',title:'14.2 模型输入输出防护',scene:'llm-ch14-model',sourceUrl:source,steps:[
+  {id:'ch14-model',title:'14.2 模型输入输出防护',scene:'llm-ch14-model',steps:[
     {title:'输入、推理与输出各有风险，不能只过滤用户提问',anchor:'检测分工',lead:'多模态输入、知识召回、函数参数与生成结果一起检查。',points:[
       {label:'输入',text:'对抗样本、隐藏指令与恶意文件影响模型判断'},
       {label:'推理',text:'越狱、知识爬取和函数调用劫持改变行为'},
@@ -44,8 +45,8 @@ export const lessons:Lesson[]=[
       {label:'迭代',text:'跟随新任务、多模态与攻击方式更新验证样本'},
     ],takeaway:'模型自带拒答不稳定，不能把数据保护完全寄托于模型。'},
   ]},
-  {id:'ch14-data',title:'14.3 数据全生命周期',scene:'llm-ch14-data',sourceUrl:source,steps:[
-    {title:'不只保护上传原文，还要覆盖切片、向量、模型和日志',anchor:'访问处理',lead:'六个数据阶段都需要可核验的控制与责任边界。',points:[
+  {id:'ch14-data',title:'14.3 数据全生命周期',scene:'llm-ch14-data',steps:[
+    {title:'不只保护上传源材料，还要覆盖切片、向量、模型和日志',anchor:'访问处理',lead:'六个数据阶段都需要可核验的控制与责任边界。',points:[
       {label:'收集',text:'确认来源、分类分级、脱敏与投毒风险'},
       {label:'传输存储',text:'加密、租户隔离与密钥管理匹配数据等级'},
       {label:'衍生',text:'训练参数、提示答案、中间结果和观测日志同样纳管'},
@@ -61,7 +62,7 @@ export const lessons:Lesson[]=[
       {label:'关键节点',text:'高影响删除校验目标与范围，告警不能靠惯性点确认'},
     ],takeaway:'“已点确认”只证明一个交互动作，不证明删除范围理解正确。'},
   ]},
-  {id:'ch14-identity',title:'14.4 身份与动态授权',scene:'llm-ch14-identity',sourceUrl:source,steps:[
+  {id:'ch14-identity',title:'14.4 身份与动态授权',scene:'llm-ch14-identity',steps:[
     {title:'发现影子Agent之后，要把数字身份连到实际资源',anchor:'令牌收敛',lead:'唯一Agent身份关联人员、执行者、凭证和生命周期。',points:[
       {label:'资产',text:'盘点Agent、会话、工具技能、连接器与非人凭证'},
       {label:'凭证',text:'长期秘密集中加密托管，运行时提供短期必要令牌'},
@@ -78,7 +79,7 @@ export const lessons:Lesson[]=[
       {label:'审计',text:'关联用户、Agent、凭证获取与实际下游操作'},
     ],takeaway:'入站允许使用助手，不等于出站拥有用户全部资源的访问权。'},
   ]},
-  {id:'ch14-infrastructure',title:'14.5 运行环境与网络',scene:'llm-ch14-infrastructure',sourceUrl:source,steps:[
+  {id:'ch14-infrastructure',title:'14.5 运行环境与网络',scene:'llm-ch14-infrastructure',steps:[
     {title:'有资产风险清单，还要有能落实的隔离与暂停',anchor:'会话隔离',lead:'资产发现、漏洞、暴露面和密钥风险关联具体工作负载。',points:[
       {label:'发现',text:'主机容器模型服务及Agent工具凭证进入统一视图'},
       {label:'关联',text:'组件漏洞对应到业务实例，按影响排序修复'},
@@ -95,7 +96,7 @@ export const lessons:Lesson[]=[
       {label:'出站',text:'仅放行业务端点，阻断高危目标并统一记录访问'},
     ],takeaway:'网络看不全加密内容和SaaS内部动作，需要应用日志与任务上下文补足。'},
   ]},
-  {id:'ch14-response',title:'14.6 证据与处置闭环',scene:'llm-ch14-response',sourceUrl:source,steps:[
+  {id:'ch14-response',title:'14.6 证据与处置闭环',scene:'llm-ch14-response',steps:[
     {title:'安全检测结果要能中断还没发生的后续动作',anchor:'控制验证',lead:'任务、工具、业务结果与网络证据关联后联动处置。',animated:true,points:[
       {label:'发现',text:'异常遍历、批量读取、外发与持续换目标产生信号'},
       {label:'控制',text:'网关或网络阻断，编排层暂停任务并停止后续调用'},
@@ -120,7 +121,7 @@ function Overview({select}:{select?:SelectLesson}) {
     </DiagramZone>
     <Card x={50} y={230} w={325} h={58} title="恶意网页怎样变成真实业务操作？" sub="14.1 从外部数据到副作用的链路" hue="blue" onClick={jump('ch14-application')}/>
     <Card x={425} y={230} w={325} h={58} title="输入没坏词，为什么输出仍会危险？" sub="14.2 输入推理输出与专用审核" hue="lavender" onClick={jump('ch14-model')}/>
-    <Card x={50} y={320} w={325} h={58} title="加密了原文，向量与日志就安全了吗？" sub="14.3 数据衍生与全生命周期" hue="sage" onClick={jump('ch14-data')}/>
+    <Card x={50} y={320} w={325} h={58} title="加密了源材料，向量与日志就安全了吗？" sub="14.3 数据衍生与全生命周期" hue="sage" onClick={jump('ch14-data')}/>
     <Card x={425} y={320} w={325} h={58} title="能用助手，等于能用账号全部权限？" sub="14.4 身份与动态最小授权" hue="yellow" onClick={jump('ch14-identity')}/>
     <Card x={50} y={410} w={325} h={58} title="关掉公网入口，为何还能借服务越界？" sub="14.5 环境、横向与出站网络" hue="blue" onClick={jump('ch14-infrastructure')}/>
     <Card x={425} y={410} w={325} h={58} title="发现异常以后，怎样真把后续调用停下？" sub="14.6 证据关联与控制闭环" hue="peach" onClick={jump('ch14-response')}/>
@@ -235,7 +236,7 @@ function BusinessDetector() {
 }
 
 function DataLifecycle() {
-  const a=[{x:50,y:126,t:'收集接入',s:'来源、分类、脱敏、去毒'},{x:300,y:126,t:'传输',s:'加密与私有访问边界'},{x:550,y:126,t:'存储',s:'租户隔离与密钥管理'},{x:550,y:327,t:'访问',s:'身份、角色、资源授权'},{x:300,y:327,t:'处理使用',s:'目的、最小必要与护栏'},{x:50,y:327,t:'删除迁移',s:'原文、索引、过程文件'}];
+  const a=[{x:50,y:126,t:'收集接入',s:'来源、分类、脱敏、去毒'},{x:300,y:126,t:'传输',s:'加密与私有访问边界'},{x:550,y:126,t:'存储',s:'租户隔离与密钥管理'},{x:550,y:327,t:'访问',s:'身份、角色、资源授权'},{x:300,y:327,t:'处理使用',s:'目的、最小必要与护栏'},{x:50,y:327,t:'删除迁移',s:'源材料、索引、过程文件'}];
   return <>
     <Heading title="数据安全覆盖六阶段，不只保护用户上传原件" sub="衍生物包括解析片段、向量、训练参数、提示答案、运行日志和Trace"/>
     {a.map((v,i)=><g key={v.t}><StepBadge x={v.x+95} y={v.y-23} num={i+1}/><Card x={v.x} y={v.y} w={200} h={72} title={v.t} sub={v.s} hue={i%2?'blue':'yellow'}/></g>)}
@@ -402,35 +403,24 @@ function LayerValidation() {
   </>;
 }
 
-export const pages:IllustrationPages={
+const flatPages:IllustrationPages={
   'llm-ch14-overview':[{label:'被攻击对象与自主行动主体的安全双责任问题入口',render:(_paused,select)=><Overview select={select}/>}],
-  'llm-ch14-application':[
-    {label:'外部内容摘要工具选择与业务副作用中的信任传播',render:()=> <AttackChain/>},
-    {label:'网络数据库交付端对实际目标参数和影响的独立检查',render:()=> <SinkChecks/>},
-    {label:'重试并发递归委派的累计资源放大与双层预算',render:()=> <WalletAttack/>},
-  ],
   'llm-ch14-model':[
     {label:'多模态输入推理调用输出三阶段攻击面',render:()=> <ModelSurfaces/>},
     {label:'九类护栏能力按入口内容数据与事实可信度分工',render:()=> <GuardrailFunctions/>},
     {label:'通用审核与企业业务风险标签专用检测协同',render:()=> <BusinessDetector/>},
   ],
-  'llm-ch14-data':[
-    {label:'原数据与衍生物六阶段数据生命周期控制',render:()=> <DataLifecycle/>},
-    {label:'传输落盘加密与明文访问用途授权的边界',render:()=> <EncryptionUse/>},
-    {label:'用户删除控制权派生清理与危险删除执行确认',render:()=> <DeleteControl/>},
-  ],
-  'llm-ch14-identity':[
-    {label:'Agent唯一身份访问拓扑动态凭证与生命周期收权',render:()=> <IdentityLifecycle/>},
-    {label:'入站Agent令牌经Token Exchange收敛为下游最小令牌',render:()=> <TokenExchange/>},
-    {label:'按用户Agent工具订单上下文逐次授权与撤销审计',render:()=> <ContextAuthorization/>},
-  ],
-  'llm-ch14-infrastructure':[
-    {label:'资产发现风险业务影响与运行时处置联动',render:()=> <PostureManagement/>},
-    {label:'主机镜像安全与任务会话沙箱凭证回收分层隔离',render:()=> <RuntimeIsolation/>},
-    {label:'网络入口东西向横移与出站代联网三类边界',render:()=> <NetworkPlanes/>},
-  ],
-  'llm-ch14-response':[
-    {label:'行为证据检测阻断任务暂停与审计复核反馈流',render:paused=><ResponseLoop paused={paused}/>},
-    {label:'纵深防护与逐次行动管控各层可核验控制边界',render:()=> <LayerValidation/>},
-  ],
 };
+
+// Chapter-local isometric stages preserve the lesson's spatial identities.
+const expansion = lessons.find(lesson => lesson.scene === "llm-ch14-response");
+if (expansion) expansion.steps.push({"title":"事件关闭之后，还要确认旧凭证真正失效","anchor":"生效复查","lead":"处置命令被接受，不代表所有执行入口都已收权。","points":[{"label":"身份","text":"用旧主体验证工具与资源访问确已被拒绝"},{"label":"数据","text":"复查派生材料、缓存与已发出的请求"},{"label":"防复发","text":"同类样本回放，策略通过影子与灰度再上线"}],"takeaway":"不能追回的数据需要记录影响范围，不能写成已撤销。"});
+export const pages:IllustrationPages={...flatPages};
+for (const lesson of lessons) {
+ const renderStage=isoScenes[lesson.scene];
+ if (!renderStage) continue;
+ lesson.steps.forEach(step=>{step.animated=true;step.anchor=step.anchor.slice(0,6);});
+ pages[lesson.scene]=lesson.steps.map((step,index)=>({
+  label:step.title,canvas:'iso' as const,render:paused=>renderStage(index,paused),
+ }));
+}

@@ -1,16 +1,18 @@
+import {upgradeChapter} from './ch16-30-stage';
+import {scenes} from './ch24/sandbox';
 import type {Lesson} from '../../types';
 import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const source='https://aliyun.github.io/ai-agent-handbook/optimization/chapter-24.html';
 export const sourceUrls:string[]=['https://aliyun.github.io/ai-agent-handbook/optimization/',source];
 export const lessons:Lesson[]=[
-  {id:'ch24-overview',title:'本章导读',scene:'llm-ch24-overview',isOverview:true,sourceUrl:source,steps:[
+  {id:'ch24-overview',title:'本章导读',scene:'llm-ch24-overview',isOverview:true,steps:[
     {title:'Region里指标都过了，跨洋用户为什么仍觉得慢？',anchor:'分工边界',lead:'全球交付新增网络、缓存、内容与前置安全优化维度。',points:[
       {label:'分层',text:'边缘处理合适的前置请求，权威任务状态仍受控'},
       {label:'衡量',text:'分区域体验、全路径成本与Region任务结果联合看'},
       {label:'演进',text:'按真实全球化需求选最低充分阶段，先验证再扩大'},
     ],takeaway:'性能数字均为场景示例，产品能力状态也要按实际区域版本核对。'},
   ]},
-  {id:'ch24-runtime',title:'24.1 边缘与中心分工',scene:'llm-ch24-runtime',sourceUrl:source,steps:[
+  {id:'ch24-runtime',title:'24.1 边缘与中心分工',scene:'llm-ch24-runtime',steps:[
     {title:'模型更快，补不了用户到Region的物理距离',anchor:'可就地条件',lead:'把端到端等待拆开，边缘主要改善网络接入与传输。',points:[
       {label:'Region因素',text:'排队、环境、模型、工具、沙箱与人工等待'},
       {label:'网络因素',text:'就近接入、骨干选路、连接复用与流式转发'},
@@ -27,7 +29,7 @@ export const lessons:Lesson[]=[
       {label:'一致性',text:'权威源、版本钉扎、激活、并发控制与断网降级都要定义'},
     ],takeaway:'轻量隔离运行环境不自动承载完整有状态Agent，也不自动保证行为一致。'},
   ]},
-  {id:'ch24-measure',title:'24.2 全球质量与归因',scene:'llm-ch24-measure',sourceUrl:source,steps:[
+  {id:'ch24-measure',title:'24.2 全球质量与归因',scene:'llm-ch24-measure',steps:[
     {title:'同一个总体平均数，会藏住某个地区的长尾体验',anchor:'全路径成本',lead:'分区域看首字、传输、长连接、完整输出和恢复。',points:[
       {label:'性能',text:'各区域TTFT分位数、边缘到源时延与建连时间'},
       {label:'体验安全',text:'流式完整性、断连恢复、拦截和识别质量'},
@@ -44,7 +46,7 @@ export const lessons:Lesson[]=[
       {label:'改动验证',text:'模型Skill不变时小范围测路由补丁，成功率时延联合判'},
     ],takeaway:'单条日志只是现象，跨区对照和具体执行证据才支撑优化判断。'},
   ]},
-  {id:'ch24-cache',title:'24.3 缓存键与失效边界',scene:'llm-ch24-cache',sourceUrl:source,steps:[
+  {id:'ch24-cache',title:'24.3 缓存键与失效边界',scene:'llm-ch24-cache',steps:[
     {title:'问题语义相似，不代表答案可以跨用户直接共用',anchor:'缓存身份',lead:'语义缓存只用于允许复用的公开、幂等、低风险内容。',points:[
       {label:'可缓存',text:'地区和版本适用的公开政策等稳定问答'},
       {label:'不宜缓存',text:'个性化、权限敏感、实时状态和高正确性风险回答'},
@@ -61,7 +63,7 @@ export const lessons:Lesson[]=[
       {label:'衡量',text:'命中率趋势与回源比例、总成本和错误命中一起看'},
     ],takeaway:'缓存命中率更高不必然更好，错误答案与跨域泄露必须单独检查。'},
   ]},
-  {id:'ch24-assets',title:'24.4 分发与安全',scene:'llm-ch24-assets',sourceUrl:source,steps:[
+  {id:'ch24-assets',title:'24.4 分发与安全',scene:'llm-ch24-assets',steps:[
     {title:'治理流程全球一致，数据与Context按驻留要求分布',anchor:'内容转换',lead:'统一发布资产版本，区域变体保留当地语言知识与合规边界。',points:[
       {label:'版本',text:'能力资产分发到执行点，激活版本状态可核对'},
       {label:'区域',text:'语言、知识、分类脱敏、保留与删除按地区要求适配'},
@@ -78,7 +80,7 @@ export const lessons:Lesson[]=[
       {label:'联动',text:'安全事件双向共享，爬虫识别认证与访问策略分开'},
     ],takeaway:'AI爬虫管理可涉及认证、精细控制和计费，具体可用性按区域与产品核对。'},
   ]},
-  {id:'ch24-rollout',title:'24.5 验证灰度与演进',scene:'llm-ch24-rollout',sourceUrl:source,steps:[
+  {id:'ch24-rollout',title:'24.5 验证灰度与演进',scene:'llm-ch24-rollout',steps:[
     {title:'仿真问“如果发生”，真实边缘观测问“实际发生了什么”',anchor:'受控灰度',lead:'生产参数回流仿真，补齐上线前没有想到的网络与区域条件。',animated:true,points:[
       {label:'仿真',text:'合成用户环境与回放覆盖边界、长尾和假设条件'},
       {label:'生产',text:'真实区域请求、断连、威胁与缓存反映实际分布'},
@@ -347,31 +349,8 @@ function MaturityStages() {
   </>;
 }
 
-export const pages:IllustrationPages={
+const flatPages:IllustrationPages={
   'llm-ch24-overview':[{label:'跨洋体验与中心边缘协作五个可点击问题入口',render:(_paused,select)=><Overview select={select}/>}],
-  'llm-ch24-runtime':[
-    {label:'端到端七类等待与边缘主要改善的网络传输段',render:()=> <LatencyDecomposition/>},
-    {label:'事实权威授权副作用驻留恢复共同决定就地或回源',render:()=> <PlacementBoundary/>},
-    {label:'EdgeFunction轻量前置与RegionFunction有状态深度分工',render:()=> <TwoLevelRuntime/>},
-  ],
-  'llm-ch24-measure':[
-    {label:'全球分区域时延完整性安全与Region任务联合准入',render:()=> <GlobalMetrics/>},
-    {label:'Token带宽节省与边缘请求计算治理新增总成本',render:()=> <FullCost/>},
-    {label:'边缘区域外部环境关联Region轨迹后归因路由补丁',render:()=> <RegionalAttribution/>},
-  ],
-  'llm-ch24-cache':[
-    {label:'公开政策可缓存与个人订单实时事实必须回源对照',render:()=> <CacheEligibility/>},
-    {label:'语义候选结合租户权限地区模型提示知识版本缓存键',render:()=> <CacheKey/>},
-    {label:'政策更新撤权断网时缓存刷新激活失效和安全回源',render:()=> <CacheInvalidation/>},
-  ],
-  'llm-ch24-assets':[
-    {label:'全球统一资产治理版本激活与区域驻留Context变体',render:()=> <AssetDistribution/>},
-    {label:'HTML转Markdown参考摘要索引与实验WebMCP边界',render:()=> <ContentWebMcp/>},
-    {label:'边缘DDoS WAF语义初筛与Region完整授权安全联动',render:()=> <SecurityLayers/>},
-  ],
-  'llm-ch24-rollout':[
-    {label:'上线前仿真生产边缘真实观测与参数回流新场景',render:paused=><SimulationFeedback paused={paused}/>},
-    {label:'开发灰度生产版本提升与任务质量全成本联合检查',render:()=> <EdgeGrayRelease/>},
-    {label:'边缘基础增强部分能力与两级运行时三个最低充分阶段',render:()=> <MaturityStages/>},
-  ],
 };
+
+export const pages=upgradeChapter(lessons,flatPages,scenes,[]);

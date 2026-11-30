@@ -1,3 +1,5 @@
+import {upgradeChapter} from './ch16-30-stage';
+import {scenes} from './ch23/sandbox';
 import type {Lesson,LessonStep} from '../../types';
 import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const source='https://aliyun.github.io/ai-agent-handbook/optimization/chapter-23.html';
@@ -5,30 +7,30 @@ const guide='https://aliyun.github.io/ai-agent-handbook/optimization/';
 export const sourceUrls:string[]=[guide,source];
 const st=(title:string,anchor:string,lead:string,p:[string,string][],takeaway:string):LessonStep=>({title,anchor,lead,points:p.map(([label,text])=>({label,text})),takeaway});
 export const lessons:Lesson[]=[
-  {id:'ch23-overview',title:'本章导读',scene:'llm-ch23-overview',isOverview:true,sourceUrl:guide,steps:[
+  {id:'ch23-overview',title:'本章导读',scene:'llm-ch23-overview',isOverview:true,steps:[
     st('上次解决过的问题，下次为什么又从头试错？','选对对象','把验证过的方法沉淀成资产，再用任务证明实际采用。',[['不是全自动','业务定义目标，维护者审查候选和采用范围'],['不只经验','缺方法、重复计算、状态恢复分别修不同对象'],['闭环要求','改进、实验、实际使用与回滚记录关联']],'自进化的边界由可检查效果和采用规则决定，不由生成能力决定。'),
   ]},
-  {id:'ch23-experience',title:'23.1 选择方法与经验',scene:'llm-ch23-experience',sourceUrl:source,steps:[
+  {id:'ch23-experience',title:'23.1 选择方法与经验',scene:'llm-ch23-experience',steps:[
     st('先判断缺什么，再选经验、Skill或运行机制','建立经验','重复探索、漏步骤和工具缺能力需要不同修改。',[['缺场景方法','用经验库按条件召回历史参考'],['缺执行纪律','修Skill中的前置检查和验收'],['重复计算','把稳定查询与分页交给模板或脚本'],['状态机制','重复提交和恢复不明应修Harness']],'工具不支持时间过滤，不能只让Skill反复提醒缩小范围。'),
     st('经验库不是最终答案仓库，而是带条件的方法','回查来源','保留问题、建议动作、适用范围和来源。',[['先看轨迹','用户目标、关键工具调用和结果必须可见'],['再选来源','相近任务近期数据，包含成功失败和恢复'],['检查内容','避免“仔细分析”等泛化要求，核对真实动作']],'应用和起始范围提交前核对，过时规则不因条数多就值得纳入。'),
     st('查不到日志就扩大窗口，什么时候反而错？','接入召回','经验必须根据原始证据写清适用和不适用条件。',[['窗口太短','向前找首次异常，方法可能有用'],['数据未接入','先补采集，扩时间只会增加空查询'],['人工核验','业务人员看方法，维护者看工具条件与接入']],'一次现场处置不能直接变成所有任务的固定要求。'),
   ]},
-  {id:'ch23-recall',title:'23.2 接入与真实采用',scene:'llm-ch23-recall',sourceUrl:source,steps:[
+  {id:'ch23-recall',title:'23.2 接入与真实采用',scene:'llm-ch23-recall',steps:[
     st('装好召回能力，还要让目标Agent真正查一次','分段排查','安装、配置、权限、真实调用与完整任务分别核验。',[['能力安装','项目中可发现召回Skill，不把经验固化进安装包'],['配置生效','核对工作目录、地址、库、开关与凭证'],['必要权限','按目标运行环境开放所需调用'],['实际证据','查看返回内容来源，再看后续动作受何影响']],'口头声称参考历史经验，需要真实调用、命中内容和行动记录支持。'),
     st('没调用、调用失败、空结果、命中未用是四类问题','采用条件','先定位链路断点，再调整相关性阈值。',[['入口问题','查Skill启用、触发说明与工具权限'],['调用失败','查地址、空间、库名和凭证'],['空结果','查库内容、查询表达与过滤范围'],['命中未用','查是否进入Context，以及当前前提是否成立']],'经验内容可能正确但不适用于当前条件，未采用也可能是正确判断。'),
     st('历史经验只作参考，条件不符时应允许放弃','公平实验','召回发生在决策前，且内容要保留必要前提。',[['触发时机','规划前或相关失败后，避免每轮重复查'],['返回数量','从少量明确相关经验开始'],['输入组织','精简冗余，保留范围与使用说明']],'一条相关方法可能省多轮探索，一次额外召回也可能让短任务更贵。'),
   ]},
-  {id:'ch23-experiment',title:'23.3 用实验验证收益',scene:'llm-ch23-experiment',sourceUrl:source,steps:[
+  {id:'ch23-experiment',title:'23.3 用实验验证收益',scene:'llm-ch23-experiment',steps:[
     st('新会话还不够，任务依赖状态也要重置','策略比较','Baseline和候选使用相同模型、工具与任务。',[['基线条件','先保留不用经验的一组运行'],['防止泄漏','新Session，重置答案、文件和外部操作结果'],['保留对照','不要让上一轮产物把候选任务变容易']],'Session ID变了不证明实验独立，工作区和业务系统仍可能残留结果。'),
     st('一次只比较明确策略，别把所有参数同时改掉','全成本','阈值、数量、触发时机和放置长度逐项试验。',[['相关阈值','更严格少噪声，也可能漏掉有效方法'],['数量长度','额外内容是否补关键条件，还是增加阅读'],['触发位置','决策前能否采用，失败后能否少走弯路']],'参数不是产品默认值就最优，最终以本业务对照结果选择。'),
     st('成功更稳之后，再核对新增的完整代价','资产复用','业务正确性、无效调用与总耗时费用一起比较。',[['业务结果','排障根因证据、代码测试、报告口径分别验收'],['完整成本','召回和阅读也计入Token、工具、时间与费用'],['额外负担','重复测试，并包含不需要经验的任务'],['外部验证','采用前用未参与挖掘的同类任务验证']],'不把“命中经验”当成功，也不把单次碰巧更快当稳定收益。'),
   ]},
-  {id:'ch23-assets',title:'23.4 固化稳定方法',scene:'llm-ch23-assets',sourceUrl:source,steps:[
+  {id:'ch23-assets',title:'23.4 固化稳定方法',scene:'llm-ch23-assets',steps:[
     st('经验、Skill、模板、脚本、Workflow各承载什么','统计资产','稳定部分越确定，越适合减少临场生成。',[['经验与Skill','经验是条件参考，Skill组织任务方法与检查'],['模板与脚本','固定查询口径、分页、解析与汇总'],['Workflow','固定步骤和异常分支足够稳定后再接入']],'最大开销在哪就先交哪项资产，不要求一次做全所有层。'),
     st('失败率统计：把现场查询改为可复用参数契约','局部补丁','口径先由业务确认，参数化之后还需换范围执行。',[['SQL模板','去重、分组、计数固定，应用与时间变参数'],['Script工具','结构化入参和结果，明确依赖与错误提示'],['Skill方法','解释口径、模板选择、字段变化与验收'],['使用验证','新任务换参数，并检查空值重复和字段变化']],'文件生成不等于Agent会发现、选择并正确调用这项资产。'),
     st('写入工作表失败，用轨迹提出三条局部修订','运行机制','补丁逐项对应证据，不把Skill重写成长篇提醒。',[['目标不存在','写入前查询并确认目标工作表'],['公式不完整','提交前检查公式括号与格式'],['结果未核验','完成后回读目标单元格'],['验证范围','原失败、原成功和不应触发任务一起检验']],'SkillForge可生成候选，维护者仍需审查有效方法是否被保留。'),
   ]},
-  {id:'ch23-adoption',title:'23.5 采用规则与恢复',scene:'llm-ch23-adoption',sourceUrl:source,steps:[
+  {id:'ch23-adoption',title:'23.5 采用规则与恢复',scene:'llm-ch23-adoption',steps:[
     st('重复提交是状态恢复问题，不只是一条坏提示词','自动边界','按真实中断点验证Harness代码或配置的修复。',[['区分阶段','尚未开始、已开始未知、已完成分别保存'],['未知处理','先查业务状态，再决定后续动作'],['中断验证','提交前、提交后未保存回执都要触发'],['压缩验证','长任务真正压缩后仍保留目标和关键限制']],'缺测试环境先修环境，未加载Skill先修接入，不能一律增加文字要求。'),
     st('自动化增多，目标和异常责任仍需明确','采用回滚','手动、半自动和受控自动是工作分配的不同方式。',[['手动','专家选问题，维护者改资产并验证'],['半自动','系统找模式生候选，人比较实验决定'],['受控自动','规定范围内自动检查，异常交负责人'],['采用四问','问题改善、原任务不退化、代价可接受、实际被用']],'跨资产实验和生产发布需接入团队交付系统，不能假设产品已全部包办。'),
     st('暂停挖掘，为什么旧经验仍然影响任务？','回到导读','经验生产、运行召回和实际采用，是三条独立控制链。',[['保留关联','原版本、候选差异、实验结果与采用范围'],['及时止损','出问题先缩范围或停止召回采用'],['恢复办法','保留回到原配置和资产版本的路径'],['反馈回流','反例回到Dataset与评估实验，继续验证']],'停止生产新经验不等于停止读取旧经验；回滚必须落到实际使用链路。'),
@@ -318,31 +320,8 @@ function Rollback() {
     <Caption y={475}>需要能说明每项改进为什么保留，也需要能验证旧内容已不再影响目标任务</Caption>
   </>;
 }
-export const pages:IllustrationPages={
+const flatPages:IllustrationPages={
   'llm-ch23-overview':[{label:'历史成功方法到新任务实际采用的断层与问题入口',render:(_p,select)=><Index select={select}/>}],
-  'llm-ch23-experience':[
-    {label:'重复探索 漏步骤 重复代码 恢复错误的不同改动对象',render:()=> <Target/>},
-    {label:'问题 动作 条件 来源四项经验与轨迹选取范围',render:()=> <Library/>},
-    {label:'扩大日志窗口的适用条件与数据未接入反例',render:()=> <Condition/>},
-  ],
-  'llm-ch23-recall':[
-    {label:'召回Skill配置权限真实查询与完整任务行动验证',render:()=> <Install/>},
-    {label:'未调用 调用失败 空结果 命中未用的四段诊断',render:()=> <Diagnose/>},
-    {label:'当前任务条件与少量经验进入决策前的采用边界',render:()=> <Use/>},
-  ],
-  'llm-ch23-experiment':[
-    {label:'无经验Baseline与候选公平比较及跨会话状态清理',render:()=> <Baseline/>},
-    {label:'召回阈值 数量 触发时机 输入长度的逐项实验',render:()=> <Factors/>},
-    {label:'业务效果 全部成本 留出任务与无经验需求任务核验',render:()=> <Score/>},
-  ],
-  'llm-ch23-assets':[
-    {label:'经验 Skill SQL脚本工具与Workflow的不同职责',render:()=> <AssetTypes/>},
-    {label:'失败率统计口径 参数化查询与新任务实际使用验证',render:()=> <Statistics/>},
-    {label:'表格失败对应目标确认 公式检查与写入回读三条补丁',render:()=> <Sheet/>},
-  ],
-  'llm-ch23-adoption':[
-    {label:'重复提交三状态与中断压缩真实触发验收',render:()=> <Recovery/>},
-    {label:'手动 半自动 受控自动的分工与采用四问',render:()=> <Automation/>},
-    {label:'挖掘 召回 实际采用三链独立控制与退化恢复',render:()=> <Rollback/>},
-  ],
 };
+
+export const pages=upgradeChapter(lessons,flatPages,scenes,[]);

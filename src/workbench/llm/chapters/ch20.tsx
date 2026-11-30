@@ -1,3 +1,5 @@
+import {upgradeChapter} from './ch16-30-stage';
+import {scenes} from './ch20/sandbox';
 import type {Lesson,LessonStep} from '../../types';
 import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const source='https://aliyun.github.io/ai-agent-handbook/optimization/chapter-20.html';
@@ -5,30 +7,30 @@ const guide='https://aliyun.github.io/ai-agent-handbook/optimization/';
 export const sourceUrls:string[]=[guide,source];
 const st=(title:string,anchor:string,lead:string,p:[string,string][],takeaway:string):LessonStep=>({title,anchor,lead,points:p.map(([label,text])=>({label,text})),takeaway});
 export const lessons:Lesson[]=[
-  {id:'ch20-overview',title:'本章导读',scene:'llm-ch20-overview',isOverview:true,sourceUrl:guide,steps:[
+  {id:'ch20-overview',title:'本章导读',scene:'llm-ch20-overview',isOverview:true,steps:[
     st('工具报错却回复“办好了”，怎样每天找出这些案例？','样本粒度','Pipeline把轨迹整理成业务能读、评估能用的样本。',[['先有材料','运行记录已经接入，过程可回查'],['再定结构','问题、答复、轨迹和来源ID组成一行'],['后成日常','预览确认后运行，抽样评估与周期补充']],'先交付一批有人使用的数据，再按明确需求加处理模块。'),
   ]},
-  {id:'ch20-shape',title:'20.1 定义样本与来源',scene:'llm-ch20-shape',sourceUrl:source,steps:[
+  {id:'ch20-shape',title:'20.1 定义样本与来源',scene:'llm-ch20-shape',steps:[
     st('一行代表一次任务，还是多轮交互？','选择来源','先固定分析单位，再决定怎样组装和采样。',[['退款质检','一次任务一行，保留成功和失败记录'],['连续交互','研究补充信息时保留多轮过程'],['并行协作','分别保留Agent路径，不把分支强拼成一句话']],'组装以已确认的任务或会话身份为依据，不凭内容相似认同一次执行。'),
     st('轨迹、Trace和纯问答，入口按用途选','核心字段','检查工具与恢复需要过程，只看内容才用纯问答。',[['轨迹入口','已有标准Agent轨迹，直接提取完整样本'],['Trace入口','从日志字段开始投影，必要时实例构建'],['来源范围','核对当前空间、应用与真实可用时间窗']],'同一来源可派生多份Dataset，基础字段共用，用途保持明确。'),
-    st('问题、回答、过程和身份，分别承担一种用途','真实预览','人读问题答复，评估读过程，开发者沿ID回查。',[['业务正文','input与output应来自真实业务入口和最终答复'],['完整过程','完整轨迹映射为agent_trajectory'],['来源身份','保留轨迹、Trace与Session的来源ID']],'渠道和订单类型另成列；不能拿系统包装问题冒充用户原文。'),
+    st('问题、回答、过程和身份，分别承担一种用途','真实预览','人读问题答复，评估读过程，开发者沿ID回查。',[['业务正文','input与output应来自真实业务入口和最终答复'],['完整过程','完整轨迹映射为agent_trajectory'],['来源身份','保留轨迹、Trace与Session的来源ID']],'渠道和订单类型另成列；不能拿系统包装问题冒充用户实际文字。'),
   ]},
-  {id:'ch20-first',title:'20.2 首批交付与核对',scene:'llm-ch20-first',sourceUrl:source,steps:[
+  {id:'ch20-first',title:'20.2 首批交付与核对',scene:'llm-ch20-first',steps:[
     st('Loopie生成的是处理草稿，真实预览才证明字段','失败样本','围绕实际数据收敛提取位置与输出形态。',[['提出目标','一次任务一行，保留无最终答复任务'],['检查普通','输入、输出与过程能否连贯读懂'],['检查异常','工具失败、中断和缺答复记录是否仍存在']],'智能生成不替代来源核验，开发者维护字段，业务方确认可用性。'),
     st('不要在加工中把想研究的失败删掉','正式运行','失败记录是质量问题的材料，不是天然脏数据。',[['保留反差','工具缺退款原因，最终却说已经提交'],['避免误滤','只保留成功工具会让问题从Dataset消失'],['展示形态','长轨迹结构化保存，列表先看问题与回答']],'首轮保留同题成功与失败，先让使用者看清真实差异。'),
     st('预览不是正式执行，运行完成也要到Dataset查一行','采样用途','正式窗口、输出集合与真实字段读回共同确认交付。',[['明确窗口','选择单次执行，时间明确为昨天'],['确认运行','运行历史核对窗口、状态、行数与耗时'],['读回结果','在输出Dataset按已知trace_id找到样本'],['排查空值','空集合先查时段应用，字段空查提取位置']],'预览所选时间不一定就是创建并启动时的正式执行范围。'),
   ]},
-  {id:'ch20-sampling',title:'20.3 抽样与去重',scene:'llm-ch20-sampling',sourceUrl:source,steps:[
+  {id:'ch20-sampling',title:'20.3 抽样与去重',scene:'llm-ch20-sampling',steps:[
     st('人力预算只有一百条，怎样分配阅读量？','覆盖代表','条数是工作量约束，抽样方式由问题决定。',[['随机采样','控制人工可处理数量，100只是教学示例'],['分组采样','按已存在的类别让各类都有机会'],['语义聚类','未知类别先聚主题，再选代表扩充题库']],'选择覆盖题型的样本，不自然代表线上总体失败率。'),
     st('找问题类型，与估计失败率，不能混用抽样口径','保留反例','覆盖抽样让少见类可见，总体估计需要代表性。',[['探索用途','按组或聚类选样，增加场景多样性'],['统计用途','保留能代表线上分布的抽样口径'],['用途标记','把样本粒度、字段含义、数据用途固定下来']],'比例经过人为调整后，不直接把样本失败占比当线上失败率。'),
     st('按问题去重，别把成功与失败合并掉','模型标注','精确、近似、语义去重只处理明确的重复定义。',[['精确去重','消除相同文字，适合题库维护'],['近似语义','改写或相同含义可合并候选题型'],['关键差异','结果、权限、边界条件与轨迹差异仍需保留']],'为了复现失败，同一个输入的不同执行结果可能都是必要样本。'),
   ]},
-  {id:'ch20-ai',title:'20.4 AI加工与成本',scene:'llm-ch20-ai',sourceUrl:source,steps:[
+  {id:'ch20-ai',title:'20.4 AI加工与成本',scene:'llm-ch20-ai',steps:[
     st('没有分类标签，让模型先提出候选','合成来源','类别基于用户输入，不根据猜测办理结果分类。',[['提示约束','申请、进度查询、被拒或其他，给出依据'],['结构输出','JSON包含category与reason两字段'],['预览校准','近似表达错误时补类别解释和样例'],['列式使用','需要筛选时把category提取为独立列']],'候选标签先供筛选和人工复核，正式评分仍交可校准评估器。'),
     st('数据增强是补表达和边界，不伪装真实任务','处理顺序','合成样本先进入候选材料，确认后再用于评估。',[['保留事实','固定业务事实，明确允许变化的部分'],['增加变体','可生成先问进度再改退款的多轮要求'],['记录来源','保留种子样本与合成身份，区别真实任务']],'需要检索或工具分析才选Agent调用，不把所有加工都交模型。'),
     st('先筛选还是先分类，按依赖和成本排序','周期生产','不依赖模型的步骤先做，依赖模型的采样另排。',[['常规路径','字段筛选和条数采样后再调用模型'],['依赖例外','要按模型类别抽样，必须先分类再采样'],['加步依据','每个模块应减少哪项人工或增加什么信息']],'简单管线输出被持续消费，比堆满复杂模块更有价值。'),
   ]},
-  {id:'ch20-daily',title:'20.5 日常质检与回归',scene:'llm-ch20-daily',sourceUrl:source,steps:[
+  {id:'ch20-daily',title:'20.5 日常质检与回归',scene:'llm-ch20-daily',steps:[
     st('历史补数与日常增量，要衔接处理时间窗','评估映射','字段可用之后，再沿用规则创建周期任务。',[['先历史','明确单次窗口产出refund_review_samples'],['再周期','按小时或天写入refund_review_daily'],['查持续性','检查运行历史，并抽查新增样本'],['跟随变化','新增渠道和回复方式后更新提取规则']],'任务创建和调度配置完成，只证明规则已建立，仍需核对实际输出。'),
     st('评估器需要的变量，逐一映射到已有字段','闭环反馈','材料能支持评价问题，评分与证据才有依据。',[['变量映射','问题、回答、过程分别接input等字段'],['读评估结果','检查分数、理由与引用轨迹是否一致'],['逐题标准','不同问法可补逐题Rubric，再调整映射']],'介绍功能与解释评估流程不一定适用同一评分细项。'),
     st('业务确认问题，开发定位同一次执行，再做新版本对比','回到导读','Pipeline负责重复加工，修复效果由回归实验验证。',[['业务负责人','确认质检用途、字段和问题场景'],['应用开发者','维护真实来源与提取规则，沿ID定位'],['评估人员','确认失败进入回归，比较新版本结果'],['交付标志','一行能读懂，能回查，能启动有依据的评估']],'本章整理样本；哪些成为黄金集与回归集，需要下一步人工确认。'),
@@ -114,7 +116,7 @@ function Preview() {
     <Arrow points={[[235,157],[310,157]]}/>
     <Arrow points={[[500,157],[575,157]]}/>
     <DiagramZone x={85} y={330} w={630} h={100} title="具体修订，不凭字段名字猜正确" hue="peach">
-      <Caption x={400} y={372}>这是系统包装后的问题 → 改成业务入口原文</Caption>
+      <Caption x={400} y={372}>这是系统包装后的问题 → 改成业务入口实际文字</Caption>
       <Caption x={400} y={410}>缺少渠道列 → 从真实来源添加字段并重做预览</Caption>
     </DiagramZone>
     <Caption y={475}>对话缩短配置草稿路径，字段与样本是否正确仍靠实际内容确认</Caption>
@@ -323,31 +325,13 @@ function Feedback() {
     <Caption y={470}>最初交付：找到昨天一行，看懂问答过程，回查同次记录，启动有依据的评估</Caption>
   </>;
 }
-export const pages:IllustrationPages={
+const flatPages:IllustrationPages={
   'llm-ch20-overview':[{label:'退款工具失败却宣称成功的质检矛盾与可点击入口',render:(_p,select)=><Index select={select}/>}],
   'llm-ch20-shape':[
     {label:'任务 多轮与并行路径三种样本粒度对照',render:()=> <Grain/>},
     {label:'轨迹与Trace入口合流 核对空间应用时间窗',render:()=> <Sources/>},
     {label:'Dataset问题回答过程与来源身份字段用途',render:()=> <Columns/>},
   ],
-  'llm-ch20-first':[
-    {label:'业务目标到管线草稿 再用真实样本预览收敛',render:()=> <Preview/>},
-    {label:'过滤掉工具失败与保留完整矛盾材料的对照',render:()=> <KeepFailure/>},
-    {label:'单次执行窗口 运行历史与Dataset真实读回验收',render:()=> <ReadBack/>},
-  ],
-  'llm-ch20-sampling':[
-    {label:'随机 分组与语义聚类采样的目的及前提',render:()=> <Capacity/>},
-    {label:'线上分布与覆盖抽样分布变化 统计解释区别',render:()=> <Representation/>},
-    {label:'同一输入的成功失败案例不可盲目按问题去重',render:()=> <Dedup/>},
-  ],
-  'llm-ch20-ai':[
-    {label:'用户输入分类 JSON候选标签与预览校准字段扩展',render:()=> <Labels/>},
-    {label:'真实样本种子 合成变体 候选人工确认与来源分离',render:()=> <Synthetic/>},
-    {label:'先采样后模型处理与先分类再分组采样的依赖',render:()=> <Ordering/>},
-  ],
-  'llm-ch20-daily':[
-    {label:'历史单次与日常周期数据窗口 输出Dataset衔接',render:()=> <Windows/>},
-    {label:'input output agent_trajectory映射评估变量',render:()=> <Mapping/>},
-    {label:'业务确认 开发回查 修复重跑与回归实验分工',render:()=> <Feedback/>},
-  ],
 };
+
+export const pages=upgradeChapter(lessons,flatPages,scenes,['ch20-shape']);

@@ -1,3 +1,5 @@
+import {upgradeChapter} from './ch16-30-stage';
+import {scenes} from './ch18/sandbox';
 import type {Lesson,LessonStep} from '../../types';
 import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const base='https://aliyun.github.io/ai-agent-handbook/optimization/';
@@ -7,9 +9,9 @@ export const sourceUrls=[base,base+'chapter-18.html',...['overview','flywheel-pl
 const step=(title:string,anchor:string,lead:string,points:[string,string][],
  takeaway?:string,animated?:boolean):LessonStep=>({title,anchor,lead,points:points.map(([label,text])=>({label,text})),takeaway,animated});
 export const lessons:Lesson[]=[
- {id:'ch18-overview',title:'本章导读',scene:'llm-ch18-overview',isOverview:true,sourceUrl:src('overview'),steps:[step(
+ {id:'ch18-overview',title:'本章导读',scene:'llm-ch18-overview',isOverview:true,steps:[step(
   '不是又改了一版Prompt，而是证明改动值得采用','改进闭环','飞轮连接事实、标准、候选与实际生效的版本。',[['真实困境','工具都成功，用户却仍收到错误结果'],['两条反馈','既改Agent，也要校准数据与评判标准'],['最小起步','选一个能核验的业务问题跑完一轮']],'经验入库、实验得分、线上生效是不同阶段。')]},
- {id:'ch18-loop',title:'18.1 调优先闭一轮',scene:'llm-ch18-loop',sourceUrl:src('agentloop-overview'),steps:[
+ {id:'ch18-loop',title:'18.1 调优先闭一轮',scene:'llm-ch18-loop',steps:[
   step(
   '退款接口没报错，任务为何还是办错了？','业务结果','技术成功不等于目标达成，结果与代价要一起核验。',[['结果问题','是否识别正确订单、满足规则并实际退款'],['过程问题','是否重复查询、重复提交或省掉必要验证'],['归因顺序','先排环境与供给控制，再判断模型能力']],'部分步骤完成不能换算为完整任务成功。'),
   step(
@@ -17,7 +19,7 @@ export const lessons:Lesson[]=[
   step(
   '先补齐客服漏掉的操作步骤，不先造大平台','一轮交付','一次闭环应留下题库、标准、实验结果与采集管线。',[['找真实题','从用户追问与轨迹确认遗漏步骤'],['固定判据','业务人员把必需操作写成题目级标准'],['比较再用','新版重做同批题，同时检查正常题退化']],'别只留下改过的Prompt，下一次升级还得重新验收。'),
  ]},
- {id:'ch18-ingestion',title:'18.2 采集到完整事实',scene:'llm-ch18-ingestion',sourceUrl:src('agentloop-ingestion'),steps:[
+ {id:'ch18-ingestion',title:'18.2 采集到完整事实',scene:'llm-ch18-ingestion',steps:[
   step(
   '接入方式不同，都要验收关键因果链','四类接入','按Agent形态选择采集成本，别把标准协议当完整保证。',[['已有集成','通用Agent与框架可利用已有语义埋点'],['自研存量','高代码注解或eBPF按条件补充采集'],['共同验收','模型、工具、异步父子关系与输出齐全']],'可见细节取决于框架暴露与实际采集，不是模型内心。'),
   step(
@@ -25,7 +27,7 @@ export const lessons:Lesson[]=[
   step(
   '有一条Trace，不代表异步子任务没有断链','上下文验收','环境标识、父子关系和业务染色必须一起验收。',[['环境隔离','生产预发区分应用标识或workspace'],['双链路冲突','上下文键独立恢复，两种TraceId显式关联'],['业务染色','需跨异步检索时捕获上下文并传播标识']],'宙斯实践按需收敛插桩范围，避免基础Span淹没任务。'),
  ]},
- {id:'ch18-evaluation',title:'18.3 把好坏变成标准',scene:'llm-ch18-evaluation',sourceUrl:src('agentloop-evaluation'),steps:[
+ {id:'ch18-evaluation',title:'18.3 把好坏变成标准',scene:'llm-ch18-evaluation',steps:[
   step(
   '答案听起来很好，如何指出具体缺了什么？','评分细则','Rubric把业务要求变成逐项可检查的判据。',[['结果与过程','任务完成和路径质量都要覆盖'],['规则来源','AI可起草，业务人员仍需确认要求'],['单列底线','隐私等硬门禁不能淹没在加权总分中']],'分数须关联解释、证据与Rubric版本。'),
   step(
@@ -33,7 +35,7 @@ export const lessons:Lesson[]=[
   step(
   '低分是调查线索，不能直接算线上事故','复核回流','评估结果要回到证据与人工复核，再沉淀失败题。',[['分数解释','检查decision、原因与证据是否一致'],['波动诊断','重复试评观察稳定性，先校准评分标准'],['样本回流','确认问题后进入测试与回归，不只记总分']],'评估器也会误判，样本与判据都可以被修订。'),
  ]},
- {id:'ch18-experiment',title:'18.4 同条件验证改动',scene:'llm-ch18-experiment',sourceUrl:src('agentloop-experiment'),steps:[
+ {id:'ch18-experiment',title:'18.4 同条件验证改动',scene:'llm-ch18-experiment',steps:[
   step(
   '云端调度，内网执行，不等于所有数据都不出网','内网执行','本地平台调用Agent，云端仍接收配置与实验记录。',[['控制执行分离','云端管理实验，本地适配有状态Agent'],['调用适配','先建Session，再发消息并获取最终响应'],['数据边界','明确哪些记录上报、鉴权和脱敏由谁落实']],'内网执行位置不能证明评估数据完全留在内网。'),
   step(
@@ -41,7 +43,7 @@ export const lessons:Lesson[]=[
   step(
   '均分升高，关键题退化仍应挡住发布','版本对照','同题、同标准比较新执行，兼顾质量、成本和延迟。',[['固定条件','数据集、评估器、映射与业务条件可追溯'],['逐题下钻','观察版本趋势与正常题是否退化'],['准出后验','关键题通过后灰度，并确认新版本实际生效']],'定时触发记录只证明回测启动，不能替代执行与验收。'),
  ]},
- {id:'ch18-experience',title:'18.5 经验注入先消融',scene:'llm-ch18-experience',sourceUrl:src('agentloop-experience'),steps:[
+ {id:'ch18-experience',title:'18.5 经验注入先消融',scene:'llm-ch18-experience',steps:[
   step(
   '历史经验来自哪里，怎样才真进了本轮输入？','召回链路','经验可自动挖掘，但召回仍要来源、权限与相关条件。',[['挖掘资产','从成功失败轨迹提取经验，保留来源Trace'],['运行接入','Skill白名单、凭证与会话工具权限需满足'],['宁缺毋滥','无相关经验就不注入，不盲目扩大权限']],'自动生成经验不等于经验已生效，更不等于一定有益。'),
   step(
@@ -49,7 +51,7 @@ export const lessons:Lesson[]=[
   step(
   '别把演示降本写成接入平台的收益保证','收益边界','自进化必须留下可核验对照与拒绝退化的门禁。',[['演示结果','实验报告耗时降30%–40%、成本降20%–47%'],['适用边界','特定客服演示与注入策略，不能外推'],['采用条件','本业务复测后才采纳，并持续检查污染与退化']],'宙斯尚未接入经验库；不能把演示能力说成它已上线。'),
  ]},
- {id:'ch18-zeus',title:'18.6 宙斯一线复盘',scene:'llm-ch18-zeus',sourceUrl:src('flywheel-platform'),steps:[
+ {id:'ch18-zeus',title:'18.6 宙斯一线复盘',scene:'llm-ch18-zeus',steps:[
   step(
   '要求重新读文档，却拿旧上下文冒充最新','文档刷新','最新结论必须关联本轮读取或明确有效版本。',[['错误现场','有请求和回答，没有新的文档读取记录'],['改进机制','刷新要求触发读取，答案绑定本次证据'],['核验方法','读取失败要明说，回归覆盖更新与失败场景']],'回答可信不代表已重新读取权威来源。'),
   step(
@@ -325,38 +327,9 @@ function Datasets(){return <>
   <Arrow points={[[335,367],[465,367]]} label="按用途加工"/>
   <Caption y={470}>样本复用要保留来源、判据和版本，不能把一次实验切片当所有场景的质量保证</Caption>
   </>;}
-export const pages:IllustrationPages={
+const flatPages:IllustrationPages={
  'llm-ch18-overview':[{label:'数据飞轮的问题入口',render:(_,select)=>
   <Overview select={select}/>}],
- 'llm-ch18-loop':[
-  {label:'退款技术状态与业务结果',render:()=> <Refund/>},
-  {label:'围绕任务的数据飞轮双反馈',render:paused=>
-  <Flywheel paused={paused}/>},
-  {label:'一个业务问题的第一轮闭环',render:()=> <FirstRound/>},
- ],
- 'llm-ch18-ingestion':[
-  {label:'四种采集入口与完整性验收',render:()=> <Ingestion/>},
-  {label:'客服hooks和Pilot旁路采集',render:()=> <Pilot/>},
-  {label:'宙斯异步父子链路验收',render:()=> <Tracing/>},
- ],
- 'llm-ch18-evaluation':[
-  {label:'业务要求与评分细则',render:()=> <Rubric/>},
-  {label:'裁判定义与评估执行任务',render:()=> <Evaluators/>},
-  {label:'低分人工复核与判据校准',render:()=> <Review/>},
- ],
- 'llm-ch18-experiment':[
-  {label:'云端管理和内网实验边界',render:()=> <LocalExperiment/>},
-  {label:'题目级评分标准与变量映射',render:()=> <PerQuestion/>},
-  {label:'同题同标准的新旧版本实验',render:()=> <Compare/>},
- ],
- 'llm-ch18-experience':[
-  {label:'经验资产召回与权限验证',render:()=> <Recall/>},
-  {label:'注入策略的控制变量实验',render:()=> <Ablation/>},
-  {label:'演示收益和宙斯实践边界',render:()=> <Boundaries/>},
- ],
- 'llm-ch18-zeus':[
-  {label:'文档刷新缺少本轮证据',render:()=> <Refresh/>},
-  {label:'子任务结果结构化消费',render:()=> <SubResults/>},
-  {label:'测试回归基准后训练数据用途',render:()=> <Datasets/>},
- ],
 };
+
+export const pages=upgradeChapter(lessons,flatPages,scenes,[]);

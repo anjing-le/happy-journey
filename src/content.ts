@@ -26,8 +26,8 @@ export const tracks: Track[] = [
     id: 'computer',
     name: '计算机',
     seriesTitle: '图解计算机基础',
-    scope: '2 章 · 3 节',
-    description: '围绕规模复杂度、网络请求链与多级缓存跃迁建立底层直觉',
+    scope: '4 篇 · 16 章',
+    description: '从算法与硬件到操作系统和网络，用连续沙盘拆透计算机底层机制',
     href: 'computer/',
   },
   {

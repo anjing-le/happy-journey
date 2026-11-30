@@ -1,16 +1,18 @@
+import {upgradeChapter} from './ch16-30-stage';
+import {scenes} from './ch21/sandbox';
 import type {Lesson} from '../../types';
 import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const source='https://aliyun.github.io/ai-agent-handbook/optimization/chapter-21.html';
 export const sourceUrls:string[]=['https://aliyun.github.io/ai-agent-handbook/optimization/',source];
 export const lessons:Lesson[]=[
-  {id:'ch21-overview',title:'本章导读',scene:'llm-ch21-overview',isOverview:true,sourceUrl:source,steps:[
+  {id:'ch21-overview',title:'本章导读',scene:'llm-ch21-overview',isOverview:true,steps:[
     {title:'这次补全了步骤，下次换问法还会漏吗？',anchor:'黄金标准',lead:'把业务确认的题目和完成判据保存下来，才能反复检验。',points:[
       {label:'可信标准',text:'黄金指题目和要求可信，不是Agent答得漂亮'},
       {label:'真实建设',text:'候选收集、字段补齐、人工复核与版本冻结'},
       {label:'进入使用',text:'校准评分、比较修改、长期回归与独立验证'},
     ],takeaway:'题库没有进入评估、实验或发布检查，就还没真正参与改进。'},
   ]},
-  {id:'ch21-standard',title:'21.1 什么才是黄金样本',scene:'llm-ch21-standard',sourceUrl:source,steps:[
+  {id:'ch21-standard',title:'21.1 什么才是黄金样本',scene:'llm-ch21-standard',steps:[
     {title:'黄金样本是一项可信任务，加上可判断的完成要求',anchor:'失败入库',lead:'问答看要点，操作看业务状态，代码看测试与验收。',points:[
       {label:'输入',text:'保存原题和必要前提，而不只存最终答案'},
       {label:'标准',text:'参考答案给示例，评分要求说明必须做到什么'},
@@ -27,7 +29,7 @@ export const lessons:Lesson[]=[
       {label:'变化条件',text:'简称、多轮、账号权限和产品版本影响正确要求'},
     ],takeaway:'文字相同但权限、版本或上下文不同，可能不是重复题。'},
   ]},
-  {id:'ch21-build',title:'21.2 候选与人工复核',scene:'llm-ch21-build',sourceUrl:source,steps:[
+  {id:'ch21-build',title:'21.2 候选与人工复核',scene:'llm-ch21-build',steps:[
     {title:'表格、轨迹、专家题，先汇到用途明确的候选集',anchor:'样本字段',lead:'先集中值得检查的问题，再筛成可信题库。',points:[
       {label:'文件',text:'CSV、Excel、JSONL导入前预览列与内容，防串列'},
       {label:'运行',text:'按应用时间选Trace或轨迹，持续采集写候选工作集'},
@@ -44,7 +46,7 @@ export const lessons:Lesson[]=[
       {label:'后复核',text:'查看代表样本和争议历史，确认后映射加入黄金集'},
     ],takeaway:'分类体系整体变化才考虑覆盖重标，不能顺手覆盖已有人工判断。'},
   ]},
-  {id:'ch21-rubric',title:'21.3 逐题标准与起点',scene:'llm-ch21-rubric',sourceUrl:source,steps:[
+  {id:'ch21-rubric',title:'21.3 逐题标准与起点',scene:'llm-ch21-rubric',steps:[
     {title:'“有什么功能”和“怎么做评估”，不能共用一份遗漏清单',anchor:'评分与门槛',lead:'Rubric随题保存，低分才能定位本题缺少的内容。',points:[
       {label:'功能题',text:'要求能力覆盖、用途解释和无不准确承诺'},
       {label:'操作题',text:'要求入口、准备、评估器、字段映射与结果处理'},
@@ -61,7 +63,7 @@ export const lessons:Lesson[]=[
       {label:'结果判据',text:'操作看应达业务状态，不能只看回答是否说成功'},
     ],takeaway:'版本、权限、上下文与任务起点共同决定一道题到底在考什么。'},
   ]},
-  {id:'ch21-use',title:'21.4 评估实验与回归',scene:'llm-ch21-use',sourceUrl:source,steps:[
+  {id:'ch21-use',title:'21.4 评估实验与回归',scene:'llm-ch21-use',steps:[
     {title:'先让评分器判断人工确认的好、坏与边界回答',anchor:'方案对照',lead:'黄金题用于校准机器评分，发现不一致先查字段和要求。',points:[
       {label:'固定材料',text:'题目、旧回答、参考答案与Rubric映射给评估器'},
       {label:'核对',text:'机器结论对照业务判断，坏回答得高分要追原因'},
@@ -78,7 +80,7 @@ export const lessons:Lesson[]=[
       {label:'定位',text:'按题目、要求与历史表现回看，必要时定时检查'},
     ],takeaway:'只有发布节奏或权限边界不同，才需要拆成不同数据集。'},
   ]},
-  {id:'ch21-version',title:'21.5 版本与独立验证',scene:'llm-ch21-version',sourceUrl:source,steps:[
+  {id:'ch21-version',title:'21.5 版本与独立验证',scene:'llm-ch21-version',steps:[
     {title:'历史版本能看，不代表控制台可直接在历史快照上开实验',anchor:'独立题库',lead:'部分评估控制台从最新数据发起评估实验，比较期间要冻结。',points:[
       {label:'留档',text:'创建版本记录题目、标准与当期文档依据'},
       {label:'比较',text:'独立准备本轮黄金集，确认后不追加不修改'},
@@ -337,31 +339,13 @@ function EvolvingDataset() {
   </>;
 }
 
-export const pages:IllustrationPages={
+const flatPages:IllustrationPages={
   'llm-ch21-overview':[{label:'修复能否保持的痛点与黄金集五个问题入口',render:(_paused,select)=><Overview select={select}/>}],
-  'llm-ch21-standard':[
-    {label:'问答业务操作代码任务不同完成依据的黄金样本契约',render:()=> <GoldenContract/>},
-    {label:'历史Badcase补正确要求复核后进入黄金集',render:()=> <BadcaseGold/>},
-    {label:'高频正常历史失败高风险与变化条件覆盖地图',render:()=> <Coverage/>},
-  ],
-  'llm-ch21-build':[
-    {label:'文件轨迹专家题收敛到候选工作集的来源链',render:()=> <CandidateSources/>},
-    {label:'题目旧回答参考答案评分场景来源六字段样本结构',render:()=> <SampleFields/>},
-    {label:'典型样本对齐AI预标人工复核与黄金映射流程',render:()=> <ReviewWorkflow/>},
-  ],
   'llm-ch21-rubric':[
     {label:'功能介绍与操作指导两题不同逐题评分要求',render:()=> <PerQuestionRubric/>},
     {label:'四项四等份示例评分与编造能力独立不通过判断',render:()=> <ScoresAndGates/>},
     {label:'普通任务约定初态与专测失败恢复检查点对照',render:()=> <InitialState/>},
   ],
-  'llm-ch21-use':[
-    {label:'人工已确认好坏边界回答校准评估器与字段映射',render:()=> <EvaluatorCalibration/>},
-    {label:'题目交Agent标准交评估器新输出用于方案比较',render:()=> <ExperimentMapping/>},
-    {label:'黄金样本长期回归用途与退化定位依据',render:()=> <RegressionUse/>},
-  ],
-  'llm-ch21-version':[
-    {label:'历史快照只读限制下独立数据集冻结本轮比较',render:()=> <FrozenComparison/>},
-    {label:'开发题与独立检查题的用途隔离及间接污染处理',render:()=> <IndependentHoldout/>},
-    {label:'业务更新新版本来源留存与筛选全量导出核验',render:()=> <EvolvingDataset/>},
-  ],
 };
+
+export const pages=upgradeChapter(lessons,flatPages,scenes,['ch21-rubric']);

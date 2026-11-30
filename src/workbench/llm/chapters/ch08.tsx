@@ -1,10 +1,11 @@
+import {isoScenes} from './ch08/stages';
 import type {Lesson} from '../../types';
 import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 
 const source='https://aliyun.github.io/ai-agent-handbook/run/chapter-08.html';
 export const sourceUrls:string[]=['https://aliyun.github.io/ai-agent-handbook/run/',source];
 export const lessons:Lesson[]=[
-  {id:'ch08-overview',title:'本章导读',scene:'llm-ch08-overview',isOverview:true,sourceUrl:sourceUrls[0],steps:[
+  {id:'ch08-overview',title:'本章导读',scene:'llm-ch08-overview',isOverview:true,steps:[
     {title:'实例换了，任务事实和成果还找得到吗？',anchor:'存储分层',lead:'任务能续、成果能交、语义可信，需要不同存储契约。',points:[
       {label:'运行事实',text:'事件、检查点与执行权支持准确续行'},
       {label:'工作成果',text:'快照、版本与稳定引用脱离临时目录'},
@@ -12,7 +13,7 @@ export const lessons:Lesson[]=[
       {label:'平台治理',text:'身份、版本、权限与生命周期贯穿各层'},
     ],takeaway:'统一数据对象不等于单一引擎，也不等于同一种一致性。'},
   ]},
-  {id:'ch08-runtime',title:'8.1 运行事实与恢复',scene:'llm-ch08-runtime',sourceUrl:source,steps:[
+  {id:'ch08-runtime',title:'8.1 运行事实与恢复',scene:'llm-ch08-runtime',steps:[
     {title:'先分对象正确性，再选存储引擎',anchor:'日志快照',lead:'四类对象共享身份契约，各自匹配物理承载。',points:[
       {label:'事实',text:'运行状态关注顺序、原子提交、幂等与恢复'},
       {label:'成果',text:'工作区关注版本、快照、稳定引用和回滚'},
@@ -34,7 +35,7 @@ export const lessons:Lesson[]=[
       {label:'核动作',text:'查询调用标识与结果，决定继续、补偿或转人工'},
     ],takeaway:'脉冲负载下按任务分区扩展，正确性不能让位于最低延迟。'},
   ]},
-  {id:'ch08-workspace',title:'8.2 工作区与产物',scene:'llm-ch08-workspace',sourceUrl:source,steps:[
+  {id:'ch08-workspace',title:'8.2 工作区与产物',scene:'llm-ch08-workspace',steps:[
     {title:'共享不变部分，隔离每个任务的新变化',anchor:'文件围栏',lead:'分层工作区以写时复制创建版本和探索分支。',points:[
       {label:'基础层',text:'只读环境、依赖和模板由受控团队维护'},
       {label:'可写层',text:'任务独占变更，未修改内容继续复用'},
@@ -51,7 +52,7 @@ export const lessons:Lesson[]=[
       {label:'承载',text:'目录小文件、不可变大文件、热点分别匹配后端'},
     ],takeaway:'正式产物保留，临时文件按策略清理；进入知识或记忆需再校验。'},
   ]},
-  {id:'ch08-memory',title:'8.3 长期记忆生命周期',scene:'llm-ch08-memory',sourceUrl:source,steps:[
+  {id:'ch08-memory',title:'8.3 长期记忆生命周期',scene:'llm-ch08-memory',steps:[
     {title:'来源与稳定性是两条轴，人设另由构建方维护',anchor:'记忆写入',lead:'长期记忆是筛选过的可复用记录，不是所有聊天。',points:[
       {label:'来源',text:'用户显式表达、行为归纳、外部业务事实'},
       {label:'稳定性',text:'稳定身份基底、画像、场景事件偏好分别处理'},
@@ -68,7 +69,7 @@ export const lessons:Lesson[]=[
       {label:'验证',text:'测试纠正、撤权、延迟、恢复及真实任务改善'},
     ],takeaway:'多模态记忆保留原资源引用；规模指标不能只报日活或延迟。'},
   ]},
-  {id:'ch08-knowledge',title:'8.4 知识索引与检索',scene:'llm-ch08-knowledge',sourceUrl:source,steps:[
+  {id:'ch08-knowledge',title:'8.4 知识索引与检索',scene:'llm-ch08-knowledge',steps:[
     {title:'文档进入知识库之前，先保住它的上下文',anchor:'混合检索',lead:'解析和切片保留结构、来源与版本，减少断章取义。',points:[
       {label:'解析',text:'保留标题、表格、实体、时间数值和图文关系'},
       {label:'切片',text:'按语义边界拆分，保留父标题与适用范围'},
@@ -85,7 +86,7 @@ export const lessons:Lesson[]=[
       {label:'证据合并',text:'关系路径与文档事实共同精排，推断仍需验证'},
     ],takeaway:'图谱抽取和模型推理都可能出错，图结构不自动保证准确。'},
   ]},
-  {id:'ch08-ontology',title:'8.5 本体与业务语义',scene:'llm-ch08-ontology',sourceUrl:source,steps:[
+  {id:'ch08-ontology',title:'8.5 本体与业务语义',scene:'llm-ch08-ontology',steps:[
     {title:'找到“订单逾期”不等于知道怎样处理',anchor:'语义分层',lead:'本体显式定义对象、关系、动作与规则。',points:[
       {label:'对象关系',text:'客户、订单、产品身份明确，关联方向可追踪'},
       {label:'动作规则',text:'声明触发条件、权限约束与业务判断条件'},
@@ -102,7 +103,7 @@ export const lessons:Lesson[]=[
       {label:'协同',text:'记忆提出候选，知识补资料，本体受控修订'},
     ],takeaway:'不能把模型猜测直接写成组织规则；关注未被模型覆盖的业务。'},
   ]},
-  {id:'ch08-govern',title:'8.6 统一治理与容灾',scene:'llm-ch08-govern',sourceUrl:source,steps:[
+  {id:'ch08-govern',title:'8.6 统一治理与容灾',scene:'llm-ch08-govern',steps:[
     {title:'租户隔离要贯穿索引、缓存、链接和日志',anchor:'版本水位',lead:'身份沿访问链传播，检索在授权语义空间内进行。',points:[
       {label:'身份',text:'组织、空间、Agent、用户、任务与执行实例关联'},
       {label:'隔离组合',text:'物理、逻辑和行级策略按敏感度与规模组合'},
@@ -463,37 +464,22 @@ function DisasterRecovery() {
   </>;
 }
 
-export const pages:IllustrationPages={
+const flatPages:IllustrationPages={
   'llm-ch08-overview':[{label:'状态外置后事实成果语义资产的六个问题入口',render:(_paused,select)=><Overview select={select}/>}],
-  'llm-ch08-runtime':[
-    {label:'四类对象正确性与分层存储统一契约地图',render:()=> <StorageMap/>},
-    {label:'任务事件顺序检查点与后续事件重放机制',render:()=> <EventCheckpoint/>},
-    {label:'执行租约围栏代次与状态指针内部关联',render:()=> <LeasePointer/>},
-    {label:'跨副本恢复时状态文件与外部副作用的核对流',render:paused=><Recovery paused={paused}/>},
-  ],
-  'llm-ch08-workspace':[
-    {label:'分层工作区与写时复制私有分支',render:()=> <CopyOnWrite/>},
-    {label:'任务表围栏与文件句柄写入约束的边界',render:()=> <FileFencing/>},
-    {label:'临时工作区成果提升为不可变产物与独立元数据',render:()=> <Artifact/>},
-  ],
-  'llm-ch08-memory':[
-    {label:'记忆来源稳定性两个正交维度与显式Persona基底',render:()=> <MemoryAxes/>},
-    {label:'记忆写入合并冲突与多路召回精排管线',render:()=> <MemoryPipeline/>},
-    {label:'记忆纠正删除在原记录摘要索引缓存及重建中的传播',render:()=> <Forgetting/>},
-  ],
-  'llm-ch08-knowledge':[
-    {label:'文档解析切片增量索引及版本水位切流机制',render:()=> <KnowledgeBuild/>},
-    {label:'前置授权过滤下的向量全文DataProbe混合检索',render:()=> <HybridRetrieval/>},
-    {label:'普通RAG片段基准与GraphRAG实体关系路径对照',render:()=> <GraphRag/>},
-  ],
   'llm-ch08-ontology':[
     {label:'客户订单产品示例中的对象关系动作规则四要素',render:()=> <OntologyElements/>},
     {label:'本体三层语义表达与Runtime治理方职责边界',render:()=> <OntologyLayers/>},
     {label:'本体实例同步模型版本变更与记忆知识受控协同',render:()=> <OntologyEvolution/>},
   ],
-  'llm-ch08-govern':[
-    {label:'物理逻辑行级隔离与全访问链检索前授权过滤',render:()=> <TenantBoundary/>},
-    {label:'权威提交派生水位切换与元数据血缘更新传播',render:()=> <Watermark/>},
-    {label:'按数据对象定义恢复目标与联合Runtime容灾验收',render:()=> <DisasterRecovery/>},
-  ],
 };
+
+// Chapter-local isometric stages preserve the lesson's spatial identities.
+export const pages:IllustrationPages={...flatPages};
+for (const lesson of lessons) {
+ const renderStage=isoScenes[lesson.scene];
+ if (!renderStage) continue;
+ lesson.steps.forEach(step=>{step.animated=true;step.anchor=step.anchor.slice(0,6);});
+ pages[lesson.scene]=lesson.steps.map((step,index)=>({
+  label:step.title,canvas:'iso' as const,render:paused=>renderStage(index,paused),
+ }));
+}

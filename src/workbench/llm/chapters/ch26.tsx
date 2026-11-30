@@ -1,3 +1,5 @@
+import {upgradeChapter} from './ch16-30-stage';
+import {scenes} from './ch26/sandbox';
 import type {Lesson,LessonStep} from '../../types';
 import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const guide='https://aliyun.github.io/ai-agent-handbook/cases/';
@@ -7,30 +9,30 @@ const vibe=hub+'vibe-designing.html';
 export const sourceUrls:string[]=[guide,hub,genui,vibe];
 const st=(title:string,anchor:string,lead:string,p:[string,string][],takeaway:string):LessonStep=>({title,anchor,lead,points:p.map(([label,text])=>({label,text})),takeaway});
 export const lessons:Lesson[]=[
-  {id:'ch26-overview',title:'本章导读',scene:'llm-ch26-overview',isOverview:true,sourceUrl:hub,steps:[
+  {id:'ch26-overview',title:'本章导读',scene:'llm-ch26-overview',isOverview:true,steps:[
     st('能生成界面，为什么还需要设计工程？','界面分工','GenUI承接运行交付，设计工程建设生成能力。',[['两个现场','研发态形成可复用能力，运行态组织具体交互'],['共同约束','业务事实、可信组件和服务端授权各守边界'],['证据范围','案例报告机制与进展，没有统一量化收益基线']],'生成完整不等于体验优秀，结构合法也不等于业务事实正确。'),
   ]},
-  {id:'ch26-genui-assets',title:'26.1 生成界面约束',scene:'llm-ch26-genui-assets',sourceUrl:genui,steps:[
+  {id:'ch26-genui-assets',title:'26.1 生成界面约束',scene:'llm-ch26-genui-assets',steps:[
     st('文字、固定页面与GenUI，各自承接哪类任务','设计资产','长尾任务需要富表达与操作，稳定流程不必每次生成。',[['自然语言','开放说明与解释，不为纯文本强套组件'],['固定页面','稳定高频流程与复杂事务走成熟控制台'],['GenUI','按本次业务结果动态组织证据、对比与操作']],'GenUI补交付最后一公里，不替代所有页面与语言。'),
     st('Catalog、Template与规则，把设计知识送入生成','三重边界','资产控制可用元素、常见结构与使用方式。',[['Catalog','本次可用组件及数据操作契约是硬边界'],['Template','按常见意图推荐信息组织与示例'],['规则','约束层级、组件选择、风险与操作确认']],'共享设计Catalog是跨协议资产，协议catalog由适配层生成。'),
     st('动态生成可以灵活，渲染实现必须可信','业务事实','白名单、Schema和客户端组件构成三重约束。',[['可用范围','Catalog限定组件和操作元素'],['结构校验','未知类型、字段错误和引用缺失先拦下'],['执行渲染','本地Registry映射受审组件，不执行任意生成代码']],'灵活性属于Agent组织内容，确定性由受控数据契约和客户端实施。'),
   ]},
-  {id:'ch26-genui-runtime',title:'26.2 运行时数据闭环',scene:'llm-ch26-genui-runtime',sourceUrl:genui,steps:[
+  {id:'ch26-genui-runtime',title:'26.2 运行时数据闭环',scene:'llm-ch26-genui-runtime',steps:[
     st('界面合法，不代表“CPU很高”这个结论真实','节点结构','业务结果是事实源，协议数据只是呈现方式。',[['事实来源','数值来自真实业务系统，结论关联证据'],['表达语义','Agent选择指标、风险、对比和操作'],['视觉实现','布局、品牌、样式与组件交互由客户端实现']],'Schema能证明结构符合契约，不能证明数值或因果结论成立。'),
     st('json-render Spec用节点字典和引用组成界面','双向通道','root指定入口，elements按ID引用组织结构。',[['语义Block','InsightBlock组织结论、指标与证据'],['可复用节点','Grid、MetricCard和图表映射已知组件'],['可回放','结构化协议产物可记录、比较和定位问题']],'慢日志面板中的数值仅为示例数据，不应当成真实运行诊断。'),
     st('界面往下交付，操作往上回传，授权留服务端','设计体系','点击确认表达意图，不能直接授予执行权限。',[['通道A','服务端生成数据，客户端校验与渲染'],['通道B','Action Event带必要状态回传'],['服务执行','重新鉴权、策略、执行与审计，再回流结果']],'两协议共享设计语义，不共享一份可直接互换的JSON。'),
   ]},
-  {id:'ch26-vibe-foundation',title:'26.3 设计能力工程化',scene:'llm-ch26-vibe-foundation',sourceUrl:vibe,steps:[
+  {id:'ch26-vibe-foundation',title:'26.3 设计能力工程化',scene:'llm-ch26-vibe-foundation',steps:[
     st('意图能变代码之后，体验仍缺业务语境','声明契约','CloudAI Design把能力分为工程、运行和反馈三层。',[['设计工程','把业务、组件、文化素材和验收转为可调用资产'],['动态交互','运行时按任务组织交互'],['演进反馈','评价、巡检与修订回流设计系统']],'设计工程三层划分属于架构主张，不代表所有团队已有相同能力。'),
     st('设计声明回答“好是什么”，执行契约回答“怎么做”','精修回流','质量标准与生成过程分开表达，才能检查哪里偏离。',[['声明内容','产品结构、业务语义、风格、交互和约束'],['执行方法','把设计经验、流程与检查转为Agent能力'],['共同产物','Design Skill、组件规则与验收标准可复用']],'继续堆Prompt不是唯一途径；设计知识需要可发现、可执行和可验收。'),
     st('Agent先给Baseline，设计师精修后沉淀规则','动态交互','精修不只改这张图，还要识别可复用的规则和组件。',[['初版生成','读取设计资产，在业务语境中产出基线'],['专业判断','复杂交互与高审美场景保留设计师精修'],['回流机制','新规则、组件与经验再进入共享系统']],'Figma MCP 可作为人工精修辅助手段，不证明自动实现所有质量闭环。'),
   ]},
-  {id:'ch26-vibe-feedback',title:'26.4 意图交互与评价',scene:'llm-ch26-vibe-feedback',sourceUrl:vibe,steps:[
+  {id:'ch26-vibe-feedback',title:'26.4 意图交互与评价',scene:'llm-ch26-vibe-feedback',steps:[
     st('训练机械臂：让用户在关键决策处确认与调整','质量品味','Agent组织过程界面，帮助用户理解推荐后继续任务。',[['意图输入','用户表达训练机械臂模型的目标'],['方案生成','结合平台能力与上下文推荐算法、资源和参数'],['关键节点','临时界面承接确认、修改与继续推进']],'这是一种体验组织示例，资源实际执行仍需业务与授权系统。'),
     st('质量底线与Taste判断，评价内容并不相同','反馈改进','先保障语义可用与视觉一致，再讨论叙事和产品气质。',[['质量','语义、场景、合规、交互与视觉一致'],['Taste','文化、叙事、产品气质和细节的综合判断'],['可检机制','将可执行规则交评价器，主观判断需校准']],'把审美写成评分项不代表偏好已客观化，仍要复核是否符合语境。'),
     st('生成、巡检、修订与资产回流要有可追溯依据','路线验收','通过评价与体验巡检持续推进基线改进。',[['识别问题','输出具体偏离位置与规则依据'],['提出修订','区别一次性修正和可复用系统规则'],['验证回流','确认没有损害原有体验后再沉淀'],['结果边界','缺少统一量化提升指标时，采用需另做验证']],'建议记录候选、修改、评价与人工判断，避免把愿景描述当已实现效果。'),
   ]},
-  {id:'ch26-validation',title:'26.5 选型、降级与核验',scene:'llm-ch26-validation',sourceUrl:genui,steps:[
+  {id:'ch26-validation',title:'26.5 选型、降级与核验',scene:'llm-ch26-validation',steps:[
     st('不同技术路径处于不同阶段，不能一概称已打通','流式降级','资产尽量稳定，协议波动通过适配层隔离。',[['json-render','实验报告生成、校验、渲染已闭环'],['A2UI','实验报告业务验证，设计资产适配进行中'],['OpenUI','处于规划路径，尚未正式接入']],'这些是文章记录的阶段，正式采用仍核对当前版本和支持范围。'),
     st('流式节点边收边验，坏节点降级不拖死整屏','验收维度','消息与节点级校验支持增量更新和局部容错。',[['按粒度校验','未知组件、错误类型或引用缺失不直接渲染'],['容错处理','失败节点降级或跳过，不等待整屏齐备'],['性能约束','Spec体积影响Token和首屏，增量更新需测量']],'首屏可见、结构有效与完整任务成功是不同验收层次。'),
     st('案例如何转为本团队可核验的交付','回到导读','按生成、交互、安全与接入四面验证，指标是建议。',[['生成体验','建议测结构有效率、业务完整度与组件选择'],['交互性能','建议测首屏、增量、多轮状态与Token成本'],['安全观测','验证事实来源、服务鉴权、降级与回放'],['兼容接入','核对资产覆盖、跨端复用和适配维护成本']],'案例没有证明任意任务都更快更好，稳定强事务场景仍优先成熟控制台。'),
@@ -327,31 +329,8 @@ function Verify() {
     <Caption y={478}>结果必须对具体任务负责；稳定高频与强事务界面，不因GenUI出现就失去价值</Caption>
   </>;
 }
-export const pages:IllustrationPages={
+const flatPages:IllustrationPages={
   'llm-ch26-overview':[{label:'研发态设计资产与运行态界面交付及五个问题入口',render:(_p,select)=><Index select={select}/>}],
-  'llm-ch26-genui-assets':[
-    {label:'自然语言 固定控制台 GenUI的任务价值域对照',render:()=> <Fit/>},
-    {label:'跨协议共享Catalog Template规则到协议适配',render:()=> <Assets/>},
-    {label:'Catalog Schema Registry可信组件三重生成边界',render:()=> <Constraint/>},
-  ],
-  'llm-ch26-genui-runtime':[
-    {label:'业务事实源与界面结构呈现分离 Schema不能验事实',render:()=> <Fact/>},
-    {label:'json-render root elements ID引用与指标证据节点树',render:()=> <SpecTree/>},
-    {label:'界面下发与Action Event回传双通道 服务端授权边界',render:()=> <Channels/>},
-  ],
-  'llm-ch26-vibe-foundation':[
-    {label:'CloudAI Design设计工程 动态交互 自我进化三层能力',render:()=> <Foundation/>},
-    {label:'设计声明与执行契约的质量和过程职责',render:()=> <Contracts/>},
-    {label:'Agent基线 设计师精修 可复用规则回流与验证',render:()=> <Refine/>},
-  ],
-  'llm-ch26-vibe-feedback':[
-    {label:'机械臂训练目标到方案资源参数确认的过程界面',render:()=> <Robot/>},
-    {label:'质量底线和文化叙事产品气质Taste判断的区别',render:()=> <Taste/>},
-    {label:'生成 体验巡检 具体修订 验证资产回流建议闭环',render:()=> <Evolution/>},
-  ],
-  'llm-ch26-validation':[
-    {label:'json-render已闭环 A2UI适配中 OpenUI规划状态',render:()=> <Routes/>},
-    {label:'流式节点逐项校验 局部降级 与性能实际测量',render:()=> <Streaming/>},
-    {label:'生成体验 交互性能 安全观测 兼容接入建议验收',render:()=> <Verify/>},
-  ],
 };
+
+export const pages=upgradeChapter(lessons,flatPages,scenes);

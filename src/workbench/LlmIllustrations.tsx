@@ -8,6 +8,6 @@ export function LlmIllustration({scene,stepIndex,paused,onSelectLesson}:SceneRen
   if(!page)return null;
   const Canvas = page.canvas === 'iso' ? IsoSceneCanvas : IllustrationCanvas;
   return <div className="llm-illustration wb-illustration" data-llm-scene={scene} data-llm-page={stepIndex}>
-    <Canvas label={page.label}>{page.render(paused,onSelectLesson)}</Canvas>
+    <style>{'.llm-illustration[data-llm-scene] path[marker-end] { filter: none; }'}</style><Canvas label={page.label}>{page.render(paused,onSelectLesson)}</Canvas>
   </div>;
 }

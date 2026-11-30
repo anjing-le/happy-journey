@@ -1,3 +1,4 @@
+import {isoScenes} from './ch07/stages';
 import type {Lesson} from '../../types';
 import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type SelectLesson,type IllustrationPages} from '../shared';
 
@@ -5,35 +6,35 @@ const source='https://aliyun.github.io/ai-agent-handbook/run/chapter-07.html';
 const guide='https://aliyun.github.io/ai-agent-handbook/run/';
 export const sourceUrls:string[]=[source,guide];
 export const lessons:Lesson[]=[
-  {id:'ch07-guide',title:'本章导读',scene:'llm-ch07-guide',isOverview:true,sourceUrl:guide,steps:[
+  {id:'ch07-guide',title:'本章导读',scene:'llm-ch07-guide',isOverview:true,steps:[
     {title:'本地能跑，为什么上线后既贵又容易丢任务？',anchor:'执行空间',lead:'执行环境要同时满足真实操作、任务续行与资源控制。',points:[{label:'工具执行',text:'脚本、浏览器与桌面要返回可检查的运行结果'},{label:'持续项目',text:'会话、任务状态与工作区不能依赖单个实例'},{label:'规模服务',text:'独立尝试、等待成本与回收必须一起设计'}],takeaway:'先把一个任务跑稳，再扩大并发，避免放大不确定性。'},
   ]},
-  {id:'ch07-space',title:'7.1 沙箱与部署关系',scene:'llm-ch07-space',sourceUrl:source,steps:[
+  {id:'ch07-space',title:'7.1 沙箱与部署关系',scene:'llm-ch07-space',steps:[
     {title:'沙箱提供可编程工作空间，不止是一个命令接口',anchor:'部署关系',lead:'计算、文件、依赖和操作入口共同决定实际执行能力。',points:[{label:'环境内容',text:'用户空间、资源、文件、语言依赖和工具入口'},{label:'控制边界',text:'网络、凭证、挂载、隔离与生命周期分别明确'},{label:'适用任务',text:'路径需要探索时用沙箱，固定业务动作可直调 API'}],takeaway:'隔离是基础；依赖、文件、服务和结果通道都要可用。'},
     {title:'use 与 in 是部署关系，评测是另一维度',anchor:'反馈闭环',lead:'编排在沙箱外或内，都可以用于训练和评测。',points:[{label:'use sandbox',text:'外部编排按步骤调用环境中的代码或浏览器'},{label:'in sandbox',text:'Agent 进程与主要工具链共享持续项目环境'},{label:'RL / Eval',text:'强调批量交互、重置、独立尝试与可比较结果'}],takeaway:'不是三种互斥架构，短任务与长会话也不固定绑定。'},
     {title:'执行反馈改变下一步，验收确认业务结果',anchor:'工具执行',lead:'沙箱返回证据，编排选择动作，验收判定结果。',animated:true,points:[{label:'判断',text:'模型与编排根据目标选择命令和下一步'},{label:'执行',text:'环境返回退出码、错误、文件变化与页面结果'},{label:'验收',text:'测试、规则、评测器或用户核对实际交付'}],takeaway:'程序正常退出，只能证明一个执行环节完成。'},
   ]},
-  {id:'ch07-tools',title:'7.2 跨工具共享工作区',scene:'llm-ch07-tools',sourceUrl:source,steps:[
+  {id:'ch07-tools',title:'7.2 跨工具共享工作区',scene:'llm-ch07-tools',steps:[
     {title:'数据处理用输入、脚本和产物串起证据',anchor:'共享文件',lead:'沙箱让动态处理可执行，也让分析结论可复核。',points:[{label:'探索',text:'检查样本和异常值，再编写清洗与统计脚本'},{label:'修正',text:'错误回送任务循环，修正字段映射或计算逻辑'},{label:'交付',text:'保留输入版本、脚本、必要日志与输出文件'}],takeaway:'验收数据范围、关键统计和可读性，不能只看退出码。'},
     {title:'AIO 把下载、处理、预览放到同一任务目录',anchor:'依赖承载',lead:'共享工作区减少传文件和对路径的衔接成本。',points:[{label:'工具协作',text:'浏览器下载，代码读取，生成页面再浏览检查'},{label:'共享边界',text:'同任务按需共享，不同租户项目仍应隔离'},{label:'组合代价',text:'跨工具收益要覆盖镜像体积、启动和维护成本'}],takeaway:'并行分支改同一文件时，仍需明确合并规则。'},
     {title:'MCP 与 Skill 的描述后面，仍有真实运行依赖',anchor:'长任务',lead:'协议适配负责连接，沙箱承载进程、依赖与文件。',points:[{label:'能力约定',text:'MCP 定义发现调用，Skill 提供方法步骤脚本'},{label:'依赖环境',text:'语言、CLI、文件与浏览器随版本化模板启动'},{label:'按需供给',text:'按用户任务分配，空闲时回收或休眠'}],takeaway:'应用验收操作结果，平台负责创建、连接和释放环境。'},
   ]},
-  {id:'ch07-long',title:'7.3 会话续行与接管',scene:'llm-ch07-long',sourceUrl:source,steps:[
+  {id:'ch07-long',title:'7.3 会话续行与接管',scene:'llm-ch07-long',steps:[
     {title:'稳定会话找环境，可信身份找工作区',anchor:'休眠唤醒',lead:'请求到实例、身份到数据，是两类独立映射。',points:[{label:'会话亲和',text:'稳定逻辑标识解析到当前环境，不绑定临时地址'},{label:'数据挂载',text:'服务端校验租户用户项目归属，再挂载目录'},{label:'恢复核对',text:'核对任务状态、文件、依赖版本和归属完整性'}],takeaway:'挂载失败不能交付空目录；工作区不包含全部任务事实。'},
     {title:'先保存继续点，再让沙箱休眠',anchor:'故障接管',lead:'唤醒入口在沙箱外，休眠中的 Agent 不继续工作。',animated:true,points:[{label:'进入等待',text:'检查在途工作，保存继续点和等待条件'},{label:'外部唤醒',text:'路由、定时器或消息入口接到事件后恢复环境'},{label:'恢复验收',text:'检查文件、进程、端口、凭证与外部连接'}],takeaway:'接口恢复成功，不等于任务已具备继续执行的条件。'},
     {title:'失去心跳，不代表旧实例已停止写入',anchor:'并行探索',lead:'接管前必须阻止旧执行者继续影响受保护状态。',points:[{label:'故障分类',text:'存储故障先恢复存储，反复重建实例无效'},{label:'围栏机制',text:'写入入口拒绝旧执行代次，而非只更新编号'},{label:'外部结果',text:'按原操作标识核对，结果不明时等待或人工处理'}],takeaway:'恢复的是同一任务已有成果，不能盲目重放外部操作。'},
   ]},
-  {id:'ch07-eval',title:'7.4 快照分叉与评测',scene:'llm-ch07-eval',sourceUrl:source,steps:[
+  {id:'ch07-eval',title:'7.4 快照分叉与评测',scene:'llm-ch07-eval',steps:[
     {title:'模板定起点，快照留进度，分叉开独立尝试',anchor:'外部重置',lead:'一次准备可供多次探索，但分支写入必须隔离。',points:[{label:'Template',text:'固化系统、工具、依赖版本与启动参数'},{label:'Snapshot',text:'保存指定范围的文件或内存，复用已完成准备'},{label:'Fork',text:'从同一快照创建独立可写分支，比较补丁轨迹'}],takeaway:'暂停恢复是一对一，快照分叉是一对多。'},
     {title:'重置沙箱，不会自动撤回已经发出的消息',anchor:'独立评分',lead:'可比较的初始条件必须覆盖任务相关的外部状态。',points:[{label:'Reset',text:'恢复约定起点，避免上一轮改动污染下一轮'},{label:'外部状态',text:'数据库、消息和业务动作需要独立重置机制'},{label:'隔离条件',text:'使用测试租户或数据副本，分支独立写入'}],takeaway:'环境快照也不是保存模型权重和优化器的训练检查点。'},
     {title:'环境返回证据，独立评测系统计算得分',anchor:'资源策略',lead:'有效轨迹吞吐与模型能力，需要分别归因。',points:[{label:'证据采集',text:'观察、动作、退出码、截图、差异与运行轨迹'},{label:'独立评分',text:'评分规则和关键验证材料不能由执行者改写'},{label:'故障归因',text:'区分环境未就绪与 Agent 未完成，分阶段计时'}],takeaway:'更多环境并发，只有增加有效样本才算真实收益。'},
   ]},
-  {id:'ch07-resource',title:'7.5 等待成本与弹性',scene:'llm-ch07-resource',sourceUrl:source,steps:[
+  {id:'ch07-resource',title:'7.5 等待成本与弹性',scene:'llm-ch07-resource',steps:[
     {title:'状态保留越多，等待成本和恢复代价越要权衡',anchor:'首次可用',lead:'运行、暂停、休眠与文件重建保留的内容不同。',points:[{label:'持续与暂停',text:'前者保持资源，后者通常仍保留内存状态'},{label:'休眠与重建',text:'持久化后释放执行资源，或仅存文件重启进程'},{label:'决策依据',text:'等待时长、恢复频率、状态大小与保留期限'}],takeaway:'同名 pause 的状态语义与计费范围需按平台核实。'},
     {title:'首次可用从申请算到工具和项目都就绪',anchor:'容量边界',lead:'镜像准备快，不代表完整任务的响应就快。',points:[{label:'冷启动',text:'排队、分配、镜像、挂载和服务初始化全部计时'},{label:'提前准备',text:'镜像缓存与实例预热分别减少不同阶段等待'},{label:'任务绑定',text:'身份、挂载和恢复检查不能被预热省略'}],takeaway:'比较 P95/P99 时写清起止事件、并发与缓存条件。'},
     {title:'扩容要有上限，缩容要等任务到可恢复点',anchor:'平台接入',lead:'容量不是只看 CPU，还要看整条资源链。',points:[{label:'容量核对',text:'内存、子进程、连接、存储、网络与模型配额'},{label:'有界负载',text:'单实例并发与池规模分别限额，排队或明确拒绝'},{label:'安全回收',text:'先停止接新工作，再等在途完成或保存继续点'}],takeaway:'低 CPU 和没有新请求，都不能单独证明可以回收。'},
   ]},
-  {id:'ch07-platform',title:'7.6 平台分工与验收',scene:'llm-ch07-platform',sourceUrl:source,steps:[
+  {id:'ch07-platform',title:'7.6 平台分工与验收',scene:'llm-ch07-platform',steps:[
     {title:'编排、Runtime、Sandbox，职责清楚即可组合部署',anchor:'隔离接入',lead:'任务语义、生命周期和执行环境是三类责任。',points:[{label:'Harness',text:'持目标上下文，决定动作、委派和终止'},{label:'Runtime',text:'把任务组织为可启动、等待、取消和恢复的过程'},{label:'Sandbox',text:'提供计算工具环境，执行动作并返回证据'}],takeaway:'任务结束可回收计算，必要记录与交付制品另设保留期。'},
     {title:'接入接口不决定隔离强度，也不决定运营责任',anchor:'完整验收',lead:'后端隔离、开发入口与托管方式是不同选择。',points:[{label:'隔离后端',text:'容器、用户态内核、MicroVM 各有边界与兼容代价'},{label:'接入入口',text:'SDK/API 面向应用，Kubernetes 资源面向平台'},{label:'实际权限',text:'网络、文件、挂载、日志都要落实身份边界'}],takeaway:'接口兼容后仍需验证超时、持久化、恢复和错误语义。'},
     {title:'用完整任务链，验证环境是否真的带来收益',anchor:'回到导读',lead:'时延、成本、续行和产物验收必须使用同一任务口径。',points:[{label:'任务基线',text:'工具从输入到产物，长任务从等待到续行交付'},{label:'故障验证',text:'退出、取消、错挂载、旧实例回归和旧任务恢复'},{label:'成本口径',text:'失败重试、存储、网络、预热都计入成功任务成本'}],takeaway:'产品案例是机制参考，性能与成本应使用自身负载验证。'},
@@ -388,36 +389,22 @@ function Validation() {
   </>;
 }
 
-export const pages:IllustrationPages={
+const flatPages:IllustrationPages={
   'llm-ch07-guide':[{label:'第07章痛点与运行环境工程追问地图',render:(_p,s)=><Overview select={s}/>}],
-  'llm-ch07-space':[
-    {label:'可编程沙箱的计算文件依赖操作入口与控制边界',render:()=> <Anatomy/>},
-    {label:'Agent use与in两种部署关系以及正交训练评测维度',render:()=> <Relations/>},
-    {label:'模型编排沙箱运行证据业务验收的反馈闭环',render:p=> <Feedback paused={p}/>},
-  ],
-  'llm-ch07-tools':[
-    {label:'数据处理的输入版本脚本运行反馈与产物复核机制',render:()=> <DataWork/>},
-    {label:'AIO浏览器代码与预览围绕共享任务工作区协作',render:()=> <SharedWorkspace/>},
-    {label:'MCP远程协议适配与沙箱本地进程依赖承载边界',render:()=> <ToolRuntime/>},
-  ],
-  'llm-ch07-long':[
-    {label:'逻辑会话到执行环境及可信身份到工作区的两类映射',render:()=> <Mapping/>},
-    {label:'保存继续点外部事件唤醒恢复检查与续行闭环',render:p=> <SleepLoop paused={p}/>},
-    {label:'故障接管时写入入口围栏拒绝旧执行代次的机制',render:()=> <Takeover/>},
-  ],
-  'llm-ch07-eval':[
-    {label:'Template Snapshot Fork独立分支与结果聚合',render:()=> <Fork/>},
-    {label:'Reset不仅恢复环境还需覆盖外部数据库消息与业务影响',render:()=> <Reset/>},
-    {label:'执行证据独立评分与环境故障模型能力的归因边界',render:()=> <Scoring/>},
-  ],
-  'llm-ch07-resource':[
-    {label:'运行浅暂停深休眠和文件重建的状态保留及成本权衡',render:()=> <StateCost/>},
-    {label:'首次可用时延分段与冷启动镜像缓存实例预热的边界',render:()=> <Readiness/>},
-    {label:'有界任务队列资源池与可恢复排空清理回收机制',render:()=> <Capacity/>},
-  ],
   'llm-ch07-platform':[
     {label:'Harness Runtime Sandbox职责与三平面平台责任落位',render:()=> <Responsibilities/>},
     {label:'容器用户态内核MicroVM及SDK和Kubernetes入口的独立选择',render:()=> <Integration/>},
     {label:'完整任务时延成功成本恢复故障与版本升级验证基线',render:()=> <Validation/>},
   ],
 };
+
+// Chapter-local isometric stages preserve the lesson's spatial identities.
+export const pages:IllustrationPages={...flatPages};
+for (const lesson of lessons) {
+ const renderStage=isoScenes[lesson.scene];
+ if (!renderStage) continue;
+ lesson.steps.forEach(step=>{step.animated=true;step.anchor=step.anchor.slice(0,6);});
+ pages[lesson.scene]=lesson.steps.map((step,index)=>({
+  label:step.title,canvas:'iso' as const,render:paused=>renderStage(index,paused),
+ }));
+}

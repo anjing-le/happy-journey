@@ -1,3 +1,5 @@
+import {upgradeChapter} from './ch16-30-stage';
+import {scenes} from './ch25/sandbox';
 import type {Lesson} from '../../types';
 import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const base='https://aliyun.github.io/ai-agent-handbook/';
@@ -8,55 +10,55 @@ const fde=base+'cases/fde/ai-coding-lifecycle.html';
 const caseUrl=(name:string)=>source+name+'.html';
 export const sourceUrls:string[]=[guide,source,survey,base+'cases/fde/',fde,...['abaci','kitta','patchpilot','aiops-agent-evaluation','customer-support','agentic-soc-organization','polardb-x','cloud-communications','engineering-team','autowonder'].map(caseUrl)];
 export const lessons:Lesson[]=[
- {id:'ch25-guide',title:'本章导读',scene:'llm-ch25-guide',isOverview:true,sourceUrl:source,steps:[
+ {id:'ch25-guide',title:'本章导读',scene:'llm-ch25-guide',isOverview:true,steps:[
   {title:'生成代码快了，为什么审查、测试和值班反而更忙？',anchor:'组织协作',lead:'先看单项能力如何形成可验证产物，再看交付如何围绕结果组织。',points:[{label:'内核质量',text:'定向抵达、领域评审与补丁交付分别解决不同瓶颈'},{label:'运维答疑',text:'评测答案需要独立证据，诊断回复要能持续纠正'},{label:'阅读方法',text:'每例对照真实约束、具体机制和统计成立条件'}],takeaway:'案例报告的是各自阶段成果，不能用一个数字推导所有团队收益。'},
   {title:'多个 Agent 做完各自一步，谁来保证最后真的交付？',anchor:'调研起点',lead:'协作的核心是共享结果标准、版本交接和贯穿责任。',points:[{label:'组织案例',text:'安全、数据库、云通信与研发小队有不同接管边界'},{label:'工作项',text:'原问题、提交版本、评审意见与测试证据连续核对'},{label:'主题扩展',text:'结合行业调研背景与 FDE 规格驱动工程方法'}],takeaway:'角色数量、执行成功与工作项完成都不能替代业务签收。'},
  ]},
- {id:'ch25-survey',title:'25.0 调研背景',scene:'llm-ch25-survey',sourceUrl:survey,steps:[
+ {id:'ch25-survey',title:'25.0 调研背景',scene:'llm-ch25-survey',steps:[
   {title:'1906 份有效问卷里，投入与生产化仍有明显距离',anchor:'工程缺口',lead:'这是线下沙龙受访者的调查分布，不能直接当成全行业普查。',points:[{label:'对象',text:'北京深圳广州上海杭州等沙龙，技术与产品角色为主'},{label:'阶段',text:'已开发或开发中合计 46%，真正部署生产 18%'},{label:'架构',text:'单体40%、多体42%、人在回路15%，非替代链'}],takeaway:'问卷为描述性统计，不能据此证明工程配套是所有失败的唯一原因。'},
   {title:'上下文、路由成本与评估，构成可迁移的工程题目',anchor:'定向测试',lead:'数字指向受访群体的诉求，案例进一步展示不同机制如何落地。',points:[{label:'信息行动',text:'检索不准 54%、遗忘缺失 48%、工具难选 52%'},{label:'入口治理',text:'多模型路由与降级需求 63%，成本归因需求 50%'},{label:'评估',text:'人工抽查 55%，轨迹自动评估 6%，无系统评估 28%'}],takeaway:'有评估和高成功率相关，不等于调研已经建立因果实验。'},
  ]},
- {id:'ch25-abaci',title:'25.1 定向测试',scene:'llm-ch25-abaci',sourceUrl:caseUrl('abaci'),steps:[
+ {id:'ch25-abaci',title:'25.1 定向测试',scene:'llm-ch25-abaci',steps:[
   {title:'ABACI 不追覆盖总量，先让测试真正抵达本次变更',anchor:'对照条件',lead:'模型约束调用骨架，运行时方向反馈探索自由参数。',animated:true,points:[{label:'目标',text:'从变更反向推断可达路径，关键约束交模型判断'},{label:'收敛',text:'保留语义骨架，向目标靠近的用例优先深挖'},{label:'缺陷',text:'专家抽查后的历史模式给线索，隔离执行提供复现材料'}],takeaway:'抵达目标是必要条件，真实缺陷还需运行验证与工程确认。'},
   {title:'100 个真实 PR、同节点一小时，对比的是定向到达能力',anchor:'领域评审',lead:'目标函数到达率 54.1% 对 4.5%，结论受样本与测试预算约束。',points:[{label:'样本',text:'ANCK两版本各50个，按子系统分布采样'},{label:'时间',text:'分析构建30分钟、执行30分钟；对照执行1小时'},{label:'产出',text:'线上报告上百个可复现缺陷，并有上游补丁贡献'}],takeaway:'目标覆盖率提升不等于全部缺陷发现率，也不证明所有变更都被抵达。'},
  ]},
- {id:'ch25-kitta',title:'25.2 领域评审',scene:'llm-ch25-kitta',sourceUrl:caseUrl('kitta'),steps:[
+ {id:'ch25-kitta',title:'25.2 领域评审',scene:'llm-ch25-kitta',steps:[
   {title:'Kitta：流程决定看哪里，领域资产决定怎样判断',anchor:'评审证据',lead:'项目历史先变成可验证专家资产，再定制评审流程。',points:[{label:'资产',text:'真实评审缺陷经过关联去噪与隔离复现，沉淀标准和样本'},{label:'审查',text:'先分类，再规范、依赖完整性、语义一致性与代码质量'},{label:'校准',text:'离线验证与线上真实代码改动共同评价意见有效性'}],takeaway:'自研补丁不强跑回合完整性检查，Maintainer 保留最终决策。'},
   {title:'7 万补丁门禁数据，与已合入 PR 回溯数据的口径不同',anchor:'补丁交付',lead:'审查规模、门禁准确、合入比例和意见采纳不是同一个指标。',points:[{label:'总体报告',text:'审查 7 万+，门禁准确率 97%，代码合入率 62%'},{label:'回合回溯',text:'意见采纳70.4%，准确99.8%'},{label:'自研回溯',text:'意见采纳41.8%，准确73.6%'},{label:'跨域',text:'六领域报告审查质量提升 17.0% 至 31.6%'}],takeaway:'数据来自内部评测和生产统计，采纳、准确和交付效果不能混称。'},
  ]},
- {id:'ch25-patch',title:'25.3 补丁交付',scene:'llm-ch25-patch',sourceUrl:caseUrl('patchpilot'),steps:[
+ {id:'ch25-patch',title:'25.3 补丁交付',scene:'llm-ch25-patch',steps:[
   {title:'PatchPilot：先分流可行性，再按代码状态找必要依赖',anchor:'交付回检',lead:'Git 无冲突不代表原补丁意图仍然保留。',points:[{label:'双层漏斗',text:'启发式快速筛，只有模糊任务再用模型精判'},{label:'状态优先',text:'检查函数、结构体和签名演化，不只补缺失符号'},{label:'事实约束',text:'依赖 SHA 由 Git 精确枚举，失败方案范围结构化保存'}],takeaway:'高风险与不确定任务升级工程师，不让模型凭直觉编前置提交。'},
   {title:'从入队到 PR 合入持续回检，才叫补丁交付闭环',anchor:'运维评测',lead:'冲突残留、代码漂移与语义偏差分别检查，任务状态外置可恢复。',points:[{label:'校验',text:'按 hunk 解冲突后核对残留、漂移和原始语义'},{label:'回检',text:'创建检测轮次，关联 PR、审查结论、日志与最终产物'},{label:'恢复',text:'去重、超时、调度与持久状态避免中间任务丢失'}],takeaway:'未建立基线对照前，不能编造自动成功率或节省时间。'},
  ]},
- {id:'ch25-aiops',title:'25.4 运维评测',scene:'llm-ch25-aiops',sourceUrl:caseUrl('aiops-agent-evaluation'),steps:[
+ {id:'ch25-aiops',title:'25.4 运维评测',scene:'llm-ch25-aiops',steps:[
   {title:'STAROps：注入成功不等于故障生效，标准答案必须有证据',anchor:'数据核验',lead:'场景、环境、构建与监督分工，人定目标、验收和最终准入。',points:[{label:'场景',text:'能力域乘难度找空白，线上问题先保全再等价重放'},{label:'构建',text:'干净基线、真实流量与观测，注入后核信号和因果链'},{label:'复核',text:'程序查数字与字段，独立取证复核后再由人终审'}],takeaway:'同窗混入其他故障使归因不清时，数据应作废而非强写答案。'},
   {title:'答案七字段和质量五维，约束评测集本身',anchor:'客服答疑',lead:'案例9月统计：838条有效根因数据不等于1400+总条目。',points:[{label:'答案',text:'实体、机制、因果链、鉴别点、告警锚点、数字查询和评分'},{label:'质量',text:'完整性、覆盖、区分度、规模、新鲜度按短板检查'},{label:'范围',text:'1400+含在建；838条有效根因；另有500+取数'}],takeaway:'新鲜度靠原样重跑，不只看年龄；环境与审核成本仍需持续投入。'},
  ]},
- {id:'ch25-support',title:'25.5 客服答疑',scene:'llm-ch25-support',sourceUrl:caseUrl('customer-support'),steps:[
+ {id:'ch25-support',title:'25.5 客服答疑',scene:'llm-ch25-support',steps:[
   {title:'一个托管 Agent 支持八领域，领域方法与共享查询工具分层',anchor:'纠错沉淀',lead:'多入口共用诊断能力，后端保存会话与运行事实。',points:[{label:'能力',text:'领域技能与运行手册选查法，共享查询工具负责取证'},{label:'托管',text:'平台托管统一智能体，NAS存文件，包规则版本发布'},{label:'接入',text:'后端核验权限存快照，协议传事件，刷新与停止分开'}],takeaway:'生产默认只读；Ready、工具结束、运行结束都不能代替实际业务验证。'},
   {title:'复盘先选定一条业务答复，撤回错误解释，再形成知识候选',anchor:'安全协作',lead:'证据层级和仓库交付、部署生效、实际命中需要分别验收。',points:[{label:'证据纠错',text:'日志时间不等于接收时间，中间服务账号不等于发起者'},{label:'沉淀',text:'人工判定绑定具体答复，成功查询可复用，未知项仍保留'},{label:'发布',text:'候选经授权、评审、合并与发布，相似工单再验证收益'}],takeaway:'NLB案例两仓合并不证明部署或效果；未做前后对照统计前不能推定量化收益。'},
  ]},
- {id:'ch25-soc',title:'25.6 安全结果负责',scene:'llm-ch25-soc',sourceUrl:caseUrl('agentic-soc-organization'),steps:[
+ {id:'ch25-soc',title:'25.6 安全结果负责',scene:'llm-ch25-soc',steps:[
   {title:'A 攻击 B 却被写反：修共享判定，不只改一段报告',anchor:'组织责任',lead:'报告、时间线和处置建议复用同一结构化角色事实。',points:[{label:'修复',text:'统一生成攻击者、受害者与判定结果，三个模块读取'},{label:'验证',text:'原例角色与模块一致性复测，再跑独立题和灰度'},{label:'基线',text:'阶段题集含211真实任务、16类、9维、5阶段'}],takeaway:'单例86分43查询28分钟不等于全量平均，质量成本时间一起解释。'},
   {title:'一个结果负责人贯穿，验收前置后让专业工作并行',anchor:'数据库修复',lead:'责任不在交接中逐段转移，专家按风险进入关键决策。',points:[{label:'组织',text:'先统一客户结果与12条验收条件，再并行产品工程安全'},{label:'四边界',text:'目标、质量、权限与停止条件约束 Agent 自主空间'},{label:'阶段统计',text:'周期50.9至13.8天；吞吐63.9%至98.9%'}],takeaway:'该阶段报告周期缩短约72.9%，跨项目复制与稳定组织能力仍需验证。'},
  ]},
- {id:'ch25-db',title:'25.7 数据库修复',scene:'llm-ch25-db',sourceUrl:caseUrl('polardb-x'),steps:[
+ {id:'ch25-db',title:'25.7 数据库修复',scene:'llm-ch25-db',steps:[
   {title:'PolarDB-X：把调试能力交给 Agent，让假设能被实际时序推翻',anchor:'复现门禁',lead:'从报警取证到稳定复现，先验证原因，再写修复。',animated:true,points:[{label:'现场',text:'统一日志监控拓扑 CLI，按版本与时间线形成原因假设'},{label:'工具',text:'后台调试会话支持线程断点，查询堆快照对象与引用'},{label:'关键发现',text:'MDL 问题需在语句执行前 KILL，并控制后续线程顺序'}],takeaway:'最初静态时序解释被人工推翻，漂亮报告不能代替实际运行证据。'},
   {title:'稳定复现固化测试：修复前触发，修复后通过，再审代码',anchor:'云通信契约',lead:'复现证据贯穿分析、修改与人工评审，不以偶然未触发作验收。',points:[{label:'环境',text:'简单问题用临时实例，历史拓扑并发问题建完整K8s环境'},{label:'交付',text:'复现用例、前后对照、完整回归与代码一起交研发审查'},{label:'半年范围',text:'上万报警识别200多个缺陷，超过70%稳定复现并修复入评审'}],takeaway:'进入评审不是全部合并上线；新功能设计仍由研发主导关键决策。'},
  ]},
- {id:'ch25-cloud',title:'25.8 云通信契约',scene:'llm-ch25-cloud',sourceUrl:caseUrl('cloud-communications'),steps:[
+ {id:'ch25-cloud',title:'25.8 云通信契约',scene:'llm-ch25-cloud',steps:[
   {title:'九道工序由正式产物驱动，口头完成不能推进',anchor:'交叉质检',lead:'下游需要的要素写入上游交付契约，交接由运行时校验。',points:[{label:'链路',text:'门控、需求、方案、编码、自检、测试、质检、审计、人工放行'},{label:'产物',text:'规格、计划、任务、代码和报告缺失即未完成'},{label:'校验',text:'标签格式、修饰符与发送者身份同时检查，不合格打回'}],takeaway:'数字分身借人权限且责任锚定人，仍受平台权限和审批约束。'},
   {title:'四视角独立质检、风险能力门控，再把审计归因回灌物料',anchor:'研发小队',lead:'R不高于L才接单，连续失败要收紧边界，而非靠反复重试。',points:[{label:'独立检查',text:'产品研发测试安全独立会话工作区，仅载入必要依据'},{label:'收口',text:'技术负责人对声明检查点核验，通过或退回编码'},{label:'Loop',text:'数据、产物、过程审计分别归因到物料、工具链或知识'}],takeaway:'案例已跑通简单需求；待交付不等于人工合并上线，复杂扩展仍属方向。'},
  ]},
- {id:'ch25-team',title:'25.9 研发小队',scene:'llm-ch25-team',sourceUrl:caseUrl('engineering-team'),steps:[
+ {id:'ch25-team',title:'25.9 研发小队',scene:'llm-ch25-team',steps:[
   {title:'AgentTeam 两层回环：内层修实现，外层判方案',anchor:'阶段证据',lead:'参考锚定后并行候选，作者和验证者独立会话。',animated:true,points:[{label:'研究',text:'研究建立证据地图，探索同构实现与架构约束'},{label:'内循环',text:'独立分支同一代码会话续修，测试反馈驱动收敛'},{label:'外循环',text:'独立Judge验证语义和架构；方向错回研究，不收敛转人工'}],takeaway:'15角色是按需能力池，不是每个任务必须跑完15个 Agent。'},
   {title:'两单真实上线证明链路可用，19道新题盲测不等于生产通过率',anchor:'工作项接力',lead:'执行闭环与数据飞轮分别取证，规模收益仍需长期追踪。',points:[{label:'真实交付',text:'轨迹清洗修复与新增管线算子两项完成代码测试评审上线'},{label:'内部盲测',text:'24题中19道新题：10等价、5接近、4部分、0方向错'},{label:'局限',text:'少量Feature约一周观察，未按复杂度分组，不作普遍结论'}],takeaway:'后续看独立验收、人工Review、单位成本与上线缺陷，不只看流程跑通。'},
  ]},
- {id:'ch25-wonder',title:'25.10 工作项接力',scene:'llm-ch25-wonder',sourceUrl:caseUrl('autowonder'),steps:[
+ {id:'ch25-wonder',title:'25.10 工作项接力',scene:'llm-ch25-wonder',steps:[
   {title:'AutoWonder 用同一工作项接住多次执行与返工',anchor:'人工门禁',lead:'接手者继承可核对任务包，不需要继承作者整段聊天。',points:[{label:'状态',text:'工作项管需求，调度管某步执行，执行成功非需求完成'},{label:'版本',text:'入队快照固定流程角色版本，普通恢复沿旧快照'},{label:'复审',text:'按完整基线到交付提交核对，阻塞编号逐条核销'}],takeaway:'显式按新流程重启仍保留旧回执，外部操作未知先查实际结果。'},
   {title:'问答、批准继续与真人接管，是三种不同状态迁移',anchor:'FDE扩展',lead:'审批绑定本次尝试与产物，产物变了旧批准不能复用。',points:[{label:'等待',text:'步骤内问答和人工审批都不自动更换原执行与负责人'},{label:'发布门禁',text:'发布安排在门禁之后，并在发布系统落实实际权限'},{label:'交回',text:'测试通过但部署失败保留结论，失败阶段与待办交真人'}],takeaway:'工作项已发布或节点升级通过，都不能替代业务签收或生产授权。'},
  ]},
- {id:'ch25-fde',title:'扩展 FDE交付',scene:'llm-ch25-fde',sourceUrl:fde,steps:[
+ {id:'ch25-fde',title:'扩展 FDE交付',scene:'llm-ch25-fde',steps:[
   {title:'FDE 独立专题：以规格驱动把生成约束成可交付',anchor:'变更追溯',lead:'脱敏IPO项目以需求、设计、任务三产物和三闸门约束交付。',points:[{label:'规格驱动',text:'需求定义做什么，设计确定实现，任务每步都带验证'},{label:'事实锚点',text:'原材料、条件组、编码阈值与页码支撑业务规则'},{label:'人工边界',text:'AND/OR等复杂口径专家背书，未签认参数留白'}],takeaway:'规格、设计与任务三道闸门共同约束复杂项目交付。'},
   {title:'一次二元评分决议，沿单一基线联动约25处详设引用',anchor:'验证层级',lead:'先定位影响，再源头升版，再更新衍生物并用差异自证。',points:[{label:'追溯',text:'需求到设计任务测试双向编号，120条故事脚本清点'},{label:'写审分离',text:'方案前置审边界，只读独立复核，实际源码校验规范'},{label:'编码护栏',text:'验证模板壳固定骨架，逐任务验证，变更回灌规格'}],takeaway:'具体项目规范可迁移为方法，不把其视觉能力判断推广为所有工具上限。'},
   {title:'88.3%实现与97.4%整体水位，是作者项目复盘口径',anchor:'回到导读',lead:'静态核验、测试、联调、部署与签署分层报告，遗留项仍明确存在。',points:[{label:'质量前移',text:'评审7阻断16重要，联调前静态发现13接口缺陷'},{label:'验证',text:'静态、单元接口、浏览器跨角色状态验证分别留证据'},{label:'未完成',text:'正式评审签署、性能参数签认和两代基线关系仍有遗留'}],takeaway:'两人项目结果不能承诺普遍工期；一次性脚本与探索Demo不宜照搬重规格。'},
@@ -465,58 +467,11 @@ function FdeEvidence() {
  </>;
 }
 
-export const pages:IllustrationPages={
+const flatPages:IllustrationPages={
  'llm-ch25-guide':[
   {label:'五项专用智能体机制证据追问与开发者调研可点击导读',render:(_p,s)=><Guide part={0} select={s}/>},
   {label:'组织协作与规格驱动交付可点击导读',render:(_p,s)=><Guide part={1} select={s}/>},
  ],
- 'llm-ch25-survey':[
-  {label:'1906份沙龙调研的开发生产化与架构形态比例及样本边界',render:()=> <SurveyStage/>},
-  {label:'调研信息工具路由评估诉求比例与相关性非因果边界',render:()=> <SurveyGaps/>},
- ],
- 'llm-ch25-abaci':[
-  {label:'ABACI语义骨架关键约束自由参数和定向运行反馈机制',render:p=> <AbaciMechanism paused={p}/>},
-  {label:'ABACI100个ANCK真实PR同节点一小时对照覆盖到达率条件',render:()=> <AbaciEvidence/>},
- ],
- 'llm-ch25-kitta':[
-  {label:'Kitta项目专家资产分类规范依赖语义质量审查及人工边界',render:()=> <KittaFlow/>},
-  {label:'Kitta总体门禁和已合入PR意见采纳准确率不同统计范围',render:()=> <KittaEvidence/>},
- ],
- 'llm-ch25-patch':[
-  {label:'PatchPilot双层可行性漏斗状态依赖与Git精确事实',render:()=> <PatchState/>},
-  {label:'PatchPilot残留漂移语义校验检测PR回检与持久交付状态',render:()=> <PatchDelivery/>},
- ],
- 'llm-ch25-aiops':[
-  {label:'STAROps能力地图环境注入信号证据答案独立复核和人工准入',render:()=> <AiopsBuild/>},
-  {label:'STAROps标准答案七字段五项质量检查及838和1400范围口径',render:()=> <AiopsQuality/>},
- ],
- 'llm-ch25-support':[
-  {label:'八领域统一客服托管Agent后端权限会话AGUI与NAS方法工具分层',render:()=> <SupportArchitecture/>},
-  {label:'客服时间身份Ready证据纠错指定答复知识候选仓库发布复测边界',render:()=> <SupportKnowledge/>},
- ],
- 'llm-ch25-soc':[
-  {label:'SOC攻击者受害者结构化共享判定供报告时间线处置统一读取',render:()=> <SocFacts/>},
-  {label:'SOC统一12验收条件结果Owner并行协作与阶段周期吞吐统计',render:()=> <SocOwner/>},
- ],
- 'llm-ch25-db':[
-  {label:'PolarDBX现场假设JDI线程断点HeapDump实际时序验证闭环',render:p=> <DbDebug paused={p}/>},
-  {label:'PolarDBX稳定复现前后对照回归研发评审与半年样本范围',render:()=> <DbEvidence/>},
- ],
- 'llm-ch25-cloud':[
-  {label:'云通信九工序正式交付物与标签修饰符身份运行校验契约链',render:()=> <CloudContract/>},
-  {label:'云通信四视角独立审查技术负责人收口风险能力门控及审计回灌',render:()=> <CloudReview/>},
- ],
- 'llm-ch25-team':[
-  {label:'AgentTeam研究参考锚定独立候选代码测试内环与Judge语义外环',render:p=> <TeamLoops paused={p}/>},
-  {label:'AgentTeam两单真实交付19新题内部盲测与离线在线调优边界',render:()=> <TeamEvidence/>},
- ],
- 'llm-ch25-wonder':[
-  {label:'AutoWonder工作项多次dispatch版本快照交付提交阻塞编号复审核销',render:()=> <WonderHandoff/>},
-  {label:'AutoWonder步骤问答特定产物批准真人接管与实际发布权限分界',render:()=> <WonderHuman/>},
- ],
- 'llm-ch25-fde':[
-  {label:'FDE规格驱动三阶段三产物三闸门与业务权威锚点',render:()=> <FdeSdd/>},
-  {label:'FDE单一基线25处变更回灌双向编号Plan写审分离与模板壳',render:()=> <FdeTrace/>},
-  {label:'FDE实现率完成水位项目条件与分层验证正式签认遗留边界',render:()=> <FdeEvidence/>},
- ],
 };
+
+export const pages=upgradeChapter(lessons,flatPages,scenes);

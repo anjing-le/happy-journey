@@ -1,3 +1,4 @@
+import {isoScenes} from './ch09/stages';
 import type {Lesson} from '../../types';
 import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const root='https://aliyun.github.io/ai-agent-handbook/run/';
@@ -7,35 +8,35 @@ const routing=root+'chapter-09/intelligent-routing.html';
 const practice=root+'chapter-09/hiroute-coding-practice.html';
 export const sourceUrls:string[]=[root,source,overview,routing,practice];
 export const lessons:Lesson[]=[
- {id:'ch09-guide',title:'本章导读',scene:'llm-ch09-guide',isOverview:true,sourceUrl:source,steps:[
+ {id:'ch09-guide',title:'本章导读',scene:'llm-ch09-guide',isOverview:true,steps:[
   {title:'统一入口之后，为什么仍会超支、越权和假完成？',anchor:'网关边界',lead:'统一治理的是调用路径，业务任务仍有自己的权威边界。',points:[{label:'三类语义',text:'模型、工具和 Agent 入口各自治理不同对象'},{label:'工程底线',text:'重试预算、流式解析、真实身份与审批重新准入'},{label:'智价比',text:'同一验收标准下，衡量完成任务的总成本'}],takeaway:'HTTP 成功、用量可见和模型评分都不能代替业务 Outcome。'},
  ]},
- {id:'ch09-boundary',title:'9.1 三种入口语义',scene:'llm-ch09-boundary',sourceUrl:overview,steps:[
+ {id:'ch09-boundary',title:'9.1 三种入口语义',scene:'llm-ch09-boundary',steps:[
   {title:'三种网关语义可组合，不是成熟度台阶',anchor:'完整调用',lead:'模型调用、工具执行和任务入口具有不同的治理对象。',points:[{label:'LLM',text:'模型端点、协议、可靠性和实际尝试计量'},{label:'MCP',text:'工具代理、目录集成和当前身份的执行权限'},{label:'Agent',text:'身份、路由、配额、亲和与跨调用关联'}],takeaway:'任务状态、恢复契约和成功判定不因流量过网关而转移。'},
   {title:'客服退款：入口治理一路跟到实际执行',anchor:'模型治理',lead:'一次任务经过多种策略点，最终回到业务账本验收。',points:[{label:'任务入口',text:'核验委托身份，路由到具备所需能力的运行时'},{label:'模型与工具',text:'模型选择降级；查询鉴权；退款等待审批'},{label:'结果归属',text:'批准后重新准入，结果用量回写任务关联记录'}],takeaway:'三类语义可同进程，也可分组件；身份和计费关联必须一致。'},
  ]},
- {id:'ch09-llm',title:'9.2 模型流量与预算',scene:'llm-ch09-llm',sourceUrl:overview,steps:[
+ {id:'ch09-llm',title:'9.2 模型流量与预算',scene:'llm-ch09-llm',steps:[
   {title:'选模型与选推理实例，是两次不同判断',anchor:'流式边界',lead:'能力路由改变输出行为，端点调度优化运行条件。',points:[{label:'模型选择',text:'任务能力、数据地域、成本门槛与质量回归'},{label:'端点选择',text:'队列、在途请求与缓存局部性等实现信号'},{label:'适配边界',text:'声明能力子集，记录适配器和实际模型版本'}],takeaway:'接口兼容不代表能力等价，缓存亲和不代表业务状态恢复。'},
   {title:'半个字节事件与首个心跳，都不是首个有效 Token',anchor:'重试放大',lead:'SSE 需要增量重组事件，时延与结算都要保留真实边界。',points:[{label:'解析',text:'跨切片重组，限制单事件、缓冲和解析时间'},{label:'时限',text:'连接、首字节、首 Token、空闲和总截止分别定义'},{label:'未知用量',text:'中断、取消或缺失 usage 不得记录为零消耗'}],takeaway:'HTTP 200 后仍可能出现流内错误，客户端取消不证明上游停止。'},
   {title:'每层重试三次，一次逻辑调用可能执行九次',anchor:'严格预算',lead:'跨层传递绝对截止时间、剩余尝试与成本上限。',points:[{label:'先判断',text:'认证错不重试，结果不明先按可能已执行处理'},{label:'再约束',text:'逻辑调用关联实际尝试，原子消耗尝试额度'},{label:'再切换',text:'检查工具、结构化输出、地域和能力兼容性'}],takeaway:'流式已提交后通常不能透明重放；没有可靠兜底就明确失败。'},
   {title:'先查余额后扣费，无法保证并发下的严格上限',anchor:'工具准入',lead:'严格预算需要可证明的最大消耗、原子预留与幂等结算。',points:[{label:'超支窗口',text:'余额 100，两次各 80 同时通过可能消耗 160'},{label:'原子准入',text:'可用额度扣除已结算与在途预留，再检查最大消耗'},{label:'结算对账',text:'按实际用量结算；结果未知不因租约到期就退款'}],takeaway:'速率、时间窗、余额配额与严格预算分别声明，不能混称。'},
  ]},
- {id:'ch09-mcp',title:'9.3 工具协议与授权',scene:'llm-ch09-mcp',sourceUrl:overview,steps:[
+ {id:'ch09-mcp',title:'9.3 工具协议与授权',scene:'llm-ch09-mcp',steps:[
   {title:'通告的能力、当前权限和执行结果要分开看',anchor:'不可旁路',lead:'Registry 给目录，网关做准入，资源端执行最终限制。',points:[{label:'目录发现',text:'端点版本和能力声明，不证明依赖健康或获授权'},{label:'逐次鉴权',text:'过滤可见清单后，实际调用仍必须再次检查'},{label:'协议信息',text:'clientInfo 与协议元数据不能充当身份凭据'}],takeaway:'Schema 合法不代表业务授权成立，工具输出也不是可信指令。'},
   {title:'如果还持有直连密钥，入口策略就能被绕过',anchor:'桥接范围',lead:'不可绕过依赖凭证、网络与资源端限制共同成立。',points:[{label:'身份交集',text:'调用者、工作负载、任务委托和资源限制取交集'},{label:'路径收敛',text:'托管凭证、约束出口与发现，禁止未授权直连'},{label:'参数限制',text:'主机路径编码与资源权限防止模板越界'}],takeaway:'框架理解任务意图，网关统一策略，资源端限制最终操作。'},
   {title:'协议桥接要声明方向，不能假装所有版本都兼容',anchor:'任务关联',lead:'参考实现支持 Modern 下游到 Legacy 上游的有限桥接。',points:[{label:'版本声明',text:'分别验证发现、调用、订阅与可选任务扩展'},{label:'镜像校验',text:'头部协议方法名称与正文按对应方法核对'},{label:'上游重构',text:'重新生成合法请求，默认不透传会话 Cookie 与凭证'}],takeaway:'本章基线 MCP 2026-07-28；产品支持范围需按实际版本复核。'},
  ]},
- {id:'ch09-agent',title:'9.4 任务账本与租户',scene:'llm-ch09-agent',sourceUrl:overview,steps:[
+ {id:'ch09-agent',title:'9.4 任务账本与租户',scene:'llm-ch09-agent',steps:[
   {title:'从 Task 下钻到每次 Attempt，才能解释真实成本',anchor:'亲和恢复',lead:'调用记录是任务账本的输入之一，不能冒充完整任务事实。',points:[{label:'关联链',text:'任务、会话、交互轮、逻辑调用与实际尝试分开记录'},{label:'归属验证',text:'任务身份绑定认证主体，缺少关联可记待归因'},{label:'权威边界',text:'业务管状态与验收，运行时管执行与资源事实'}],takeaway:'Trace 会采样和缺段；不能自动作为财务或任务权威账本。'},
   {title:'路由亲和能找回入口，不能凭空找回项目',anchor:'租户配额',lead:'缓存未命中应影响性能，状态丢失才影响业务连续性。',points:[{label:'可信路由',text:'按能力、租户、环境与运行时健康筛选入口'},{label:'目标不可用',text:'返回暂不可路由或进入明确支持的恢复流程'},{label:'执行契约',text:'业务定义检查点内容，Runtime 持久化并恢复'}],takeaway:'转发到空运行时并返回成功，不是任务已续跑。'},
   {title:'入口请求结束，不等于运行中的任务释放槽位',anchor:'统一治理',lead:'认证身份、财务归属和执行资源是不同维度。',points:[{label:'身份与费用',text:'人、工作负载、Task 不等于组织团队项目层级'},{label:'并发',text:'网关限制入口在途，活动任务以执行系统账本为准'},{label:'预算压力',text:'发出信号，由编排保存进度或请求额外授权'}],takeaway:'借用空闲容量不代表可以撤回已执行操作或已发生费用。'},
  ]},
- {id:'ch09-govern',title:'9.5 审批与受控发布',scene:'llm-ch09-govern',sourceUrl:overview,steps:[
+ {id:'ch09-govern',title:'9.5 审批与受控发布',scene:'llm-ch09-govern',steps:[
   {title:'批准之后，身份、参数与预算都要重新检查',anchor:'审计证据',lead:'审批是持久业务状态，不是让 HTTP 连接无限等待。',points:[{label:'挂起',text:'不实际执行，保存工具版本、参数摘要和有效期'},{label:'重新准入',text:'身份、委托、批准范围与预算全部重新验证'},{label:'拒绝撤销',text:'终止并保留未执行事实，不暗改成只读请求'}],takeaway:'重复回调要防重放，外部结果未知不能盲目重试。'},
   {title:'放行、执行、用量结算和业务完成分别记账',anchor:'发布门禁',lead:'审计有追溯价值，是否构成业务 Evidence 由验收标准定义。',points:[{label:'实际结果',text:'同一次调用可执行成功但用量仍待对账'},{label:'身份与隐私',text:'清除伪造主体头，默认记录元数据并按需脱敏'},{label:'财务归因',text:'保留实际模型、缓存类别、价格版本与历史归属'}],takeaway:'通用日志只关联业务 Outcome，不能代替获授权的验收者。'},
   {title:'评估提出建议，发布授权决定是否进入生产',anchor:'智能路由',lead:'运行自适应必须留在已授权候选与约束范围内。',animated:true,points:[{label:'变更链',text:'观测、候选、构建验证、治理门禁、灰度与反馈'},{label:'版本追踪',text:'策略插件资源版本与批次关联，跟踪实例确认'},{label:'回滚边界',text:'入口策略可回滚，已发生副作用仍需业务处置'}],takeaway:'热更新不等于无影响，Redis 故障行为也不能用统一口号概括。'},
  ]},
- {id:'ch09-routing',title:'9.6 智价比与真实实践',scene:'llm-ch09-routing',sourceUrl:routing,steps:[
+ {id:'ch09-routing',title:'9.6 智价比与真实实践',scene:'llm-ch09-routing',steps:[
   {title:'把复合选模问题拆成三问，再由程序决定',anchor:'信任回放',lead:'模型给出判断信号，阈值程序负责选经济组或主力组。',points:[{label:'胜任度',text:'上一步做得怎样，明确否定可作为失败证据'},{label:'简单概率',text:'这一步多难，按场景定义候选和验收标准'},{label:'问题延续',text:'已知未解决的问题是否仍影响当前步骤'}],takeaway:'新用户消息、压缩或重建时重选，一轮内部保持模型稳定。'},
   {title:'多放手要更多证据，收回保护要更及时',anchor:'受控复跑',lead:'评分有误差，调整前先回放真实历史，再小范围验证。',points:[{label:'证据门槛',text:'案例要求至少 30 个评分步骤、覆盖多个会话'},{label:'非对称阈值',text:'建议扩大经济组要求更高，持续低分则收回'},{label:'受控调整',text:'历史回放显示换模影响面，确认后发布新设置'}],takeaway:'这些是 HiRoute 的案例规则，不是所有任务通用的胜任标准。'},
   {title:'真实并发缺陷复跑：节省费用，也增加交付时间',anchor:'主线支线',lead:'同一独立验收下比较质量、完整时间和总费用。',points:[{label:'实验条件',text:'修复前基线、同一现象、14 条并发流独立验收'},{label:'样本限制',text:'每种策略仅 3 次，API 等价费率固定而非订阅账单'},{label:'观察结果',text:'分流与主力均 3/3，通过时间与费用存在交换'}],takeaway:'300 亿 Token 含大量缓存读取，代码净增量也不是交付质量。'},
@@ -385,37 +386,45 @@ function Mainline() {
  </>;
 }
 
-export const pages:IllustrationPages={
+const flatPages:IllustrationPages={
  'llm-ch09-guide':[{label:'第09章治理边界与智能路由工程追问导读',render:(_p,s)=><Index select={s}/>}],
  'llm-ch09-boundary':[
   {label:'LLM MCP Agent三种可组合治理语义与业务权威边界',render:()=> <Semantics/>},
   {label:'客服订单查询退款任务的入口模型工具审批结果完整链',render:()=> <Refund/>},
  ],
- 'llm-ch09-llm':[
-  {label:'模型能力选择和推理端点选址的两层路由',render:()=> <RoutingLayers/>},
-  {label:'SSE增量重组有效Token时延和未知用量状态',render:()=> <Streaming/>},
-  {label:'跨SDK网关重试乘积放大及共享绝对截止尝试成本预算',render:()=> <Retry/>},
-  {label:'并发余额超支反例与最坏消耗原子预留幂等结算',render:()=> <Budget/>},
- ],
- 'llm-ch09-mcp':[
-  {label:'Registry发现可见清单逐次鉴权实际执行与结果观测分离',render:()=> <Discovery/>},
-  {label:'凭证出口资源端共同形成不可旁路的最小权限交集',render:()=> <Bypass/>},
-  {label:'Modern到Legacy有限桥接方向镜像校验及请求重构',render:()=> <Bridge/>},
- ],
- 'llm-ch09-agent':[
-  {label:'Task Session Turn Call Attempt归因链及多方权威事实汇入',render:()=> <Ledger/>},
-  {label:'亲和入口与任务状态恢复之间的边界及不可路由分支',render:()=> <Affinity/>},
-  {label:'认证身份财务归属与入口在途活动任务资源槽位区分',render:()=> <Tenant/>},
- ],
- 'llm-ch09-govern':[
-  {label:'持久审批批准后身份委托参数预算重新准入',render:()=> <Approval/>},
-  {label:'策略放行执行结果用量结算业务Outcome四种独立状态',render:()=> <Audit/>},
-  {label:'观测候选构建验证授权门禁灰度数据面受控发布反馈闭环',render:p=> <ControlLoop paused={p}/>},
- ],
- 'llm-ch09-routing':[
-  {label:'胜任度简单概率旧问题延续三问与确定性阈值选组',render:()=> <ThreeQuestions/>},
-  {label:'HiRoute信任调整证据门槛低分保护和真实历史回放',render:()=> <Trust/>},
-  {label:'Higress并发缺陷三种跑法受控复跑质量时间费用对比',render:()=> <Experiment/>},
-  {label:'同会话主线阶段换模与独立Worker委派静默等待验收交回',render:()=> <Mainline/>},
- ],
 };
+
+// Chapter-local isometric stages preserve the lesson's spatial identities.
+export const pages:IllustrationPages={...flatPages};
+for (const lesson of lessons) {
+ const renderStage=isoScenes[lesson.scene];
+ if (!renderStage) continue;
+ lesson.steps.forEach(step=>{step.animated=true;step.anchor=step.anchor.slice(0,6);});
+ pages[lesson.scene]=lesson.steps.map((step,index)=>({
+  label:step.title,canvas:'iso' as const,render:paused=>renderStage(index,paused),
+ }));
+}
+
+const gatewayBoundary=lessons.find(lesson=>lesson.scene==='llm-ch09-boundary');
+if(gatewayBoundary) gatewayBoundary.steps.push({
+ title:'同一次退款，需要核对四份不同的事实',anchor:'四种事实',
+ lead:'入口已放行，不代表退款、费用与客户问题同时完成。',
+ points:[{label:'准入',text:'当前主体获准提交这组固定参数'},
+  {label:'执行',text:'按操作号查询实际退款对象和版本'},
+  {label:'费用',text:'模型尝试结算可能晚于工具执行'},
+  {label:'业务',text:'责任人按任务验收，不能由网关日志代判'}],
+ takeaway:'四份记录关联同一 Task，但保留各自状态和权威所有者。',
+});
+pages['llm-ch09-boundary'].push({label:'退款任务四种独立事实的具体记录',canvas:'2d',render:()=> <>
+ <Heading title="一次退款，四份记录可能暂时不同步" sub="机制演示 · task-17 只负责关联，不能把一份成功复制成四份成功"/>
+ {[
+  {x:55,y:120,t:'准入判定',h:'peach' as const,a:'主体：客服委托 / order-42',b:'决定：ALLOW · policy-v3'},
+  {x:420,y:120,t:'资源端事实',h:'sage' as const,a:'操作号：refund-op-7',b:'结果：已退款 · revision 8'},
+  {x:55,y:300,t:'用量结算',h:'yellow' as const,a:'调用：Call-9 / Attempt-2',b:'状态：待对账，不能记为零'},
+  {x:420,y:300,t:'业务验收',h:'lavender' as const,a:'任务：task-17 / 客户退款',b:'状态：待核对到账与工单'},
+ ].map(row=><DiagramZone key={row.t} x={row.x} y={row.y} w={325} h={130} title={row.t} hue={row.h}>
+  <Tiny x={row.x+162} y={row.y+48} w={285} label={row.a}/>
+  <Tiny x={row.x+162} y={row.y+95} w={285} label={row.b}/>
+ </DiagramZone>)}
+ <Caption y={475}>关联 ID 用来互查；相同 ID 不是状态必须相同的理由</Caption>
+</>});

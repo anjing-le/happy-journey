@@ -1,3 +1,5 @@
+import {upgradeChapter} from './ch16-30-stage';
+import {scenes} from './ch27/sandbox';
 import type {Lesson,LessonStep} from '../../types';
 import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const base='https://aliyun.github.io/ai-agent-handbook/cases/';
@@ -8,7 +10,7 @@ export const lessons:Lesson[]=[
  {id:'ch27-overview',
   title:'本章导读',
   scene:'llm-ch27-overview',isOverview:true,
-  sourceUrl:base+'chapter-27/',steps:[
+  steps:[
   s(
   '告警都红了，为什么买了AI还是找不到真正根因？','运维现场','智能运维先连接数据与责任，再把行动和反馈接上。',[['吉利','异构系统、跨云断点、账号混用挡住根因分析'],
     ['塔斯汀','四套告警统一成事件，诊断必须能被评价'],
@@ -17,7 +19,7 @@ export const lessons:Lesson[]=[
  {id:'ch27-geely',
   title:'27.1 吉利先治数据',
   scene:'llm-ch27-geely',
-  sourceUrl:src('geely'),steps:[
+  steps:[
   s(
   '报警风暴背后，Agent连谁是谁都认不清','数据断点','缺少实体关联与数据归属，模型无法替代基础治理。',[['真实约束','多品牌整合，业务系统分布多云与跨机房'],
     ['故障断点','日志分散、调用链缺口、数据库账号混用'],
@@ -34,7 +36,7 @@ export const lessons:Lesson[]=[
  {id:'ch27-incidents',
   title:'27.2 塔斯汀告警归并',
   scene:'llm-ch27-incidents',
-  sourceUrl:src('tastien'),steps:[
+  steps:[
   s(
   '一次数据库故障，四个控制台各发一条消息','告警汇入','统一事件入口先解决对象、等级与处置路径分散。',[['四套来源','ARMS、CMS、SLS、Prometheus各有规则'],
     ['统一入口','Webhook与存量转发汇入CMS事件中心'],
@@ -51,7 +53,7 @@ export const lessons:Lesson[]=[
  {id:'ch27-feedback',
   title:'27.3 诊断反馈与巡检',
   scene:'llm-ch27-feedback',
-  sourceUrl:src('tastien'),steps:[
+  steps:[
   s(
   '同样问P1有多少，今天发生与当前活跃是不同查询','统计口径','事件ID关联事实快照，精确数字由结构化查询产生。',[['引用卡片','带入本次事件时间线、拓扑与历史根因'],
     ['统计查询','解析等级、状态、时间范围与业务线'],
@@ -68,7 +70,7 @@ export const lessons:Lesson[]=[
  {id:'ch27-observe',
   title:'27.4 畅捷通看用户',
   scene:'llm-ch27-observe',
-  sourceUrl:src('chanjet'),steps:[
+  steps:[
   s(
   'CPU全绿，为什么客户已经打不开页面？','体验盲区','资源健康不能代替多租户SaaS的用户体验。',[['原有盲区','域名、接口、页面卡顿常在投诉后才暴露'],
     ['五层观测','基础、中间件、应用、业务、用户体验'],
@@ -85,7 +87,7 @@ export const lessons:Lesson[]=[
  {id:'ch27-actions',
   title:'27.5 受控处置与验收',
   scene:'llm-ch27-actions',
-  sourceUrl:src('chanjet'),steps:[
+  steps:[
   s(
   '巡检发现风险，不应只生成一份没人处理的报告','工单闭环','风险发现要有责任团队、修复动作与独立验证。',[['三类巡检','运行风险、数据库红线与变更风险'],
     ['持续任务','按目标调度跨天巡检，保留进展与发现'],
@@ -333,32 +335,9 @@ function Capacity(){return <>
  <Caption y={462}>单一企业的可用性数据受限于自身底座；迁移时另验资源浪费、容量缺口与用户可用性是否同时改善</Caption>
   </>;}
 
-export const pages:IllustrationPages={
+const flatPages:IllustrationPages={
  'llm-ch27-overview':[{label:'三个运维现场的问题入口',render:(_,select)=>
   <Overview select={select}/>}],
- 'llm-ch27-geely':[
-  {label:'吉利异构观测与身份断点',render:()=> <GeelyGaps/>},
-  {label:'吉利统一模型与业务共建',render:()=> <UModel/>},
-  {label:'吉利低风险信任与目标边界',render:()=> <GeelyTrust/>},
- ],
- 'llm-ch27-incidents':[
-  {label:'塔斯汀四套告警统一入口',render:()=> <Sources/>},
-  {label:'归并键和事件生命周期身份',render:()=> <GroupIncident/>},
-  {label:'同一事件更新与恢复复盘',render:()=> <Lifecycle/>},
- ],
- 'llm-ch27-feedback':[
-  {label:'事件上下文和结构化统计口径',render:()=> <ContextQuery/>},
-  {label:'真实根因与诊断评价反馈',render:()=> <Feedback/>},
-  {label:'专家技能与长期巡检编排',render:()=> <Skills/>},
- ],
- 'llm-ch27-observe':[
-  {label:'畅捷通用户体验五层监测',render:()=> <FiveLayers/>},
-  {label:'应用资源租户三维影响分析',render:()=> <Impact/>},
-  {label:'体系平台方法与AI演进',render:()=> <Stages/>},
- ],
- 'llm-ch27-actions':[
-  {label:'巡检到工单与修复验证',render:()=> <Tickets/>},
-  {label:'审核后执行预案与人工兜底',render:()=> <Recovery/>},
-  {label:'容量预测成本与研发反馈',render:()=> <Capacity/>},
- ],
 };
+
+export const pages=upgradeChapter(lessons,flatPages,scenes);

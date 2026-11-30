@@ -11,12 +11,11 @@ export const llmJourney: TrackJourneyConfig = {
   id: 'ai-agent', name: '图解 AI Agent',
   theme: { accent: '#aa96bb', accentSoft: '#f1ebf5', accentMid: '#d5c7e1', accentInk: '#59446a', tabFill: '#dacbe4', tabRest: 'rgba(170,150,187,.15)' },
   chapters: [{
-    id: 'llm-book-map', title: '', swatch: '#c8b4d8',
-    sourceUrl: 'https://aliyun.github.io/ai-agent-handbook/', lessons: [llmBookOverview],
+    id: 'llm-book-map', title: '', swatch: '#c8b4d8', lessons: [llmBookOverview],
   }, ...llmBookIndex.map(ch => ({
     id: `ai-native-${String(ch.number).padStart(2,'0')}`,
     title: `${String(ch.number).padStart(2,'0')} · ${chapterLabels[ch.number]??ch.title}`,
-    part: ch.part, sourceUrl: ch.url, swatch: '#c8b4d8',
+    part: ch.part, swatch: '#c8b4d8',
     lessons: chapterModules.find(m=>m.number===ch.number)?.lessons??[],
   }))],
 };
