@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-01",
+  "codeCommit": "e89d9959bcf95e2c572e1be08117a2bf7d726baf",
+  "chapters": 30,
+  "lessons": 214,
+  "pages": 615,
+  "sourceDocuments": 89,
+  "mappedSourceDocuments": 89,
+  "unmapped": [],
+  "unlinkedCases": [],
+  "builds": {
+    "BASE_PATH=/happy-journey/ npm run build": "passed",
+    "npm run build": "passed"
+  },
+  "browser": {
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        860,
+        720
+      ]
+    ],
+    "uniquePageStates": 1230,
+    "exactGuideTargetChecks": 420,
+    "bidirectionalWheelChecks": 60,
+    "duplicates": 0,
+    "runtimeErrors": 0,
+    "remainingFindings": 0,
+    "batches": [
+      {
+        "scope": "preface and 01–27",
+        "checks": 1042,
+        "report": "/tmp/golden-ai-00-27-final/report.json",
+        "resolvedFinding": "ch04-loop animated feedback particle crossed x=36; return lane moved from x=40 to x=44"
+      },
+      {
+        "scope": "ch04 repair, entire chapter",
+        "checks": 36,
+        "guideChecks": 12,
+        "wheelChecks": 2,
+        "issues": 0,
+        "report": "/tmp/golden-ch04-margin-app/report.json"
+      },
+      {
+        "scope": "28–30 integration",
+        "checks": 188,
+        "guideChecks": 58,
+        "wheelChecks": 6,
+        "issues": 0,
+        "report": "/tmp/golden-ai-h-integrated/report.json"
+      }
+    ]
+  },
+  "sealed": {
+    "baseline": "4b3ce12c6bf20859fdb05a1ab4aa53638ec05851",
+    "byteIdentical": 11,
+    "approvedPrefaceLayout": {
+      "lesson": true,
+      "events": true,
+      "pageTextAndOrder": true
+    },
+    "changed": []
+  },
+  "humanReview": [
+    "Chapter-specific source and mechanism review for each batch",
+    "Independent model routing, rejected-plan return, and parent-task completion review; all three fixes confirmed",
+    "Cache line proportions, write permission direction, and receive EOF corrected in computer followups"
+  ],
+  "sharedSdkOrShellChanged": false,
+  "removedPrivateHelpers": [
+    "llm/shared.tsx Tiny"
+  ],
+  "clientBundle": {
+    "rootPathJsKB": 1186.34,
+    "gzipKB": 368.98,
+    "viteSizeWarning": true
+  }
+}

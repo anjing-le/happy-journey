@@ -77,5 +77,45 @@
     "computer/shared.tsx: unused Tiny"
   ],
   "globalSdkOrShellChanged": false,
-  "published": false
+  "finalIntegratedReview": {
+    "codeCommit": "3812122",
+    "fullBookPages": 215,
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        860,
+        720
+      ]
+    ],
+    "pageChecks": 430,
+    "exactGuideTargetChecks": 146,
+    "bidirectionalWheelChecks": 32,
+    "issues": 0,
+    "duplicates": 0,
+    "runtimeErrors": 0,
+    "report": "/tmp/golden-computer-vibe-final/report.json",
+    "corrections": [
+      {
+        "scope": "ch08",
+        "reason": "64 B 槽位按 8:8:48 比例排列；写权返回方向标注",
+        "pageChecks": 26,
+        "guideChecks": 8,
+        "wheelChecks": 2,
+        "report": "/tmp/golden-computer-cacheline-app/report.json"
+      },
+      {
+        "scope": "ch12",
+        "reason": "流式连接接收 EOF 与全连接关闭分开，保留半关闭后待发响应",
+        "pageChecks": 26,
+        "guideChecks": 8,
+        "wheelChecks": 2,
+        "report": "/tmp/golden-computer-eof-app/report.json"
+      }
+    ],
+    "fullSweepCommit": "eb1fb95851035be614f8422afca3c20e0ee263ff",
+    "coverageMethod": "Full book sweep plus complete affected-chapter rechecks after corrections"
+  }
 }

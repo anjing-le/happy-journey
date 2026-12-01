@@ -4,186 +4,188 @@
       "number": 1,
       "lessons": 6,
       "pages": 18,
-      "lines": 674
+      "lines": 610
     },
     {
       "number": 2,
       "lessons": 6,
-      "pages": 18,
-      "lines": 509
+      "pages": 21,
+      "lines": 863
     },
     {
       "number": 3,
       "lessons": 6,
       "pages": 18,
-      "lines": 453
+      "lines": 556
     },
     {
       "number": 4,
       "lessons": 7,
       "pages": 18,
-      "lines": 504
+      "lines": 571
     },
     {
       "number": 5,
       "lessons": 7,
       "pages": 18,
-      "lines": 351
+      "lines": 477
     },
     {
       "number": 6,
       "lessons": 7,
       "pages": 19,
-      "lines": 449
+      "lines": 565
     },
     {
       "number": 7,
       "lessons": 7,
       "pages": 19,
-      "lines": 424
+      "lines": 436
     },
     {
       "number": 8,
       "lessons": 7,
       "pages": 20,
-      "lines": 501
+      "lines": 546
     },
     {
       "number": 9,
-      "lessons": 7,
-      "pages": 20,
-      "lines": 422
+      "lessons": 8,
+      "pages": 25,
+      "lines": 526
     },
     {
       "number": 10,
       "lessons": 7,
-      "pages": 19,
-      "lines": 370
+      "pages": 21,
+      "lines": 523
     },
     {
       "number": 11,
       "lessons": 7,
       "pages": 19,
-      "lines": 477
+      "lines": 509
     },
     {
       "number": 12,
       "lessons": 6,
       "pages": 18,
-      "lines": 353
+      "lines": 405
     },
     {
       "number": 13,
       "lessons": 6,
       "pages": 16,
-      "lines": 354
+      "lines": 439
     },
     {
       "number": 14,
       "lessons": 7,
       "pages": 18,
-      "lines": 438
+      "lines": 549
     },
     {
       "number": 15,
       "lessons": 7,
-      "pages": 20,
-      "lines": 391
+      "pages": 21,
+      "lines": 545
     },
     {
       "number": 16,
       "lessons": 6,
-      "pages": 16,
-      "lines": 359
+      "pages": 17,
+      "lines": 437
     },
     {
       "number": 17,
       "lessons": 7,
       "pages": 20,
-      "lines": 473
+      "lines": 883
     },
     {
       "number": 18,
       "lessons": 7,
       "pages": 19,
-      "lines": 363
+      "lines": 875
     },
     {
       "number": 19,
       "lessons": 6,
       "pages": 17,
-      "lines": 353
+      "lines": 713
     },
     {
       "number": 20,
       "lessons": 6,
       "pages": 16,
-      "lines": 355
+      "lines": 680
     },
     {
       "number": 21,
       "lessons": 6,
       "pages": 16,
-      "lines": 369
+      "lines": 861
     },
     {
       "number": 22,
       "lessons": 7,
       "pages": 18,
-      "lines": 352
+      "lines": 959
     },
     {
       "number": 23,
       "lessons": 6,
       "pages": 16,
-      "lines": 351
+      "lines": 885
     },
     {
       "number": 24,
       "lessons": 6,
-      "pages": 16,
-      "lines": 379
+      "pages": 18,
+      "lines": 1008
     },
     {
       "number": 25,
       "lessons": 13,
-      "pages": 27,
-      "lines": 523
+      "pages": 38,
+      "lines": 716
     },
     {
       "number": 26,
       "lessons": 6,
-      "pages": 16,
-      "lines": 359
+      "pages": 17,
+      "lines": 401
     },
     {
       "number": 27,
       "lessons": 6,
-      "pages": 16,
-      "lines": 365
+      "pages": 17,
+      "lines": 410
     },
     {
       "number": 28,
       "lessons": 5,
       "pages": 17,
-      "lines": 367
+      "lines": 776
     },
     {
       "number": 29,
       "lessons": 18,
-      "pages": 46,
-      "lines": 419
+      "pages": 59,
+      "lines": 759
     },
     {
       "number": 30,
       "lessons": 7,
       "pages": 18,
-      "lines": 361
+      "lines": 901
     }
   ],
-  "totalPages": 575,
-  "errors": [],
+  "totalPages": 615,
+  "lessons": 214,
+  "sourceDocuments": 89,
   "sourceCoverage": 89,
   "unmapped": [],
-  "unlinkedCases": []
+  "unlinkedCases": [],
+  "errors": []
 }

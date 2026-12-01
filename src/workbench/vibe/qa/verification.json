@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-01",
+  "baseline": "4b3ce12c6bf20859fdb05a1ab4aa53638ec05851",
+  "chapters": 16,
+  "pages": 166,
+  "sourceConcepts": 360,
+  "uniqueConceptIds": 360,
+  "builds": {
+    "BASE_PATH=/happy-journey/ npm run build": "passed",
+    "npm run build": "passed"
+  },
+  "viewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      860,
+      720
+    ]
+  ],
+  "fullApp": {
+    "pageChecks": 332,
+    "exactGuideTargetChecks": 122,
+    "bidirectionalWheelChecks": 32,
+    "issues": 0,
+    "duplicates": 0,
+    "runtimeErrors": 0,
+    "report": "/tmp/golden-computer-vibe-final/report.json"
+  },
+  "nativeInteractionBatches": [
+    {
+      "batch": "A",
+      "checks": 20,
+      "passed": 20,
+      "report": "/tmp/golden-vibe-interactions/interactions.json"
+    },
+    {
+      "batch": "B",
+      "checks": 19,
+      "passed": 19,
+      "report": "/tmp/golden-vibe-b-interactions/interactions.json"
+    },
+    {
+      "batch": "C",
+      "checks": 14,
+      "passed": 14,
+      "report": "/tmp/golden-vibe-c-interactions/interactions.json"
+    },
+    {
+      "batch": "D",
+      "checks": 45,
+      "passed": 45,
+      "report": "/tmp/golden-vibe-d-interactions/interactions.json"
+    }
+  ],
+  "sharedSdkOrShellChanged": false,
+  "removed": [
+    "vibe/ink.tsx",
+    "floating enlarge button",
+    "floating concept comparison button"
+  ]
+}
