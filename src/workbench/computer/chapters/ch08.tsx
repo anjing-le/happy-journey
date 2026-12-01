@@ -31,7 +31,7 @@ function Guide({ select }: { select?: SelectLesson }) {
         y={105}
         w={692}
         h={94}
-        title="同一条 64 B 行里的邻居"
+        title="同一条 64 B 行：a 归线程 A，b 归线程 B"
         hue="yellow"
       >
         <SlotTape
@@ -39,9 +39,9 @@ function Guide({ select }: { select?: SelectLesson }) {
           y={151}
           cellH={32}
           cells={[
-            { text: "a · 线程 A 写", w: 161, hue: "blue" },
-            { text: "b · 线程 B 写", w: 161, hue: "peach" },
-            { text: "其余 48 B", w: 322, hue: "paper" },
+            { text: "a · 8 B", w: 80.5, hue: "blue" },
+            { text: "b · 8 B", w: 80.5, hue: "peach" },
+            { text: "其余 48 B", w: 483, hue: "paper" },
           ]}
         />
       </ArtifactWindow>
@@ -135,7 +135,7 @@ function LineGranularity({ step }: { step: number }) {
             [589, 248],
             [589, 304],
           ]}
-          label={step === 2 ? "申请写权" : "整行取回"}
+          label={step === 2 ? "获得写权" : "整行取回"}
         />
       )}
       <ArtifactWindow
