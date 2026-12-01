@@ -15,13 +15,16 @@ import { pages as chapter10 } from './chapters/ch10';
 import { pages as chapter11 } from './chapters/ch11';
 import { pages as chapter12 } from './chapters/ch12';
 
-import { plates5 } from './Plates5';
+import { pages as chapter13 } from './chapters/ch13';
+import { pages as chapter14 } from './chapters/ch14';
+import { pages as chapter15 } from './chapters/ch15';
+
 import { plates6 } from './Plates6';
 import './history.css';
 
-const goldenPages = { ...prefacePages, ...chapter01, ...chapter02, ...chapter03, ...chapter04, ...chapter05, ...chapter06, ...chapter07, ...chapter08, ...chapter09, ...chapter10, ...chapter11, ...chapter12 };
-// Chapters 13–18 retain their own existing drawings until their separate batches migrate.
-const legacyPages = { ...plates5, ...plates6 };
+const goldenPages = { ...prefacePages, ...chapter01, ...chapter02, ...chapter03, ...chapter04, ...chapter05, ...chapter06, ...chapter07, ...chapter08, ...chapter09, ...chapter10, ...chapter11, ...chapter12, ...chapter13, ...chapter14, ...chapter15 };
+// Chapters 16–18 retain their own existing drawings until their separate batches migrate.
+const legacyPages = { ...plates6 };
 
 export function HistoryScene({scene,stepIndex,paused,onSelectLesson}:SceneRendererProps) {
   const page=goldenPages[scene]?.[stepIndex];
