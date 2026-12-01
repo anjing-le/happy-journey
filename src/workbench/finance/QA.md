@@ -9,3 +9,7 @@
 人工复核重点：现金付款日期与月末余额；按相同风险折现；费用与物价的复合增长；增加值避免重复；固定权重与涨幅口径；债权/股权剩余顺序；基金申购同时增资增份；贷款与存款双边记账；央行购债区分银行/非银行卖方。
 
 复跑：先执行 `BASE_PATH=/happy-journey/ npm run build && npm run build`，再运行 `CORE_BOOKS=finance CORE_QA_OUT=/tmp/finance-book-check node scripts/core-books-qa.mjs`。浏览器为本机 Chrome，脚本不启动 HTTP 预览服务。
+
+第二批：05–08 各 10 页，前言地图同步解锁全部 8 章；合计 83 页、33 个小节入口。完整集成巡检 `/tmp/core-music-first-finance-fitness-full/report.json` 中金融 166 次渲染、72 次具体目标跳转、16 组滚轮往返均无缺陷；报告含其他赛道，需按 track 筛选。
+
+独立复核 01–08 的计算与会计关系：单利不把首年利息并入第二年本金；跟踪偏离可正可负；杠杆损失按剩余权益计算；单期借款先扣费用求实际到账；保险限额按免赔后核算；汇率与外币资产收益相乘；抵押物出售还债后仍需重新计算约束。来源记录在 SOURCES.md。

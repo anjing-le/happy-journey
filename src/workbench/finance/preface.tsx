@@ -34,9 +34,10 @@ export const lesson: Lesson = {
       lead: "金融知识要在同一笔资金的旅程中互相接上。",
       anchor: "按真实问题切",
       points: [
-        { label: "起点", text: "现金流与购买力，解释为什么日期和币值重要" },
-        { label: "系统", text: "资产、银行与市场，解释资金如何分配与结算" },
-        { label: "决策", text: "风险、保障与评估，让选择对应真实生活目标" },
+        { label: "基础", text: "时间、购买力和统计口径，解释金钱的尺度" },
+        { label: "系统", text: "资产权利与银行账本，解释资金如何分配" },
+        { label: "市场", text: "订单、杠杆与共同驱动，解释风险如何承担" },
+        { label: "选择", text: "缓冲、保障和证据，帮助持续复核生活安排" },
       ],
       takeaway: "把产品、市场与个人目标连起来，不把宏观词汇当择时按钮。",
     },
@@ -45,9 +46,10 @@ export const lesson: Lesson = {
       lead: "学习路线由问题决定，不必先背完所有术语。",
       anchor: "先看本章导读",
       points: [
-        { label: "现金", text: "钱不少却付不出账，先看存量与现金流" },
-        { label: "价格", text: "通胀、利率与估值，先统一比较口径" },
-        { label: "系统", text: "银行记账与结算，先把资产负债两边对齐" },
+        { label: "现金", text: "先核对到期支出、可靠收入与保障缺口" },
+        { label: "资产", text: "分清债权、剩余权益与组合份额" },
+        { label: "组合", text: "检查共同风险驱动与可等待的期限" },
+        { label: "证据", text: "按同一口径复核收益、费用与候选样本" },
       ],
       takeaway: "先用一个具体账本算对，再将同一原则迁移到更复杂的产品。",
     },
@@ -121,77 +123,95 @@ function Map({ select }: { select?: SelectLesson }) {
   return (
     <>
       <Heading
-        title="同一笔钱，先跨时间，再进入资产与银行的账本"
-        sub="先把四类基础机制连起来，再讨论交易、保障与长期选择"
+        title="从金钱的日期，走到金融系统、市场与个人选择"
+        sub="八章连成四段：理解尺度 → 对齐权利账本 → 检查风险 → 回到生活目标"
       />
+      <Caption y={105}>理解金钱</Caption>
       <Card
         x={54}
-        y={115}
+        y={116}
         w={318}
-        h={77}
-        title="日期不同的钱，怎么比较？"
+        h={64}
+        title="钱的日期与购买力，怎么比较？"
         hue="yellow"
         active
         onClick={() => select?.("fn-ch01-guide")}
       />
       <Card
         x={428}
-        y={115}
+        y={116}
         w={318}
-        h={77}
-        title="产出、物价、利率在量什么？"
-        hue="blue"
+        h={64}
+        title="产出、物价和利率，怎么连起来？"
+        hue="yellow"
         active
         onClick={() => select?.("fn-ch02-guide")}
       />
-      <Arrow
-        points={[
-          [372, 153],
-          [428, 153],
-        ]}
-      />
-      <Arrow
-        points={[
-          [587, 198],
-          [587, 259],
-        ]}
-      />
+      <Caption y={191}>理解金融系统</Caption>
       <Card
-        x={428}
-        y={269}
+        x={54}
+        y={202}
         w={318}
-        h={77}
-        title="资产是谁的承诺，价格怎么来？"
+        h={64}
+        title="债券、股票与基金，究竟买了什么？"
         hue="sage"
         active
         onClick={() => select?.("fn-ch03-guide")}
       />
       <Card
-        x={54}
-        y={269}
+        x={428}
+        y={202}
         w={318}
-        h={77}
-        title="信用怎样创造，付款怎样结清？"
-        hue="peach"
+        h={64}
+        title="银行能造存款，为何还会缺资金？"
+        hue="sage"
         active
         onClick={() => select?.("fn-ch04-guide")}
       />
-      <Arrow
-        points={[
-          [428, 307],
-          [372, 307],
-        ]}
+      <Caption y={277}>市场与风险</Caption>
+      <Card
+        x={54}
+        y={288}
+        w={318}
+        h={64}
+        title="成交、借款与合约，责任有何不同？"
+        hue="blue"
+        active
+        onClick={() => select?.("fn-ch05-guide")}
       />
-      <ArtifactWindow
-        x={113}
-        y={398}
-        w={574}
-        h={41}
-        title="回到目标：付款能力、风险承担与长期购买力"
-        hue="paper"
+      <Card
+        x={428}
+        y={288}
+        w={318}
+        h={64}
+        title="持仓越多，就一定越分散吗？"
+        hue="blue"
+        active
+        onClick={() => select?.("fn-ch06-guide")}
+      />
+      <Caption y={363}>回到个人选择</Caption>
+      <Card
+        x={54}
+        y={374}
+        w={318}
+        h={64}
+        title="付款、借债与保障，该怎样安排？"
+        hue="lavender"
+        active
+        onClick={() => select?.("fn-ch07-guide")}
+      />
+      <Card
+        x={428}
+        y={374}
+        w={318}
+        h={64}
+        title="成绩好看，证据和压力检验够吗？"
+        hue="lavender"
+        active
+        onClick={() => select?.("fn-ch08-guide")}
       />
       <Caption y={477}>
-        点击问题卡进入具体章节；不同机制要用同一套现金流与权利边界对账
+        点击具体问题进入章节；同一套现金流、权利与风险边界贯穿全程
       </Caption>
     </>
   );
@@ -209,40 +229,40 @@ function Routes({ select }: { select?: SelectLesson }) {
         y={122}
         w={692}
         h={66}
-        title="月底有余钱，为什么月中还会缺口？ → 现金流"
+        title="收入中断以后，手边资金能撑多久？ → 家庭缓冲"
         hue="yellow"
         active
-        onClick={() => select?.("fn-ch01-flow")}
+        onClick={() => select?.("fn-ch07-buffer")}
       />
       <Card
         x={54}
         y={210}
         w={692}
         h={66}
-        title="通胀降了，生活账单为什么还更贵？ → 物价口径"
+        title="票息明明没变，债券为什么会跌？ → 资产现金流"
         hue="peach"
         active
-        onClick={() => select?.("fn-ch02-prices")}
+        onClick={() => select?.("fn-ch03-bond")}
       />
       <Card
         x={54}
         y={298}
         w={692}
         h={66}
-        title="票息明明没变，债券为什么会跌？ → 折现"
+        title="已经分散持仓，为什么还是一起跌？ → 共同风险"
         hue="blue"
         active
-        onClick={() => select?.("fn-ch03-bond")}
+        onClick={() => select?.("fn-ch06-diversify")}
       />
       <Card
         x={54}
         y={386}
         w={692}
         h={66}
-        title="银行拥有很多资产，为什么仍付不出？ → 流动性"
+        title="宣称跑赢基准，净到手也一样领先吗？ → 比较口径"
         hue="sage"
         active
-        onClick={() => select?.("fn-ch04-balance")}
+        onClick={() => select?.("fn-ch08-compare")}
       />
       <Caption y={477}>沿着问题走，最后用自己的话解释账本里发生了什么</Caption>
     </>
