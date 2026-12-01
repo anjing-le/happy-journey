@@ -52,10 +52,3 @@ export function Card(props:ComponentProps<typeof DiagramCard>) {
 export function Arrow(props:ComponentProps<typeof DiagramArrow>) {
   return <g data-qa-arrow="true"><DiagramArrow {...props}/></g>;
 }
-
-export function Tiny({x,y,label,w=48,hue='#f2edf9'}:{x:number;y:number;label:string;w?:number;hue?:string}) {
-  return <g data-qa-card={label} data-box={`${x-w/2},${y-13},${w},26`}>
-    <rect x={x-w/2} y={y-13} width={w} height="26" rx="8" fill={hue} stroke="#65596c" strokeWidth="1.5"/>
-    <text x={x} y={y+4} fontSize="12" fontWeight="650" textAnchor="middle" fill="#3e3347">{label}</text>
-  </g>;
-}
