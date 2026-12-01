@@ -21,7 +21,7 @@
 
 ```sh
 BASE_PATH=/happy-journey/ npm run build && npm run build
-JOURNEY_QA_OUTPUT=/tmp/history-golden-qa node src/workbench/history/qa.mjs
+HISTORY_FROM=1 HISTORY_TO=4 JOURNEY_QA_OUTPUT=/tmp/history-golden-qa node src/workbench/history/qa.mjs
 ```
 
 脚本加载本工作树的构建产物，通过 `file://` 和独立 `Chrome --remote-debugging-port=0` 检查，不启动预览服务器。只使用本工作树的 TypeScript/React 依赖。测试后退出 Chrome 并清理专属 profile。
@@ -37,3 +37,40 @@ JOURNEY_QA_OUTPUT=/tmp/history-golden-qa node src/workbench/history/qa.mjs
 ## 本批边界
 
 删除历史渲染器的悬浮“放大图解”按钮；保留共享工作台的目录、翻页和手势。未修改首页、其他赛道、共享 SDK 或工作台外壳。剩余 05—18 章仍需按后续独立批次重制，最终批次才能删除仍被引用的 Ink/Plates。
+
+## 第二批：05—08 章黄金迁移
+
+2026-12-01，沿用独立工作树 `/Users/lvxianghe/project/anjing/.golden-batches/history`，开工先将干净分支快进到主仓 `25567c5`。只修改历史赛道，新建 `chapters/ch05.tsx`—`ch08.tsx`，每章约 450—475 行，完整保留这四章的主题与稳定 lesson/scene ID。前言、01—04 章及 09—18 章正文未改；后续仍保留需要的 Ink/Plates，未提前删除。
+
+### 本批真实图型
+
+- 05：乌鲁克农业腹地/城市专业分工；摩亨佐达罗屋内出口、街沟、覆盖与清理切面；按同一刻度对照两处城市形成窗口；大麦行政泥板、滚印与书吏；仓储交接、圆筒印章/封泥；城内征集与城外回应。
+- 06：巴达赫尚与乌尔的地理定位；铜锡、燃料与工艺；原料切磨成珠饰；海湾河口—迪尔蒙—马干的转运图；美鲁哈名称与印度河器物互证；船货卸载、仓储和信用；阿马尔奈书信的实际赠礼；交换规则与网络中断。
+- 07：田间到水路再到接收仓；同一粮袋的保存状态变化；都城/边军/灾区的供给选择；家户农时与劳役；印加结绳的主绳、悬绳、颜色与结位；实物换现金税的价格风险；萨迪斯—苏萨长途联系地图与旅行给养记录；登记口径和地方协商。
+- 08：汉谟拉比石碑与 196/199 条的身份差别；契约/证人与执行；雅典参政资格；212 年罗马公民资格的广泛扩展；多重共同体；卡涅什婚约的双方义务；借贷的未来约束；泥板、泥封套和印章的实物分层。
+
+历史判断的来源、日期与范围，逐图记录在 `SOURCES.md` 的“黄金迁移第二批”中。没有虚构个人、税率、损耗百分比或文字转写；没有以现代国家边界代替古代文明范围。
+
+### 构建与浏览器实测
+
+本工作树自己的依赖与产物运行两条完整构建，TypeScript、客户端、SSR 与双路径预渲染均退出 0：
+
+```sh
+BASE_PATH=/happy-journey/ npm run build && npm run build
+HISTORY_FROM=5 HISTORY_TO=8 JOURNEY_QA_OUTPUT=/tmp/golden-history-b/final node src/workbench/history/qa.mjs
+```
+
+QA 脚本现支持 `HISTORY_FROM` / `HISTORY_TO`，默认本批 5—8。使用独立 Chrome port 0、`file://` 构建产物和专属 profile，退出后清理 profile；没有预览服务器。新增精确导读目标检查，按卡片顺序比对实际跳转的小节 ID。继续检测 `.wb-btn-next span` 内部省略，避免只量按钮外框漏检。
+
+| 视口 | 页次 | 导读卡实际跳转 | 滚轮前进/后退组 | 几何/内部省略/图文原句复读/运行异常 |
+| --- | ---: | ---: | ---: | ---: |
+| 1440 × 900 | 40 | 12 | 4 | 0 |
+| 860 × 720 | 40 | 12 | 4 | 0 |
+
+人工检查 40 页联系图，并逐张打开城市排水、海湾接力、波斯驿路和卡涅什婚约等完整截图。根据人工读图，将驿路由通用流程改为真实地域联系图；把粮仓数量变化改为粮袋保存状态，避免任意颗粒数暗示历史损耗统计。修改后完整重跑上述构建与全部 80 页次检查，最终全零。
+
+- 构建日志：`/tmp/golden-history-b/base-build.log`、`root-build.log`。
+- 最终逐页截图与报告：`/tmp/golden-history-b/final/report.json` 及同目录 PNG。
+- 逐章联系图：`/tmp/golden-history-b/contact-ch05.png`—`contact-ch08.png`。
+
+全书保持 6 篇、18 章、183 页可读；黄金迁移累计前言 + 01—08 章，共 83 页。下一批从 09 章开始，未在本批扩写。

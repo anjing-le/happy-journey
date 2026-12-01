@@ -1,6 +1,6 @@
 # 图解历史：编辑来源与判断范围
 
-核对日期：2026-12-01。本文件供维护者复核，不进入读者界面。6 篇 18 章均已开放：18 个导读、54 个核心小节、162 页正文，另有 3 页前言，共 183 页。当前黄金原语迁移已完成前言与 01—04 章，其余章节保留既有内容，分批迁移。文字为重新撰写的普及叙述，不逐句翻译来源。
+核对日期：2026-12-01。本文件供维护者复核，不进入读者界面。6 篇 18 章均已开放：18 个导读、54 个核心小节、162 页正文，另有 3 页前言，共 183 页。当前黄金原语迁移已完成前言与 01—08 章，其余章节保留既有内容，分批迁移。文字为重新撰写的普及叙述，不逐句翻译来源。
 
 ## 第一篇：比较的工具（01—03）
 
@@ -59,3 +59,25 @@
 ## 制图与因果约束
 
 海岸采用 [Natural Earth 1:110m land](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson)，按同一等距圆柱投影转换为 SVG；点按经纬度定位。数据属[公有领域](https://www.naturalearthdata.com/about/terms-of-use/)。它只标识陆海位置，不是历史疆域图。路线采用明确地理节点及中继海域，表示交流关系，不用于导航。波斯湾、印度洋、撒哈拉、太平洋分别按自身交通条件制图。丝路图单独放大塔里木盆地，南北通路绕沙漠边缘；没有以一条直线替代全部丝路。图中未声明统计量的颗粒、小人、家屋不表示人口或税额比例。环境、武器或宗教不被写成单因解释。
+
+## 黄金迁移第二批：05—08 章（2026-12-01）
+
+本批只迁移城市/文字/国家、早期交流、资源组织与身份法律四章。每章 10 页，保留既有 lesson/scene ID；前言与 01—04 章封板。以下来源用于维护者复核，不进入画布或右栏。
+
+| 具体图版 | 复核资料 | 本批采用的判断与范围 |
+| --- | --- | --- |
+| `hi-city` 乌鲁克与城市时间带 | [Getty: Mesopotamia](https://www.getty.edu/art/exhibitions/mesopotamia/explore.html)、[Met: Art of the First Cities](https://www.metmuseum.org/essays/art-of-the-first-cities-in-the-third-millennium-b-c) | 约前 3400—3000 年的两河城市与书写形成；印度河成熟时期采用常见的前 2600—1900 年范围。共同刻度按 500 年等宽，乌鲁克 400 年窗口宽 116、印度河 700 年窗口宽 203。它们不是两个政权的完整存续期，也不构成单线升级关系。 |
+| `hi-city` 摩亨佐达罗排水 | [Harappa: Street with Drains](https://www.harappa.com/blog/mohenjo-daro-street-drains) | 屋内洗浴处、墙中管道/出口、街沟、覆盖物、沉积与清理相连。只画这种设施关系，不声称所有街道布局完全相同，不据此认定统治者或王宫粮仓。 |
+| `hi-writing` 大麦与滚印 | [Met: First Cities](https://www.metmuseum.org/essays/art-of-the-first-cities-in-the-third-millennium-b-c)、[Getty: First Writing](https://www.getty.edu/art/exhibitions/mesopotamia/explore.html) | 早期大麦行政泥板有约前 3100—2900 年的馆藏例。画分配信息、计数与滚印的分工，不伪造一份逐字转写或出入库数量。书写的发展要区分记数、记物与记录语言。 |
+| `hi-stones` 巴达赫尚与乌尔 | [Met: Necklace beads](https://www.metmuseum.org/art/collection/search/322910)、[Met: Afghanistan](https://www.metmuseum.org/exhibitions/listings/2009/afghanistan) | 乌尔珠饰例约前 2600—2500 年；巴达赫尚为重要青金石来源。只连产地与出土地区，不给每颗珠子虚构一条可精确追溯的路线，也不声称世界青金石只来自一处。 |
+| `hi-stones` 铜锡青铜 | [Met: First Cities](https://www.metmuseum.org/essays/art-of-the-first-cities-in-the-third-millennium-b-c) | 图上明确讨论铜锡青铜所需的供应、燃料与工艺，不把铜锡配方写成所有古代青铜的唯一定义；没有编造成分比例。 |
+| `hi-bronze-sea` 海湾接力 | [Encyclopaedia Iranica: Maritime Trade](https://www.iranicaonline.org/articles/maritime-trade-i-pre-islamic-period/) | 前 3 千纪末至前 2 千纪初，迪尔蒙参与转运，马干与铜供应相关。美鲁哈与印度河是常见学术对应，不能把名称直接当成精确古国界，也不能据此认定每件货物的完整旅程。 |
+| `hi-gifts` 阿马尔奈信件 | [Met: The Amarna Letters](https://www.metmuseum.org/essays/the-amarna-letters) | 前 14 世纪亚述王致埃及王的信，有战车、两匹马、雕刻青金石与使者访问请求。大国国王“兄弟”与附属者“我的主”反映不同政治关系；不将礼物统算为商品买卖。 |
+| `hi-labor` 印加结绳 | [Smithsonian NMAI: Inka khipu](https://americanindian.si.edu/exhibitions/infinityofnations/andes/143866.html)、[NMAI: Khipu symposium](https://www.youtube.com/watch?v=IVJA7Y52opw) | 结绳的主绳、悬绳、颜色、结与数量/社群劳动记录相关；器物时代 15—16 世纪有馆藏支持。图拆构成，不假译某件结绳，也不以任意结数制造实际劳动统计。印加米塔与殖民时代米塔分开理解。 |
+| `hi-local` 驿路与给养 | [Royal Road, Oxford Classical Dictionary](https://academic.oup.com/edited-volume/61673/chapter-abstract/550497742)、[Persepolis Elamite Tablets](https://www.iranicaonline.org/articles/persepolis-elamite-tablets/) | 萨迪斯—苏萨长途联系与沿途驿站/给养相连；城防档案留下旅行给养记录。地图虚线表达经安纳托利亚与两河的联系走向，不作为考古逐段定位后的道路复原。 |
+| `hi-law` 石碑与条文 | [Louvre: Code of Hammurabi](https://www.louvre.fr/en/the-code-of-hammurabi)、[Yale Avalon: Code text](https://avalon.law.yale.edu/ancient/hamcode.asp) | 约前 1750 年；196 条与 199 条的伤眼后果、身份与赔偿对象不同。画法律判断汇集与王权表达，不把它当现代普遍统一实施的法典。未采用旧译本 198 条关于身份和计价金属的歧义作延伸。 |
+| `hi-citizen` 雅典与罗马 | [Yale: Athenian Democracy](https://oyc.yale.edu/classics/clcv-205/lecture-16)、[Female Citizenship research](https://www.cambridge.org/core/journals/classical-quarterly/article/in-defence-of-female-citizenship-apollodorus-against-neaera-113/31A43874FC97A81C7A0647F75C74D7CB)、[Met: Roman Art educators resource](https://resources.metmuseum.org/resources/metpublications/pdf/Roman_Art_A_Resource_for_Educators.pdf) | 雅典公民大会政治参与资格与居住人口分开，不把妇女“不享同等大会参与权”扩大成“没有任何身份权利”。212 年罗马采用“广泛授予自由居民”措辞，避免对法令的例外与身份争论作过度概括。 |
+| `hi-household` 卡涅什婚约 | [Hamburg CSMC: A marriage (contract) to last a lifetime?](https://www.csmc.uni-hamburg.de/publications/aom/mom/52-en.html) | 前 19 世纪卡涅什婚约的双方分离赔偿、泥板/泥封套、外层印记与证人。它是安纳托利亚的古亚述环境，未误标为古巴比伦。封套完好不被用来证明婚姻始终幸福或一生未破裂。 |
+| `hi-household` 借贷文书 | [Met: Cuneiform Texts, Volume I](https://resources.metmuseum.org/resources/metpublications/pdf/Cuneiform_Texts_in_The_Metropolitan_Museum_of_Art_Volume_I_Tablets_Cones_and_Bricks_of_the_Third_.pdf)、[Emory: Silver loan tablet and envelope](https://collections.carlos.emory.edu/objects/31907/cuneiform-tablet-and-envelope-with-old-babylonian-contract-f) | 古巴比伦大麦借贷和带罚则的银借贷有文书依据。画借贷的当前用途、未来偿还与违约风险，不编借款人、利率、金额或统一处罚。Emory 页面正文需要 JS 校验，使用可见馆藏标题，不延伸其未核验条款。 |
+
+粮仓损耗采用同一粮袋的保存状态变化，不设损耗百分比，不把绘图颗粒数当实收粮额。海岸依旧来自 Natural Earth：海湾与安纳托利亚—苏萨地图从同一投影裁切，不加入现代国家边界。地图中的联系线与历史政权边界分开处理。
