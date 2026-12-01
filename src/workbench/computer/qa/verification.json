@@ -1,16 +1,32 @@
 {
   "scope": "computer only",
-  "baseline": "163e6bd",
-  "branch": "rewrite/human-first-computer",
+  "baseline": "adddc28",
+  "branch": "golden/computer-a",
   "chapters": 16,
   "coreSections": 65,
-  "pages": 214,
+  "pages": 215,
+  "networkBatch": {
+    "chapters": [
+      13,
+      14,
+      15,
+      16
+    ],
+    "pages": 56,
+    "chapterLines": [
+      618,
+      474,
+      493,
+      795
+    ]
+  },
   "builds": {
     "BASE_PATH=/happy-journey/ npm run build": "passed",
     "npm run build": "passed"
   },
   "chrome": {
     "transport": "file://",
+    "remoteDebuggingPort": 0,
     "viewports": [
       [
         1440,
@@ -21,7 +37,8 @@
         720
       ]
     ],
-    "svgRenders": 428,
+    "stableScreenshotWaitMs": 320,
+    "svgRenders": 430,
     "safeBounds": [
       36,
       16,
@@ -30,21 +47,35 @@
     ],
     "minimumFontSize": 11.5,
     "geometryIssues": 0,
-    "fullAppNavigationChecks": 428,
-    "guideClicks": 34,
-    "bidirectionalWheelChecks": 6,
-    "runtimeErrors": 0
+    "fullAppNavigationChecks": 430,
+    "guideClicks": 146,
+    "bidirectionalWheelChecks": 32,
+    "runtimeErrors": 0,
+    "duplicateProse": 0,
+    "copyFollowup": {
+      "pagesChecked": 18,
+      "wheelChecks": 4,
+      "issues": 0,
+      "reason": "MTU 定性与滑窗、拥塞避免右栏修订后，只复验受影响三个小节"
+    }
   },
-  "humanReadingSamples": [
-    "chapter 2 - address slots and pointer chain",
-    "chapter 8 - 64 B cache lines and ownership",
-    "chapter 16 - DNS delegation and cache expansion"
+  "humanReadingChecks": [
+    "13: TCP/IP 位宽、逐跳 MAC 和 TTL、4000 B 按 1460/1240 分段",
+    "14: 握手与挥手方向、ACK 1101/1401、TIME_WAIT、连接存量乘法",
+    "15: 发送窗口左右边界、零窗口、Reno 两种恢复、100 Mbit/s 的 BDP",
+    "16: DNS 委派、TLS 1.3 握手加密边界、固定容量算账、缓存/读副本边界"
   ],
-  "evidenceDirectory": "/tmp/computer-human-first",
-  "removedTemplates": [
-    "runtime-layout.tsx",
-    "chapters/firstHalfSupport.tsx"
+  "evidenceDirectories": [
+    "/tmp/golden-computer-d",
+    "/tmp/golden-computer-full",
+    "/tmp/golden-computer-full-final-app",
+    "/tmp/golden-computer-final-copy-app",
+    "/tmp/golden-computer-registry"
   ],
-  "sharedFilesChanged": false,
+  "removedImplementations": [
+    "computer/ink.tsx",
+    "computer/shared.tsx: unused Tiny"
+  ],
+  "globalSdkOrShellChanged": false,
   "published": false
 }
