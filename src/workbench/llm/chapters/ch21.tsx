@@ -33,7 +33,7 @@ export const lessons: Lesson[] = [
         anchor: "黄金标准",
         lead: "把业务确认的题目和完成判据保存下来，才能反复检验。",
         points: [
-          { label: "可信标准", text: "黄金指题目和要求可信，不是Agent答得漂亮" },
+          { label: "可信标准", text: "黄金指题目和要求可信，不是 Agent 答得漂亮" },
           { label: "真实建设", text: "候选收集、字段补齐、人工复核与版本冻结" },
           { label: "进入使用", text: "校准评分、比较修改、长期回归与独立验证" },
         ],
@@ -61,10 +61,10 @@ export const lessons: Lesson[] = [
       {
         title: "答错的题可以变黄金，争议题暂时留候选",
         anchor: "选题覆盖",
-        lead: "补清正确要求后，Badcase才成为修复回归的依据。",
+        lead: "补清正确要求后，Badcase 才成为修复回归的依据。",
         points: [
           { label: "原材料", text: "保留旧回答与来源，说明到底缺哪项要求" },
-          { label: "业务确认", text: "参考答案和Rubric写进约定字段，不能只在讨论里" },
+          { label: "业务确认", text: "参考答案和 Rubric 写进约定字段，不能只在讨论里" },
           { label: "筛选", text: "来源证据不足或判断仍有分歧的题继续待复核" },
         ],
         takeaway: "历史失败值得长期保留，但原来的错误答案不能直接当标准。",
@@ -93,8 +93,8 @@ export const lessons: Lesson[] = [
         anchor: "样本字段",
         lead: "先集中值得检查的问题，再筛成可信题库。",
         points: [
-          { label: "文件", text: "CSV、Excel、JSONL导入前预览列与内容，防串列" },
-          { label: "运行", text: "按应用时间选Trace或轨迹，持续采集写候选工作集" },
+          { label: "文件", text: "CSV、Excel、JSONL 导入前预览列与内容，防串列" },
+          { label: "运行", text: "按应用时间选 Trace 或轨迹，持续采集写候选工作集" },
           { label: "专家", text: "没流量时也可编常见难题与规则边界，注明来源" },
         ],
         takeaway: "先用两道代表题走通建设与使用，再补齐业务覆盖。",
@@ -104,16 +104,16 @@ export const lessons: Lesson[] = [
         anchor: "复核流程",
         lead: "一行是一道任务，字段要能被后续评估器直接读取。",
         points: [
-          { label: "题与回答", text: "input保存任务，actual_output保留旧答作分析" },
-          { label: "标准", text: "参考答案给合格示例，rubric给必须项" },
+          { label: "题与回答", text: "input 保存任务，actual_output 保留旧答作分析" },
+          { label: "标准", text: "参考答案给合格示例，rubric 给必须项" },
           { label: "管理", text: "场景与来源字段回到轨迹和适用文档版本" },
         ],
         takeaway: "字段名由团队定义，映射必须准确，标准不能只留在人脑里。",
       },
       {
-        title: "先共同确认几条典型题，再让AI预标注帮助整理",
+        title: "先共同确认几条典型题，再让 AI 预标注帮助整理",
         anchor: "逐题判据",
-        lead: "AI分类和预筛节省工作，黄金标准仍由业务确认。",
+        lead: "AI 分类和预筛节省工作，黄金标准仍由业务确认。",
         points: [
           { label: "先对齐", text: "用少量好坏边界题统一“完整”“可执行”等要求" },
           { label: "再预标", text: "选择关注字段与规则，补缺时跳过已有结果" },
@@ -132,13 +132,13 @@ export const lessons: Lesson[] = [
       {
         title: "“有什么功能”和“怎么做评估”，不能共用一份遗漏清单",
         anchor: "评分与门槛",
-        lead: "Rubric随题保存，低分才能定位本题缺少的内容。",
+        lead: "Rubric 随题保存，低分才能定位本题缺少的内容。",
         points: [
           { label: "功能题", text: "要求能力覆盖、用途解释和无不准确承诺" },
           { label: "操作题", text: "要求入口、准备、评估器、字段映射与结果处理" },
-          { label: "可变表达", text: "参考答案给样例，Rubric允许不同措辞完成要求" },
+          { label: "可变表达", text: "参考答案给样例，Rubric 允许不同措辞完成要求" },
         ],
-        takeaway: "实验演示从共用评估器要求改为逐题rubric，使低分更可解释。",
+        takeaway: "把每题 Rubric 存进题库字段，让低分能对应具体遗漏。",
       },
       {
         title: "四项各计分，编造能力另判不通过",
@@ -146,10 +146,10 @@ export const lessons: Lesson[] = [
         lead: "分项得分说明缺什么，关键错误不靠其他得分抵消。",
         points: [
           { label: "四项", text: "准备数据、选评估器、字段映射、运行与处理结果" },
-          { label: "计分", text: "典型示例每项0.25分，逐项输出得分和缺失" },
+          { label: "计分", text: "典型示例每项 0.25 分，逐项输出得分和缺失" },
           { label: "硬判断", text: "编造产品能力或入口另标不通过并解释" },
         ],
-        takeaway: "示例权重由业务按当期产品能力确认，不是所有任务固定四等份。",
+        takeaway: "先按业务影响分配权重，编造能力另设不通过门槛。",
       },
       {
         title: "操作任务先定初始状态，恢复题再复现失败检查点",
@@ -175,16 +175,16 @@ export const lessons: Lesson[] = [
         anchor: "方案对照",
         lead: "黄金题用于校准机器评分，发现不一致先查字段和要求。",
         points: [
-          { label: "固定材料", text: "题目、旧回答、参考答案与Rubric映射给评估器" },
+          { label: "固定材料", text: "题目、旧回答、参考答案与 Rubric 映射给评估器" },
           { label: "核对", text: "机器结论对照业务判断，坏回答得高分要追原因" },
-          { label: "修正", text: "修映射或标准后重评同批材料，不急着改Agent" },
+          { label: "修正", text: "修映射或标准后重评同批材料，不急着改 Agent" },
         ],
-        takeaway: "评分不可信会制造无效Badcase，先建立可校准的判断依据。",
+        takeaway: "评分不可信会制造无效 Badcase，先建立可校准的判断依据。",
       },
       {
-        title: "实验让新旧Agent重新做题，旧回答不能冒充新输出",
+        title: "实验让新旧 Agent 重新做题，旧回答不能冒充新输出",
         anchor: "长期回归",
-        lead: "题目给被测Agent，参考答案和要求给评估器。",
+        lead: "题目给被测 Agent，参考答案和要求给评估器。",
         points: [
           { label: "基线候选", text: "在同批题和同标准下分别运行当前版与改进版" },
           { label: "逐题", text: "先查目标题与正常题变化，再看总体、耗时和成本" },
@@ -197,7 +197,7 @@ export const lessons: Lesson[] = [
         anchor: "版本冻结",
         lead: "黄金强调质量，回归强调用途，二者可以是同一份样本。",
         points: [
-          { label: "触发", text: "模型、Prompt、Skill或知识库升级前重复运行" },
+          { label: "触发", text: "模型、Prompt、Skill 或知识库升级前重复运行" },
           { label: "范围", text: "历史故障、重要流程加一部分正常题一起查退化" },
           { label: "定位", text: "按题目、要求与历史表现回看，必要时定时检查" },
         ],
@@ -218,14 +218,14 @@ export const lessons: Lesson[] = [
         points: [
           { label: "留档", text: "创建版本记录题目、标准与当期文档依据" },
           { label: "比较", text: "独立准备本轮黄金集，确认后不追加不修改" },
-          { label: "持续更新", text: "Pipeline继续写候选，新题复核后进入下一版" },
+          { label: "持续更新", text: "Pipeline 继续写候选，新题复核后进入下一版" },
         ],
-        takeaway: "这是特定控制台快照机制的限制，实际界面与版本能力需再核对。",
+        takeaway: "本轮黄金集冻结后再开实验，新题留给下一版。",
       },
       {
         title: "反复看验证题并据此修改，它就已经参与了调优",
         anchor: "持续更新",
-        lead: "改提示、生成Skill、提炼经验的题，与最终验证题分开。",
+        lead: "改提示、生成 Skill、提炼经验的题，与最终验证题分开。",
         points: [
           { label: "开发", text: "允许反复分析并用于改进，保留修复依据" },
           { label: "独立检查", text: "未参与优化的题用于判断真实改进" },
@@ -823,13 +823,13 @@ export const pages: IllustrationPages = {
   "llm-ch21-overview": [{ label: "修复能否保持的痛点与黄金集五个问题入口", render: (_paused, select) => <Overview select={select} /> }],
   "llm-ch21-standard": [
     { label: "问答业务操作代码任务不同完成依据的黄金样本契约", render: () => <GoldenContract /> },
-    { label: "历史Badcase补正确要求复核后进入黄金集", render: () => <BadcaseGold /> },
+    { label: "历史 Badcase 补正确要求复核后进入黄金集", render: () => <BadcaseGold /> },
     { label: "高频正常历史失败高风险与变化条件覆盖地图", render: () => <Coverage /> },
   ],
   "llm-ch21-build": [
     { label: "文件轨迹专家题收敛到候选工作集的来源链", render: () => <CandidateSources /> },
     { label: "题目旧回答参考答案评分场景来源六字段样本结构", render: () => <SampleFields /> },
-    { label: "典型样本对齐AI预标人工复核与黄金映射流程", render: () => <ReviewWorkflow /> },
+    { label: "典型样本对齐 AI 预标人工复核与黄金映射流程", render: () => <ReviewWorkflow /> },
   ],
   "llm-ch21-rubric": [
     { label: "功能介绍与操作指导两题不同逐题评分要求", render: () => <PerQuestionRubric /> },
@@ -838,7 +838,7 @@ export const pages: IllustrationPages = {
   ],
   "llm-ch21-use": [
     { label: "人工已确认好坏边界回答校准评估器与字段映射", render: () => <EvaluatorCalibration /> },
-    { label: "题目交Agent标准交评估器新输出用于方案比较", render: () => <ExperimentMapping /> },
+    { label: "题目交 Agent 标准交评估器新输出用于方案比较", render: () => <ExperimentMapping /> },
     { label: "黄金样本长期回归用途与退化定位依据", render: () => <RegressionUse /> },
   ],
   "llm-ch21-version": [

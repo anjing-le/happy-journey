@@ -910,20 +910,20 @@ function Regression({ paused }: { paused: boolean }) {
   );
 }
 export const pages: IllustrationPages = {
-  "llm-ch22-guide": [{ label: "第22章从低分误判到受控新实验和回归工程导读", render: (_p, s) => <Guide select={s} /> }],
+  "llm-ch22-guide": [{ label: "第 22 章从低分误判到受控新实验和回归工程导读", render: (_p, s) => <Guide select={s} /> }],
   "llm-ch22-criteria": [
     { label: "业务投诉分解回应问题材料支持操作推进与逐项评分判据", render: () => <Criteria /> },
-    { label: "Code LLM Agent按确定规则语义与多步过程选择评估方式", render: () => <Evaluators /> },
+    { label: "Code LLM Agent 按确定规则语义与多步过程选择评估方式", render: () => <Evaluators /> },
     { label: "回答质量与业务完成单独判定关键条款不能用平均分抵消", render: () => <SeparateScores /> },
   ],
   "llm-ch22-history": [
-    { label: "轨迹单多轮结束判断与Dataset行语义数据范围和候选采样", render: () => <Scope /> },
+    { label: "轨迹单多轮结束判断与 Dataset 行语义数据范围和候选采样", render: () => <Scope /> },
     { label: "真实问题最终回答完整轨迹附件到评估变量字段映射", render: () => <Mapping /> },
     { label: "好例坏例缺证例试评阅读解释校准评估器机制", render: () => <Calibration /> },
   ],
   "llm-ch22-badcase": [
     { label: "低分真实遗漏评估误判执行问题条件不足四类证据分流", render: () => <Review /> },
-    { label: "0.25与0.5回测分数的条件逐题解释与代表留样边界", render: () => <Numbers /> },
+    { label: "0.25 与 0.5 回测分数的条件逐题解释与代表留样边界", render: () => <Numbers /> },
     {
       canvas: "iso",
       label: "新数据持续采样评估人工确认实验与误判校准反馈",
@@ -932,16 +932,16 @@ export const pages: IllustrationPages = {
   ],
   "llm-ch22-experiment": [
     { label: "历史评估旧行为与候选实验新回答新轨迹对照", render: () => <NewOutput /> },
-    { label: "冻结同题同标准同起始条件记录Baseline和候选真实版本", render: () => <Frozen /> },
-    { label: "实验新Trace经一致Pipeline提取再映射评估字段", render: () => <Pipeline /> },
+    { label: "冻结同题同标准同起始条件记录 Baseline 和候选真实版本", render: () => <Frozen /> },
+    { label: "实验新 Trace 经一致 Pipeline 提取再映射评估字段", render: () => <Pipeline /> },
   ],
   "llm-ch22-connect": [
-    { label: "企业有会话Agent创建Session发送问题等待最终回答适配", render: () => <Adapter /> },
+    { label: "企业有会话 Agent 创建 Session 发送问题等待最终回答适配", render: () => <Adapter /> },
     { label: "单题问题发出最终回答完整新轨迹记录对应后扩大实验", render: () => <SingleTest /> },
   ],
   "llm-ch22-adopt": [
     { label: "退化改善关键正常题逐项比较采用底线与独立样本验证", render: () => <Compare /> },
-    { label: "同固定答案重复评分与Agent重新执行的两类波动归因", render: () => <Variance /> },
+    { label: "同固定答案重复评分与 Agent 重新执行的两类波动归因", render: () => <Variance /> },
     { label: "发布后真实轨迹实验回归独立验证和三类材料沉淀闭环", render: (p) => <Regression paused={p} /> },
   ],
 };
