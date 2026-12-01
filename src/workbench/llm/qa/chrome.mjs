@@ -80,6 +80,7 @@ for (const width of [1440, 860]) {
     if (Object.values(result).some((v) => v.length))
       issues.push({ frame: i, ...meta.frames[i], viewport: width, ...result });
     if (
+      meta.frames[i].id.startsWith("ch30-") ||
       [3, 39, 40, 41, 76, 77, 87, 88, 89, 132, 210, 231, 264, 279].includes(i)
     ) {
       const shot = await send("Page.captureScreenshot", { format: "png" });

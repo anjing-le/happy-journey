@@ -1,0 +1,31 @@
+{
+  "scope": "第 30 章 3 节 9 页",
+  "pages": 315,
+  "scenario": {
+    "task": "T-18",
+    "order": "O-81",
+    "amount": 128,
+    "receipt": "P-903",
+    "checkpointEvent": 123,
+    "confirmEvent": 124,
+    "cancelEvent": 125,
+    "writeGrant": "A-17",
+    "reconciliationIdentity": "R-4 / 独立只读",
+    "compensationCase": "C-77"
+  },
+  "renderedFrames": 630,
+  "geometryIssues": [],
+  "invalidAnchors": [],
+  "duplicateRightCopy": [],
+  "builds": [
+    "BASE_PATH=/happy-journey/ npm run build",
+    "npm run build"
+  ],
+  "manualReview": [
+    "30.1 会话、任务、执行租约、文件版本、凭据和产物的真实字段",
+    "30.2 模型更换保留动作契约，A/B 交接使用同一业务键与继续点",
+    "30.2 崩溃后查询已结算回执，再补写确认事件，不重发退款",
+    "30.3 明确授权范围、停止通知、撤销写令牌、只读身份对账、另行授权业务补偿"
+  ],
+  "screenshots": "/tmp/ai-human-first-qa/figure-306..314-{1440,860}.png"
+}
