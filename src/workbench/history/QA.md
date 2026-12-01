@@ -30,6 +30,8 @@ JOURNEY_QA_OUTPUT=/tmp/history-golden-qa node src/workbench/history/qa.mjs
 
 最终实测：86 页次、36 次导读跳转、8 组滚轮往返，几何缺陷、原句复读和运行异常均为 0。
 
+补测 `.wb-btn-next span` 后发现 860 宽的 5 个节尾按钮使用冗长导读标题而省略，已将课程导航统一缩短为“本章导读”，未修改外壳。
+
 首轮发现同一页底部文字略超安全区，已上移；人工读图发现底图侵入窗口标题，已调整投影。最终报告与逐页截图位于 `/tmp/golden-history-a/final/`，双路径构建日志位于 `/tmp/golden-history-a/{base-build,root-build}.log`。
 
 ## 本批边界

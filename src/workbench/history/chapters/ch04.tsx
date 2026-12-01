@@ -274,7 +274,7 @@ export const lessons: Lesson[] = [
   {
     "id": "hi-guide-4",
     "scene": "hi-guide-4",
-    "title": "导读 · 从一个问题出发",
+    "title": "本章导读",
     "isOverview": true,
     "steps": [
       {
@@ -350,7 +350,7 @@ export const lessons: Lesson[] = [
           }
         ],
         "takeaway": "重建古人饮食，要把田地、山林与水域一起看。",
-        "anchor": "定居早于种田"
+        "anchor": "住下就种田吗"
       }
     ]
   },

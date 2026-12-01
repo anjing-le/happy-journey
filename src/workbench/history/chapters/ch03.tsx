@@ -280,7 +280,7 @@ export const lessons: Lesson[] = [
   {
     "id": "hi-guide-3",
     "scene": "hi-guide-3",
-    "title": "导读 · 从一个问题出发",
+    "title": "本章导读",
     "isOverview": true,
     "steps": [
       {

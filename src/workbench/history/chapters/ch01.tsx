@@ -266,7 +266,7 @@ export const lessons: Lesson[] = [
   {
     "id": "hi-guide-1",
     "scene": "hi-guide-1",
-    "title": "导读 · 从一个问题出发",
+    "title": "本章导读",
     "isOverview": true,
     "steps": [
       {
