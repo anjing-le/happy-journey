@@ -193,7 +193,7 @@ export const lessons: Lesson[] = [
         title: "把一周活动算清楚，再逐步增加",
         lead: "一般成人可朝每周 150–300 分钟中等强度活动积累。",
         takeaway: "先累计本周可完成的活动，再逐步向建议范围靠近。",
-        anchor: "回看训练地图",
+        anchor: "安排一周训练",
         points: [
           {
             label: "替代",

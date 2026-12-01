@@ -45,7 +45,7 @@ export const lesson: Lesson = {
       points: [
         { label: "训练逻辑", text: "练什么会适应什么，何时才该增加要求" },
         { label: "动作与力量", text: "受力怎样改变，训练组怎样组织" },
-        { label: "有氧", text: "如何识别强度，怎样积累一周活动" },
+        { label: "安排与反馈", text: "把有氧、饮食、恢复与长期记录接进生活" },
       ],
       takeaway: "先选一个问题，连续看完一个小节，再回到自己的记录。",
     },
@@ -169,47 +169,83 @@ function Map({ select }: { select?: SelectLesson }) {
   return (
     <>
       <Heading
-        title="带着手里的问题进入"
-        sub="每张问题卡都通向一段完整的图解"
+        title="从眼前的问题，找到整段训练过程"
+        sub="八个入口接起目标、动作、安排、供给与反馈"
       />
       <Card
         x={58}
-        y={116}
+        y={100}
         w={324}
-        h={112}
-        title="越练越累，怎样才会进步？"
+        h={65}
+        title="01 练了很多，为什么没练到目标？"
         hue="sage"
         onClick={select ? () => select("ft-ch01-specific") : undefined}
       />
       <Card
         x={418}
-        y={116}
+        y={100}
         w={324}
-        h={112}
-        title="同一重物，为什么换个位置更难？"
+        h={65}
+        title="02 换个位置，为什么更费力？"
         hue="yellow"
         onClick={select ? () => select("ft-ch02-lever") : undefined}
       />
       <Card
         x={58}
-        y={280}
+        y={190}
         w={324}
-        h={112}
-        title="动作、组数和余力怎么区分？"
+        h={65}
+        title="03 动作、组数和余力怎么分？"
         hue="peach"
         onClick={select ? () => select("ft-ch03-patterns") : undefined}
       />
       <Card
         x={418}
-        y={280}
+        y={190}
         w={324}
-        h={112}
-        title="走多快、走多久，怎样判断？"
+        h={65}
+        title="04 走多快、多久才适合现在？"
         hue="blue"
         onClick={select ? () => select("ft-ch04-intensity") : undefined}
       />
-      <Caption y={461}>
-        把一个小节读透，再选择一项能在下次练习中观察的变化
+      <Card
+        x={58}
+        y={280}
+        w={324}
+        h={65}
+        title="05 忙碌生活里，怎样排训练？"
+        hue="sage"
+        onClick={select ? () => select("ft-ch05-week") : undefined}
+      />
+      <Card
+        x={418}
+        y={280}
+        w={324}
+        h={65}
+        title="06 体重和饮食，该怎样理解？"
+        hue="yellow"
+        onClick={select ? () => select("ft-ch06-balance") : undefined}
+      />
+      <Card
+        x={58}
+        y={370}
+        w={324}
+        h={65}
+        title="07 今天的状态，该继续还是停？"
+        hue="peach"
+        onClick={select ? () => select("ft-ch07-signals") : undefined}
+      />
+      <Card
+        x={418}
+        y={370}
+        w={324}
+        h={65}
+        title="08 记录怎么帮助长期坚持？"
+        hue="blue"
+        onClick={select ? () => select("ft-ch08-measure") : undefined}
+      />
+      <Caption y={471}>
+        选一个问题，连读一个小节，再把规律带回下一次安排
       </Caption>
     </>
   );
@@ -223,7 +259,7 @@ export const pages: IllustrationPages = {
     },
     { label: "目标训练恢复与反馈闭环", canvas: "2d", render: () => <Loop /> },
     {
-      label: "四个训练问题的可点击入口",
+      label: "八章训练问题的可点击入口",
       canvas: "2d",
       render: (_p, select) => <Map select={select} />,
     },

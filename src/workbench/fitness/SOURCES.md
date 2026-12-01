@@ -36,3 +36,41 @@
 - 03 的 6 次、18 次、3×8×10 kg 与 3×4×20 kg：教学算例，只用于区分单位与工作量口径，不是推荐训练处方。
 - 04 的 5 天×30 分钟：达到 150 分钟的一种算术拆分，不是每人必须采用的日程。
 - 所有动作图只画出本页讨论的关节/力臂/路径，未声称固定角度适合所有身体比例，也不把外力矩大小等同受伤概率。
+
+# 第二批 05–08：计划、营养、恢复与长期反馈
+
+核对日期仍为 2026-12-01；新增 40 页。以下资料在只读准备阶段及正式制作阶段联网核对。未把疾病治疗或运动员处方移植到一般成人。
+
+## 05 完整计划与渐进
+
+- CDC Adding Physical Activity as an Adult: https://www.cdc.gov/physical-activity-basics/adding-adults/index.html 。映射 05.1：有氧时间可分段积累，主要肌群强化另行安排；示例周历不是个人训练处方。高龄平衡与慢性病适用边界延续首批 WHO 依据。
+- ACSM 2026 更新 https://acsm.org/resistance-training-guidelines-update-2026/ 与 NHS 渐进练习 https://www.nhs.uk/live-well/exercise/strength-exercises/ 。映射 05.2：规律练习与渐进安排；本书把同条件比较、一次优先改变一项作为便于观察的执行方法，没有宣称它是唯一有效算法。
+- NIDDK Changing Your Habits for Better Health: https://www.niddk.nih.gov/health-information/diet-nutrition/changing-habits-better-health 。映射 05.3、08.3：安排现实目标、记录执行与感受、处理障碍、中断后重启。没有规定每周统一增加 10%、固定四周减量、每人必须训练几小时或漏练加倍补课。
+
+## 06 营养与能量平衡
+
+- NIDDK Research Behind the Body Weight Planner: https://www.niddk.nih.gov/research-funding/at-niddk/labs-branches/laboratory-biological-modeling/integrative-physiology-section/research/body-weight-planner 。直接读取页面，链接原始研究 Hall KD et al., Quantification of the effect of energy imbalance on bodyweight, Lancet 2011;378:826–837。映射 06.1：动态能量平衡，食欲、代谢与消耗会变化，不能以固定热量差乘天数精确预报体重。曲线只呈现动态关系，不给个人计算结果或日期承诺。
+- WHO Healthy diet: https://www.who.int/news-room/fact-sheets/detail/healthy-diet 。直接读取并检索营养章节。映射 06.2：膳食多样性、蔬果、豆类、全谷物、蛋白来源与脂肪的角色；成人至少每日 400 g 蔬果是公共健康参考。薯类在图中归主食，不以主食取代蔬果目标。未把参考 2,000 kcal 当作个人能量需要。
+- NIH ODS Dietary Supplements for Exercise and Athletic Performance: https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/ 。准备阶段可读取全文相关段，正式制作阶段再次直接打开返回 403。映射 06.2–06.3：饮食与供水基础、训练供给、补充不能替代饮食、研究人群与产品成分要对应、混合配方/药物相互作用和质量问题。运动员蛋白质 1.2–2.0 g/kg/日未作为一般成人统一推荐；未给补剂剂量或绝对安全承诺。
+- HHS Current Dietary Guidelines: https://odphp.health.gov/our-work/nutrition-physical-activity/dietary-guidelines/current-dietary-guidelines 。准备阶段核对现行为 2025–2030 版，2026 年 1 月发布。没有把旧版 MyPlate 当作当前政策图，也没有直接移植某份指南的蛋白比例给所有读者。食物组合图不用扇区比例暗示固定份量。
+
+## 07 恢复与常见风险
+
+- CDC About Sleep: https://www.cdc.gov/sleep/about/index.html 。映射 07.1：18–60 岁一般成人规律每晚至少 7 小时，年龄差异、睡眠质量与稳定作息都重要。达到时长不等于自动恢复；不要求所有成人固定 8 小时。
+- ACSM Exercise Science sample chapter: https://www.acsm.org/docs/default-source/publications-files/intro-to-exsci-3_sample-chapter-3.pdf 。准备阶段检索到酸痛时间及陌生练习/离心动作关系。映射 07.2：酸痛可以延迟出现；课程不用某个固定时刻给读者作安全诊断，不写乳酸堆积导致数天酸痛，不把酸痛视为效果指标。
+- NHS Chest pain: https://www.nhs.uk/symptoms/chest-pain/ 。直接读取。映射 07.2：持续胸部不适伴气短、冷汗等应寻求紧急帮助；课程用「当地急救」避免把英国 999 照搬给其他地区，也不先给病名诊断。
+- CDC Heat and Athletes: https://www.cdc.gov/extreme-heat/risk-factors/extreme-heat-and-athletes.html 。准备阶段直接读取，后续一次抓取无正文。映射 07.3：热天更易脱水与热相关疾病；调整时段、节奏、补水与同伴留意；头晕虚弱时停止活动并移向凉爽环境。
+- CDC Heat Related Illnesses poster: https://www.cdc.gov/natural-disasters/media/pdfs/2026/09/Heat_Related_Illness-NEWLOGO.pdf 。正式制作阶段检索核对。映射 07.3：意识异常/倒地等紧急信号立即求助和降温，不能强行喂水。
+- AHA / American Red Cross 2024 First Aid Guidelines: https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines/ 。正式制作阶段检索核对紧急降温与求助关系。未给读者脱离救援的自行治疗方案或固定补水量。
+
+## 08 测量反馈与长期坚持
+
+- NHS England How to record your weight: https://www.england.nhs.uk/long-read/how-to-record-your-weight/ 。准备阶段直接读取，正式制作阶段重开遇人机验证。映射 08.1：固定同一秤、地点、时间与相近衣着，秤放在坚实水平地面。课程不要求人人每日称重，避免把一日波动当作脂肪变化。
+- NIDDK Changing Your Habits for Better Health（上列 URL）。映射 08.2–08.3：行为执行和身体结果分别观察，记录感受、现实小目标、环境障碍、替代方案和重新开始。没有使用 21 天或任何统一天数承诺习惯形成。
+- 08.1 的六个 kg 读数、8 次/12 次对照和各章人物周历是教学实例，不是临床或真实用户数据；用于展示比较条件、趋势与任务变化，不作为应达到的成绩。
+
+## 第二批数值与适用范围审计
+
+- 只有年龄明确的睡眠时长、WHO 成人蔬果参考等保留必要数值。没有统一减脂热量、减重速度、蛋白克数、补剂用量、饮水杯数或恢复钟。
+- 儿童、孕哺期、慢性病与高龄不直接使用一般成人任务安排；疾病/用药涉及补充与补水时，页面在具体决策处指出需要结合身体状况或先确认适用性。
+- 各张曲线和时间轴只解释关系：没有固定供能比例、个体恢复日期、个人代谢测试或疗效承诺。
