@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { tracks, type Track, type TrackId } from './content';
+import {CoreBookPreviewDefs,FinanceMiniDiagram,MusicMiniDiagram,FoodMiniDiagram,FitnessMiniDiagram} from './CoreBookPreviews';
 
 const base = import.meta.env?.BASE_URL || process.env.BASE_PATH || '/';
 
@@ -288,7 +289,7 @@ function FeaturedTrackCard({ track }: { track: Track }) {
       aria-label={`${title}：${track.description}`}
     >
       <div className="featured-card__preview">
-        {track.id === 'llm' ? <LlmMiniDiagram /> : track.id === 'computer' ? <ComputerMiniDiagram /> : track.id==='vibe-coding'?<VibeMiniDiagram/>:<HistoryMiniDiagram/>}
+        {track.id === 'llm' ? <LlmMiniDiagram /> : track.id === 'computer' ? <ComputerMiniDiagram /> : track.id==='vibe-coding'?<VibeMiniDiagram/>:track.id==='history'?<HistoryMiniDiagram/>:track.id==='finance'?<FinanceMiniDiagram/>:track.id==='music'?<MusicMiniDiagram/>:track.id==='food'?<FoodMiniDiagram/>:<FitnessMiniDiagram/>}
       </div>
 
       <div className="featured-card__body">
@@ -325,6 +326,7 @@ export default function App() {
 
   return (
     <main className="shelf-page" style={pageStyle}>
+      <CoreBookPreviewDefs/>
       <div className="shelf-container">
         <header className="shelf-header">
           <h1 className="shelf-title">
@@ -342,7 +344,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className="shelf-section" aria-label="筹备中赛道">
+        {upcomingTracks.length>0&&<section className="shelf-section" aria-label="筹备中赛道">
           <div className="shelf-divider">
             <span className="shelf-divider__label">更多长期赛道 · 筹备中</span>
             <span className="shelf-divider__line" aria-hidden="true" />
@@ -353,7 +355,7 @@ export default function App() {
               <UpcomingTrackCard key={track.id} track={track} />
             ))}
           </div>
-        </section>
+        </section>}
       </div>
     </main>
   );
