@@ -1,401 +1,632 @@
-import {upgradeChapter} from './ch16-30-stage';
-import {scenes} from './ch29/sandbox';
-import type {Lesson} from '../../types';
-import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
-import {lessons as foundationLessons,pages as foundationPages,sourceUrls as foundationSources} from './ch29/jev-foundations';
-import {lessons as practiceLessons,pages as practicePages,sourceUrls as practiceSources} from './ch29/jev-practices';
-import {lessons as personalLessons,pages as personalPages,sourceUrls as personalSources} from './ch29/personal';
+import { bind, type Section } from "../edition/bind";
+import { T, R, A, H, N, Note, Sheet, Dot, C } from "../edition/ink";
+import { IsoPrism } from "../../IsoPrimitives";
 
-const source='https://aliyun.github.io/ai-agent-handbook/cases/chapter-29.html';
-export const sourceUrls:string[]=[
-  'https://aliyun.github.io/ai-agent-handbook/cases/',
-  source,
-  ...foundationSources,
-  ...practiceSources,
-  ...personalSources,
+function F0(s: number) {
+  return (
+    <>
+      <H>
+        {s === 0
+          ? "EnergyMesh：调度计划必须通过设备约束检查"
+          : s === 1
+            ? "FinFlux：字段改名会影响下游金融口径"
+            : "总工之眼：同一图纸版本上的跨专业冲突"}
+      </H>
+      {s === 0 ? (
+        <>
+          <N x={65} y={125} w={190} fill={C.blue}>
+            负荷预测
+          </N>
+          <N x={305} y={125} w={190} fill={C.yellow}>
+            调度计划
+          </N>
+          <N x={545} y={125} w={190} fill={C.green}>
+            设备执行
+          </N>
+          <A d="M255 152 H305 M495 152 H545" />
+          <R x={125} y={285} w={550} h={110} />
+          <T x={150} y={330}>
+            独立检查：功率上限、储能余量、执行状态
+          </T>
+          <T x={150} y={375}>
+            实际反馈回到下一轮计划
+          </T>
+        </>
+      ) : s === 1 ? (
+        <Sheet x={105} y={100} w={590} h={315}>
+          {[
+            "变更：net_amount 从元改为分",
+            "结构：字段类型仍为整数",
+            "语义：金额单位变化，影响报表与结算",
+            "准入：更新依赖、核对公式、复核后执行",
+          ].map((t, i) => (
+            <T key={t} x={130} y={155 + i * 65}>
+              {t}
+            </T>
+          ))}
+        </Sheet>
+      ) : (
+        <>
+          <R x={90} y={105} w={620} h={300} fill={C.gray} />
+          <path
+            d="M150 165 H650 V340 H150 Z M150 250 H650 M400 165 V340"
+            fill="none"
+            stroke={C.ink}
+            strokeWidth={3}
+          />
+          <R x={350} y={220} w={100} h={65} fill={C.red} />
+          <T x={115} y={145}>
+            图纸 v12 / 轴线 C-4
+          </T>
+          <T x={115} y={380}>
+            结构梁与机电管线冲突 → 责任专业复核
+          </T>
+        </>
+      )}
+      <Note>领域智能先提供专业方案，再通过明确规则与独立检查进入执行</Note>
+    </>
+  );
+}
+function F1(s: number) {
+  return (
+    <>
+      <H>
+        {s === 0
+          ? "店巡：冷柜修好了，商品还需要独立核验"
+          : s === 1
+            ? "SceneGuard：缺陷定位到具体网格与材质"
+            : "RevGuard：佣金差异回到公式与交易记录"}
+      </H>
+      {s === 0 ? (
+        <>
+          <R x={80} y={110} w={250} h={280} fill={C.blue} />
+          <T x={100} y={155}>
+            冷柜：已恢复 4°C
+          </T>
+          <R x={105} y={190} w={200} h={160} />
+          <T x={125} y={240}>
+            商品批次 B-18
+          </T>
+          <T x={125} y={295}>
+            历史超温 90 分钟
+          </T>
+          <R x={445} y={165} w={280} h={190} fill={C.yellow} />
+          <T x={465} y={210}>
+            独立检查商品安全
+          </T>
+          <T x={465} y={265}>
+            温度记录 + 处置规则
+          </T>
+          <T x={465} y={320}>
+            隔离 / 放行 / 报废
+          </T>
+        </>
+      ) : s === 1 ? (
+        <>
+          <path
+            d="M170 170 L400 110 L620 180 L580 340 L330 400 L150 310 Z M170 170 L330 400 M400 110 L580 340 M150 310 L620 180"
+            fill={C.purple}
+            stroke={C.ink}
+            strokeWidth={2}
+          />
+          <Dot x={365} y={250} fill={C.red} r={25} />
+          <N x={440} y={355} w={275} fill={C.yellow}>
+            对象 mesh-17：材质缺失
+          </N>
+          <T x={75} y={440}>
+            隔离版本修复 → 规则检查 + 视觉复核 → 替换
+          </T>
+        </>
+      ) : (
+        <Sheet x={105} y={100} w={590} h={315}>
+          {[
+            "渠道 C-7 / 交易 ¥10,000",
+            "约定费率 8% → 应付 ¥800",
+            "实际入账 ¥900 → 差额 ¥100",
+            "复核：合同版本、交易范围、审批与调整回执",
+          ].map((t, i) => (
+            <T key={t} x={130} y={155 + i * 65}>
+              {t}
+            </T>
+          ))}
+        </Sheet>
+      )}
+      <Note>技术状态与业务风险分别核验，处置证据连接到具体对象</Note>
+    </>
+  );
+}
+function F2(s: number) {
+  return (
+    <>
+      <H>
+        {s === 0
+          ? "DataFlow：用代表数据核对转换和输出"
+          : s === 1
+            ? "CyberGuard：调查、隔离和恢复逐步授权"
+            : "OpsKeeper：生产操作绑定具体对象与批准"}
+      </H>
+      {s === 0 ? (
+        <>
+          {[
+            "需求：按地区统计净销售额",
+            "映射：region / gross / refund",
+            "转换：net = gross − refund",
+            "预览：华东 1,000 − 100 = 900",
+          ].map((t, i) => (
+            <N
+              key={t}
+              x={100}
+              y={100 + i * 85}
+              w={600}
+              fill={[C.purple, C.blue, C.yellow, C.green][i]}
+            >
+              {t}
+            </N>
+          ))}
+        </>
+      ) : s === 1 ? (
+        <>
+          <N x={75} y={115} w={650} fill={C.blue}>
+            调查：读取异常连接与主机事实
+          </N>
+          <N x={75} y={280} w={280} fill={C.red}>
+            隔离：只影响 host-17
+          </N>
+          <N x={445} y={280} w={280} fill={C.green}>
+            恢复：撤回隔离规则
+          </N>
+          <A d="M400 169 V225 H215 V280 M400 225 H585 V280" />
+          <T x={125} y={405}>
+            每一步都有作用域、批准与可执行回滚
+          </T>
+        </>
+      ) : (
+        <Sheet x={105} y={100} w={590} h={315}>
+          {[
+            "环境：生产 / 服务 api / 实例 group-A",
+            "动作：扩容 4 → 6 副本",
+            "批准：A-17 / hash c71b… / 30 分钟有效",
+            "执行后：查询部署回执与业务健康",
+          ].map((t, i) => (
+            <T key={t} x={130} y={155 + i * 65}>
+              {t}
+            </T>
+          ))}
+        </Sheet>
+      )}
+      <Note>同一行动契约装入不同业务对象，规则与验证方式随领域改变</Note>
+    </>
+  );
+}
+function F3(s: number) {
+  return (
+    <>
+      <H>
+        {s === 0
+          ? "个人助手把日程、文件与消息关联到当前目标"
+          : s === 1
+            ? "持续调查任务有期限、预算和未决动作"
+            : "AgentScope：Harness 与执行端通过工具契约连接"}
+      </H>
+      {s === 0 ? (
+        <>
+          <N x={65} y={120} w={200} fill={C.blue}>
+            日程：周五出差
+          </N>
+          <N x={300} y={120} w={200} fill={C.yellow}>
+            文件：行程 v7
+          </N>
+          <N x={535} y={120} w={200} fill={C.green}>
+            消息：客户名单
+          </N>
+          <A d="M165 174 V230 H635 V174 M400 230 V300" />
+          <N x={195} y={315} w={410} fill={C.purple}>
+            任务：确认行程并发送五份邮件
+          </N>
+        </>
+      ) : s === 1 ? (
+        <Sheet x={105} y={100} w={590} h={315}>
+          {[
+            "目标：跟踪出差行程变更",
+            "期限：周五 18:00 / 预算：¥10",
+            "当前：等客户确认，未授权购票",
+            "控制：随时暂停、取消、撤回资料读取",
+          ].map((t, i) => (
+            <T key={t} x={130} y={155 + i * 65}>
+              {t}
+            </T>
+          ))}
+        </Sheet>
+      ) : (
+        <>
+          <R x={65} y={110} w={285} h={250} fill={C.purple} />
+          <T x={85} y={155} bold>
+            Brain / Harness 服务
+          </T>
+          <T x={85} y={210}>
+            模型循环与访问凭据
+          </T>
+          <T x={85} y={265}>
+            Context / Memory / 检查点
+          </T>
+          <T x={85} y={325}>
+            长期 Task T-18
+          </T>
+          <R x={445} y={110} w={285} h={250} fill={C.blue} />
+          <T x={465} y={155} bold>
+            Hands / Sandbox 执行端
+          </T>
+          <T x={465} y={210}>
+            文件、进程、受控网络
+          </T>
+          <T x={465} y={265}>
+            只接收获准的工具动作
+          </T>
+          <T x={465} y={325}>
+            可切换本地与远端
+          </T>
+          <A d="M350 240 H445 M445 300 H350" />
+          <N x={110} y={390} w={580} fill={C.yellow}>
+            交接：保存继续点 → 释放旧租约 → 新端取得执行权
+          </N>
+        </>
+      )}
+      <Note>任务身份和长期状态独立于入口、推理实例和执行环境</Note>
+    </>
+  );
+}
+function F4(s: number) {
+  return (
+    <>
+      <H>
+        {s === 0
+          ? "Jev：结构化选择结果带着可校准置信度"
+          : s === 1
+            ? "轻量路由处理确定任务，疑难请求升级"
+            : "探索机制能迁移，领域责任仍要保留"}
+      </H>
+      {s === 0 ? (
+        <>
+          <Sheet x={65} y={110} w={285} h={285}>
+            <T x={85} y={155}>
+              任务：判断工单意图
+            </T>
+            <T x={85} y={215}>
+              输入：“退款还没到账”
+            </T>
+            <T x={85} y={275}>
+              候选：退款查询、退货、投诉
+            </T>
+            <T x={85} y={340}>
+              固定输出类型 Choice
+            </T>
+          </Sheet>
+          <A d="M350 250 H445" />
+          <Sheet x={445} y={110} w={285} h={285}>
+            <T x={465} y={155}>
+              结构化决策
+            </T>
+            <T x={465} y={215}>
+              choice: 退款查询
+            </T>
+            <T x={465} y={275}>
+              confidence: 0.87
+            </T>
+            <T x={465} y={340}>
+              阈值 0.80 → 进入查询流程
+            </T>
+          </Sheet>
+        </>
+      ) : s === 1 ? (
+        <>
+          <N x={65} y={135} w={220} fill={C.blue}>
+            本地判别器
+          </N>
+          <A d="M285 162 H380 V130 H455 M380 162 V320 H455" />
+          <N x={455} y={105} w={270} fill={C.green}>
+            确定意图 → 稳定能力
+          </N>
+          <N x={455} y={295} w={270} fill={C.yellow}>
+            低置信度 → 强模型 / 人工
+          </N>
+          <T x={120} y={405}>
+            同题评测同时检查误分流、升级比例和总成本
+          </T>
+        </>
+      ) : (
+        <Sheet x={105} y={100} w={590} h={315}>
+          {[
+            "共同底座：状态、授权、恢复、观测",
+            "领域方法：能源约束、金融口径、商品安全",
+            "协作接口：任务、产物、身份与版本",
+            "迁移准则：约束相同才复用，业务验收单独定义",
+          ].map((t, i) => (
+            <T key={t} x={130} y={155 + i * 65}>
+              {t}
+            </T>
+          ))}
+        </Sheet>
+      )}
+      <Note>协议减少接入摩擦，真实结果仍由专业规则和业务责任共同保证</Note>
+    </>
+  );
+}
+
+const sections: Section[] = [
+  {
+    id: "ch29-1",
+    title: "29.1 能源、金融与工程会审",
+    steps: [
+      {
+        title: "EnergyMesh 把能源计划接上执行约束",
+        lead: "多 Agent 分析负荷与调度，最终动作受设备和运行规则限制。",
+        points: [
+          {
+            label: "观察",
+            text: "预测、优化和安全检查分工",
+          },
+          {
+            label: "设计",
+            text: "执行后核对实际状态与约束是否满足",
+          },
+        ],
+        takeaway: "优化方案进入设备前，独立检查安全和可执行性。",
+        anchor: "变更语义准入",
+      },
+      {
+        title: "FinFlux 守住金融数据变更",
+        lead: "语法正确以后，还要检查字段语义与业务影响。",
+        points: [
+          {
+            label: "观察",
+            text: "变更描述连接数据对象、依赖和规则",
+          },
+          {
+            label: "设计",
+            text: "高风险改动先确认影响，再准入执行",
+          },
+        ],
+        takeaway: "数据变更门禁同时校验结构、语义和下游兼容。",
+        anchor: "多专业联合会审",
+      },
+      {
+        title: "总工之眼让专业判断相互核对",
+        lead: "不同专业先独立检查，再聚合冲突与风险。",
+        points: [
+          {
+            label: "观察",
+            text: "统一图纸版本与问题位置",
+          },
+          {
+            label: "设计",
+            text: "总负责人对跨专业冲突作出明确裁定",
+          },
+        ],
+        takeaway: "会审问题绑定同一图纸版本和可定位的对象。",
+        anchor: "门店资产治理",
+      },
+    ],
+    draw: F0,
+  },
+  {
+    id: "ch29-2",
+    title: "29.2 门店、三维资产与佣金",
+    steps: [
+      {
+        title: "店巡区分设备恢复和商品安全",
+        lead: "维修完成以后继续验证业务风险是否解除。",
+        points: [
+          {
+            label: "观察",
+            text: "设备状态、温度记录和商品处置分别核对",
+          },
+          {
+            label: "设计",
+            text: "关键处置由独立验证者检查",
+          },
+        ],
+        takeaway: "业务验收覆盖受影响商品，别停在设备在线。",
+        anchor: "资产质量门禁",
+      },
+      {
+        title: "SceneGuard 检查三维资产质量",
+        lead: "拓扑、材质和场景约束需要不同检测。",
+        points: [
+          {
+            label: "观察",
+            text: "问题定位到具体对象，修复在隔离版本中完成",
+          },
+          {
+            label: "设计",
+            text: "自动修复后再跑质量规则与视觉核查",
+          },
+        ],
+        takeaway: "资产修复保留原版本与差异，验证通过再替换。",
+        anchor: "佣金异常核算",
+      },
+      {
+        title: "RevGuard 把佣金异常算清楚",
+        lead: "合同规则、交易记录和计算口径共同约束核算。",
+        points: [
+          {
+            label: "观察",
+            text: "按对象关联证据，识别差异与潜在原因",
+          },
+          {
+            label: "设计",
+            text: "调整款项需要审批和独立复核",
+          },
+        ],
+        takeaway: "佣金调整带上原始数据、公式和复核回执。",
+        anchor: "数据安全运维",
+      },
+    ],
+    draw: F1,
+  },
+  {
+    id: "ch29-3",
+    title: "29.3 数据流水线与安全运维",
+    steps: [
+      {
+        title: "DataFlow 把需求变成数据流水线",
+        lead: "从意图解析到字段、转换和输出逐步落地。",
+        points: [
+          {
+            label: "观察",
+            text: " schema 与数据质量检查防止静默错误",
+          },
+          {
+            label: "设计",
+            text: "依赖与样本预览通过后才执行大批量",
+          },
+        ],
+        takeaway: "先用代表数据验证转换，再扩到完整输入。",
+        anchor: "安全处置可撤销",
+      },
+      {
+        title: "CyberGuard 逐步授权安全处置",
+        lead: "调查、隔离和恢复按风险分别放行。",
+        points: [
+          {
+            label: "观察",
+            text: "每步绑定证据、作用域和回滚准备",
+          },
+          {
+            label: "设计",
+            text: "撤销权限与回滚动作沿任务链传播",
+          },
+        ],
+        takeaway: "安全自动化先演练停止与回滚路径。",
+        anchor: "生产操作守边界",
+      },
+      {
+        title: "OpsKeeper 让操作留在授权范围",
+        lead: "目标环境、动作参数和批准版本共同决定执行资格。",
+        points: [
+          {
+            label: "观察",
+            text: "生产写入前重新检查当前授权",
+          },
+          {
+            label: "设计",
+            text: "结果不明时按业务对象查询，不盲目重试",
+          },
+        ],
+        takeaway: "生产动作必须具备明确对象、批准摘要和结果查询。",
+        anchor: "个人助手服务",
+      },
+    ],
+    draw: F2,
+  },
+  {
+    id: "ch29-4",
+    title: "29.4 个人助手与 Agent 服务化",
+    steps: [
+      {
+        title: "个人助手接上真实生活材料",
+        lead: "日程、文件和消息需要统一任务视图。",
+        points: [
+          {
+            label: "观察",
+            text: "输入权限按来源和用途限定",
+          },
+          {
+            label: "设计",
+            text: "长期目标与临时会话分开保存",
+          },
+        ],
+        takeaway: "个人助手先做好读取、确认和撤回三条路径。",
+        anchor: "让助手长期运行",
+      },
+      {
+        title: "长期助手管理持续任务",
+        lead: "提醒、调查和产物交付跨越多次交互。",
+        points: [
+          {
+            label: "观察",
+            text: "进度、偏好和未决动作独立保存",
+          },
+          {
+            label: "设计",
+            text: "主动执行边界根据用户授权明确约定",
+          },
+        ],
+        takeaway: "长期任务设置期限、预算和可随时取消的入口。",
+        anchor: "智能体服务化",
+      },
+      {
+        title: "AgentScope 拆开大脑和执行端",
+        lead: "Harness 服务保存决策循环，沙箱作为远程工具。",
+        points: [
+          {
+            label: "观察",
+            text: "Context、Memory 与恢复状态持久保存，身份独立于入口",
+          },
+          {
+            label: "设计",
+            text: "执行权通过租约交接，本地与远端续做同一 Task",
+          },
+        ],
+        takeaway: "切换执行端先保存继续点、释放旧租约，再核查外部动作。",
+        anchor: "决策模型与协作",
+      },
+    ],
+    draw: F3,
+  },
+  {
+    id: "ch29-5",
+    title: "29.5 决策模型与协作底座",
+    steps: [
+      {
+        title: "Jev 把小判断变成类型化结果",
+        lead: "输入任务说明，输出 Choice、Score 或布尔决策。",
+        points: [
+          {
+            label: "观察",
+            text: "Choice 与 Score 附带概率和置信度，用阈值决定升级",
+          },
+          {
+            label: "设计",
+            text: "RLCD 面向决策校准，具体误判仍需业务样本检验",
+          },
+        ],
+        takeaway: "用独立业务题校准决策阈值，低置信度保留升级路径。",
+        anchor: "本地路由与评估",
+      },
+      {
+        title: "HiRoute 在本地处理确定决策",
+        lead: "轻量判别可把确定任务送到稳定能力。",
+        points: [
+          {
+            label: "观察",
+            text: "不确定请求升级更强模型或人工",
+          },
+          {
+            label: "设计",
+            text: "路由比较覆盖率、错误率和任务质量",
+          },
+        ],
+        takeaway: "路由阈值用同题评测确定，保留升级路径。",
+        anchor: "从探索走向治理",
+      },
+      {
+        title: "前沿探索共享工程约束",
+        lead: "不同业务最后都要接上证据、授权与恢复。",
+        points: [
+          {
+            label: "观察",
+            text: "协作协议减少接入摩擦，任务标准仍由业务定义",
+          },
+          {
+            label: "设计",
+            text: "平台统一通用保障，专业方法保留领域边界",
+          },
+        ],
+        takeaway: "复制案例时先找到相同约束，再迁移具体机制。",
+        anchor: "走向共享系统层",
+      },
+    ],
+    draw: F4,
+  },
 ];
-const coreLessons:Lesson[]=[
-  {id:'ch29-overview',title:'本章导读',scene:'llm-ch29-overview',isOverview:true,steps:[
-    {title:'多Agent能做高风险流程，但谁签字、什么才算成功？',anchor:'专题扩展',lead:'具体场景定义正确，分工、授权与证据让执行可控。',points:[
-      {label:'正文范围',text:'正文列15项决赛作品，详细展开其中9项设计'},
-      {label:'工程主线',text:'执行与确认分离，精确授权、确定性计算与合法拒绝'},
-      {label:'证据边界',text:'多数作品尚非日常生产产品，按实际验证范围客观评估'},
-    ],takeaway:'篇导读旧口径写9项；本章按正文区分15项总览与9项详解。'},
-    {title:'决策模型与 Personal Agent 前沿架构专题',anchor:'确定性责任',lead:'小模型结构化判断与跨会话持续委托互补演进。',points:[
-      {label:'决策专题',text:'8页来源涵盖原理、接入、路由、校准与运维实测'},
-      {label:'个人专题',text:'4页来源涵盖产品观察、服务架构与协同实践'},
-      {label:'阅读边界',text:'具体文章分别标来源，示意、演示、实测不混用'},
-    ],takeaway:'先看约束与机制，再看证据能支持到哪一层，不用作品数量证明成熟度。'},
-  ]},
-  {id:'ch29-goai-precision',title:'29.1 计算与语义准入',scene:'llm-ch29-goai-precision',steps:[
-    {title:'EnergyMesh：Agent组织调度，优化器负责算，设备保护仍独立',anchor:'语义闸门',lead:'模型治理层不替代确定性优化和设备级安全控制。',points:[
-      {label:'约束',text:'负荷、光伏、储能、电价与生产条件持续变化'},
-      {label:'机制',text:'感知核状态，规划调优化器，独立审计和人工批准后模拟执行'},
-      {label:'核验范围',text:'公开园区数据、数字孪生与模拟设备，基线对照和独立复算'},
-    ],takeaway:'实验演示闭环不等于真实现场自动调度上线，BMS等保护系统继续负责安全。'},
-    {title:'FinFlux：结构没变，业务含义也可能已经漂移',anchor:'多专业会审',lead:'数据准入需要证据、影响评估与签署，三条路径都说清依据。',points:[
-      {label:'约束',text:'字段口径漂移沿血缘传入计算、风控与分析'},
-      {label:'机制',text:'采证、影响评估、结论签署独立分工，复用画像和口径Skill'},
-      {label:'核验范围',text:'期货行情资产跑通放行、暂缓、拦截及人工签署回放'},
-    ],takeaway:'暂缓和拦截不是流程失败，API正常与Schema通过不能代替业务语义核验。'},
-  ]},
-  {id:'ch29-goai-acceptance',title:'29.2 独立确认与裁决',scene:'llm-ch29-goai-acceptance',steps:[
-    {title:'总工之眼：专业意见冲突，不做“平均答案”',anchor:'设备与食品',lead:'多专业审查关联到同一工程对象，关键分歧交真人裁决。',points:[
-      {label:'约束',text:'各专业各自合规，不代表跨专业条件能同时成立'},
-      {label:'机制',text:'协调分派可追溯事实，专业会审后独立核验证据'},
-      {label:'核验范围',text:'AgentTeams运行记录关联意见、异常恢复与人工技术决定'},
-    ],takeaway:'证据不足或不同专业冲突时保留依据，真人总工的技术责任不能被模型折中替代。'},
-    {title:'店巡Agent：设备恢复了，商品安全还没有被证明',anchor:'受控修改',lead:'独立审计重新查询两条确认路径，均通过才复售和关事件。',points:[
-      {label:'遏制',text:'冷柜异常先停售，再诊断维修，防止处理期间风险扩散'},
-      {label:'独立核验',text:'设备状态与商品批次分开，联合工单和审批记录确认'},
-      {label:'核验范围',text:'六类正常异常场景覆盖误报、审批超时与维修查询异常'},
-    ],takeaway:'风险或证据缺口仍在，就保持停售并拒绝关闭，这本身是正确结果。'},
-  ]},
-  {id:'ch29-goai-controlled',title:'29.3 修复与金额边界',scene:'llm-ch29-goai-controlled',steps:[
-    {title:'SceneGuard：原件只读，白名单修复，复验不过零发布',anchor:'佣金结算',lead:'可追溯受控修改优先于“总得发布一个结果”。',points:[
-      {label:'约束',text:'格式、材质、网格和贴图缺陷影响导入渲染与性能'},
-      {label:'机制',text:'协调、审计、计划、修复、回归分工，关键步留检查点'},
-      {label:'核验范围',text:'代码层打通缺陷检出、受控修复、回归复验和发布证据主链'},
-    ],takeaway:'高风险先暂停待批准，回归失败回滚并不发布，不能把修复者自述当复验。'},
-    {title:'RevGuard：佣金金额由十进制规则引擎产生',anchor:'数据流水线',lead:'模型匹配政策和组织流程，不能直接承担精确金额责任。',points:[
-      {label:'约束',text:'政策版本、等级生效时间与激励组件比公式更容易错'},
-      {label:'机制',text:'专用引擎精算，写台账绑定审批令牌，独立角色复核'},
-      {label:'核验范围',text:'八标准用例覆盖典型异议，审批写入反向冲销和轨迹可查'},
-    ],takeaway:'写入失败进入反向冲销，完成状态依据台账与独立验证，不是语言模型报出的数字。'},
-  ]},
-  {id:'ch29-goai-pipeline',title:'29.4 数据交付与共性',scene:'llm-ch29-goai-pipeline',steps:[
-    {title:'DataFlow-Agent：不是给一段脚本，而是给能修改复跑的流水线',anchor:'共性边界',lead:'先复用已有算子，缺能力才生成新算子，围绕统一流水线状态协作。',points:[
-      {label:'约束',text:'临时脚本难沉淀，依赖不透明，失败难定位'},
-      {label:'机制',text:'需求解析、算子检索和执行分工，修改前后都校验'},
-      {label:'核验范围',text:'展示生成、人工编辑、保存运行、结果追踪与再次执行'},
-    ],takeaway:'可编辑流水线、运行记录和明确数据出口共同构成交付，聊天答案不是数据产物。'},
-    {title:'哪些共同选择超出了赛题必选要求？',anchor:'安全与运维',lead:'分工审批是赛题要求，独立验证与精确授权是作品进一步的设计。',points:[
-      {label:'独立性',text:'作者、执行者不能自己为交付签字，拒绝是合法结果'},
-      {label:'精确性',text:'授权绑定目标和动作，关键数值交确定性引擎'},
-      {label:'可回放',text:'同次运行的角色调用、人工决定、产物和状态可关联'},
-    ],takeaway:'其余六项正文主要给定位与片段机制，不能补编它们的生产指标或完整验证链。'},
-  ]},
-  {id:'ch29-goai-operations',title:'29.5 精确授权与恢复',scene:'llm-ch29-goai-operations',steps:[
-    {title:'CyberGuard：授权一次具体提案，独立复测还可以推翻结论',anchor:'生产操作',lead:'执行者不能扩大处置范围，目标修正后重走规划与授权。',points:[
-      {label:'约束',text:'封禁隔离禁账号会影响生产，也可能污染证据'},
-      {label:'机制',text:'分诊情报取证遏制验证恢复审计七职能，审批绑定提案和目标'},
-      {label:'核验范围',text:'完整运行含服务异常恢复、目标修正、动作回滚与两轮复测'},
-    ],takeaway:'发现处置目标有误就退回重新规划和批准，不能沿用旧许可继续动另一个对象。'},
-    {title:'OpsKeeper：工单、提案、目标和指令全部匹配才执行',anchor:'结构化决策',lead:'只读定位、精确授权修复、独立业务恢复验证相互分开。',points:[
-      {label:'约束',text:'错误目标或命令成功，都可能掩盖真实生产风险'},
-      {label:'机制',text:'插件接团队，控制与执行分离，四类标识逐项匹配'},
-      {label:'核验范围',text:'连接池耗尽演示先拒错误目标，再批准正确目标并核探针'},
-    ],takeaway:'拒错目标是明确验证结论；一个具体故障演示不证明任意生产故障能自治解决。'},
-  ]},
-];
-
-export const lessons:Lesson[]=[...coreLessons,...foundationLessons,...practiceLessons,...personalLessons];
-
-function ChapterGuide({select}:{select?:SelectLesson}) {
-  const jump=(id:string)=>select?()=>select(id):undefined;
-  return <>
-    <Heading title="多Agent已能分工，谁能证明高风险动作真的做对？" sub="正文列15项决赛作品，其中9项有完整设计展开；多数尚未进入日常生产"/>
-    <DiagramZone x={45} y={106} w={710} h={94} title="先定义场景里的正确，再组织执行、确认、授权与证据" hue="paper">
-      <Card x={65} y={130} w={220} h={48}
-      title="模型处理语义与流程"
-      sub="解释、规划、分派与材料组织" hue="lavender"/>
-      <Arrow points={[[285,154],[515,154]]} label="边界与验收独立"/>
-      <Card x={515} y={130} w={220} h={48}
-      title="确定性执行与独立确认"
-      sub="计算、授权、回读与人工裁决" hue="sage"/>
-    </DiagramZone>
-    <Card x={50} y={235} w={325} h={60}
-      title="电价计划和金融字段，谁对精确性负责？"
-      sub="EnergyMesh / FinFlux" hue="blue" onClick={jump('ch29-goai-precision')}/>
-    <Card x={425} y={235} w={325} h={60}
-      title="意见冲突、设备修好，为什么还不能关单？"
-      sub="总工之眼 / 店巡Agent" hue="yellow" onClick={jump('ch29-goai-acceptance')}/>
-    <Card x={50} y={330} w={325} h={60}
-      title="三维原件和台账金额，怎样不被模型改坏？"
-      sub="SceneGuard / RevGuard" hue="peach" onClick={jump('ch29-goai-controlled')}/>
-    <Card x={425} y={330} w={325} h={60}
-      title="数据流程怎样可编辑、可复跑、可交付？"
-      sub="DataFlow与可迁移共性" hue="sage" onClick={jump('ch29-goai-pipeline')}/>
-    <Card x={205} y={425} w={390} h={60}
-      title="高危动作授权后，目标或结论变了怎么办？"
-      sub="CyberGuard / OpsKeeper" hue="blue" onClick={jump('ch29-goai-operations')}/>
-  </>;
-}
-
-function ExtensionGuide({select}:{select?:SelectLesson}) {
-  const jump=(id:string)=>select?()=>select(id):undefined;
-  return <>
-    <Heading title="把结构化决策模型与个人持续委托助手放在前沿实践对照理解" sub="聚焦小而快的结构化判断与跨会话个人委托架构"/>
-    <DiagramZone x={45} y={115} w={330} h={229} title="决策模型专题 · 8页来源" hue="blue">
-      <Card x={65} y={154} w={290} h={70}
-      title="如何用小判断组织可控的大流程？"
-      sub="原理、AgentScope、工单部署" hue="blue" onClick={jump('ch29-jev-index')}/>
-      <Card x={65} y={263} w={290} h={60}
-      title="路由与评测怎样证明值得采用？"
-      sub="HiRoute、d3、阈值校准、AgenticOps" hue="yellow" onClick={jump('ch29-jev-hiroute')}/>
-    </DiagramZone>
-    <DiagramZone x={425} y={115} w={330} h={229} title="Personal Agent专题 · 4页来源" hue="lavender">
-      <Card x={445} y={154} w={290} h={70}
-      title="私人助手怎样从长在线走向可信交付？"
-      sub="产品、技术、商业观察" hue="lavender" onClick={jump('ch29-personal-index')}/>
-      <Card x={445} y={263} w={290} h={60}
-      title="远端大脑与本地执行如何相接？"
-      sub="AaaS、SuperAgent与协同空间" hue="sage" onClick={jump('ch29-personal-index')}/>
-    </DiagramZone>
-    <DiagramZone x={65} y={407} w={670} h={65} title="来源证据按各文独立核对" hue="paper">
-      <text x={400} y={445} textAnchor="middle" fontSize="13">示意API数字、小规模脚本演示、公开对照、作者观察和产品愿景，不互相替代</text>
-    </DiagramZone>
-  </>;
-}
-
-function EnergyMesh() {
-  return <>
-    <Heading title="EnergyMesh：Agent治理调度流程，确定性系统承担精确计算" sub="现场负荷、光伏、储能与分时电价变化时，旧计划需要核验和重新批准"/>
-    <StepBadge x={135} y={109} num={1}/><StepBadge x={400} y={109} num={2}/><StepBadge x={665} y={109} num={3}/>
-    <Card x={50} y={139} w={170} h={70}
-      title="感知角色核状态"
-      sub="现场状态快照与约束" hue="blue"/>
-    <Card x={315} y={139} w={170} h={70}
-      title="规划调用优化器"
-      sub="确定性计算功率和成本" hue="yellow"/>
-    <Card x={580} y={139} w={170} h={70}
-      title="独立审计可拒绝"
-      sub="失效计划不继续执行" hue="sage"/>
-    <Arrow points={[[220,174],[315,174]]}/><Arrow points={[[485,174],[580,174]]}/>
-    <Card x={580} y={331} w={170} h={70}
-      title="人工批准对应版本"
-      sub="执行者仅执行已授权计划" hue="peach"/>
-    <Card x={315} y={331} w={170} h={70}
-      title="模拟执行与回读"
-      sub="结果、回退与独立复算" hue="blue"/>
-    <Card x={50} y={331} w={170} h={70}
-      title="设备级控制与保护"
-      sub="BMS / PCS继续负责安全" hue="paper"/>
-    <Arrow points={[[665,209],[665,331]]}/><Arrow points={[[580,366],[485,366]]}/>
-    <Caption y={461}>验证边界：公开园区数据、数字孪生、模拟设备，Baseline与Optimization对照</Caption>
-    <text x={400} y={489} textAnchor="middle" fontSize="12" fill="#776981">这是治理层闭环验证，不把模拟执行说成生产现场全自动调度上线</text>
-  </>;
-}
-
-function FinFlux() {
-  return <>
-    <Heading title="FinFlux：接口正常、结构合法，也可能已经改了业务口径" sub="数据语义漂移会沿血缘传到计算、风控和分析，进入前必须形成有依据的准入结论"/>
-    <Card x={55} y={120} w={190} h={70}
-      title="证据采集"
-      sub="资产画像、字段与来源版本" hue="blue"/>
-    <Card x={305} y={120} w={190} h={70}
-      title="影响评估"
-      sub="血缘追溯、统计口径比对" hue="yellow"/>
-    <Card x={555} y={120} w={190} h={70}
-      title="结论签署"
-      sub="角色产物、模型调用与人工决定关联" hue="sage"/>
-    <Arrow points={[[245,155],[305,155]]}/><Arrow points={[[495,155],[555,155]]}/>
-    <DiagramZone x={65} y={306} w={670} h={124} title="三条同等完整的合法准入路径" hue="paper">
-      <Card x={85} y={343} w={180} h={61}
-      title="放行"
-      sub="为什么可以进入" hue="sage"/>
-      <Card x={310} y={343} w={180} h={61}
-      title="暂缓"
-      sub="仍在等待什么条件" hue="yellow"/>
-      <Card x={535} y={343} w={180} h={61}
-      title="拦截"
-      sub="具体哪处语义漂移不允许" hue="peach"/>
-    </DiagramZone>
-    <Caption y={476}>验证边界：期货行情资产的完整链路与三路径可复现记录，人工签署与证据可回放</Caption>
-  </>;
-}
-
-function ChiefEngineer() {
-  return <>
-    <Heading title="总工之眼：专业各自通过，不等于同一工程对象整体可行" sub="会审协调跨专业条件，独立核验证据；不把不同意见平均成一个虚假的确定结论"/>
-    <Card x={55} y={120} w={190} h={70}
-      title="协调角色"
-      sub="同一工程对象与可追溯事实" hue="blue"/>
-    <Card x={305} y={120} w={190} h={70}
-      title="多专业分别审查"
-      sub="各专业意见保留自己的依据" hue="yellow"/>
-    <Card x={555} y={120} w={190} h={70}
-      title="独立证据核验"
-      sub="审结论是否有足够支持" hue="sage"/>
-    <Arrow points={[[245,155],[305,155]]}/><Arrow points={[[495,155],[555,155]]}/>
-    <DiagramZone x={65} y={307} w={670} h={122} title="存在分歧或证据不足" hue="peach">
-      <Card x={85} y={343} w={260} h={61}
-      title="保留各专业意见与依据"
-      sub="不强行折中，不抹掉冲突" hue="yellow"/>
-      <Card x={455} y={343} w={260} h={61}
-      title="真人总工程师复核裁决"
-      sub="决定与责任明确留痕" hue="peach"/>
-      <Arrow points={[[345,373],[455,373]]}/>
-    </DiagramZone>
-    <Caption y={476}>验证边界：真实AgentTeams会审、跨专业关系、异常恢复、证据核验与人工技术裁决记录</Caption>
-  </>;
-}
-
-function StorePatrol() {
-  return <>
-    <Heading title="店巡Agent：设备恢复与商品安全，两条确认路径不能互相替代" sub="冷柜异常先停售遏制，维修完成后仍需重新查批次、审批和设备事实"/>
-    <Card x={275} y={108} w={250} h={61}
-      title="异常 → 先停售，再诊断处置"
-      sub="执行者不能确认自己的处置成功" hue="peach"/>
-    <DiagramZone x={45} y={280} w={330} h={140}
-      title="独立Auditor查询路径一" hue="blue"><Card x={65} y={320} w={290} h={65}
-      title="设备状态与维修工单"
-      sub="设备是否真实恢复、维修是否闭环" hue="blue"/></DiagramZone>
-    <DiagramZone x={425} y={280} w={330} h={140}
-      title="独立Auditor查询路径二" hue="yellow"><Card x={445} y={320} w={290} h={65}
-      title="商品批次与审批记录"
-      sub="商品是否仍存在不可接受风险" hue="yellow"/></DiagramZone>
-    <Arrow points={[[330,169],[330,225],[35,225],[35,352],[65,352]]}/><Arrow points={[[470,169],[470,225],[765,225],[765,352],[735,352]]}/>
-    <Tiny x={400} y={458} w={650} label="两路均通过才复售关事件；任一路证据缺口或风险仍在 → 保持停售"/>
-    <text x={400} y={490} textAnchor="middle" fontSize="12" fill="#776981">验证边界：六类正常异常场景，含误报、审批超时与维修查询异常</text>
-  </>;
-}
-
-function SceneGuard() {
-  return <>
-    <Heading title="SceneGuard：修复不是任意改原件，复验不过就不发布" sub="三维资产格式、材质、网格和贴图缺陷影响导入、渲染与性能"/>
-    <DiagramZone x={45} y={115} w={710} h={138} title="修改边界：原始文件只读、修复动作白名单、每步检查点" hue="paper">
-      <Card x={65} y={151} w={200} h={67}
-      title="审计与修复计划"
-      sub="协调者拆任务，明确改哪里" hue="blue"/>
-      <Card x={300} y={151} w={200} h={67}
-      title="受控修复"
-      sub="高风险暂停，批准后从继续点恢复" hue="yellow"/>
-      <Card x={535} y={151} w={200} h={67}
-      title="独立回归验证"
-      sub="重新检查资产与质量要求" hue="sage"/>
-      <Arrow points={[[265,184],[300,184]]}/><Arrow points={[[500,184],[535,184]]}/>
-    </DiagramZone>
-    <Card x={65} y={343} w={290} h={73}
-      title="复验通过 → 可追溯发布结论"
-      sub="内容寻址证据标明修复后的版本" hue="sage"/>
-    <Card x={445} y={343} w={290} h={73}
-      title="复验失败 → 回滚 + 零发布"
-      sub="宁可停住，不发布未验证的资产" hue="peach"/>
-    <Caption y={476}>验证边界：代码层主链从缺陷检出、修复、复验到发布证据打通，不推断规模化生产效果</Caption>
-  </>;
-}
-
-function RevGuard() {
-  return <>
-    <Heading title="RevGuard：模型组织流程和匹配政策，规则引擎精算金额" sub="政策版本、等级生效时间与激励组件影响结果，不能只核公式写没写错"/>
-    <Card x={55} y={120} w={190} h={70}
-      title="多角色取证匹配政策"
-      sub="订单、合同、回款、等级与版本" hue="blue"/>
-    <Card x={305} y={120} w={190} h={70}
-      title="十进制规则引擎"
-      sub="按条款精算，不由模型直接报金额" hue="yellow"/>
-    <Card x={555} y={120} w={190} h={70}
-      title="审批令牌绑定台账写入"
-      sub="高风险动作凭对应许可执行" hue="peach"/>
-    <Arrow points={[[245,155],[305,155]]}/><Arrow points={[[495,155],[555,155]]}/>
-    <Card x={555} y={331} w={190} h={70}
-      title="独立验证角色复核"
-      sub="账目、政策、金额与依据一致" hue="sage"/>
-    <Card x={55} y={331} w={190} h={70}
-      title="失败反向冲销"
-      sub="保留原操作与回滚证据" hue="peach"/>
-    <Arrow points={[[650,190],[650,331]]}/>
-    <Arrow points={[[555,366],[245,366]]} label="写入失败走冲销，不悄悄手工改账"/>
-    <Caption y={476}>验证边界：八个标准用例，覆盖政策错配、等级时点冲突与激励漏算，审批和运行轨迹可查</Caption>
-  </>;
-}
-
-function DataFlow() {
-  return <>
-    <Heading title="DataFlow：先检索平台算子复用，确实缺能力再生成" sub="交付不是一次性的处理脚本，而是可编辑、可保存、可再次执行的数据流水线"/>
-    <Card x={55} y={120} w={190} h={72}
-      title="需求解析Agent"
-      sub="任务目标和数据处理要求" hue="blue"/>
-    <Card x={305} y={120} w={190} h={72}
-      title="算子检索Agent"
-      sub="先复用，能力缺口才新建算子" hue="yellow"/>
-    <Card x={555} y={120} w={190} h={72}
-      title="实际执行Agent"
-      sub="运行、结果追踪与数据出口" hue="sage"/>
-    <Arrow points={[[245,156],[305,156]]}/><Arrow points={[[495,156],[555,156]]}/>
-    <DiagramZone x={65} y={310} w={670} h={119} title="Agent、可视化界面、后端共享同一份流水线状态" hue="paper">
-      <Tiny x={165} y={357} w={180} label="人工修改前后都校验"/><Tiny x={400} y={357} w={180} label="算子与依赖可编辑"/><Tiny x={635} y={357} w={180} label="保存运行并重新执行"/>
-      <Caption y={409}>明确结果数据出口与运行记录，失败时可追到处理环节，而不是只剩一段对话</Caption>
-    </DiagramZone>
-    <Caption y={476}>验证边界：可视化编辑、算子管理、生成修改保存与复跑展示，不外推任意数据质量保证</Caption>
-  </>;
-}
-
-function CommonPatterns() {
-  return <>
-    <Heading title="赛题要求分工审批，作品进一步把谁能签字和什么能执行写清" sub="正文总览还有六项作品，主要提供定位和部分设计片段，不能补编完整生产链路"/>
-    <DiagramZone x={45} y={115} w={710} h={141} title="跨九例可迁移的设计判断" hue="paper">
-      <Tiny x={145} y={165} w={160} label="执行与验证分权"/><Tiny x={400} y={165} w={190} label="授权绑定动作和目标"/><Tiny x={655} y={165} w={160} label="关键计算确定性"/>
-      <text x={400} y={232} textAnchor="middle" fontSize="13">证据不足可拒绝，同一次运行留下角色、调用、人工决定与最终状态的关联</text>
-    </DiagramZone>
-    <Card x={65} y={332} w={200} h={81}
-      title="CodeNotary / MergePilot"
-      sub="盲测隔离、严重风险阻断等片段" hue="blue"/>
-    <Card x={300} y={332} w={200} h={81}
-      title="RepoMesh / DevOrbit"
-      sub="多仓交付与研发闭环的定位" hue="yellow"/>
-    <Card x={535} y={332} w={200} h={81}
-      title="OrgRebase / OpenXnet"
-      sub="组织规则与跨平台恢复的定位" hue="sage"/>
-    <Caption y={476}>总览为15项、详解为9项；不复述报名成绩数字，不把赛题探索直接等同于生产实效</Caption>
-  </>;
-}
-
-function CyberGuard() {
-  return <>
-    <Heading title="CyberGuard：每次批准只覆盖具体提案与目标，复测可推翻结论" sub="七类职能处理安全告警，但封禁隔离禁账号的真实影响需要精确授权与回滚"/>
-    <DiagramZone x={45} y={115} w={710} h={138} title="按职责推进，不让执行者自己给处置签字" hue="paper">
-      <Card x={65} y={151} w={200} h={67}
-      title="分诊 / 情报 / 取证"
-      sub="告警与材料形成处置提案" hue="blue"/>
-      <Card x={300} y={151} w={200} h={67}
-      title="授权后遏制"
-      sub="执行不能扩大提案目标范围" hue="peach"/>
-      <Card x={535} y={151} w={200} h={67}
-      title="验证 / 恢复 / 审计"
-      sub="独立复测，确认真实恢复状态" hue="sage"/>
-      <Arrow points={[[265,184],[300,184]]}/><Arrow points={[[500,184],[535,184]]}/>
-    </DiagramZone>
-    <Card x={65} y={342} w={290} h={75}
-      title="复测发现目标有误"
-      sub="退回规划，不把旧许可挪到新目标" hue="yellow"/>
-    <Card x={445} y={342} w={290} h={75}
-      title="重新规划与重新人工授权"
-      sub="已执行动作保留并按需回滚" hue="peach"/>
-    <Arrow points={[[355,379],[445,379]]}/>
-    <Caption y={476}>验证边界：完整演练串联七项职能，含服务异常恢复、目标修正、动作回滚与两轮独立复测</Caption>
-  </>;
-}
-
-function OpsKeeper() {
-  return <>
-    <Heading title="OpsKeeper：四类标识逐一匹配，错误目标就拒绝执行" sub="调查只读定位，修复精确获批，独立验证业务恢复，不以命令成功冒充故障消失"/>
-    <Card x={55} y={120} w={190} h={70}
-      title="只读调查角色"
-      sub="先查故障对象与证据" hue="blue"/>
-    <Card x={305} y={120} w={190} h={70}
-      title="修复执行前检查"
-      sub="控制层与执行层分开" hue="yellow"/>
-    <Card x={555} y={120} w={190} h={70}
-      title="独立恢复验证"
-      sub="查询真实连接数与新健康探针" hue="sage"/>
-    <Arrow points={[[245,155],[305,155]]}/><Arrow points={[[495,155],[555,155]]}/>
-    <DiagramZone x={65} y={307} w={670} h={123} title="授权绑定，不是一张可复用通行证" hue="paper">
-      <Tiny x={145} y={357} w={145} label="故障工单"/><Tiny x={315} y={357} w={145} label="处置提案"/><Tiny x={485} y={357} w={145} label="目标对象"/><Tiny x={655} y={357} w={145} label="具体指令"/>
-      <text x={400} y={410} textAnchor="middle" fontSize="13">任一不匹配 → 拒绝；人工批准正确目标后重新派发，留下故障时间线与审计</text>
-    </DiagramZone>
-  </>;
-}
-
-const flatPages:IllustrationPages={
-  'llm-ch29-overview':[
-    {label:'GOAI九个详细案例的具体约束与可点击问题入口',render:(_paused,select)=><ChapterGuide select={select}/>},
-    {label:'结构化决策与Personal Agent前沿实践导览地图',render:(_paused,select)=><ExtensionGuide select={select}/>},
-  ],
-  ...foundationPages,
-  ...practicePages,
-  ...personalPages,
-};
-
-export const pages=upgradeChapter(lessons,flatPages,scenes);
+export const { lessons, pages } = bind(sections);
