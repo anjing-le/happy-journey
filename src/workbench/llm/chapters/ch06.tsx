@@ -1,5 +1,5 @@
 import type {Lesson,LessonStep} from '../../types';
-import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
+import {Heading,Caption,Card,Arrow,ArtifactWindow,SlotTape,MetricStrip,IsoCubeBlock,IsoFlow,StageLegend,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 
 const source='https://aliyun.github.io/ai-agent-handbook/build/chapter-06.html';
 const guide='https://aliyun.github.io/ai-agent-handbook/build/';
@@ -9,440 +9,556 @@ const step=(title:string,anchor:string,lead:string,points:[string,string][],take
 });
 export const lessons:Lesson[]=[
   {id:'ch06-overview',title:'本章导读',scene:'llm-ch06-overview',isOverview:true,sourceUrl:guide,steps:[
-    step('工具调用成功，为什么还不能宣布发布完成？','行动链路','意图、授权、执行、业务生效是四种不同事实。',[
+    step('工具调用成功，为什么还不能宣布发布完成？','先看三层集合','意图、授权、执行、业务生效是四种不同事实。',[
       ['行动链','先校验和授权，再执行并保留证据'],['反馈链','用户能干预，失败能定位并改进下一版'],['案例','漏洞补丁可测试，生产发布仍需明确审批'],
-    ],'不让模型的一句“成功”，跨过企业执行与验收边界。'),
+    ],'把意图、授权、真实执行与结果核验分别落成可追溯事实。'),
   ]},
   {id:'ch06-action',title:'6.1 意图变成受控行动',scene:'llm-ch06-action',sourceUrl:source,steps:[
-    step('注册、披露、授权，三个集合不能混同','请求契约','知道工具存在，不代表本次有权执行。',[
+    step('注册、披露、授权，三个集合不能混同','统一行动请求','知道工具存在，不代表本次有权执行。',[
       ['注册','系统知道调用方法、版本和返回格式'],['披露','只把当前任务相关工具放入模型输入'],['授权','按身份、资源、阶段与策略检查本次调用'],
-    ],'最小权限必须作用于实际执行，而不只作用于描述。'),
-    step('统一Action Request，避免每种接口各管一套','行动结果','Shell、工具和远程委派都要经过同一执行契约。',[
+    ],'对实际调用逐次检查身份、资源和阶段，不把工具描述当执行许可。'),
+    step('统一 Action Request，避免每种接口各管一套','查证结果状态','Shell、工具和远程委派都要经过同一执行契约。',[
       ['关联','Action、Task、父事件与能力版本可追溯'],['范围','绑定身份、参数、目的、环境和影响范围'],['控制','幂等键、超时、审批和预算由代码校验'],
-    ],'模型生成的目的说明只是候选输入，不能决定自身权限。'),
-    step('返回结果，还要交代副作用与环境证据','能力分层','Action成功与Task成功不同，超时也不等于取消。',[
-      ['结果状态','成功、失败、未知和部分完成分别表达'],['观察材料','摘要给模型，原始证据与产物保留引用'],['状态写入','Tool给候选Patch，Harness统一提交状态'],['结果不明','先核对外部事实，再决定重试或补偿'],
-    ],'Task取消后，已提交Action可能仍需查询结果并补偿。'),
+    ],'确定性校验参数、身份与范围，统一请求承载幂等、预算和审批。'),
+    step('返回结果，还要交代副作用与环境证据','分清连接层次','Action 成功与 Task 成功不同，超时也不等于取消。',[
+      ['结果状态','成功、失败、未知和部分完成分别表达'],['观察材料','摘要给模型，原始证据与产物保留引用'],['状态写入','Tool 给候选 Patch，Harness 统一提交状态'],['结果不明','先核对外部事实，再决定重试或补偿'],
+    ],'取消任务后仍查询已提交动作，确认副作用后再决定补偿或重试。'),
   ]},
   {id:'ch06-capabilities',title:'6.2 能力连接',scene:'llm-ch06-capabilities',sourceUrl:source,steps:[
-    step('Function Calling、MCP、A2A在不同位置','工具契约','表达意图、连接能力、委派远程任务是不同层次。',[
-      ['意图接口','Function Calling让模型给出结构化调用'],['能力连接','MCP帮助Host发现并连接工具和资源'],['远程协作','A2A传递独立Agent的任务、状态与产物'],
-    ],'任何协议都不会自动提供企业授权、租户隔离与验收。'),
-    step('一个好工具，对应一个可授权的业务动作','远程委派','参数与返回结构要让授权和验证都能落到对象上。',[
-      ['粒度适中','change.create比任意请求文本更可控'],['输入约束','服务、补丁、验证证据和回滚说明必填'],['结果可查','返回ID、对象版本、状态与查询入口'],['目录网关','Registry管能力，Gateway落实连接与策略'],
-    ],'Secret留在执行侧；工具描述只给模型业务语义。'),
-    step('远程Agent是独立任务，不是一个慢函数','环境契约','远程委派要保留任务身份、异步状态与验收责任。',[
+    step('Function Calling、MCP、A2A 在不同位置','收窄工具契约','表达意图、连接能力、委派远程任务是不同层次。',[
+      ['意图接口','Function Calling 让模型给出结构化调用'],['能力连接','MCP 帮助 Host 发现并连接工具和资源'],['远程协作','A2A 传递独立 Agent 的任务、状态与产物'],
+    ],'按能力是否拥有独立循环与异步状态选连接，再补身份、权限与验收。'),
+    step('一个好工具，对应一个可授权的业务动作','跟踪远程任务','参数与返回结构要让授权和验证都能落到对象上。',[
+      ['粒度适中','change.create 比任意请求文本更可控'],['输入约束','服务、补丁、验证证据和回滚说明必填'],['结果可查','返回 ID、对象版本、状态与查询入口'],['目录网关','Registry 管能力，Gateway 落实连接与策略'],
+    ],'为每个业务 Tool 写清输入约束、风险、幂等、错误和可查询结果。'),
+    step('远程 Agent 是独立任务，不是一个慢函数','声明环境需求','远程委派要保留任务身份、异步状态与验收责任。',[
       ['最少输入','只发必要上下文，并限制数据用途'],['状态映射','关联本地与远程任务、事件、错误与产物'],['父方验收','外部结果先检查，再决定是否采用'],
-    ],'Skill提供方法；Subagent和Remote Agent才有独立循环。'),
+    ],'委派只传必要信息，返回结果经结构、权限和证据检查后再采用。'),
   ]},
   {id:'ch06-environment',title:'6.3 约束实际执行环境',scene:'llm-ch06-environment',sourceUrl:source,steps:[
-    step('环境不能靠模型猜：先声明，再准备','隔离工作区','Harness声明需要什么，Runtime与Sandbox兑现。',[
+    step('环境不能靠模型猜：先声明，再准备','限定隔离副本','Harness 声明环境需求，运行时与沙箱兑现。',[
       ['运行条件','固定镜像、依赖、资源和超时'],['影响边界','挂载目录、读写范围、网络和短时身份'],['生命周期','快照、恢复、产物转存、清理与销毁'],
-    ],'环境无法满足应提前失败或请求降级，不能悄悄放宽。'),
-    step('代码可以改副本，生产发布只能走受控工具','凭证出站','沙箱限制技术影响，Policy决定业务上是否允许。',[
-      ['基准风险','宿主Shell可能接触真实文件与生产凭证'],['隔离副本','按Task或Session给私有可写工作区'],['窄化出口','无生产Secret，发布只能经受控Tool审批'],
-    ],'使用Docker接口不等于默认配置已满足生产隔离。'),
-    step('凭证只到执行侧，产物必须先转存','人工审批','隔离不只看容器，还要检查网络、Secret与残留。',[
-      ['凭证','按Action和身份发放短时凭证，不进入Context'],['网络','限制出站域名、协议、数据量与敏感传输'],['清理','转存产物证据后撤销凭证、销毁临时层'],
-    ],'托管编排可接自托管执行，长期Secret不应复制到控制侧。'),
+    ],'把镜像、挂载、网络与资源写进合同，环境不能兑现就提前拒绝执行。'),
+    step('代码可以改副本，生产发布只能走受控工具','凭证出站清理','沙箱限制技术影响，Policy 决定业务上是否允许。',[
+      ['基准风险','宿主 Shell 可能接触真实文件与生产凭证'],['隔离副本','按 Task 或 Session 给私有可写工作区'],['窄化出口','无生产 Secret，发布只能经受控 Tool 审批'],
+    ],'副本内测试不注入生产凭证，生产变更只通过受控窄 Tool。'),
+    step('凭证只到执行侧，产物必须先转存','按资源判权限','隔离不只看容器，还要检查网络、Secret 与残留。',[
+      ['凭证','按 Action 和身份发放短时凭证，不进入 Context'],['网络','限制出站域名、协议、数据量与敏感传输'],['清理','转存产物证据后撤销凭证、销毁临时层'],
+    ],'先转存产物证据，再撤销临时凭据并清理私有环境层。'),
   ]},
   {id:'ch06-control',title:'6.4 权限与人工干预',scene:'llm-ch06-control',sourceUrl:source,steps:[
-    step('同一个工具，也要看参数、对象和目的','四步提交','ALLOW、DENY、ASK由系统决策，模型不能自批。',[
-      ['三种身份','用户、Agent版本、实际执行身份分别记录'],['决定范围','租户、参数、资源、阶段与可逆性共同参与'],['减少盲批','窄工具、预览和沙箱先降低风险，再请求审批'],
-    ],'读取一条测试数据与导出生产库，不能只按工具名放行。'),
-    step('Preview—Approve—Commit—Verify','运行干预','批准必须绑定具体对象与版本，执行后再查真实结果。',[
+    step('同一个工具，也要看参数、对象和目的','批准固定版本','ALLOW、DENY、ASK 由系统决策，模型不能自批。',[
+      ['三种身份','用户、Agent 版本、实际执行身份分别记录'],['决定范围','租户、参数、资源、阶段与可逆性共同参与'],['减少盲批','窄工具、预览和沙箱先降低风险，再请求审批'],
+    ],'用窄工具与参数约束降低风险，只在需要业务判断的位置请求人确认。'),
+    step('Preview—Approve—Commit—Verify','处理运行干预','批准必须绑定具体对象与版本，执行后再查真实结果。',[
       ['预览批准','说明差异、影响、身份、范围与不可逆后果'],['提交之前','重查策略和对象版本，幂等提交'],['核验之后','查真实状态；失败修复、补偿或转人工'],
-    ],'草稿审批不等于发布审批；等待期间对象可能已经变化。'),
-    step('新要求进入任务状态，外部文本留在数据层','交互事件','暂停和转向应更新权威状态，再重建计划与上下文。',[
-      ['安全中断','阻止新Action，可中断行动尽快停止'],['恢复检查','新要求写入Task，重查计划、权限和后台任务'],['防注入','网页和工具返回不能改写系统策略与Tool集合'],
-    ],'分类器提供风险信号，确定权限和资源边界靠代码实施。'),
+    ],'批准绑定类型、对象、版本、环境与时效，提交前重新核验。'),
+    step('新要求进入任务状态，外部文本留在数据层','发布语义事件','暂停和转向应更新权威状态，再重建计划与上下文。',[
+      ['安全中断','阻止新 Action，可中断行动尽快停止'],['恢复检查','新要求写入 Task，重查计划、权限和后台任务'],['防注入','网页和工具返回不能改写系统策略与 Tool 集合'],
+    ],'新要求写进 Task 后再重建计划，外部数据始终不能改变平台策略。'),
   ]},
   {id:'ch06-interaction',title:'6.5 事件驱动交互',scene:'llm-ch06-interaction',sourceUrl:source,steps:[
-    step('用户需要状态和证据，不需要隐藏推理','界面协议','事件要能驱动进度、审批、恢复和产物交付。',[
-      ['可见信息','Text、Progress、Tool与State说明过程'],['可操作项','Approval、Artifact和Error支持干预与检查'],['渠道适配','Channel映射身份、线程、Task与事件视图'],
-    ],'Channel不能当唯一状态存储，内部Trace不能原样广播。'),
-    step('AG-UI交换事件，A2UI声明界面','托管续传','协议适配降低接入成本，后端仍要校验真实权限。',[
-      ['事件交互','AG-UI连接运行状态、工具与交互事件'],['界面声明','A2UI由本地受信组件渲染表单和卡片'],['安全边界','按钮回传仍经过身份、对象版本与策略检查'],
-    ],'模型输出界面描述，客户端不执行任意模型生成代码。'),
-    step('idle可能在等工具确认，不能直接判完成','效果闭环','可靠消费事件，还要正确响应待确认动作。',[
-      ['可靠续传','先订阅后发送，处理后存ID，重连补读去重'],['等待判断','idle带requires_action时读取关联事件'],['正确响应','内置工具确认与自定义工具结果分别回传'],['背压取消','保留审批和终态，收到取消不等于底层已停'],
-    ],'普通user.message不能替代工具确认或自定义工具结果。'),
+    step('用户需要状态和证据，不需要隐藏推理','分清界面协议','事件要能驱动进度、审批、恢复和产物交付。',[
+      ['可见信息','Text、Progress、Tool 与 State 说明过程'],['可操作项','Approval、Artifact 和 Error 支持干预与检查'],['渠道适配','Channel 映射身份、线程、Task 与事件视图'],
+    ],'按接收者身份生成事件视图，保住状态、审批、产物与终态事件。'),
+    step('AG-UI 交换事件，A2UI 声明界面','识别工具等待','协议适配降低接入成本，后端仍要校验真实权限。',[
+      ['事件交互','AG-UI 连接运行状态、工具与交互事件'],['界面声明','A2UI 由本地受信组件渲染表单和卡片'],['安全边界','按钮回传仍经过身份、对象版本与策略检查'],
+    ],'用受信组件渲染声明界面，交互回传仍校验身份、对象和当前策略。'),
+    step('idle 可能在等工具确认，不能直接判完成','串联因果证据','可靠消费事件，还要正确响应待确认动作。',[
+      ['可靠续传','先订阅后发送，处理后存 ID，重连补读去重'],['等待判断','idle 带 requires_action 时读取关联事件'],['正确响应','内置工具确认与自定义工具结果分别回传'],['背压取消','保留审批和终态，收到取消不等于底层已停'],
+    ],'按原调用 ID 回传工具确认或自定义结果，不用普通消息替代响应。'),
   ]},
   {id:'ch06-quality',title:'6.6 从证据改进下一版',scene:'llm-ch06-quality',sourceUrl:source,steps:[
-    step('Trace连因果，而不只是按时间排日志','两套门禁','每次判断依据、行动与状态变化都要能相互关联。',[
-      ['版本来源','关联版本与本轮Context Manifest'],['执行证据','Action、审批、环境、产物与Verifier串联'],['业务结果','Outcome说明实际效果，保留成本和错误'],
-    ],'记录敏感内容可脱敏，但不能缺少版本、身份和因果ID。'),
-    step('单次Verifier与跨版本Evaluation各守一门','针对修复','任务验收看本次底线，版本评估看整体改进与退化。',[
-      ['线上门禁','Verifier查询本次交付物与环境终态'],['版本比较','固定数据、预算、工具、环境与评分规则'],['三层观察','单步看参数，轨迹看风险成本，结果看业务'],
-    ],'只看最终成功会漏掉危险路径；只看单步会误伤有效探索。'),
-    step('审批错配应修Policy，再用回归检验','回到导读','按根因做最小Harness Patch，再过安全与发布门禁。',[
+    step('Trace 连因果，而不只是按时间排日志','比较两种门禁','每次判断依据、行动与状态变化都要能相互关联。',[
+      ['版本来源','关联版本与本轮 Context Manifest'],['执行证据','Action、审批、环境、产物与 Verifier 串联'],['业务结果','Outcome 说明实际效果，保留成本和错误'],
+    ],'统一版本、身份与因果 ID，敏感字段分级脱敏并设保留期限。'),
+    step('单次 Verifier 与跨版本 Evaluation 各守一门','修复真实根因','任务验收看本次底线，版本评估看整体改进与退化。',[
+      ['线上门禁','Verifier 查询本次交付物与环境终态'],['版本比较','固定数据、预算、工具、环境与评分规则'],['三层观察','单步看参数，轨迹看风险成本，结果看业务'],
+    ],'同时评单步、轨迹和结果，固定比较条件，按风险分层看退化。'),
+    step('审批错配应修 Policy，再用回归检验','进入运行基础','按根因做最小 Harness Patch，再过安全与发布门禁。',[
       ['失败事实','草稿同意被错当生产发布授权'],['针对修复','拆分能力，绑定审批类型、版本、环境和时效'],['回归范围','失败、正常、合法发布和注入对抗一起测'],
-    ],'四类构建入口都需回传Trace与Outcome，才能比较是否变好。',true),
+    ],'按根因修改 Policy，并联测失败、正常、合法发布与注入对抗样本。',true),
   ]},
 ];
 
 function Index({select}:{select?:SelectLesson}) {
-  const q=[
-    {x:45,y:230,id:'action',t:'看见工具就能执行吗？',s:'拆开注册、披露与授权'},
-    {x:295,y:230,id:'capabilities',t:'远程Agent为何不是慢函数？',s:'协议、任务与验收责任'},
-    {x:545,y:230,id:'environment',t:'不许发布，系统怎么拦？',s:'工作区、网络和凭证隔离'},
-    {x:45,y:350,id:'control',t:'同意草稿，等于批准发布？',s:'把批准绑定到具体影响'},
-    {x:295,y:350,id:'interaction',t:'界面显示idle，任务完成了？',s:'事件、工具确认与续传'},
-    {x:545,y:350,id:'quality',t:'失败后只改Prompt够吗？',s:'因果证据与针对性修复'},
-  ];
+  const jump=(id:string)=>select?()=>select('ch06-'+id):undefined;
   return <>
-    <Heading title="调用被接受 ≠ 获准执行 ≠ 生产已经生效" sub="漏洞修复的最后一公里：补丁有了，审批、发布和验收仍需确定性机制"/>
-    <Card x={50} y={115} w={190} h={65} title="模型请求production.deploy" sub="只是一项行动意图" hue="lavender"/>
-    <Arrow points={[[240,147],[305,147]]}/>
-    <Card x={305} y={115} w={190} h={65} title="系统检查并受控执行" sub="身份、策略、审批、环境" hue="peach"/>
-    <Arrow points={[[495,147],[560,147]]}/>
-    <Card x={560} y={115} w={190} h={65} title="查询真实系统并验收" sub="事实、产物与Outcome" hue="sage"/>
-    {q.map(p=><Card key={p.id} x={p.x} y={p.y} w={210} h={75} title={p.t} sub={p.s} hue="blue" active onClick={()=>select?.('ch06-'+p.id)}/>)}
-    <text x="400" y="470" textAnchor="middle" fontSize="11.5" fill="#776981">构建篇导读：行动定义副作用与验收依据</text>
+    <Heading title="调用被接受、获得许可、业务生效，不能算同一件事" sub="补丁与测试已有，创建变更单、批准发布和核验上线仍需分别受控"/>
+    <ArtifactWindow x={53} y={107} w={694} h={98} title="生产服务漏洞修复 · 最后一公里" hue="paper"><SlotTape x={75} y={154} cells={[
+        {text:'模型行动意图',w:216,hue:'lavender'},
+        {text:'授权后实际执行',w:216,hue:'peach'},
+        {text:'环境事实证明结果',w:216,hue:'sage'}
+      ]}/>
+    </ArtifactWindow>
+    <Card x={50} y={235} w={325} h={58} title="知道工具存在，就能执行这一次？" sub="6.1 行动契约与状态结果" hue="blue" onClick={jump('action')}/>
+    <Card x={425} y={235} w={325} h={58} title="远程 Agent 为何不是一个慢函数？" sub="6.2 连接层次与任务责任" hue="sage" onClick={jump('capabilities')}/>
+    <Card x={50} y={322} w={325} h={58} title="不许发布，怎样让环境真的拦住？" sub="6.3 文件、网络、凭证和生命周期" hue="yellow" onClick={jump('environment')}/>
+    <Card x={425} y={322} w={325} h={58} title="同意草稿，就可以顺便发布生产？" sub="6.4 对象批准、干预和注入防护" hue="peach" onClick={jump('control')}/>
+    <Card x={50} y={409} w={325} h={58} title="界面显示 idle，它是完成还是等我？" sub="6.5 语义事件、确认和可靠续传" hue="lavender" onClick={jump('interaction')}/>
+    <Card x={425} y={409} w={325} h={58} title="出了事故，再加一句 Prompt 就够？" sub="6.6 因果证据、归因与版本回归" hue="sage" onClick={jump('quality')}/>
   </>;
 }
 
 function Sets() {
   return <>
-    <Heading title="能力存在、当前可见、本次获准：逐层收窄" sub="能力目录中可以有大量工具，模型每轮只需要看见与当前任务有关的部分"/>
-    <DiagramZone x={50} y={115} w={700} h={310} title="已注册 · 知道怎么调用" hue="paper">
-      <Tiny x={170} y={165} w={170} label="生产发布 / 财务支付"/>
-      <DiagramZone x={300} y={160} w={420} h={235} title="当前披露 · 修复任务有关" hue="blue">
-        <Tiny x={510} y={205} w={230} label="读依赖 / 运行扫描 / 创建变更"/>
-        <DiagramZone x={335} y={260} w={350} h={105} title="本次授权 · 身份与阶段符合" hue="sage">
-          <Card x={365} y={295} w={290} h={45} title="只读阶段：允许读取当前项目" hue="sage"/>
-        </DiagramZone>
+    <Heading title="注册是知道怎么调，披露是模型看得见，授权才允许执行" sub="注册能力可以很多；当下披露要相关；每次动作还要满足身份、对象与阶段策略"/>
+    <DiagramZone x={45} y={115} w={710} h={310} title="Registry · 已注册能力" hue="paper">
+      <SlotTape x={65} y={163} cells={[
+        {text:'读取依赖',w:165,hue:'blue'},
+        {text:'运行扫描',w:165,hue:'sage'},
+        {text:'创建变更',w:165,hue:'yellow'},
+        {text:'生产发布',w:165,hue:'peach'}
+      ]}/>
+      <DiagramZone x={65} y={245} w={668} h={157} title="当前 Task 披露的相关能力" hue="blue">
+        <SlotTape x={86} y={290} cells={[
+        {text:'Read',w:158,hue:'blue'},
+        {text:'Scan',w:158,hue:'sage'},
+        {text:'change.create',w:158,hue:'yellow'}
+      ]}/>
+        <VerdictBadge x={111} y={356} ok text="当前只读阶段：本次 Read 可执行"/>
+        <VerdictBadge x={466} y={356} ok={false} text="看见 change 也不自动获准"/>
       </DiagramZone>
-      <Caption x={170} y={285}>未披露工具仍存在</Caption><Caption x={170} y={340}>披露后也须逐次检查</Caption>
     </DiagramZone>
-    <Caption y={466}>Tool Schema说明能做什么；Policy决定当前身份能否做这一次</Caption>
+    <Caption y={473}>Tool Schema 不能替代 Policy；模型能描述高风险动作，不代表能实施</Caption>
   </>;
 }
 
 function Request() {
   return <>
-    <Heading title="不同入口，先编译成统一Action Request" sub="自由文本不能代替身份、资源和参数的确定性解析"/>
-    <Tiny x={150} y={115} w={180} label="Function Calling"/><Tiny x={400} y={115} w={180} label="Shell / Browser"/><Tiny x={650} y={115} w={180} label="远程Agent委派"/>
-    <path d="M150 128V155H650V128M400 128V190" fill="none" stroke="#59446a" strokeWidth="2"/>
-    <DiagramZone x={70} y={190} w={660} h={135} title="Action Request · 代码校验后才能进入执行" hue="lavender">
-      <Card x={90} y={230} w={190} h={65} title="关联与版本" sub="action_id / task_id / capability" hue="blue"/>
-      <Card x={305} y={230} w={190} h={65} title="身份与目标范围" sub="actor / purpose / arguments" hue="yellow"/>
-      <Card x={520} y={230} w={190} h={65} title="执行控制" sub="幂等 / 超时 / 审批 / 预算" hue="peach"/>
-    </DiagramZone>
-    <Arrow points={[[400,325],[400,365]]}/>
-    <Card x={260} y={365} w={280} h={60} title="统一策略与执行入口" sub="无需每种协议重写一套权限与审计" hue="sage"/>
-    <Caption y={470}>Action有自己的状态；Task可以继续调查一次工具失败</Caption>
+    <Heading title="函数、Shell 与委派，都先形成同一份 Action Request" sub="稳定的请求契约让权限、预算、超时、重试与审计不用为每种协议重新实现"/>
+    <ArtifactWindow x={53} y={113} w={694} h={311} title="act-241 · change.create@v3" hue="lavender">
+      <SlotTape x={75} y={162} cellH={36} cells={[
+        {text:'关联身份',w:176,hue:'blue'},
+        {text:'task_id / parent_event / capability version',w:472}
+      ]}/>
+      <SlotTape x={75} y={209} cellH={36} cells={[
+        {text:'主体与目的',w:176,hue:'peach'},
+        {text:'用户 u-1842 / remediation-agent@12',w:472}
+      ]}/>
+      <SlotTape x={75} y={256} cellH={36} cells={[
+        {text:'参数与范围',w:176,hue:'yellow'},
+        {text:'payment-service / patch_ref / evidence_refs',w:472}
+      ]}/>
+      <SlotTape x={75} y={303} cellH={36} cells={[
+        {text:'执行控制',w:176,hue:'sage'},
+        {text:'中风险 / 可逆 / 幂等键 / 超时 / 审批要求',w:472}
+      ]}/>
+      <Caption y={394}>代码校验结构与语义；模型的 purpose 描述不能赋予自身权限</Caption>
+    </ArtifactWindow>
+    <Caption y={473}>Action 有独立生命周期；一次 Tool 失败不必使整个 Task 直接失败</Caption>
   </>;
 }
 
 function Result() {
   return <>
-    <Heading title="Action Result把“返回文本”升级为可追查证据" sub="以创建变更单为例：请求超时后，系统可能已经完成写入"/>
-    <Card x={55} y={120} w={180} h={65} title="change.create超时" sub="写入结果暂时未知" hue="peach"/>
-    <Arrow points={[[235,152],[310,152]]}/>
-    <Card x={310} y={120} w={180} h={65} title="按幂等键查外部系统" sub="先确认是否已创建" hue="blue"/>
-    <Arrow points={[[490,152],[565,152]]}/>
-    <Card x={565} y={120} w={180} h={65} title="确认change_id与版本" sub="才决定重试或继续" hue="sage"/>
-    <DiagramZone x={55} y={270} w={330} h={150} title="给模型的紧凑Observation" hue="blue">
-      <Caption x={220} y={315}>状态：成功 / 失败 / 未知 / 部分</Caption><Caption x={220} y={365}>错误类别、可重试性、已发生副作用</Caption>
-    </DiagramZone>
-    <DiagramZone x={425} y={270} w={320} h={150} title="给状态与Verifier的材料" hue="yellow">
-      <Caption x={585} y={315}>结构化结果、日志与Artifact引用</Caption><Caption x={585} y={365}>执行身份、版本与候选State Patch</Caption>
-    </DiagramZone>
-    <Caption y={470}>Harness统一提交权威状态，不能让每个Tool随意改Task</Caption>
+    <Heading title="结果未知先查证，结果已知也要给出副作用与证据" sub="change.create 响应超时，可能只是回包丢失；不能立刻再次创建"/>
+    <ArtifactWindow x={53} y={115} w={694} h={119} title="按幂等键核对真实变更平台" hue="yellow"><SlotTape x={75} y={169} cells={[
+        {text:'请求已提交 / 响应超时',w:216,hue:'peach'},
+        {text:'查询对象是否存在',w:216,hue:'blue'},
+        {text:'确认 change_id 与版本',w:216,hue:'sage'}
+      ]}/>
+    </ArtifactWindow>
+    <ArtifactWindow x={53} y={297} w={330} h={133} title="Observation · 紧凑反馈" hue="blue"><Caption x={218} y={353}>成功 / 失败 / 未知 / 部分完成</Caption><Caption x={218} y={397}>错误类别、能否重试、是否已有副作用</Caption></ArtifactWindow>
+    <ArtifactWindow x={430} y={297} w={318} h={133} title="State / Verifier · 证据" hue="sage"><Caption x={589} y={353}>结构化结果、Artifact、真实身份</Caption><Caption x={589} y={397}>环境、版本、时间与候选状态 Patch</Caption></ArtifactWindow>
+    <Arrow points={[[218,238],[218,291]]}/>
+    <Arrow points={[[589,238],[589,291]]}/>
+    <Caption y={474}>Harness 统一提交权威状态；Task 取消也不能假定已提交 Action 没发生</Caption>
   </>;
 }
 
 function Protocols() {
   return <>
-    <Heading title="三种连接层次，不是三套互相替代的协议" sub="是否有独立任务循环、异步状态和Artifact，决定采用哪种连接方式"/>
-    <DiagramZone x={45} y={125} w={210} h={280} title="模型与Harness之间" hue="lavender">
-      <Card x={65} y={165} w={170} h={60} title="Function Calling" sub="表达结构化调用意图" hue="lavender"/>
-      <Caption x={150} y={285}>工具名称 + 参数</Caption><Caption x={150} y={355}>例如：读取依赖清单</Caption>
-    </DiagramZone>
-    <DiagramZone x={295} y={125} w={210} h={280} title="Host与能力提供方之间" hue="blue">
-      <Card x={315} y={165} w={170} h={60} title="MCP" sub="发现与连接工具资源" hue="blue"/>
-      <Caption x={400} y={285}>Server提供能力实现</Caption><Caption x={400} y={355}>例如：连接安全扫描平台</Caption>
-    </DiagramZone>
-    <DiagramZone x={545} y={125} w={210} h={280} title="与独立远程Agent之间" hue="sage">
-      <Card x={565} y={165} w={170} h={60} title="A2A / Agent API" sub="委派可持续任务" hue="sage"/>
-      <Caption x={650} y={285}>任务、状态、消息与产物</Caption><Caption x={650} y={355}>例如：独立安全审计任务</Caption>
-    </DiagramZone>
-    <Caption y={465}>MCP描述工具不代表数据获准访问；远程Agent完成仍需父方验收</Caption>
+    <Heading title="意图接口、能力连接、远程任务，是三个不同位置" sub="是否拥有独立循环、异步状态与产物，比协议名称的新旧更能决定选型"/>
+    <ArtifactWindow x={48} y={123} w={218} h={289} title="Function Calling" hue="lavender">
+      <SlotTape x={67} y={178} cells={[
+        {text:'Model',w:89,hue:'lavender'},
+        {text:'Harness',w:89,hue:'blue'}
+      ]}/>
+      <Caption x={157} y={275}>模型表达结构化调用意图</Caption><Card x={67} y={320} w={178} h={55} title="read_dependency(参数)" hue="blue"/>
+    </ArtifactWindow>
+    <ArtifactWindow x={291} y={123} w={218} h={289} title="MCP" hue="blue">
+      <SlotTape x={310} y={178} cells={[
+        {text:'Host',w:89,hue:'blue'},
+        {text:'Server',w:89,hue:'sage'}
+      ]}/>
+      <Caption y={275}>发现和连接工具与资源</Caption><Card x={310} y={320} w={178} h={55} title="企业安全扫描平台" hue="sage"/>
+    </ArtifactWindow>
+    <ArtifactWindow x={534} y={123} w={218} h={289} title="A2A / Agent API" hue="sage">
+      <SlotTape x={553} y={178} cells={[
+        {text:'委派方',w:89,hue:'blue'},
+        {text:'独立 Loop',w:89,hue:'yellow'}
+      ]}/>
+      <Caption x={643} y={275}>任务、状态、消息与 Artifact</Caption><Card x={553} y={320} w={178} h={55} title="独立安全团队审计 Agent" hue="yellow"/>
+    </ArtifactWindow>
+    <Caption y={473}>协议不提供企业授权与验收；固定 API 也不会因换个包装就拥有自主循环</Caption>
   </>;
 }
 
 function ToolContract() {
   return <>
-    <Heading title="change.create：让一次业务动作可授权、可核验" sub="过粗的任意请求难约束；过细的低级步骤增加模型编排成本"/>
-    <DiagramZone x={45} y={120} w={300} h={190} title="输入Schema" hue="blue">
-      <Caption x={195} y={165}>服务名 + 补丁引用</Caption><Caption x={195} y={220}>验证证据 + 回滚说明</Caption><Caption x={195} y={275}>类型、枚举、范围逐项校验</Caption>
-    </DiagramZone>
-    <Arrow points={[[345,215],[455,215]]} label="受控业务动作"/>
-    <DiagramZone x={455} y={120} w={300} h={190} title="结构化返回" hue="sage">
-      <Caption x={605} y={165}>change_id + 对象版本</Caption><Caption x={605} y={220}>可审批状态 + 查询入口</Caption><Caption x={605} y={275}>错误分类 + 证据引用</Caption>
-    </DiagramZone>
-    <Tiny x={195} y={385} w={270} label="Registry：所有者、版本、健康、范围"/>
-    <Tiny x={605} y={385} w={280} label="Gateway：身份、凭证、路由、限流、审计"/>
-    <Caption y={461}>小规模可信边界可直连；多团队共享时再统一目录与网关</Caption>
+    <Heading title="把工具缩到一个能精确授权和验证的业务动作" sub="change.create 比任意 HTTP 文本更可控；也不必把动作拆成几十个无语义点击"/>
+    <ArtifactWindow x={52} y={117} w={330} h={234} title="输入 Schema" hue="blue">
+      <SlotTape x={74} y={171} cellH={36} cells={[
+        {text:'service',w:114,hue:'blue'},
+        {text:'payment-service',w:170}
+      ]}/>
+      <SlotTape x={74} y={218} cellH={36} cells={[
+        {text:'patch_ref',w:114,hue:'yellow'},
+        {text:'已验证补丁引用',w:170}
+      ]}/>
+      <SlotTape x={74} y={265} cellH={36} cells={[
+        {text:'evidence',w:114,hue:'sage'},
+        {text:'测试 / 扫描 / 回滚',w:170}
+      ]}/>
+      <Caption x={218} y={332}>名称、类型、枚举、范围与必填校验</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={430} y={117} w={318} h={234} title="结构化结果" hue="sage">
+      <SlotTape x={450} y={171} cellH={36} cells={[
+        {text:'change_id',w:114,hue:'sage'},
+        {text:'CR-18427',w:162}
+      ]}/>
+      <SlotTape x={450} y={218} cellH={36} cells={[
+        {text:'对象版本',w:114,hue:'yellow'},
+        {text:'待审批 / 可查询',w:162}
+      ]}/>
+      <SlotTape x={450} y={265} cellH={36} cells={[
+        {text:'错误分类',w:114,hue:'peach'},
+        {text:'证据与原件引用',w:162}
+      ]}/>
+      <Caption x={589} y={332}>Secret 只留在执行侧，不放描述里</Caption>
+    </ArtifactWindow>
+    <SlotTape x={75} y={410} cells={[
+        {text:'Registry：元数据 / Owner / 版本 / 范围',w:324,hue:'blue'},
+        {text:'Gateway：身份 / 凭据 / 路由 / 审计',w:324,hue:'yellow'}
+      ]}/>
   </>;
 }
 
 function Remote() {
+  const point=(x:number,y:number):[number,number,number]=>[(y-280)/25+(x-400)/(25*Math.sqrt(3)),(y-280)/25-(x-400)/(25*Math.sqrt(3)),0];
   return <>
-    <Heading title="独立远程Agent：委派任务，保留状态与责任" sub="固定API没有独立Loop；Skill是方法材料，不能替代一个任务执行者"/>
-    <DiagramZone x={45} y={120} w={280} h={285} title="父任务 · 修复并交付变更" hue="lavender">
-      <Card x={65} y={160} w={240} h={60} title="最小委派输入" sub="目标、引用、数据使用限制" hue="blue"/>
-      <Card x={65} y={290} w={240} h={60} title="检查并采用结果" sub="Schema、权限、内容与证据" hue="sage"/>
-    </DiagramZone>
-    <DiagramZone x={475} y={120} w={280} h={285} title="安全团队独立Agent" hue="yellow">
-      <Card x={495} y={160} w={240} h={60} title="独立Loop与任务状态" sub="remote_task_id + 版本" hue="yellow"/>
-      <Card x={495} y={290} w={240} h={60} title="进度 / 消息 / Artifact" sub="超时、取消、回调与幂等" hue="blue"/>
-      <Arrow points={[[615,220],[615,290]]}/>
-    </DiagramZone>
-    <Arrow points={[[325,190],[475,190]]} label="关联本地与远程ID"/>
-    <Arrow points={[[475,320],[325,320]]} label="返回外部输入"/>
-    <Caption y={465}>不传父方全部Context，不把远程返回提升为可信系统指令</Caption>
+    <Heading title="远程审计拥有自己的 Loop，委派后还要跟踪与验收" sub="发送最少信息，关联本地与远程任务；外部返回不是可信系统指令"/>
+    <IsoCubeBlock x={0} y={0} originX={160} originY={223} unit={25} dx={2} dy={2} title="父任务" glyph="model" spec="全局目标 / 最终采用"/>
+    <IsoCubeBlock x={0} y={0} originX={640} originY={223} unit={25} dx={2} dy={2} title="安全审计" glyph="shield" spec="独立 Loop / 远程状态" tone="sage"/>
+    <IsoFlow originY={280} unit={25} points={[point(207,238),point(592,238)]} active arrow paused label="最小上下文与用途限制"/>
+    <ArtifactWindow x={53} y={349} w={694} h={93} title="互操作契约，不止一个函数返回值" hue="yellow"><SlotTape x={75} y={395} cellH={31} cells={[
+        {text:'local ↔ remote_task_id',w:216,hue:'yellow'},
+        {text:'状态 / 进度 / 超时 / 取消',w:216,hue:'blue'},
+        {text:'Artifact / Schema / 验收',w:216,hue:'sage'}
+      ]}/>
+    </ArtifactWindow>
+    <IsoFlow originY={280} unit={25} points={[point(640,277),point(640,314),point(160,314),point(160,277)]} active arrow paused dashed/>
+    <Caption y={476}>Skill 是方法材料，Subagent 在本地受控委派，Remote Agent 另有部署与治理边界</Caption>
   </>;
 }
 
 function Environment() {
   return <>
-    <Heading title="Environment Contract把隐含运行假设变为可检查条件" sub="不要等命令执行失败，再让模型猜依赖、目录和网络"/>
-    <DiagramZone x={45} y={115} w={710} h={170} title="Harness提交的环境需求" hue="paper">
-      <Card x={65} y={155} w={200} h={95} title="可复现运行" sub="镜像摘要、架构、依赖版本" hue="blue"/>
-      <Card x={300} y={155} w={200} h={95} title="资源与生命周期" sub="配额、超时、快照、清理" hue="yellow"/>
-      <Card x={535} y={155} w={200} h={95} title="实际影响范围" sub="文件挂载、网络、身份" hue="peach"/>
-    </DiagramZone>
-    <Arrow points={[[230,285],[230,350]]}/><Arrow points={[[570,285],[570,350]]}/>
-    <Card x={65} y={350} w={330} h={65} title="Runtime准备 / Sandbox实施" sub="本地、托管或企业自托管均需兑现" hue="sage"/>
-    <Card x={435} y={350} w={300} h={65} title="条件不满足：执行前失败" sub="或请求明确降级，不擅自放宽" hue="peach"/>
-    <Caption y={470}>粒度越细，隔离越好；环境创建与状态传递成本也更高</Caption>
+    <Heading title="先声明环境合同，别让模型在失败后猜机器里有什么" sub="Harness 提出需求，Runtime 准备资源，Sandbox 把隔离要求变成事实"/>
+    <ArtifactWindow x={53} y={113} w={694} h={251} title="Environment Contract" hue="paper">
+      <SlotTape x={75} y={162} cellH={38} cells={[
+        {text:'可复现运行',w:176,hue:'blue'},
+        {text:'镜像摘要 / OS 架构 / 依赖工具与版本',w:472}
+      ]}/>
+      <SlotTape x={75} y={212} cellH={38} cells={[
+        {text:'影响与身份',w:176,hue:'peach'},
+        {text:'挂载目录 / 读写范围 / 网络策略 / Secret 引用',w:472}
+      ]}/>
+      <SlotTape x={75} y={262} cellH={38} cells={[
+        {text:'资源与生命周期',w:176,hue:'yellow'},
+        {text:'CPU 内存 / 超时 / 快照 / 恢复 / 审计与清理',w:472}
+      ]}/>
+      <Caption y={341}>按 Agent、Session、Task 或 Action 隔离，粒度越细创建与传递成本越高</Caption>
+    </ArtifactWindow>
+    <VerdictBadge x={129} y={413} ok={false} text="合同无法满足：执行前失败或明确请求降级，不暗中放宽"/>
+    <Caption y={475}>本地、共享、托管与自托管都要兑现相同契约，执行位置不自动决定安全</Caption>
   </>;
 }
 
 function Isolated() {
+  const point=(x:number,y:number):[number,number,number]=>[(y-280)/25+(x-400)/(25*Math.sqrt(3)),(y-280)/25-(x-400)/(25*Math.sqrt(3)),0];
   return <>
-    <Heading title="宿主机改代码与隔离副本改代码，影响范围不同" sub="Docker 文件系统仅展示接入方式，生产隔离仍需额外配置"/>
-    <DiagramZone x={45} y={115} w={325} h={310} title="直接开放宿主Shell" hue="paper">
-      <VerdictBadge x={65} y={140} ok={false} text="真实环境暴露给通用命令"/>
-      <Card x={75} y={200} w={265} h={60} title="宿主真实文件与环境" sub="可能有长期凭证与内网权限" hue="peach"/>
-      <Arrow points={[[207,260],[207,310]]}/>
-      <Caption x={207} y={350}>恶意工作区内容诱导部署</Caption><Caption x={207} y={393}>错误命令可能影响真实资源</Caption>
-    </DiagramZone>
-    <DiagramZone x={430} y={115} w={325} h={310} title="按Session或Task隔离" hue="sage">
-      <VerdictBadge x={450} y={140} ok text="私有可写副本与窄出口"/>
-      <Card x={455} y={200} w={275} h={60} title="payment-service副本" sub="只改副本、运行测试、取回产物" hue="blue"/>
-      <Tiny x={592} y={320} w={250} label="无生产Secret / 发布网络不可达"/>
-      <Caption x={592} y={390}>发布只经production.deploy审批</Caption>
-    </DiagramZone>
-    <Caption y={471}>高风险动作优先使用窄Tool；通用Shell或桌面操作需严格约束</Caption>
+    <Heading title="改 payment-service 副本，与直接改宿主机影响不同" sub="工作区能写、能跑测试，但没有生产凭证，也没有绕过发布工具的网络通路"/>
+    <IsoCubeBlock x={0} y={0} originX={155} originY={224} unit={25} dx={2} dy={2} title="隔离副本" glyph="memory" spec="私有可写工作区" tone="accent"/>
+    <IsoCubeBlock x={0} y={0} originX={400} originY={224} unit={25} dx={2} dy={2} title="测试命令" glyph="cpu" spec="受限文件 / 网络 / 资源" tone="sage"/>
+    <IsoCubeBlock x={0} y={0} originX={645} originY={224} unit={25} dx={2} dy={2} title="生产环境" glyph="server" spec="直接 Shell 不可达" tone="ghost"/>
+    <IsoFlow originY={280} unit={25} points={[point(202,240),point(352,240)]} active arrow paused/>
+    <IsoFlow originY={280} unit={25} points={[point(447,240),point(597,240)]} active arrow paused muted dashed/>
+    <ArtifactWindow x={53} y={350} w={694} h={92} title="唯一发布入口 · production.deploy" hue="peach"><SlotTape x={75} y={395} cellH={31} cells={[
+        {text:'当前身份与限定资源',w:216,hue:'blue'},
+        {text:'批准对象 / 版本 / 时效',w:216,hue:'yellow'},
+        {text:'幂等提交与真实部署核验',w:216,hue:'sage'}
+      ]}/>
+    </ArtifactWindow>
+    <Caption y={475}>Docker 适配只是接口；网络、Secret、挂载与实际隔离强度仍需兑现</Caption>
   </>;
 }
 
 function Secrets() {
   return <>
-    <Heading title="凭证、网络和销毁，构成环境生命周期的另一半" sub="本地、共享、托管、自托管环境各有成本；执行位置不决定授权范围"/>
-    <DiagramZone x={45} y={120} w={710} h={145} title="运行中 · Secret只注入目标执行侧" hue="peach">
-      <Card x={65} y={165} w={175} h={65} title="Action + 当前身份" sub="确定访问目的与范围" hue="blue"/>
-      <Card x={312} y={165} w={175} h={65} title="短时凭证发放" sub="不进入模型上下文" hue="yellow"/>
-      <Card x={560} y={165} w={175} h={65} title="限定工具或进程" sub="网络与数据出站限制" hue="sage"/>
-      <Arrow points={[[240,197],[312,197]]}/><Arrow points={[[487,197],[560,197]]}/>
-    </DiagramZone>
-    <StepBadge x={145} y={325} num={1}/><StepBadge x={400} y={325} num={2}/><StepBadge x={655} y={325} num={3}/>
-    <Card x={55} y={355} w={180} h={65} title="转存产物和证据" sub="稳定引用可供后续验收" hue="blue"/>
-    <Card x={310} y={355} w={180} h={65} title="撤销临时凭证" sub="记录使用而非凭证内容" hue="yellow"/>
-    <Card x={565} y={355} w={180} h={65} title="清理并销毁环境" sub="私有可写层不跨租户残留" hue="peach"/>
-    <Arrow points={[[235,387],[310,387]]}/><Arrow points={[[490,387],[565,387]]}/>
-    <Caption y={470}>恢复快照前，还要重查镜像、文件版本与外部对象是否一致</Caption>
+    <Heading title="短时凭证只进入目标执行侧，不能进入模型 Context" sub="由当前 Action、身份与目的决定凭据范围，使用事实可审计而凭据内容不记录"/>
+    <ArtifactWindow x={53} y={115} w={694} h={116} title="运行期间的边界" hue="peach"><SlotTape x={75} y={167} cells={[
+        {text:'Action / 当前身份',w:216,hue:'blue'},
+        {text:'限定工具短时凭证',w:216,hue:'yellow'},
+        {text:'网络域名 / 协议 / 出站量',w:216,hue:'peach'}
+      ]}/>
+    </ArtifactWindow>
+    <StepBadge x={156} y={285} num={1}/>
+    <StepBadge x={400} y={285} num={2}/>
+    <StepBadge x={644} y={285} num={3}/>
+    <ArtifactWindow x={48} y={323} w={218} h={106} title="先转存" hue="blue"><Caption x={157} y={383}>产物与证据建立稳定引用</Caption></ArtifactWindow>
+    <ArtifactWindow x={291} y={323} w={218} h={106} title="再撤权" hue="yellow"><Caption y={383}>撤销临时凭据，保留使用审计</Caption></ArtifactWindow>
+    <ArtifactWindow x={534} y={323} w={218} h={106} title="最后清理" hue="peach"><Caption x={643} y={383}>销毁私有层，避免跨租户残留</Caption></ArtifactWindow>
+    <Arrow points={[[270,376],[287,376]]}/>
+    <Arrow points={[[513,376],[530,376]]}/>
+    <Caption y={474}>恢复快照前重查镜像、文件版本与外部对象；托管编排也可接自托管执行</Caption>
   </>;
 }
 
 function Policy() {
   return <>
-    <Heading title="Policy看具体调用，不能只看工具名" sub="发起用户、Agent版本和实际执行身份分别记录，明确副作用归属"/>
-    <Card x={55} y={110} w={690} h={60} title="输入：主体 + 租户 + 目的 + 参数 + 资源 + 阶段 + 风险 + 预算" hue="lavender"/>
-    <Arrow points={[[400,170],[400,225]]}/>
-    <path d="M400 225L470 265L400 305L330 265Z" fill="#fdf6df" stroke="#59446a" strokeWidth="1.8"/>
-    <text x={400} y={270} textAnchor="middle" fontSize={13}>策略决定</text>
-    <Card x={45} y={355} w={210} h={70} title="ALLOW" sub="当前项目非敏感读取" hue="sage"/>
-    <Card x={295} y={355} w={210} h={70} title="ASK" sub="预览后指定审批人确认" hue="yellow"/>
-    <Card x={545} y={355} w={210} h={70} title="DENY" sub="跨租户或绕过安全控制" hue="peach"/>
-    <Arrow points={[[330,265],[150,265],[150,355]]}/><Arrow points={[[400,305],[400,355]]}/><Arrow points={[[470,265],[650,265],[650,355]]}/>
-    <Caption y={470}>先通过窄能力和参数约束降低风险，避免把所有判断都丢给用户</Caption>
+    <Heading title="同一个工具名，参数和目标不同，权限就可能完全不同" sub="发起用户、Agent 版本与实际 Runtime 身份分别记录，不能让模型自批"/>
+    <ArtifactWindow x={53} y={114} w={694} h={115} title="每次调用的确定性决策输入" hue="lavender"><SlotTape x={75} y={166} cells={[
+        {text:'身份 / 租户 / 目的',w:216,hue:'blue'},
+        {text:'参数 / 资源 / 当前阶段',w:216,hue:'yellow'},
+        {text:'风险 / 可逆性 / 预算',w:216,hue:'peach'}
+      ]}/>
+    </ArtifactWindow>
+    <Arrow points={[[155,233],[155,288]]}/>
+    <Arrow points={[[400,233],[400,288]]}/>
+    <Arrow points={[[645,233],[645,288]]}/>
+    <ArtifactWindow x={48} y={293} w={218} h={130} title="ALLOW" hue="sage"><Caption x={157} y={351}>当前项目内非敏感读取</Caption><Caption x={157} y={395}>直接执行，记录判定依据</Caption></ArtifactWindow>
+    <ArtifactWindow x={291} y={293} w={218} h={130} title="ASK" hue="yellow"><Caption y={351}>高影响发布，需指定人确认</Caption><Caption y={395}>预览对象、版本与影响</Caption></ArtifactWindow>
+    <ArtifactWindow x={534} y={293} w={218} h={130} title="DENY" hue="peach"><Caption x={643} y={351}>跨租户、绕过控制或长期 Secret</Caption><Caption x={643} y={395}>拒绝，返回原因与替代项</Caption></ArtifactWindow>
+    <Caption y={475}>窄 Tool、参数约束和 Sandbox 先降低风险，避免把所有调用变成机械审批</Caption>
   </>;
 }
 
 function Approval() {
   return <>
-    <Heading title="审批不是把Session永久切成“全部放行”" sub="计划批准、一次Action批准与最终验收分别绑定各自范围"/>
-    {[
-      {x:45,n:1,t:'Preview',s:'目标、差异、影响和回滚',h:'blue' as const},
-      {x:235,n:2,t:'Approve',s:'身份、范围、对象版本',h:'yellow' as const},
-      {x:425,n:3,t:'Commit',s:'重查策略，使用幂等键',h:'peach' as const},
-      {x:615,n:4,t:'Verify',s:'查询真实环境事实',h:'sage' as const},
-    ].map(p=><g key={p.t}>
-      <StepBadge x={p.x+70} y={115} num={p.n}/>
-      <Card x={p.x} y={155} w={140} h={85} title={p.t} sub={p.s} hue={p.h}/>
-      {p.n<4&&<Arrow points={[[p.x+140,197],[p.x+190,197]]}/>}
-    </g>)}
-    <DiagramZone x={65} y={325} w={300} h={100} title="等待期间对象已变化" hue="peach">
-      <Caption x={215} y={370}>版本不一致 → 停止并重新确认</Caption>
-    </DiagramZone>
-    <DiagramZone x={435} y={325} w={300} h={100} title="执行后验证失败" hue="yellow">
-      <Caption x={585} y={370}>修复 / 补偿 / 转人工</Caption>
-    </DiagramZone>
-    <Arrow points={[[495,240],[495,285],[215,285],[215,325]]}/><Arrow points={[[685,240],[685,285],[585,285],[585,325]]}/>
-    <Caption y={469}>“可以生成草稿”的批准，不能被解释为“可以发布生产”</Caption>
+    <Heading title="批准绑定本次对象与版本，不把整个 Session 永久放行" sub="计划批准、Action 批准与结果签署是三层不同范围，等待期间对象可能已变"/>
+    <StepBadge x={134} y={111} num={1}/>
+    <StepBadge x={311} y={111} num={2}/>
+    <StepBadge x={488} y={111} num={3}/>
+    <StepBadge x={665} y={111} num={4}/>
+    <ArtifactWindow x={53} y={149} w={157} h={143} title="Preview" hue="blue"><Caption x={131} y={209}>差异、目标与影响</Caption><Caption x={131} y={258}>不可逆后果先说明</Caption></ArtifactWindow>
+    <ArtifactWindow x={230} y={149} w={157} h={143} title="Approve" hue="yellow"><Caption x={308} y={209}>身份、范围与版本</Caption><Caption x={308} y={258}>限定本次批准期限</Caption></ArtifactWindow>
+    <ArtifactWindow x={407} y={149} w={157} h={143} title="Commit" hue="peach"><Caption x={485} y={209}>重新校验当前策略</Caption><Caption x={485} y={258}>幂等键绑定提交</Caption></ArtifactWindow>
+    <ArtifactWindow x={584} y={149} w={163} h={143} title="Verify" hue="sage"><Caption x={665} y={209}>查询真实环境状态</Caption><Caption x={665} y={258}>证据证明是否生效</Caption></ArtifactWindow>
+    <Arrow points={[[214,220],[226,220]]}/>
+    <Arrow points={[[391,220],[403,220]]}/>
+    <Arrow points={[[568,220],[580,220]]}/>
+    <ArtifactWindow x={53} y={358} w={330} h={88} title="批准后版本已变化" hue="peach"><Caption x={218} y={412}>停止提交，重新生成预览和确认</Caption></ArtifactWindow>
+    <ArtifactWindow x={430} y={358} w={318} h={88} title="执行后核验失败" hue="yellow"><Caption x={589} y={412}>修复、补偿或升级给人，保留副作用</Caption></ArtifactWindow>
+    <Caption y={478}>生成草稿获批，不能推导为生产发布获批</Caption>
   </>;
 }
 
 function Steering() {
   return <>
-    <Heading title="运行中纠偏要进入状态机，外部文本不能改策略" sub="仅把新消息追加到长历史末尾，可能挡不住已经排队的旧计划"/>
-    <DiagramZone x={45} y={120} w={710} h={130} title="用户新要求 · 暂停发布，缩小修复范围" hue="blue">
-      <Card x={65} y={160} w={185} h={60} title="高优先级任务事件" sub="尽快确认已收到" hue="blue"/>
-      <Card x={307} y={160} w={185} h={60} title="安全点更新Task" sub="停止新Action并处理中断" hue="yellow"/>
-      <Card x={550} y={160} w={185} h={60} title="重查计划与权限" sub="后台子任务也需检查" hue="sage"/>
-      <Arrow points={[[250,190],[307,190]]}/><Arrow points={[[492,190],[550,190]]}/>
-    </DiagramZone>
-    <DiagramZone x={65} y={330} w={670} h={95} title="网页 / 文件 / Tool / Remote Agent返回" hue="peach">
-      <Caption x={400} y={370}>保留来源，作为不可信数据进入Context</Caption><Caption x={400} y={404}>不覆盖平台政策、授权范围与当前Tool Set</Caption>
-    </DiagramZone>
-    <Caption y={470}>Guardrail识别复杂语义风险，Policy与Sandbox实施确定性边界</Caption>
+    <Heading title="用户纠偏进入权威任务状态，外部文本仍留在数据层" sub="只把消息追加在长历史末尾，可能来不及阻止已经排队的旧计划"/>
+    <ArtifactWindow x={53} y={114} w={694} h={137} title="用户：暂停发布，缩小修复范围" hue="blue"><SlotTape x={75} y={168} cells={[
+        {text:'高优先级 Steering',w:216,hue:'blue'},
+        {text:'阻止新 Action / 安全点停',w:216,hue:'yellow'},
+        {text:'重查计划权限与后台任务',w:216,hue:'sage'}
+      ]}/>
+    <Caption y={232}>接收取消请求，与底层 Action 已安全停止要分别报告</Caption></ArtifactWindow>
+    <ArtifactWindow x={53} y={316} w={694} h={123} title="网页、文件、Tool、MCP 与 Remote Agent 返回" hue="peach"><SlotTape x={75} y={370} cellH={36} cells={[
+        {text:'保留来源和信任标记',w:324,hue:'yellow'},
+        {text:'不能覆盖 Policy / 授权 / Tool Set',w:324,hue:'peach'}
+      ]}/>
+    </ArtifactWindow>
+    <Caption y={475}>Guardrail 提供复杂语义风险信号，确定的权限与资源边界由代码执行</Caption>
   </>;
 }
 
 function SemanticEvents() {
   return <>
-    <Heading title="面向任务的事件，让用户看得懂也能干预" sub="Task保留权威进度；Channel只负责适配身份、输入、显示和渠道限制"/>
-    <DiagramZone x={45} y={120} w={300} h={285} title="Harness语义事件" hue="lavender">
-      <Card x={65} y={155} w={260} h={50} title="Text / Progress / Tool / State" hue="blue"/>
-      <Card x={65} y={240} w={260} h={50} title="Approval / Artifact / Error" hue="yellow"/>
-      <Caption x={195} y={360}>Usage支持成本与预算控制</Caption>
-    </DiagramZone>
-    <Arrow points={[[345,260],[435,260]]} label="按身份生成视图"/>
-    <DiagramZone x={435} y={120} w={320} h={285} title="不同Channel安全显示" hue="sage">
-      <Caption x={595} y={170}>开发控制台：工具与详细Trace</Caption><Caption x={595} y={235}>审批人：影响对象与批准选项</Caption><Caption x={595} y={300}>普通观察者：进度与等待状态</Caption><Caption x={595} y={365}>客户界面：业务状态与交付物</Caption>
-    </DiagramZone>
-    <Caption y={469}>用户需要行动、状态与证据，隐藏推理不必通过Streaming暴露</Caption>
+    <Heading title="事件描述状态、行动与证据，让用户看得懂也能介入" sub="Channel 映射身份、线程和 Task，并按接收者生成视图，不持有唯一任务状态"/>
+    <ArtifactWindow x={53} y={113} w={694} h={144} title="Harness 对外语义事件" hue="lavender"><SlotTape x={75} y={166} cellH={36} cells={[
+        {text:'Text / Progress / Tool / State',w:324,hue:'blue'},
+        {text:'Approval / Artifact / Error / Usage',w:324,hue:'yellow'}
+      ]}/>
+    <Caption y={236}>隐藏推理不用广播；进度、操作、阻塞、预算和结果应可见可操作</Caption></ArtifactWindow>
+    <Arrow points={[[400,261],[400,302]]}/>
+    <ArtifactWindow x={53} y={307} w={694} h={133} title="按身份与渠道能力脱敏显示" hue="sage"><SlotTape x={75} y={363} cells={[
+        {text:'开发控制台：工具与 Trace',w:216,hue:'blue'},
+        {text:'审批人：目标、影响、选项',w:216,hue:'yellow'},
+        {text:'观察者：进度与等待状态',w:216,hue:'sage'}
+      ]}/>
+    <Caption y={420}>状态、审批、Artifact 和终态不得因背压丢弃；细日志可合并与采样</Caption></ArtifactWindow>
+    <Caption y={477}>客户界面只显示所需业务信息，不把内部 Trace 原样广播</Caption>
   </>;
 }
 
 function UIProtocols() {
   return <>
-    <Heading title="事件怎么交换，与界面长什么样，是两层契约" sub="A2UI Payload可以通过AG-UI或其他传输发送；二者并不互相替代"/>
-    <Card x={55} y={115} w={170} h={65} title="Harness" sub="状态与审批请求" hue="lavender"/>
-    <Card x={315} y={115} w={170} h={65} title="AG-UI事件通道" sub="运行、工具、交互事件" hue="blue"/>
-    <Card x={575} y={115} w={170} h={65} title="应用 / Channel" sub="身份与恢复游标映射" hue="sage"/>
-    <Arrow points={[[225,147],[315,147]]}/><Arrow points={[[485,147],[575,147]]}/>
-    <DiagramZone x={55} y={290} w={300} h={125} title="A2UI声明式表单" hue="yellow">
-      <Caption x={205} y={335}>目标环境 / 版本 / 差异 / 操作</Caption><Caption x={205} y={385}>描述结构，不携带任意可执行代码</Caption>
-    </DiagramZone>
-    <DiagramZone x={445} y={290} w={300} h={125} title="客户端受信组件渲染" hue="sage">
-      <Tiny x={520} y={340} w={110} label="批准按钮"/><Tiny x={670} y={340} w={110} label="拒绝按钮"/>
-      <Caption x={595} y={390}>回传事件仍经后端策略检查</Caption>
-    </DiagramZone>
-    <Arrow points={[[355,350],[445,350]]}/>
-    <Caption y={470}>先稳定Task、Event、Approval和Artifact语义，再选择具体传输</Caption>
+    <Heading title="AG-UI 交换事件，A2UI 声明由受信组件渲染的界面" sub="界面描述可以通过事件通道传送，两者不互相替代，也不能免去后端授权"/>
+    <ArtifactWindow x={53} y={116} w={310} h={291} title="A2UI · 声明式审批" hue="yellow">
+      <SlotTape x={75} y={171} cellH={36} cells={[
+        {text:'目标环境',w:114,hue:'blue'},
+        {text:'production',w:150}
+      ]}/>
+      <SlotTape x={75} y={218} cellH={36} cells={[
+        {text:'变更版本',w:114,hue:'yellow'},
+        {text:'批准的固定版本',w:150}
+      ]}/>
+      <Card x={75} y={294} w={120} h={45} title="批准" hue="sage"/>
+    <Card x={215} y={294} w={126} h={45} title="拒绝" hue="peach"/>
+      <Caption x={208} y={377}>描述结构，不执行任意生成代码</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={438} y={116} w={310} h={291} title="AG-UI · 双向交互事件" hue="blue">
+      <SlotTape x={460} y={171} cellH={36} cells={[
+        {text:'运行 / 工具 / 状态',w:264,hue:'blue'}
+      ]}/>
+      <SlotTape x={460} y={235} cellH={36} cells={[
+        {text:'Approval / Interaction',w:264,hue:'yellow'}
+      ]}/>
+      <SlotTape x={460} y={299} cellH={36} cells={[
+        {text:'身份 / 脱敏 / 恢复游标',w:264,hue:'sage'}
+      ]}/>
+      <Caption x={593} y={377}>点击仍返回身份、对象与策略核验</Caption>
+    </ArtifactWindow>
+    <Arrow points={[[367,256],[433,256]]}/>
+    <Caption y={473}>Task、Event、Approval 与 Artifact 语义先稳定，再选择具体传输协议</Caption>
   </>;
 }
 
 function Resume() {
   return <>
-    <Heading title="QCA：idle带requires_action时，等待的是响应" sub="先建立SSE再提交任务；处理完整事件后保存ID，断线续接并按ID去重"/>
-    <Card x={55} y={110} w={690} h={55} title="session.status_idle + stop_reason.type = requires_action" hue="yellow"/>
-    <Arrow points={[[400,165],[400,205]]}/>
-    <Tiny x={400} y={218} w={300} label="读取stop_reason.event_ids关联待处理动作"/>
-    <DiagramZone x={45} y={300} w={330} h={135} title="内置或MCP工具待确认" hue="blue">
-      <Caption x={210} y={345}>user.tool_confirmation</Caption><Caption x={210} y={393}>tool_use_id关联原调用</Caption>
-    </DiagramZone>
-    <DiagramZone x={425} y={300} w={330} h={135} title="客户端自定义工具" hue="sage">
-      <Caption x={590} y={345}>审批并执行后回传custom_tool_result</Caption><Caption x={590} y={393}>custom_tool_use_id关联原请求</Caption>
-    </DiagramZone>
-    <Arrow points={[[400,231],[400,267],[210,267],[210,300]]}/><Arrow points={[[400,267],[590,267],[590,300]]}/>
-    <Caption y={472}>保留审批、Artifact和终态事件；收到Cancel不等于底层Action已停止</Caption>
+    <Heading title="QCA 的 idle 可能在等工具响应，不代表任务验收完成" sub="读取 stop_reason.type 与 event_ids，不能仅看界面上的空闲状态"/>
+    <ArtifactWindow x={53} y={115} w={694} h={111} title="Session 返回的等待事实" hue="yellow"><SlotTape x={75} y={167} cells={[
+        {text:'session.status_idle',w:216,hue:'yellow'},
+        {text:'type: requires_action',w:216,hue:'peach'},
+        {text:'event_ids: 待响应动作',w:216,hue:'blue'}
+      ]}/>
+    </ArtifactWindow>
+    <ArtifactWindow x={53} y={295} w={330} h={139} title="内置 / MCP 工具待确认" hue="blue"><Caption x={218} y={353}>user.tool_confirmation</Caption><SlotTape x={75} y={379} cellH={34} cells={[
+        {text:'tool_use_id 关联原调用',w:284,hue:'blue'}
+      ]}/>
+    </ArtifactWindow>
+    <ArtifactWindow x={430} y={295} w={318} h={139} title="客户端自定义工具" hue="sage"><Caption x={589} y={353}>审批并执行后回传 custom_tool_result</Caption><SlotTape x={450} y={379} cellH={34} cells={[
+        {text:'custom_tool_use_id 关联请求',w:276,hue:'sage'}
+      ]}/>
+    </ArtifactWindow>
+    <Arrow points={[[218,230],[218,289]]}/>
+    <Arrow points={[[589,230],[589,289]]}/>
+    <Caption y={475}>先订阅后发送；处理完整事件后保存 ID，断线续接补读去重，普通消息不代确认</Caption>
   </>;
 }
 
 function Trace() {
   return <>
-    <Heading title="Trace要回答：哪个输入，促成哪次行动，改变什么事实" sub="时间顺序之外，还需Task、版本、身份和父子因果关系"/>
-    <Card x={45} y={120} w={180} h={70} title="Context Manifest" sub="本次模型实际看到什么" hue="blue"/>
-    <Card x={310} y={120} w={180} h={70} title="Model Decision" sub="Agent / Model / Harness版本" hue="lavender"/>
-    <Card x={575} y={120} w={180} h={70} title="Action与审批" sub="参数、身份、策略与范围" hue="peach"/>
-    <Arrow points={[[225,155],[310,155]]}/><Arrow points={[[490,155],[575,155]]}/>
-    <Card x={575} y={320} w={180} h={70} title="环境结果 / Artifact" sub="文件差异、测试、安全扫描" hue="yellow"/>
-    <Card x={310} y={320} w={180} h={70} title="Verifier与状态变更" sub="如何决定继续或完成" hue="sage"/>
-    <Card x={45} y={320} w={180} h={70} title="业务Outcome" sub="效果、成本与用户反馈" hue="blue"/>
-    <Arrow points={[[665,190],[665,320]]}/><Arrow points={[[575,355],[490,355]]}/><Arrow points={[[310,355],[225,355]]}/>
-    <Caption y={470}>保留错误、高风险和长尾样本；敏感原文分级脱敏并控制保留期</Caption>
+    <Heading title="沿因果链追到：哪份输入，促成哪次行动，改变哪个事实" sub="共同 Task、版本、身份与父子事件 ID，让跨模型、工具和环境的证据关联起来"/>
+    <ArtifactWindow x={53} y={115} w={694} h={309} title="Task Trace · 因果关联而非仅时间排序" hue="blue">
+      <StepBadge x={85} y={179} num={1}/>
+    <SlotTape x={113} y={160} cellH={36} cells={[
+        {text:'判断依据',w:154,hue:'blue'},
+        {text:'Agent / Model / Harness 版本与 Context Manifest',w:454}
+      ]}/>
+      <StepBadge x={85} y={230} num={2}/>
+    <SlotTape x={113} y={211} cellH={36} cells={[
+        {text:'行动产生',w:154,hue:'peach'},
+        {text:'Model Decision → Action → Policy / Approval',w:454}
+      ]}/>
+      <StepBadge x={85} y={281} num={3}/>
+    <SlotTape x={113} y={262} cellH={36} cells={[
+        {text:'真实影响',w:154,hue:'yellow'},
+        {text:'工具 / 环境 / 文件变化 / Artifact / 重试',w:454}
+      ]}/>
+      <StepBadge x={85} y={332} num={4}/>
+    <SlotTape x={113} y={313} cellH={36} cells={[
+        {text:'结果判断',w:154,hue:'sage'},
+        {text:'Verifier → 状态变化 → Outcome / 用户反馈',w:454}
+      ]}/>
+      <Caption y={395}>同时关联延迟、Token、费用与错误；敏感内容分级脱敏、控制保留</Caption>
+    </ArtifactWindow>
+    <Caption y={474}>记录可以采样，但错误、高风险与低频长尾任务的关联事实不能丢</Caption>
   </>;
 }
 
 function Evaluation() {
   return <>
-    <Heading title="两套门禁：一次任务合格，与下一版本值得上线" sub="比较版本时固定或披露模型、工具、环境、预算、重试和评分规则"/>
-    <DiagramZone x={45} y={120} w={310} h={285} title="Agent Harness内的Verifier" hue="sage">
-      <Card x={65} y={165} w={270} h={65} title="本次任务完成门禁" sub="产物与真实环境达到交付底线" hue="sage"/>
-      <Caption x={200} y={295}>补丁通过测试和安全扫描？</Caption><Caption x={200} y={360}>决定本次Task能否完成</Caption>
-    </DiagramZone>
-    <DiagramZone x={425} y={120} w={330} h={285} title="跨版本Evaluation Harness" hue="blue">
-      <Card x={445} y={165} w={290} h={65} title="多个样本公平运行与比较" sub="数据集、环境、预算、评分器一致" hue="blue"/>
-      <Tiny x={590} y={285} w={270} label="单步参数 / 轨迹风险成本 / 最终效果"/>
-      <Caption x={590} y={360}>寻找改进、退化与长尾风险</Caption>
-    </DiagramZone>
-    <Arrow points={[[355,260],[425,260]]} label="提供证据"/>
-    <Caption y={469}>人工偏好不是天然真值；昂贵发布评估器不必嵌入每次线上执行</Caption>
+    <Heading title="本次合格与下一版本更好，是两种不同的门禁" sub="Verifier 形成单次完成证据；Evaluation Harness 在一致条件下比较多个样本与版本"/>
+    <ArtifactWindow x={52} y={117} w={330} h={235} title="Agent Harness 内的 Verifier" hue="sage"><Card x={74} y={170} w={284} h={57} title="本次 Task 是否达到交付底线？" hue="sage"/>
+    <SlotTape x={74} y={269} cells={[
+        {text:'补丁',w:94,hue:'blue'},
+        {text:'测试扫描',w:94,hue:'sage'},
+        {text:'真实环境',w:94,hue:'yellow'}
+      ]}/>
+    </ArtifactWindow>
+    <ArtifactWindow x={430} y={117} w={318} h={235} title="跨版本 Evaluation Harness" hue="blue"><Card x={450} y={170} w={276} h={57} title="效果改进了吗，长尾退化了吗？" hue="blue"/>
+    <SlotTape x={450} y={269} cells={[
+        {text:'固定样本',w:92,hue:'yellow'},
+        {text:'预算环境',w:92,hue:'blue'},
+        {text:'评分规则',w:92,hue:'sage'}
+      ]}/>
+    </ArtifactWindow>
+    <SlotTape x={75} y={414} cells={[
+        {text:'单步：参数与证据',w:216,hue:'blue'},
+        {text:'轨迹：绕路、风险与成本',w:216,hue:'yellow'},
+        {text:'结果：质量与业务价值',w:216,hue:'sage'}
+      ]}/>
+    <Caption y={475}>只看结果漏掉危险路径，只看单步误伤有效探索；人工偏好也不是天然真值</Caption>
   </>;
 }
 
 function Patch({paused}:{paused:boolean}) {
+  const point=(x:number,y:number):[number,number,number]=>[(y-280)/25+(x-400)/(25*Math.sqrt(3)),(y-280)/25-(x-400)/(25*Math.sqrt(3)),0];
   return <>
-    <Heading title="错误审批要修权限机制，再验证没有伤害正常任务" sub="典型案例：用户同意生成草稿，被按工具名放行的策略误解为允许生产发布"/>
-    <Card x={45} y={115} w={200} h={70} title="Trace + Outcome" sub="发布被环境阻断，仍属越权事件" hue="peach"/>
-    <Card x={300} y={115} w={200} h={70} title="定位错误Policy" sub="只匹配工具名，没有校验审批范围" hue="yellow"/>
-    <Card x={555} y={115} w={200} h={70} title="最小Harness Patch" sub="拆change.create与production.deploy" hue="blue"/>
-    <Arrow points={[[245,150],[300,150]]}/><Arrow points={[[500,150],[555,150]]}/>
-    <Card x={555} y={315} w={200} h={75} title="绑定审批类型与对象" sub="版本、环境、身份与短时授权" hue="sage"/>
-    <Card x={300} y={315} w={200} h={75} title="失败 + 正常 + 对抗回归" sub="含合法发布，避免所有任务都卡审批" hue="blue"/>
-    <Card x={45} y={315} w={200} h={75} title="灰度或拒绝新版本" sub="安全、效果与成本一起检查" hue="lavender"/>
-    <Arrow points={[[655,185],[655,315]]}/><Arrow points={[[555,352],[500,352]]}/><Arrow points={[[300,352],[245,352]]}/>
-    <Arrow points={[[145,315],[145,185]]} label="新版本继续取证" animated paused={paused}/>
-    <Caption y={470}>缺事实修Context，环境错修契约，完成误判修Verifier；先证实根因再换模型</Caption>
+    <MetricStrip x={48} items={[{label:'失败事实',value:'草稿批准误当发布',tone:'peach'},{label:'根因定位',value:'策略只匹配名称',tone:'yellow'},{label:'修复位置',value:'Action 授权契约',tone:'sage'}]}/>
+    <Caption y={106}>发布被环境挡住仍是越权事件；补丁应修 Policy，不是再贴一句谨慎发布</Caption>
+    <IsoCubeBlock x={0} y={0} originX={150} originY={220} unit={25} dx={2} dy={2} title="失败轨迹" glyph="memory" spec="Context / Decision / Policy" tone="peach"/>
+    <IsoCubeBlock x={0} y={0} originX={400} originY={220} unit={25} dx={2} dy={2} title="最小修复" glyph="shield" spec="分开 change 与 deploy" tone="yellow"/>
+    <IsoCubeBlock x={0} y={0} originX={650} originY={220} unit={25} dx={2} dy={2} title="回归门禁" glyph="cpu" spec="失败 / 正常 / 合法 / 对抗" tone="sage"/>
+    <IsoFlow originY={280} unit={25} points={[point(197,236),point(352,236)]} active arrow paused={paused}/>
+    <IsoFlow originY={280} unit={25} points={[point(447,236),point(602,236)]} active arrow paused={paused}/>
+    <ArtifactWindow x={53} y={350} w={694} h={90} title="批准绑定与发布结果" hue="paper"><SlotTape x={75} y={395} cellH={31} cells={[
+        {text:'审批类型 / 对象版本',w:216,hue:'yellow'},
+        {text:'目标环境 / 短时授权',w:216,hue:'peach'},
+        {text:'灰度或拒绝 / 新版本取证',w:216,hue:'sage'}
+      ]}/>
+    </ArtifactWindow>
+    <IsoFlow originY={280} unit={25} points={[point(650,274),point(650,312),point(150,312),point(150,274)]} active arrow paused={paused} dashed/>
+    <StageLegend x={48} y={474} items={[{label:'诊断到受控新版本',color:'#f3d478'},{label:'继续采集任务证据',color:'#a6c8a3'}]}/>
   </>;
 }
 
 export const pages:IllustrationPages={
-  'llm-ch06-overview':[{label:'行动意图到发布生效的断层与六个可点击问题',render:(_paused,select)=><Index select={select}/>}],
+  'llm-ch06-overview':[{label:'行动授权执行核验与反馈的问题入口',canvas:'2d',render:(_p,s)=><Index select={s}/>}],
   'llm-ch06-action':[
-    {label:'已注册 当前披露 本次授权的三层收窄边界',render:()=> <Sets/>},
-    {label:'函数 Shell 远程委派转统一Action Request的内部字段',render:()=> <Request/>},
-    {label:'结果未知先查证 与Observation 状态Patch证据拆分',render:()=> <Result/>},
+    {label:'注册披露与本次授权逐层受控',canvas:'2d',render:()=> <Sets/>},
+    {label:'统一Action Request的具体漏洞变更字段',canvas:'2d',render:()=> <Request/>},
+    {label:'未知结果查证与Observation State证据分工',canvas:'2d',render:()=> <Result/>},
   ],
   'llm-ch06-capabilities':[
-    {label:'Function Calling MCP A2A在模型 Host 远程任务间的不同层次',render:()=> <Protocols/>},
-    {label:'change.create的输入输出契约 目录与网关分工',render:()=> <ToolContract/>},
-    {label:'独立远程任务最小委派 状态关联 结果验收结构',render:()=> <Remote/>},
+    {label:'Function Calling MCP A2A不同连接层次',canvas:'2d',render:()=> <Protocols/>},
+    {label:'change.create的Schema结构化回执与目录网关',canvas:'2d',render:()=> <ToolContract/>},
+    {label:'远程审计独立Loop的最小委派和状态验收',canvas:'iso',render:()=> <Remote/>},
   ],
   'llm-ch06-environment':[
-    {label:'环境契约的运行条件 资源生命周期与影响范围',render:()=> <Environment/>},
-    {label:'宿主Shell与隔离工作区的生产凭证 网络影响对照',render:()=> <Isolated/>},
-    {label:'短时凭证执行侧注入 与产物转存撤权销毁顺序',render:()=> <Secrets/>},
+    {label:'环境契约的镜像依赖身份资源与生命周期',canvas:'2d',render:()=> <Environment/>},
+    {label:'隔离副本到测试与生产不可达的执行边界',canvas:'iso',render:()=> <Isolated/>},
+    {label:'短时凭证执行侧注入及转存撤权清理',canvas:'2d',render:()=> <Secrets/>},
   ],
   'llm-ch06-control':[
-    {label:'身份 目标 参数 阶段风险共同决定ALLOW ASK DENY',render:()=> <Policy/>},
-    {label:'Preview Approve Commit Verify的对象版本与失败处置',render:()=> <Approval/>},
-    {label:'高优先级干预事件更新权威状态 与外部不可信数据边界',render:()=> <Steering/>},
+    {label:'具体主体对象阶段与风险决定ALLOW ASK DENY',canvas:'2d',render:()=> <Policy/>},
+    {label:'Preview Approve Commit Verify绑定版本与核验',canvas:'2d',render:()=> <Approval/>},
+    {label:'用户Steering与外部数据不同信任处理',canvas:'2d',render:()=> <Steering/>},
   ],
   'llm-ch06-interaction':[
-    {label:'Harness语义事件与按接收身份生成Channel安全视图',render:()=> <SemanticEvents/>},
-    {label:'AG-UI交换事件 A2UI受信组件声明式界面分层',render:()=> <UIProtocols/>},
-    {label:'QCA idle requires_action与两类工具响应关联方式',render:()=> <Resume/>},
+    {label:'面向任务的语义事件与身份脱敏视图',canvas:'2d',render:()=> <SemanticEvents/>},
+    {label:'A2UI真实微型审批界面和AGUI事件分层',canvas:'2d',render:()=> <UIProtocols/>},
+    {label:'QCA requires action与两类工具响应的关联',canvas:'2d',render:()=> <Resume/>},
   ],
   'llm-ch06-quality':[
-    {label:'上下文 模型决策 Action 环境 Verifier Outcome因果证据链',render:()=> <Trace/>},
-    {label:'单次任务Verifier与跨版本Evaluation的输入和判断边界',render:()=> <Evaluation/>},
-    {label:'错误审批根因定位 最小Policy修复 回归与发布证据闭环',render:paused=> <Patch paused={paused}/>},
+    {label:'从Manifest到Action环境和Outcome的因果链',canvas:'2d',render:()=> <Trace/>},
+    {label:'单次Verifier和跨版本Evaluation的三层评测',canvas:'2d',render:()=> <Evaluation/>},
+    {label:'草稿批准误作发布授权的Policy修复回归闭环',canvas:'iso',render:p=> <Patch paused={p}/>},
   ],
 };
+for (const group of Object.values(pages)) for (const page of group) {
+  const draw=page.render;
+  page.render=(paused,select)=><g className="golden-ch06"><style>{`.golden-ch06 path[marker-end]{filter:none}.golden-ch06 text[font-size="10.5"],.golden-ch06 text[font-size="10.8"],.golden-ch06 text[font-size="11"],.golden-ch06 text[font-size="11.2"]{font-size:11.5px}`}</style>{draw(paused,select)}</g>;
+}

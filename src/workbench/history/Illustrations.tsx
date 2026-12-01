@@ -1,11 +1,42 @@
-import {useState} from 'react';
-import type {SceneRendererProps} from '../types';
-import {ReadingSurface} from '../ReadingSurface';
-import {IllustrationCanvas} from '../IllustrationPrimitives';
-import {authoredChapters} from './data';
-import {T,Line,Rect,Person,House,Boat,gold,sage,blue} from './Ink';
-import {plates1} from './Plates1';import {plates2} from './Plates2';import {plates3} from './Plates3';import {plates4} from './Plates4';
-import {plates5} from './Plates5';import {plates6} from './Plates6';
+import type { SceneRendererProps } from '../types';
+import { IllustrationCanvas, Card } from './shared';
+import { authoredChapters } from './data';
+import { prefacePages } from './preface';
+import { pages as chapter01 } from './chapters/ch01';
+import { pages as chapter02 } from './chapters/ch02';
+import { pages as chapter03 } from './chapters/ch03';
+import { pages as chapter04 } from './chapters/ch04';
+import { plates2 } from './Plates2';
+import { plates3 } from './Plates3';
+import { plates4 } from './Plates4';
+import { plates5 } from './Plates5';
+import { plates6 } from './Plates6';
 import './history.css';
-const plates={...plates1,...plates2,...plates3,...plates4,...plates5,...plates6};
-export function HistoryScene({scene,stepIndex,onSelectLesson}:SceneRendererProps){const[zoom,setZoom]=useState(false);const guide=scene.startsWith('hi-guide-')?Number(scene.replace('hi-guide-',''))-1:-1;const c=authoredChapters[guide];const body=scene==='hi-preface'?<><T x={65} y={55} size={22}>公元 1000 年前后：世界同时在生活</T><Line p="M125 100H710"/>{['900','1000','1100'].map((a,i)=><T key={a} x={170+i*240} y={90}>{a}</T>)}<Rect x={310} y={135} w={300} h={42} fill={gold}/><T x={335} y={162}>东亚：北宋与辽并立</T><Rect x={170} y={205} w={440} h={42} fill={sage}/><T x={190} y={232}>南亚：朱罗与印度洋港口</T><Rect x={170} y={275} w={440} h={42} fill={blue}/><T x={190} y={302}>东地中海：拜占庭的城市与海路</T><Boat x={155} y={390} label="港口"/><Person x={365} y={380}/><House x={580} y={350} label="城与田野"/></>:c?<><T x={65} y={52} size={20}>{c.hook}</T>{c.doors.map((d,i)=><g key={d} role="button" tabIndex={0} aria-label={d} className="hi-door" onClick={()=>onSelectLesson?.(c.sections[i].id)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();onSelectLesson?.(c.sections[i].id)}}}><Rect x={75} y={100+i*113} w={650} h={86} fill={[gold,sage,blue][i]}/><T x={105} y={150+i*113} size={18}>{d}</T><T x={680} y={150+i*113} size={22}>→</T></g>)}<T x={400} y={468} anchor="middle" size={13}>选一个问题，走进具体的人与物</T></>:plates[scene]?.(stepIndex);return <div className="wb-illustration hi-scene" data-hi-scene={scene} data-hi-page={stepIndex}><button className="hi-canvas-zoom" type="button" aria-pressed={zoom} onClick={()=>setZoom(!zoom)}>{zoom?'收起放大':'放大图解'}</button><ReadingSurface className={`hi-viewport ${zoom?'hi-viewport--zoom':''}`} panX={zoom} label="世界历史图解"><IllustrationCanvas label={c?.hook??scene}>{body}</IllustrationCanvas></ReadingSurface></div>}
+
+const goldenPages = { ...prefacePages, ...chapter01, ...chapter02, ...chapter03, ...chapter04 };
+// Chapters 05–18 retain their own existing drawings until their separate batches migrate.
+const legacyPages = { ...plates2, ...plates3, ...plates4, ...plates5, ...plates6 };
+
+export function HistoryScene({scene,stepIndex,paused,onSelectLesson}:SceneRendererProps) {
+  const page=goldenPages[scene]?.[stepIndex];
+  const guide=scene.startsWith('hi-guide-')?Number(scene.slice(9))-1:-1;
+  const chapter=authoredChapters[guide];
+  const body=page? page.render(paused??false,onSelectLesson)
+    :chapter? <>
+      <text x={52} y={49} fontSize={21} fontWeight={800}>{chapter.hook}</text>
+      {chapter.doors.map((question,index)=><Card
+        key={question}
+        x={52} y={111+index*112} w={696} h={82}
+        title={question}
+        sub={chapter.sections[index].title}
+        hue={(['yellow','sage','blue'] as const)[index]}
+        onClick={()=>onSelectLesson?.(chapter.sections[index].id)}
+      />)}
+      <text x={400} y={476} textAnchor="middle" fontSize={13}>选一个问题，走进具体的人与物</text>
+    </>:legacyPages[scene]?.(stepIndex);
+  return <div className="wb-illustration hi-scene" data-hi-scene={scene} data-hi-page={stepIndex}>
+    <IllustrationCanvas label={page?.label??chapter?.hook??scene}>
+      <g className={page?'hi-golden':undefined}>{body}</g>
+    </IllustrationCanvas>
+  </div>;
+}
