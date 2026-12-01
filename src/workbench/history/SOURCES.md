@@ -1,6 +1,6 @@
 # 图解历史：编辑来源与判断范围
 
-核对日期：2026-12-01。本文件供维护者复核，不进入读者界面。6 篇 18 章均已开放：18 个导读、54 个核心小节、162 页正文，另有 3 页前言，共 183 页。当前黄金原语迁移已完成前言与 01—08 章，其余章节保留既有内容，分批迁移。文字为重新撰写的普及叙述，不逐句翻译来源。
+核对日期：2026-12-01。本文件供维护者复核，不进入读者界面。6 篇 18 章均已开放：18 个导读、54 个核心小节、162 页正文，另有 3 页前言，共 183 页。当前黄金原语迁移已完成前言与 01—12 章，其余章节保留既有内容，分批迁移。文字为重新撰写的普及叙述，不逐句翻译来源。
 
 ## 第一篇：比较的工具（01—03）
 
@@ -81,3 +81,42 @@
 | `hi-household` 借贷文书 | [Met: Cuneiform Texts, Volume I](https://resources.metmuseum.org/resources/metpublications/pdf/Cuneiform_Texts_in_The_Metropolitan_Museum_of_Art_Volume_I_Tablets_Cones_and_Bricks_of_the_Third_.pdf)、[Emory: Silver loan tablet and envelope](https://collections.carlos.emory.edu/objects/31907/cuneiform-tablet-and-envelope-with-old-babylonian-contract-f) | 古巴比伦大麦借贷和带罚则的银借贷有文书依据。画借贷的当前用途、未来偿还与违约风险，不编借款人、利率、金额或统一处罚。Emory 页面正文需要 JS 校验，使用可见馆藏标题，不延伸其未核验条款。 |
 
 粮仓损耗采用同一粮袋的保存状态变化，不设损耗百分比，不把绘图颗粒数当实收粮额。海岸依旧来自 Natural Earth：海湾与安纳托利亚—苏萨地图从同一投影裁切，不加入现代国家边界。地图中的联系线与历史政权边界分开处理。
+
+
+## 黄金迁移 C：09—12 章的新增核验（2026-12-01）
+
+保留每章既有的三个历史问题与稳定小节 ID；不用虚构人物或替代故事补充内容。下列核对用于限定实物、日期和地理关系；解释性院落、粮车、田野与作坊切面不对应某个未查证的遗址平面，也不提供虚构的人数、费用和比例。
+
+### 09：信仰、思想与共同体
+
+- 大都会博物馆，[Model Ear of Ramessumerysutekh](https://www.metmuseum.org/art/collection/search/549526)。核对新王国拉美西斯时期、约前 1300—1200 年、石制耳模型及祈祷得到倾听的关联。图保留耳形轮廓与用途，不把它说成已证实的耳疾治愈记录；王权纪念物与私人祈愿分开取证，不假定所有寺庙是同一种经济组织。
+- Smithsonian National Museum of Asian Art，[Buddha](https://asia.si.edu/glossary/buddha/)。核对 buddha 的“觉醒者”含义。佛陀与觉者并列展示音译/义释的选择，不虚构成三个先后阶段；口授、笔录、校勘表达团队分工，不声称所有译场均有完全相同的流程。
+- Michelle C. Wang、Xin Wen、Susan Whitfield，[Buddhism and Silk](https://www.metmuseum.org/fr/met-publications/wangwenwhitfield-metropolitan-museum-journal-v-55-2020)。期刊论文及可检索 PDF 段落核对于阗—敦煌佛教图像、题记与供养关系；全文 PDF 抓取受文件大小限制，未冒称此次逐页读取。洞窟图是图像/题记/供养关系的空间切片，不冒充某号洞窟壁画复原，不转写不存在的题记。
+- UNESCO，[Egyptian Hajj Road](https://whc.unesco.org/en/tentativelists/6028)。核对开罗朝觐陆路经西奈、亚喀巴并沿阿拉伯半岛西侧南行，以及井泉、补给和驿站的重要性。路线按海陆方位画廊道，不宣称跨越各时代的唯一固定道路；不把红海画成可直穿的陆路。
+- 补充核对 [Hajj](https://www.islam.museum/en/practice/hajj/) 的商队、护送与食水设施。接待院落表达食宿、学习、捐赠和管理的关系，不指称某一建筑拥有全部这些房间。信仰联系与政治竞争分开讲，不按宗教标签直接推定和平或战争。
+
+### 10：陆路、海路与迁徙
+
+- 大都会博物馆，[Trade and Travel](https://www.metmuseum.org/pt/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-seven/chapter-one/trade-and-travel)。核对陆海多条道路、贸易节点与人员往来。塔里木绿洲图定位喀什、阿克苏、龟兹、吐鲁番、敦煌、于阗、尼雅、且末与米兰；南北两组通路贴近绿洲，沙漠椭圆仅表示腹地补给稀少，不作沙漠精确边界，不混称所有节点各时代都同等繁荣。
+- International Dunhuang Programme，[Sogdian Ancient Letter 3](https://idp.bl.uk/collection/21B7971EF80B4C37B654D88A40D3A556/)、[IDP newsletter 20](https://idp.bl.uk/references/IDP20/)、[Autumn 2013](https://idp.bl.uk/newsletters/autumn-2013/)。核对敦煌以西发现的粟特古信札、商业/政治动荡/家庭处境；采用稳健的“4 世纪”，没有强行把所有书信定为同一天。信面短线只表现纸上文字的分布，不伪造粟特文转写或引语。Smithsonian Sogdian Ancient Letters 页面访问被拒，未把搜索摘要当完整阅读。
+- NOAA National Weather Service，[Monsoon Information](https://www.weather.gov/twc/MonsoonInfo)。核对北印度洋冬季东北风、夏季西南风的方向；箭头指向风吹往的方向，标题说明风名来自风的来向。不把大陆南北所有海域和所有月份都简化成完全同步的季风，也不虚构通用出航日期。
+- 海域节点按基尔瓦、亚丁、卡利卡特的实际经纬度落点；从东非绕非洲之角与阿拉伯海相连，不让海路穿过阿拉伯半岛。航路表达接力联系，不声称历史上每船都经同一串港口。
+- British Museum，[Arab World teaching resource](https://www.britishmuseum.org/sites/default/files/2019-09/Arab_World_Resource_Web.pdf)，拉吉浮雕材料；博物馆 [Siege of Lachish in 3D](https://www.youtube.com/watch?v=CcLwoa19kLw)。核对前 701 年亚述攻陷拉吉与被迁人群的王室浮雕。画面明确早于中世纪商路，不把迁牧、侨居和强制迁移拼成同时发生的单一事件；家户/车具是浮雕主题的简化，不编造被迁者姓名、总数和对话。
+
+### 11：网络中的区域国家
+
+- Cambridge University Press，[The Fragility of Peace](https://www.cambridge.org/core/journals/journal-of-chinese-history/article/fragility-of-peace-song-chinas-northwestern-frontier-and-erosion-of-the-chanyuan-paradigm-in-the-mideleventh-century/AF2F19A32A23ED0F304C3DE814851A3F) 及 [Brill 研究论文](https://brill.com/downloadpdf/journals/joch/1/2/article-p335_8.pdf)。核对 1004 年战争后的 1005 年澶渊之盟，以及需要持续维护的稳定关系。共同尺展示辽 916 年建国号契丹至 1125 年、北宋 960—1127 年；916 与前身 907 的不同记年在此前来源段已区分。年度区间等宽，不能把色带中心当作起始年。没有加入未经核对的岁币数量或以支出单项评价条约。
+- Smithsonian National Museum of Asian Art，[Chola Dynasty](https://asia-archive.si.edu/learn/india-shiva-nataraja-lord-of-the-dance/chola-dynasty/) 与大都会 [Southern South Asia, 1000–1400](https://www.metmuseum.org/toah/ht/07/sss.html)。核对卡韦里三角洲、寺庙与王权/地方网络、向东南亚的海上联系。河口图表达农业与地方组织的关系，不冒称精确三角洲河道或某座寺庙落成日期。
+- Oxford University Press，[Srivijaya](https://academic.oup.com/book/39071/chapter-abstract/338392642) 及上述 Met 年代框架，核对 1025 年朱罗袭击与室利佛逝其后的持续影响。只据远征确认海上打击能力，不外推永久吞并；商人组织、军事到达与治理边界分别判断。孟加拉湾—马六甲海峡路线绕过半岛，不套现代国界。
+- 大都会博物馆，[The Trans-Saharan Gold Trade, 7th–14th Century](https://www.metmuseum.org/essays/the-trans-saharan-gold-trade-7th-14th-century)。核对西吉尔马萨、盐金交换、绿洲驼运、中世纪加纳与马里等节点，以及 1324 年曼萨·穆萨朝觐。加纳核心区域标在今毛里塔尼亚/马里一带；另标今天加纳的海岸位置用于辨名，不绘政治边界。没有把阿拉伯作者都当到场目击者，也没有采用人口/黄金总量等争议大数。廷巴克图作为后来的发展讲述，不把全部繁荣压在 1000 年一刻。
+
+### 12：技术、战争与政治重组
+
+- 粮食、饮水、牲畜、道路、采购/征发和驻军分散，是既有军事后勤命题的结构展开。草原骑兵说明换乘马匹、水草、训练和地形限制，不给统一马匹数、补给半径或跨环境必胜排名。火药传播讨论原料、匠人与组织，不列配方比例、制造步骤或虚构的单线发明链。
+- Royal Armouries，[2012–13 Annual Report](https://royalarmouries.org/sites/default/files/2023-06/2012_13_Royal_Armouries_Final.pdf)，PDF 第 64 页（印刷页 60）馆藏说明：为 Mehmet II 于 1464 年制作的巨型青铜炮、分两段铸造。图只采用年份、材质和两段结构；不同公开记录重量口径有差别，未加入重量、长度、射程或“最早火炮”断言。器物没有被错误放进 1453 年围城，也没有虚构该炮独自引发全部防御革新。
+- 大都会博物馆，[Safe Conduct Pass (Paiza) with Inscription in Phakpa Script](https://www.metmuseum.org/art/collection/search/39624)。核对晚 13 世纪、圆形铁制银嵌、八思巴字和权威命令的关系；图保留圆形牌身与悬挂部，不把它画成长条木牌。浅色线表现铭文的纵向分布，不是可转写的伪造字文。不能仅凭器物推定每位商人都享有相同权利或任何路段绝对安全。
+- 大都会博物馆，[The World of Khubilai Khan](https://www.metmuseum.org/exhibitions/listings/2010/khubilai-khan)、[The Legacy of Genghis Khan](https://www.metmuseum.org/exhibitions/listings/2002/genghis-khan)。核对元朝、伊儿汗国的不同政治区域及工艺/人员联系。区域点只定位大致空间，不涂固定帝国疆域，不把工艺交流等同自愿迁移，也不以单一繁荣或破坏概括全部地区。地方官、赋税、合作与抗拒的组合保留差异，不编造统一通行制度或税制。
+
+### 制图与阅读边界
+
+所有海岸取同一地理数据的区域裁切，城市经纬度投影保持一致；裁切边界不是海岸或古代政治边界。陆上路线表达经由节点的廊道，海路绕真实陆地，均不构成精确历史道路测绘。器物采用官方手绘容器承载轮廓与结构，不拼造馆藏照片，不仿写无法核对的铭文。每页直接呈现年代与地点；不把跨世纪的教学比较误画成同一现场。

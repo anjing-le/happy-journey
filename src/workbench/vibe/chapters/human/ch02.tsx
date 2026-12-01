@@ -403,7 +403,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "vc-flex",
-    title: "一排按钮为什么挤坏",
+    title: "一排按钮被挤坏",
     scene: "vc-flex",
     steps: [
       step(
