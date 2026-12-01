@@ -1,0 +1,17 @@
+{
+  "pages": 43,
+  "chapters": 4,
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 860,
+      "height": 720
+    }
+  ],
+  "metadataIssues": [],
+  "geometryPagesWithIssues": 0,
+  "scope": "Static SVG; runtime integration pending root verification"
+}
