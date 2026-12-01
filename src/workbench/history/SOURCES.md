@@ -1,6 +1,6 @@
 # 图解历史：编辑来源与判断范围
 
-核对日期：2026-12-01。本文件供维护者复核，不进入读者界面。6 篇 18 章均已开放：18 个导读、54 个核心小节、162 页正文，另有 3 页前言，共 183 页。当前黄金原语迁移已完成前言与 01—15 章，其余章节保留既有内容，分批迁移。文字为重新撰写的普及叙述，不逐句翻译来源。
+核对日期：2026-12-01。本文件供维护者复核，不进入读者界面。6 篇 18 章均已开放：18 个导读、54 个核心小节、162 页正文，另有 3 页前言，共 183 页。当前黄金原语迁移已完成前言与 01—18 章，全部 183 页由独立分章模块注册。文字为重新撰写的普及叙述，不逐句翻译来源。
 
 ## 第一篇：比较的工具（01—03）
 
@@ -160,3 +160,37 @@
 - Bank of Ghana，[Evolution of Currency](https://www.bog.gov.gh/bank-notes-coins/evolution-of-currency-in-ghana/)、[About the Bank](https://www.bog.gov.gh/about-the-bank/)。核对 1958 年加纳镑、1965 年 7 月引入塞地；1957 年独立与货币更替分别列出。没有把 1965 年塞地和后来的新塞地/2007 年重定值混同，也不由发行货币推出已经经济独立。教育、基础设施、贸易/债务与分配讲的是新国家面对的资源问题，不杜撰某年的加纳预算或债务规模。
 
 海岸、城市与路线继续使用同一地理坐标系；区域裁切不等于古代/现代政治疆界。生产链、家户、供水与铁路图解释结构，不给没有来源支持的比例。年代明确的节点与跨地区的一般关系分开标示，不把所有事件压为一个同时发生的现场。
+
+
+## 黄金迁移 E：16—18 章及全书收尾（2026-12-01）
+
+本批只重制普通人一生、知识宗教技术、疾病生态环境三章，并清理已失去运行依赖的 Ink 与 Plates1—6。前言与 01—15 内容保持封板。part1—6 保留为最初历史命题底料，但运行目录与右栏只从独立章节的 lessons 注册，不再回退生成通用图或旧文案。
+
+### 16：普通人的一生
+
+- 三种主食图比较面包、米饭、玉米饼的原料加工、用水与燃料条件，不将它们冒充同年、同阶层或某个文明的统一标准餐。辣椒由美洲向各地传播采用 [Smithsonian 原始研究存档](https://repository.si.edu/items/afbe631c-7742-45ec-b210-2f0135e8b08c)（Perry et al., 2007, Science, doi:10.1126/science.1136914）；图没有虚构最早传入某地的年份、全世界同步食用或固定单线传播路线。
+- 大都会博物馆，[Model Bakery and Brewery from the Tomb of Meketre](https://www.metmuseum.org/art/collection/search/544258)。核对约前 1981—1975 年，谷物捣碎、磨粉、拌和、面包/酿酒工序及不同劳动者；图只取磨制与炉火关系，不复制完整工场平面或模型人物数量。明确这是王室管家墓中的模型，不把精英供养工场直接当作各地普通家庭的现场调查。
+- UK Parliament Commons Library，[A short history of apprenticeships in England](https://commonslibrary.parliament.uk/research-briefings/cbp-11963/)。核对 1563 年工匠法与七年学徒期。区分学习技能与能否进入职业，不将英格兰规则扩成全球统一安排，也不声称每个人实际都完成相同期限。
+- University of Pennsylvania Museum，[Abydos birth brick discovery](https://penntoday.upenn.edu/news/penn-museum-archaelogists-uncover-3700-year-old-magical-birth-brick-mayors-residence-just-outsi)。采用考古发掘者对中王国阿拜多斯彩绘泥砖、生产姿势与保护图像的说明。新闻使用约 3,700 年口径，图只标中王国时期，不硬推一个精确公元前年份；母婴图解释保护愿望，不宣称是一件治疗有效性的证据，不作医学操作指引。
+- British Museum，[workmen’s absence ostrakon, EA5634](https://www.britishmuseum.org/collection/object/Y_EA5634)，及博物馆发布到 [Google Arts & Culture](https://artsandculture.google.com/asset/limestone-ostrakon-with-a-register-of-workmen-s-absences/NQH9qIBqeBg6Pg?hl=en) 的完整对象说明。核对代尔麦地那、第 19 王朝、工人人名/日期/缺勤原因的记录；正文网页抓取为 403，采用可读馆方说明，不假称直接访问成功。馆方约前 1250 年标签与拉美西斯二世第 40 年换算存在近似口径，图不硬算精确年；不抄人数、工作天数或伪造具体人名。生病记录不直接证明家庭收入归零，图要求另查供给、照料与互助。
+- [The Ambiguities and Vagaries of Popular Control](https://academic.oup.com/jsh/article/58/1/144/7731680) 的原始历史研究，及 [1601 年条文的档案文集扫描](https://www.niph.go.jp/toshokan/koten/Britain/PDF/100716580007.pdf)。采用教区筹集经费、监督/组织贫困者救济与工作的关系。没有把 1662 年《定居法》的具体规定提前套到 1601 年，也未把教区救济写成现代普遍社会保险。亲属、财产、慈善与公共救济是共同考察的不同关系，不凭一条法令断言人人得到照顾。
+
+### 17：知识、宗教与技术
+
+- 材料图分辨泥板、纸草、羊皮、纸的制作与保管，不画成前一种被后一种一次替代的升级链；各载体曾长期并存。纸面与纹理只说明物理结构，不伪造一份可转写的古代文书。
+- British Library/International Dunhuang Programme，[Diamond Sutra](https://idp.bl.uk/references/DiamondSutra/) 及既有馆藏记录。核对 868 年、纸上雕版印卷、图文和题记、鸠摩罗什译本关系。676 年抄卷与 868 年印卷区别保留在底料，LoC 既有链接此次抓取返回 403，本批不引用其未核验细节。雕版与活字图解释整页固定、字粒可重排的制作关系，不把印卷说成活字，也不将所有活字发明归给单一地区。字粒字母是结构对照，不标为任何特定古印本的文字。
+- Library of Congress，[On Anatomical Procedures](https://www.loc.gov/item/2021667272/)、University of Manchester，[Galen, On the Usefulness of the Parts](https://www.digitalcollections.manchester.ac.uk/view/MS-ARABIC-00780/14)。核对侯奈因参与希腊医学的叙利亚语/阿拉伯语工作。LoC，[Canon of Medicine](https://www.loc.gov/item/2021667332/)、Encyclopaedia Iranica，[Avicenna’s influence in the West](https://www.iranicaonline.org/articles/avicenna-xiii/)，核对伊本·西那的阿拉伯语《医典》及 12 世纪杰拉德拉丁译本。两行明确是不同著述与路径，不把每本书都画成希腊—叙利亚—阿拉伯—拉丁四次直接传译；新著作与译本分别辨认。
+- 大都会博物馆，[Astrolabe of ‘Umar ibn Yusuf](https://www.metmuseum.org/art/collection/search/444408)，690 AH/1291 CE，也门，黄铜制。馆藏说明直接提到制作者的科学著作、保存于开罗的亲笔著作及教师制作能力认证；图据此把手艺训练与书面传授并列，不虚构师徒对话或技能测试成绩。
+- Oxford Cabinet，Philipp Nothaft，[The Astrolabe](https://www.cabinet.ox.ac.uk/astrolabe)。核对母盘、地平线板、可动星标网盘与背面照准部件，及投影/观测/时间计算关系；不同地方需要匹配当地纬度。图保留器物分层与使用边界，不制造假刻度数据、星位或具体一次观测结果。指南针、船体、海图、资金和港口讲整套航海能力，不宣称一种仪器单独导致全部远航。
+- 印刷用途和器物维护回到既有知识体系：经典/历书/商业/政治文字面向不同需求，修订与维修受用户和工匠推动。未虚构某件经典/历书的发行量、审查案或具体技术效率统计。
+
+### 18：疾病、生态与环境
+
+- Spyrou et al. (2022)，[The source of the Black Death in fourteenth-century central Eurasia](https://www.nature.com/articles/s41586-022-04800-3)。核对今吉尔吉斯斯坦北部墓地、1338—1339 年墓碑疫病记载与鼠疫耶尔森菌古 DNA 的相互联系。图不把遗传联系外推为一支已被完整定位的商队路线，也不据一处病原材料宣称所有地区的媒介和死亡比例一致。中亚—黑海—地中海虚线只连接观察区域/交通廊道，不涂政治疆域。
+- CDC Emerging Infectious Diseases 历史研究，[quarantine history PDF](https://stacks.cdc.gov/view/cdc/15650/cdc_15650_DS1.pdf)；Gensini et al. 相关制度史及 [Postgraduate Medical Journal 研究](https://academic.oup.com/pmj/article/96/1140/633/6959045)。核对 1377 年拉古萨对疫区来客采用 30 天停留/隔离安排及接触、食物送入的规则。没有把 1377 年误写成一开始就是 40 天，也没有把近现代病原知识、口罩或全国封城制度搬进这个案例；港口图解释停留关系，不冒充岛屿和设施的测绘复原。
+- UK National Archives，[Plague](https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/early-modern/plague/)、Yale Avalon，[Statute of Laborers, 1351](https://avalon.law.yale.edu/medieval/statlab.asp)。核对 1349 年条例之后的 1351 年法令、试图按旧工资限制劳动者与流动的方向。法令目标、执行能力和实际工资变化分别讲，未把一条法令当作已经成功压住所有人的报酬，也未把全欧洲几百年的劳动关系压成同年一种结果。
+- Taylor et al. (2023)，[Early dispersal of domestic horses into the Great Plains and northern Rockies](https://doi.org/10.1126/science.adc9691)。核对 Paa’ko（新墨西哥）、Blacks Fork（怀俄明）、Kaw River（堪萨斯）等材料，及最迟 17 世纪前半叶的本地饲养、护理和运输使用。图只标观察点，不虚构每匹马的唯一迁移线，也不把全美洲同步化。Smithsonian NMAI，[A Song for the Horse Nation](https://americanindian.si.edu/explore/exhibitions/item?id=905) 补充原住民长期文化与社会联系；不照搬旧展览“1493 年西半球第一批马”的绝对说法，因为更早北大西洋岛屿的历史存在不同范围。
+- 土地开垦、商品需求、植被/水土与维护的图解释长期反馈。植被与作物图形数不对应生态统计；未将梯田定为某个未核验遗址，也未声称维护能消除全部侵蚀风险。缺雨先定位作物、地区、季节，再接上库存、运输和分配，不造一个具体却没有来源的气候灾害故事。
+- Amartya Sen，[Ingredients of Famine Analysis](https://academic.oup.com/qje/article-abstract/96/3/433/1881025)、[Food, Economics, and Entitlements](https://doi.org/10.1093/acprof:oso/9780198286356.003.0002) 及 1945 年 [Famine Inquiry Commission, Bengal report](https://indiaofthepast.org/sites/indiaofthepast.org/files/pdf/1940s/bengalfamine/ficreportpart1.pdf)。采用 1943 年孟加拉米价、收入与部分职业群体购买力的差异，粮食总量与家庭获取同时研究。没有把有粮等同全省粮源从未下降，没有用未核对的价格指数/死亡总数作图，也不抹去产量、战争和分配机制之间的学术讨论。
+
+全书海岸由同一地理数据投影与区域裁切，未套现代国家边界解释古代文明。物理工序、器物与身份材料尽量各用其适合的图型；地图、时间、材料与人的具体行动共同支撑解释，没有增加容量百分比、伪遥测或没有数据含义的小球动画。
