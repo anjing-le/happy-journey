@@ -1,6 +1,16 @@
 {
-  "pages": 43,
-  "chapters": 4,
+  "date": "2026-12-02",
+  "chapters": 8,
+  "pages": 83,
+  "newChapters": [
+    "05",
+    "06",
+    "07",
+    "08"
+  ],
+  "newPages": 40,
+  "sourceJumpTargets": 32,
+  "metadataIssues": [],
   "viewports": [
     {
       "width": 1440,
@@ -11,7 +21,18 @@
       "height": 720
     }
   ],
-  "metadataIssues": [],
+  "geometryChecks": 166,
   "geometryPagesWithIssues": 0,
-  "scope": "Static SVG; runtime integration pending root verification"
+  "officialFontOrder": true,
+  "humanContactSheetsInspected": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "builds": {
+    "baseHappyJourney": "passed",
+    "baseRoot": "passed"
+  },
+  "scope": "Static SVG and type/build checks; real music route integration pending root verification"
 }

@@ -148,7 +148,7 @@ export const lessons: Lesson[] = [
           { label: "可演奏", text: "每条线都要检查音域、跳进、呼吸与指法。" },
         ],
         takeaway: "先确定要独立还是要融合，再逐条唱声部、检查跳进与交叉。",
-        anchor: "回听声音关系",
+        anchor: "追踪和声去向",
       },
     ],
   },

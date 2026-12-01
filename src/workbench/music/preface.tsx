@@ -41,11 +41,11 @@ export const lesson: Lesson = {
     },
     {
       title: "从现在最困惑的一件事开始",
-      lead: "每条路线都先看具体结构，再把规律带回耳朵。",
+      lead: "从声音到合奏，每条路线都把规律带回实际音乐。",
       points: [
         { label: "认声音", text: "从波形和频谱分清高低、强弱与音色。" },
         { label: "稳时间", text: "从身体拍点接到谱面的时值与分组。" },
-        { label: "听关系", text: "从音程与中心，走到和弦配置和声部。" },
+        { label: "听关系", text: "从旋律与和声，走到结构、练习与共同表达。" },
       ],
       takeaway: "挑一条问题路线连读三页，再用一段熟悉旋律尝试复述。",
       anchor: "开始声音之旅",
@@ -179,70 +179,84 @@ function Routes({ select }: { select?: SelectLesson }) {
   return (
     <>
       <Heading
-        title="带着你真正想听明白的问题进去"
-        sub="四条入口互相连接，也可以随时从左侧目录换路线"
+        title="从一个真实疑问出发，再把整条关系接起来"
+        sub="从声音与时间，走到创作与共同演奏"
       />
       <Card
         x={58}
-        y={118}
+        y={109}
         w={318}
-        h={104}
-        title="为什么同一个音名有不同音色？"
+        h={62}
+        title="同一个音名，为什么音色不同？"
         hue="blue"
         onClick={select ? () => select("mu-01-pitch") : undefined}
       />
       <Card
         x={424}
-        y={118}
+        y={109}
         w={318}
-        h={104}
-        title="音都对了，为什么总是合不齐？"
+        h={62}
+        title="音都对了，为何还是合不齐？"
         hue="yellow"
         onClick={select ? () => select("mu-02-beat") : undefined}
       />
       <Card
         x={58}
-        y={290}
+        y={193}
         w={318}
-        h={104}
-        title="换个高度唱，还能认出原曲吗？"
+        h={62}
+        title="换个高度唱，还能认出原曲？"
         hue="sage"
         onClick={select ? () => select("mu-03-interval") : undefined}
       />
       <Card
         x={424}
-        y={290}
+        y={193}
         w={318}
-        h={104}
-        title="和弦相同，为什么伴奏差很多？"
+        h={62}
+        title="和弦相同，为何伴奏差很多？"
         hue="lavender"
         onClick={select ? () => select("mu-04-chord") : undefined}
       />
-      <Arrow
-        points={[
-          [380, 171],
-          [419, 171],
-        ]}
+      <Card
+        x={58}
+        y={277}
+        w={318}
+        h={62}
+        title="这一下响完，为何还想往下听？"
+        hue="peach"
+        onClick={select ? () => select("mu-05-function") : undefined}
       />
-      <Arrow
-        points={[
-          [217, 227],
-          [217, 283],
-        ]}
+      <Card
+        x={424}
+        y={277}
+        w={318}
+        h={62}
+        title="很多乐器，为何反而听不清？"
+        hue="blue"
+        onClick={select ? () => select("mu-06-texture") : undefined}
       />
-      <Arrow
-        points={[
-          [583, 227],
-          [583, 283],
-        ]}
+      <Card
+        x={58}
+        y={361}
+        w={318}
+        h={62}
+        title="看懂以后，怎样让耳朵与手跟上？"
+        hue="sage"
+        onClick={select ? () => select("mu-07-aural") : undefined}
       />
-      <Arrow
-        points={[
-          [380, 342],
-          [419, 342],
-        ]}
+      <Card
+        x={424}
+        y={361}
+        w={318}
+        h={62}
+        title="怎样把自己的想法一起演出来？"
+        hue="lavender"
+        onClick={select ? () => select("mu-08-create") : undefined}
       />
-      <Caption y={461}>先分开看见机制，再把声音放回连续的音乐里</Caption>
+      <Caption y={470}>
+        每条入口都能连向完整主线：看见机制，再带回耳朵与动作
+      </Caption>
     </>
   );
 }
@@ -252,7 +266,7 @@ export const pages: IllustrationPages = {
     { label: "从听觉直觉拆出声音时间与关系三层", render: () => <Listen /> },
     { label: "音乐横向声部与纵向同时关系的坐标", render: () => <Dimensions /> },
     {
-      label: "四条真实可跳转的音乐学习路线",
+      label: "八条真实可跳转的音乐学习路线",
       render: (_p, s) => <Routes select={s} />,
     },
   ],
