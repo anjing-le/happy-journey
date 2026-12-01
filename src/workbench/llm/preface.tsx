@@ -84,7 +84,7 @@ function BookOverview({onSelectLesson}:{onSelectLesson?:SelectLesson}) {
     <Card x={530} y={370} w={230} h={70} title="让行为可见、权限有界" sub="治理篇 · 13–16" hue="peach" active onClick={()=>onSelectLesson?.(firstLesson(13)!)}/>
     <Card x={40} y={250} w={230} h={70} title="从轨迹找到问题并改进" sub="调优篇 · 17–24" hue="yellow" active onClick={()=>onSelectLesson?.(firstLesson(17)!)}/>
     <Card x={40} y={370} w={230} h={70} title="用一线案例检验取舍" sub="实践篇 · 25–29" hue="blue" active onClick={()=>onSelectLesson?.(firstLesson(25)!)}/>
-    <Card x={300} y={410} w={200} h={55} title="回看共享平台的长期边界" sub="总结与展望 · 30" hue="lavender" active onClick={()=>onSelectLesson?.(firstLesson(30)!)}/>
+    <Card x={300} y={400} w={200} h={55} title="回看共享平台的长期边界" sub="总结与展望 · 30" hue="lavender" active onClick={()=>onSelectLesson?.(firstLesson(30)!)}/>
     <Card x={300} y={220} w={200} h={85} title="一项任务的成功交付" sub="目标 / 状态 / 行动 / 核验" hue="yellow"/>
     <Arrow points={[[270,145],[400,145],[400,220]]} label="定边界"/>
     <Arrow points={[[645,180],[645,203],[450,203],[450,220]]}/>
@@ -93,9 +93,9 @@ function BookOverview({onSelectLesson}:{onSelectLesson?:SelectLesson}) {
     <Arrow points={[[300,260],[270,260]]}/>
     <Arrow points={[[270,292],[285,292],[285,92],[645,92],[645,110]]} label="评估后重建"/>
     <Arrow points={[[155,370],[155,320]]} label="实证校验"/>
-    <Arrow points={[[530,405],[515,405],[515,437],[500,437]]}/>
+    <Arrow points={[[530,405],[515,405],[515,427],[500,427]]}/>
     <Caption x={400} y={350}>运行事实 → 评估 → 新版本</Caption>
-    <Caption x={400} y={471}>7 篇 · 30 章：点击任一篇章直接进入对应导读</Caption>
+    <Caption x={400} y={477}>7 篇 · 30 章：点击任一篇章直接进入对应导读</Caption>
   </>;
 }
 
@@ -119,7 +119,7 @@ function ReadingRoutes({onSelectLesson}:{onSelectLesson?:SelectLesson}) {
         })}
       </g>;
     })}
-    <Caption x={400} y={471}>不必从头通读，按当前面对的工程问题切入即可</Caption>
+    <Caption x={400} y={477}>不必从头通读，按当前面对的工程问题切入即可</Caption>
   </>;
 }
 
