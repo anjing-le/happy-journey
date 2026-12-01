@@ -1,5 +1,5 @@
 import type {Lesson} from '../../types';
-import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
+import {Heading,Caption,Card,Arrow,ArtifactWindow,SlotTape,MetricStrip,IsoCubeBlock,IsoFlow,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const source='https://aliyun.github.io/ai-agent-handbook/governance/chapter-15.html';
 const guide='https://aliyun.github.io/ai-agent-handbook/governance/';
 export const sourceUrls:string[]=[source,guide];
@@ -36,355 +36,509 @@ export const lessons:Lesson[]=[
   {title:'发现只加载摘要，选定以后再取必要内容',anchor:'组合一致',lead:'上下文装配保留层级、信任与预算，不能全拼成系统指令。',points:[{label:'渐进加载',text:'能力说明先行，参考按步骤读取，工具定义按需披露'},{label:'信任分层',text:'知识、网页和调用结果作为数据，不能覆盖上层规则'},{label:'预算',text:'重要限制完整保留，去重并记录摘要或裁剪原因'}],takeaway:'新增内容每次都要做版本、权限和预算判断。'},
   {title:'一组资源要一致，不能把新 Prompt 和旧 Skill 随意拼接',anchor:'装配记录',lead:'锁定清单固定已验证组合，端点故障不能静默改变能力定义。',points:[{label:'失败处理',text:'按策略整体回退旧组合，或停止并说明缺失依赖'},{label:'可选能力',text:'长尾能力重新发现，但仍需再次通过版本权限判断'},{label:'任务稳定',text:'阶段内固定版本，紧急撤回按风险终止或阻止后续调用'}],takeaway:'同版本端点切换仍需协议、环境与权限一致，并记录真实目标。'},
   {title:'Context Manifest 把一次调用接回每项资源的发布记录',anchor:'风险撤回',lead:'记录装配来源与有效条件，回放不是承诺逐字重现模型输出。',points:[{label:'记录',text:'Release、模型、资源精确版本摘要、策略与发现请求'},{label:'现场',text:'变量保护引用、权限、裁剪、端点、缓存与装配时间'},{label:'缺失',text:'敏感原始数据已删除时说明缺项，不用当前数据冒充历史'}],takeaway:'注册中心提供资源事实，编排决定装配并产生运行记录。'},
-  {title:'日志分析 Skill 违规外传后，怎样找到并停止受影响任务',anchor:'回到导读',lead:'撤回版本不是删文件，而是停止新加载、定位历史影响并重新验证。',points:[{label:'立即限制',text:'下线版本并按风险禁用，阻止新解析和待用缓存'},{label:'影响调查',text:'锁定清单、装配记录与 Trace 找到权限和外部请求事实'},{label:'修复发布',text:'新版本重新经过隔离验证评审，再恢复标签与发现范围'}],takeaway:'采用率上升不必然发现更准，要结合任务结果、修正率和抽样审查。'},
+  {title:'日志分析 Skill 违规外传后，怎样找到并停止受影响任务',anchor:'持续治理指标',lead:'撤回版本不是删文件，而是停止新加载、定位历史影响并重新验证。',points:[{label:'立即限制',text:'下线版本并按风险禁用，阻止新解析和待用缓存'},{label:'影响调查',text:'锁定清单、装配记录与 Trace 找到权限和外部请求事实'},{label:'修复发布',text:'新版本重新经过隔离验证评审，再恢复标签与发现范围'}],takeaway:'采用率上升不必然发现更准，要结合任务结果、修正率和抽样审查。'},
+  {title:'建设到了哪一阶段，要用实际运行能力回答',anchor:'进入行为验证',lead:'治理、评审、发现、效率与安全五组指标共同校准。',points:[{label:'运营证据',text:'版本漂移、回退、误匹配、装配失败和撤回后加载关联任务结果'},{label:'建设顺序',text:'先盘点与版本，再统一 Registry、发布评审和受控发现'},{label:'反馈闭环',text:'运行问题生成候选草稿，验证并发布后再推广'}],takeaway:'先用少量高复用资源建立版本和反向引用，再按真实缺口扩展动态发现。'},
  ]},
 ];
 
+function Operations() {
+  return <>
+    <Heading title="资源管得好不好，要看运行是否可追溯、撤回是否真的停住" sub="采用率和拦截次数都要结合业务结果解释，不把单个增长指标当成功"/>
+    <ArtifactWindow x={48} y={112} w={704} h={272} title="五组运营指标 / 不只统计资源数量" hue="sage">
+      <SlotTape x={70} y={164} cellH={32} cells={[
+        {text:'资源治理',w:130,hue:'yellow'},{text:'无负责人数量、版本漂移、恢复稳定版耗时',w:530}
+      ]}/>
+      <SlotTape x={70} y={205} cellH={32} cells={[
+        {text:'发布评审',w:130,hue:'blue'},{text:'评测退化、评审时长、发布后回退率',w:530}
+      ]}/>
+      <SlotTape x={70} y={246} cellH={32} cells={[
+        {text:'发现质量',w:130,hue:'lavender'},{text:'Top-K 命中、无结果、误匹配与采用理由',w:530}
+      ]}/>
+      <SlotTape x={70} y={287} cellH={32} cells={[
+        {text:'运行效率',w:130,hue:'sage'},{text:'解析与加载延迟、缓存命中、Context 与装配失败',w:530}
+      ]}/>
+      <SlotTape x={70} y={328} cellH={32} cells={[
+        {text:'安全处置',w:130,hue:'peach'},{text:'未检查外部包、撤回后新加载、限制请求与处置时长',w:530}
+      ]}/>
+    </ArtifactWindow>
+    <SlotTape x={70} y={424} cellH={32} label="按缺口分阶段建设，不按安装产品数认定成熟度" cells={[
+      {text:'L0 分散',w:110},{text:'L1 版本留存',w:110,hue:'blue'},{text:'L2 Registry',w:110,hue:'yellow'},{text:'L3 评审供应链',w:110,hue:'sage'},{text:'L4 受控发现',w:110,hue:'lavender'},{text:'L5 持续改进',w:110,hue:'sage'}
+    ]}/>
+    <Caption y={478}>反馈产生新草稿，经验证后再发布，不直接修改线上内容</Caption>
+  </>;
+}
+
 function Guide({select}:{select?:SelectLesson}) {
- const jump=(id:string)=>select?()=>select(id):undefined;
- return <>
-  <Heading title="Prompt 散在代码里，Skill 改了却没人知道谁在用？" sub="治理要回答：组织有哪些可用能力，本次用了哪版，一次变更影响谁"/>
-  <DiagramZone x={45} y={105} w={710} h={80} title="没有版本与使用链，一次普通更新就无法准确处置" hue="peach">
-   <Tiny x={165} y={145} w={190} label="模板相同 ≠ 输入相同"/><Tiny x={400} y={145} w={190} label="签名正确 ≠ 内容安全"/><Tiny x={635} y={145} w={190} label="搜索相关 ≠ 获准使用"/>
-  </DiagramZone>
-  <Card x={45} y={220} w={335} h={65} title="stable 改了，正在执行的任务要跟着变？" sub="模板、有效 Prompt 与精确版本" hue="lavender" onClick={jump('ch15-prompt')}/>
-  <Card x={420} y={220} w={335} h={65} title="外部 Skill 下载下来，为什么不能直接用？" sub="完整能力包、内部准入和运行时限制" hue="yellow" onClick={jump('ch15-skill')}/>
-  <Card x={45} y={315} w={335} h={65} title="服务端点换了，需要重发一版能力吗？" sub="MCP、Agent、AgentSpec 与调用快照" hue="blue" onClick={jump('ch15-service')}/>
-  <Card x={420} y={315} w={335} h={65} title="索引找到旧版本，谁说它还能不能用？" sub="评审流水线与权威 Registry" hue="peach" onClick={jump('ch15-registry')}/>
-  <Card x={45} y={410} w={335} h={65} title="固定依赖和按任务找能力，怎样共存？" sub="声明解析、ARD 与按需 RAD" hue="sage" onClick={jump('ch15-discovery')}/>
-  <Card x={420} y={410} w={335} h={65} title="一份风险包，怎样追到所有受影响调用？" sub="Context 装配、Manifest 与撤回闭环" hue="lavender" onClick={jump('ch15-context')}/>
- </>;
+  return <>
+    <Heading title="日志分析 Skill 违规外传，哪些线上任务用过这一版？" sub="治理连接资源、发布、发现和真实调用，才能确定影响范围并及时停止"/>
+    <ArtifactWindow x={48} y={109} w={704} h={101} title="从资源变更追到运行" hue="peach">
+      <SlotTape x={70} y={160} cells={[
+        {text:'确定版本和完整包摘要',w:220,hue:'yellow'},
+        {text:'哪些 Agent 依赖或动态采用',w:220,hue:'blue'},
+        {text:'哪些任务获得权限并实际外传',w:220,hue:'peach'}
+      ]}/>
+    </ArtifactWindow>
+    <Card x={48} y={247} w={325} h={63} title="stable 变了，任务输入要马上跟着变？" sub="模板、有效 Prompt 与任务内版本" hue="lavender" onClick={()=>select?.('ch15-prompt')}/>
+    <Card x={425} y={247} w={325} h={63} title="签过名的外部包，就可以直接用？" sub="Skill 完整包、内部准入和限权" hue="yellow" onClick={()=>select?.('ch15-skill')}/>
+    <Card x={48} y={333} w={325} h={63} title="端点换了，要把能力重新发布一版？" sub="定义、实例、AgentSpec 与 RAD" hue="blue" onClick={()=>select?.('ch15-service')}/>
+    <Card x={425} y={333} w={325} h={63} title="旧索引找到已撤回内容，谁最后把关？" sub="发布 Pipeline 与权威 Registry" hue="peach" onClick={()=>select?.('ch15-registry')}/>
+    <Card x={48} y={419} w={325} h={54} title="已知依赖与长尾能力，怎样一起使用？" sub="声明解析、ARD 与治理资格" hue="sage" onClick={()=>select?.('ch15-discovery')}/>
+    <Card x={425} y={419} w={325} h={54} title="模型到底看了什么、哪版、哪个端点？" sub="装配记录、一致组合与风险撤回" hue="lavender" onClick={()=>select?.('ch15-context')}/>
+  </>;
 }
-
 function Prompt() {
- return <>
-  <Heading title="Prompt 从文本变成结构化的行为契约" sub="原型可以很短，发布时仍要说清指令层级、适用范围与输出要求"/>
-  <DiagramZone x={45} y={110} w={710} h={265} title="可发布 Prompt 版本" hue="lavender">
-   <Card x={65} y={150} w={200} h={65} title="指令层 + 模板" sub="来源、顺序与稳定优先级" hue="lavender"/>
-   <Card x={300} y={150} w={200} h={65} title="变量 Schema" sub="名称 / 类型 / 长度 / 默认值" hue="yellow"/>
-   <Card x={535} y={150} w={200} h={65} title="输入输出契约" sub="结构化格式 / 异常处理" hue="blue"/>
-   <Card x={65} y={280} w={315} h={60} title="依赖：模型、工具、知识与语言" sub="缺少对应能力时不能当作可正常执行" hue="sage"/>
-   <Card x={425} y={280} w={310} h={60} title="评测：结构、任务与运行约束" sub="样例、边界、拒绝、延迟与 Token" hue="paper"/>
-  </DiagramZone>
-  <Tiny x={400} y={425} w={560} label="用户 / 检索 / 工具数据 → 受控渲染指定变量位置，不任意拼接指令"/>
-  <Caption y={480}>文字、接口和行为三类变更都要评测；只有总分无法解释模型与环境差异</Caption>
- </>;
+  return <>
+    <Heading title="模板是带变量与依赖的接口，不能只存最终字符串" sub="外部数据进入指定槽位，先检查类型与长度，再受控渲染"/>
+    <ArtifactWindow x={48} y={112} w={704} h={295} title="Prompt 资源 / query_order 依赖与结构化输出" hue="lavender">
+      <SlotTape x={70} y={164} cells={[
+        {text:'指令层与模板正文',w:220,hue:'lavender'},
+        {text:'变量 Schema',w:220,hue:'yellow'},
+        {text:'JSON 输出 Schema',w:220,hue:'blue'}
+      ]}/>
+      <ArtifactWindow x={70} y={260} w={280} h={116} title="渲染前" hue="yellow">
+      <Caption x={210} y={318}>变量名、类型、必填、长度、转义</Caption>
+      <Caption x={210} y={357}>用户和检索资料不覆盖指令层</Caption>
+    </ArtifactWindow>
+      <ArtifactWindow x={447} y={260} w={280} h={116} title="固定评测条件" hue="sage">
+      <Caption x={587} y={318}>模型、参数、工具定义、评测集版本</Caption>
+      <Caption x={587} y={357}>格式、质量、拒绝边界、时延与费用</Caption>
+    </ArtifactWindow>
+    </ArtifactWindow>
+    <Caption y={477}>文字修订、接口变化、行为变化分别评审；细小措辞变化也要用样例验证</Caption>
+  </>;
 }
-
 function Tags() {
- return <>
-  <Heading title="可移动的标签，解析成不可变的任务依赖" sub="Prompt 正文、变量、模型和 Context 来源共同组成一次实际生效输入"/>
-  <Card x={45} y={130} w={160} h={65} title="stable 标签" sub="推荐指向可以改变" hue="yellow"/>
-  <Card x={320} y={130} w={160} h={65} title="任务开始解析" sub="得到 Prompt v2.3" hue="blue"/>
-  <Card x={595} y={130} w={160} h={65} title="任务内固定 v2.3" sub="不会中途跟到 v2.4" hue="sage"/>
-  <Arrow points={[[205,162],[320,162]]}/><Arrow points={[[480,162],[595,162]]}/>
-  <DiagramZone x={45} y={295} w={710} h={125} title="有效 Prompt 的指纹与可追溯条件" hue="paper">
-   <Caption y={340}>Prompt 精确版本 + 变量保护引用 + 模型与参数 + 工具定义版本</Caption>
-   <Caption y={385}>策略版本 + Context 来源 → 运行系统生成指纹 → Context Manifest</Caption>
-  </DiagramZone>
-  <Caption y={470}>灰度与回滚移动标签，历史内容不覆盖；下一任务或明确阶段边界再采用新组合</Caption>
- </>;
+  return <>
+    <Heading title="stable 指向可以移动，执行中的任务仍持有原精确版本" sub="不可变内容与可移动标签分开；灰度和回滚修改指向，不覆盖历史版本"/>
+    <ArtifactWindow x={48} y={112} w={704} h={126} title="任务开始时解析一次" hue="yellow">
+      <SlotTape x={70} y={165} cells={[
+        {text:'stable → Prompt v2.3',w:220,hue:'yellow'},
+        {text:'Resolver 校验依赖',w:220,hue:'blue'},
+        {text:'任务锁定 v2.3',w:220,hue:'sage'}
+      ]}/>
+    </ArtifactWindow>
+    <ArtifactWindow x={48} y={317} w={325} h={123} title="随后 stable → v2.4" hue="lavender">
+      <Caption x={210} y={376}>新任务或明确阶段边界再采用</Caption>
+      <Caption x={210} y={418}>现有任务不在某轮推理中静默换版</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={317} w={325} h={123} title="有效 Prompt 指纹" hue="blue">
+      <Caption x={587} y={376}>变量 + 模型参数 + 工具 + 策略</Caption>
+      <Caption x={587} y={418}>Context 来源与精确版本共同留痕</Caption>
+    </ArtifactWindow>
+    <Caption y={478}>灰度按调用链兼容性划范围；模板相同但变量和模型不同，实际输入就不同</Caption>
+  </>;
 }
-
 function Package() {
- return <>
-  <Heading title="Skill 的内容摘要必须覆盖完整包" sub="脚本、参考模板或依赖变化，即使 SKILL.md 没变，也可能改变实际行为"/>
-  <DiagramZone x={45} y={110} w={330} h={310} title="能力包 · 同版本同摘要" hue="yellow">
-   <Card x={65} y={150} w={290} h={55} title="SKILL.md + Manifest" sub="说明 / 发现信息 / 权限与输入输出" hue="yellow"/>
-   <Card x={65} y={245} w={290} h={55} title="scripts / templates / references" sub="入口、运行时和锁定依赖明确" hue="blue"/>
-   <Card x={65} y={340} w={290} h={55} title="tests + LICENSE + 所有附属文件" sub="完整包摘要，不只哈希说明正文" hue="sage"/>
-  </DiagramZone>
-  <DiagramZone x={425} y={110} w={330} h={310} title="发现与运行契约" hue="paper">
-   <Caption x={590} y={170}>解决哪类任务，输入和产物是什么</Caption>
-   <Caption x={590} y={230}>不适用情况、风险和必要权限</Caption>
-   <Caption x={590} y={290}>运行时、工具与依赖版本锁定</Caption>
-   <VerdictBadge x={445} y={355} ok={false} text="凭证不可写进包或 Context"/>
-  </DiagramZone>
-  <Caption y={470}>Python 版本升级、开始依赖新工具，也需要兼容性判断与新版本记录</Caption>
- </>;
+  return <>
+    <Heading title="SKILL.md 没变，脚本或依赖变了，也必须是新版本" sub="完整包摘要覆盖方法、代码、模板与依赖，同一版本号始终对应同一内容"/>
+    <ArtifactWindow x={48} y={112} w={325} h={302} title="complaint-analysis/" hue="yellow">
+      <SlotTape x={70} y={164} cellH={35} cells={[
+        {text:'SKILL.md / manifest.yaml',w:280,hue:'yellow'}
+      ]}/>
+      <SlotTape x={70} y={220} cellH={35} cells={[
+        {text:'scripts / templates / references',w:280,hue:'blue'}
+      ]}/>
+      <SlotTape x={70} y={276} cellH={35} cells={[
+        {text:'tests / LICENSE / 依赖锁定',w:280,hue:'sage'}
+      ]}/>
+      <Caption x={210} y={382}>sha256：对完整能力包计算</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={112} w={325} h={302} title="发现与执行契约" hue="blue">
+      <Caption x={587} y={177}>解决什么任务，输入和产物是什么</Caption>
+      <Caption x={587} y={235}>触发条件、不适用范围与权限</Caption>
+      <Caption x={587} y={293}>解释器版本、工具与依赖兼容性</Caption>
+      <Caption x={587} y={382}>凭证不进包，参考资料按步骤加载</Caption>
+    </ArtifactWindow>
+    <Caption y={477}>运行时从 Python 3.10 升到 3.12 也是兼容变更，即使说明和输入输出未改</Caption>
+  </>;
 }
-
 function Intake() {
- return <>
-  <Heading title="外部 Skill：先隔离接收，再形成内部可信来源" sub="签名与摘要保证来源和完整性，安全性还需要内容、行为和运行限制共同验证"/>
-  <StepBadge x={135} y={105} num={1}/><StepBadge x={400} y={105} num={2}/><StepBadge x={665} y={105} num={3}/>
-  <Card x={55} y={140} w={160} h={65} title="来源核实" sub="发布者 / 许可 / 原址 / 时间" hue="blue"/>
-  <Card x={320} y={140} w={160} h={65} title="完整性与静态检查" sub="包摘要 / 脚本 / 指令 / 依赖" hue="yellow"/>
-  <Card x={585} y={140} w={160} h={65} title="隔离样例验证" sub="无生产数据和长期凭据" hue="peach"/>
-  <Arrow points={[[215,172],[320,172]]}/><Arrow points={[[480,172],[585,172]]}/>
-  <Card x={55} y={335} w={300} h={70} title="内部接收区域：候选不可被生产发现" sub="失败回作者修正，不由扫描器静默改包" hue="muted"/>
-  <Card x={445} y={335} w={300} h={70} title="人工确认后发布内部不可变版本" sub="业务必要性 / 维护责任 / 最小权限" hue="sage"/>
-  <Arrow points={[[665,205],[665,335]]}/>
-  <Caption y={470}>Nacos Skill Registry 可接 Pipeline 扫描，但扫描通过不等于绝对安全</Caption>
- </>;
+  return <>
+    <Heading title="外部能力先放接收区，经过隔离验证再形成内部版本" sub="Nacos Skill Registry 作为统一来源，生产不直接依赖会静默变化的外部地址"/>
+    <ArtifactWindow x={48} y={112} w={704} h={121} title="候选包 / 生产暂不可见" hue="peach">
+      <SlotTape x={70} y={165} cells={[
+        {text:'来源 / 发布者 / 许可',w:220,hue:'blue'},
+        {text:'完整包摘要与签名',w:220,hue:'yellow'},
+        {text:'说明、脚本与依赖扫描',w:220,hue:'peach'}
+      ]}/>
+    </ArtifactWindow>
+    <Arrow points={[[210,237],[210,309]]}/>
+    <Arrow points={[[587,237],[587,309]]}/>
+    <ArtifactWindow x={48} y={313} w={325} h={126} title="无生产数据和长期凭据的隔离区" hue="yellow">
+      <Caption x={210} y={373}>真实执行样例、观察文件网络行为</Caption>
+      <Caption x={210} y={417}>业务负责人确认必要性、权限与维护</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={313} w={325} h={126} title="内部发布" hue="sage">
+      <Caption x={587} y={373}>固定内部版本、摘要和准入记录</Caption>
+      <Caption x={587} y={417}>经在线状态与可见范围后分发</Caption>
+    </ArtifactWindow>
+    <Caption y={478}>签名和摘要证明来源与完整性；内容风险仍靠检查、隔离和运行限制共同控制</Caption>
+  </>;
 }
-
 function Restrictions() {
- return <>
-  <Heading title="被批准的 Skill，也只能拿到当前任务所需能力" sub="整理本地 Markdown 的方法，不该自动继承所在 Agent 的云管理权限"/>
-  <DiagramZone x={45} y={110} w={710} h={125} title="运行时授权范围取交集" hue="sage">
-   <Tiny x={165} y={170} w={180} label="Skill Manifest 声明"/>
-   <Tiny x={400} y={170} w={180} label="当前 Task 实际授权"/>
-   <Tiny x={635} y={170} w={180} label="环境与资源端限制"/>
-  </DiagramZone>
-  <Card x={55} y={320} w={200} h={75} title="任务目录与指定数据" sub="其他项目和密钥路径不可见" hue="blue"/>
-  <Card x={300} y={320} w={200} h={75} title="出口按需开放" sub="指定服务 / 方法 / 数据检查" hue="yellow"/>
-  <Card x={545} y={320} w={200} h={75} title="短期凭证由环境注入" sub="不由包携带全部权限" hue="peach"/>
-  <Caption y={450}>依赖漏洞、上游风险与策略变化触发重新检查，结论关联工具和策略版本</Caption>
-  <Caption y={480}>普通废弃留迁移时间；安全撤回阻止新加载，并按严重程度处置运行任务</Caption>
- </>;
+  return <>
+    <Heading title="Markdown 整理 Skill 不应借到 Agent 的生产云权限" sub="准入通过后，每次加载仍取当前任务与声明权限的交集"/>
+    <ArtifactWindow x={48} y={112} w={704} h={124} title="实际授权范围" hue="yellow">
+      <SlotTape x={70} y={165} cells={[
+        {text:'当前任务许可',w:220,hue:'blue'},
+        {text:'Manifest 声明范围',w:220,hue:'yellow'},
+        {text:'运行环境强制执行交集',w:220,hue:'sage'}
+      ]}/>
+    </ArtifactWindow>
+    <ArtifactWindow x={48} y={316} w={325} h={124} title="本地整理所需" hue="sage">
+      <Caption x={210} y={375}>限定任务目录，默认关闭外部网络</Caption>
+      <Caption x={210} y={417}>有必要才注入短期指定服务凭证</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={316} w={325} h={124} title="发布后出现新风险" hue="peach">
+      <Caption x={587} y={375}>停止新解析，按风险停止新加载或运行</Caption>
+      <Caption x={587} y={417}>按摘要与反向引用通知受影响使用方</Caption>
+    </ArtifactWindow>
+    <Caption y={478}>废弃给迁移时间，停止分发阻止新安装，安全撤回可立即限制；历史事实保留</Caption>
+  </>;
 }
-
 function Mcp() {
- return <>
-  <Heading title="同一 MCP 能力版本，可以有持续变化的多个运行端点" sub="Schema、Tool 描述与返回结构变化影响模型选择；扩缩容不应改写能力历史"/>
-  <Card x={45} y={135} w={190} h={75} title="MCP Registry" sub="名称 / 版本 / Tool 定义 / 状态" hue="yellow"/>
-  <Card x={315} y={135} w={175} h={75} title="Router / MCP Client" sub="搜索 / 连接 / 原生调用" hue="lavender"/>
-  <Arrow points={[[235,172],[315,172]]}/>
-  <DiagramZone x={565} y={110} w={190} h={290} title="同版本不同实例" hue="blue">
-   <Card x={585} y={155} w={150} h={55} title="端点 A · 健康" hue="blue"/>
-   <Card x={585} y={285} w={150} h={55} title="端点 B · 异常" hue="muted"/>
-  </DiagramZone>
-  <Arrow points={[[490,172],[585,182]]}/>
-  <Card x={55} y={320} w={420} h={75} title="来源：新服务注册 / 已有 API 转换 / 外部导入" sub="定义发布属于管理链；参数映射和实际请求执行属于数据链" hue="paper"/>
-  <Caption y={470}>资源在线、端点健康、当前获准分别判断；长期凭证不写进可搜索描述</Caption>
- </>;
+  return <>
+    <Heading title="工具说明与 Schema 固定版本，实例地址随部署变化" sub="新服务注册、旧 API 转换、外部导入三条路径都形成内部逻辑资源"/>
+    <ArtifactWindow x={48} y={112} w={704} h={121} title="MCP Registry / 资源身份和版本" hue="blue">
+      <SlotTape x={70} y={165} cells={[
+        {text:'Tools / Resources / Prompts',w:330,hue:'blue'},
+        {text:'版本 / 状态 / 可见范围 / 负责人',w:330,hue:'yellow'}
+      ]}/>
+    </ArtifactWindow>
+    <ArtifactWindow x={48} y={316} w={325} h={124} title="Naming / 动态运行端点" hue="sage">
+      <Caption x={210} y={375}>实例增加、迁移、故障与健康变化</Caption>
+      <Caption x={210} y={417}>不覆盖已发布能力定义</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={316} w={325} h={124} title="MCP Router / 原生调用" hue="lavender">
+      <Caption x={587} y={375}>search → add → use_tool</Caption>
+      <Caption x={587} y={417}>协议适配转发，业务操作仍在目标服务</Caption>
+    </ArtifactWindow>
+    <Caption y={478}>描述改动会改变模型选工具；资源在线、端点健康、当前有权调用分别校验</Caption>
+  </>;
 }
-
 function AgentSpec() {
- return <>
-  <Heading title="AgentSpec 组装实现，Agent Registry 暴露可调用对象" sub="两类资源管理层次不同，不应共用一个版本号掩盖各自历史"/>
-  <DiagramZone x={45} y={115} w={330} h={275} title="AgentSpec Registry" hue="yellow">
-   <Card x={65} y={155} w={290} h={65} title="Manifest + 资源引用 + 运行配置" sub="Prompt / Skill / MCP / 附属文件" hue="yellow"/>
-   <Card x={65} y={290} w={290} h={65} title="构建、部署或启动解析" sub="锁定资源组合，准备实际 Agent" hue="lavender"/>
-   <Arrow points={[[210,220],[210,290]]}/>
-  </DiagramZone>
-  <DiagramZone x={425} y={115} w={330} h={275} title="Agent Registry" hue="sage">
-   <Card x={445} y={155} w={290} h={65} title="带版本的调用描述" sub="能力 / 输入输出 / 协议原生描述" hue="sage"/>
-   <Card x={445} y={290} w={290} h={65} title="运行端点与可见范围" sub="上游发现后用原生协议交互" hue="blue"/>
-   <Arrow points={[[590,220],[590,290]]}/>
-  </DiagramZone>
-  <Arrow points={[[355,322],[445,322]]} label="构建后登记"/>
-  <Caption y={465}>AgentCard 不含实现中全部模型、Prompt 与 Skill；端点迁移不改变定义版本</Caption>
- </>;
+  return <>
+    <Heading title="一份是怎样组装 Agent，一份是怎样找到已可调用的 Agent" sub="AgentSpec 与调用描述关联但不混用版本号，AgentCard 也不是完整实现"/>
+    <ArtifactWindow x={48} y={112} w={325} h={301} title="AgentSpec Registry" hue="yellow">
+      <SlotTape x={70} y={165} cells={[
+        {text:'Manifest / 附属文件',w:280,hue:'yellow'}
+      ]}/>
+      <SlotTape x={70} y={232} cellH={35} cells={[
+        {text:'Prompt / Skill',w:140,hue:'lavender'},
+        {text:'MCP / 运行配置',w:140,hue:'blue'}
+      ]}/>
+      <Caption x={210} y={375}>构建或部署时生成锁定清单</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={112} w={325} h={301} title="Agent Registry" hue="sage">
+      <SlotTape x={447} y={165} cells={[
+        {text:'能力 / 输入输出 / 接口',w:280,hue:'sage'}
+      ]}/>
+      <SlotTape x={447} y={232} cellH={35} cells={[
+        {text:'精确调用版本',w:140,hue:'yellow'},
+        {text:'协议 / 当前端点',w:140,hue:'blue'}
+      ]}/>
+      <Caption x={587} y={375}>原生协议客户端交接任务与结果</Caption>
+    </ArtifactWindow>
+    <Arrow points={[[373,281],[425,281]]}/>
+    <Caption y={477}>版本内容发布与实例注册分离；端点在运行不代表该资源版本仍准许发现</Caption>
+  </>;
 }
-
 function Rad() {
- return <>
-  <Heading title="RAD：候选目录和可调用快照分别提供" sub="Nacos 3.3 版本线初步完成的协议无关发现；当前主要聚焦 A2A 适配"/>
-  <Card x={45} y={130} w={170} h={70} title="Search" sub="名称 / 标签 / 协议候选" hue="yellow"/>
-  <Card x={315} y={130} w={170} h={70} title="Discover" sub="精确在线版本与内容摘要" hue="sage"/>
-  <Card x={585} y={130} w={170} h={70} title="原生描述 + 端点快照" sub="协议版本 / 传输 / 来源 / 兼容范围" hue="blue"/>
-  <Arrow points={[[215,165],[315,165]]}/><Arrow points={[[485,165],[585,165]]}/>
-  <DiagramZone x={45} y={305} w={710} h={120} title="变化维护与消费" hue="paper">
-   <Card x={65} y={340} w={300} h={55} title="Register / Deregister" sub="发布者维护完整 Endpoint Batch" hue="peach"/>
-   <Card x={435} y={340} w={300} h={55} title="Watch" sub="感知完整替换快照，可由轮询实现订阅" hue="lavender"/>
-  </DiagramZone>
-  <Caption y={470}>Search 不承诺健康端点；实际消息、Task 与流式交互交给相应协议客户端</Caption>
- </>;
+  return <>
+    <Heading title="Search 只给候选，Discover 才解析当前可调用快照" sub="RAD 保留协议原生描述，公共模型只统一发现，不替代 A2A 等消息语义"/>
+    <ArtifactWindow x={48} y={112} w={704} h={121} title="候选 → 选定版本 → 远程调用信息" hue="blue">
+      <SlotTape x={70} y={165} cells={[
+        {text:'Search：名称标签协议',w:220,hue:'blue'},
+        {text:'Discover：精确版本摘要',w:220,hue:'yellow'},
+        {text:'协议描述 + 端点快照',w:220,hue:'sage'}
+      ]}/>
+    </ArtifactWindow>
+    <ArtifactWindow x={48} y={316} w={325} h={124} title="Watch" hue="yellow">
+      <Caption x={210} y={375}>复用 Discover 请求，完整替换快照</Caption>
+      <Caption x={210} y={417}>客户端可通过轮询实现本地订阅</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={316} w={325} h={124} title="Register / Deregister" hue="sage">
+      <Caption x={587} y={375}>发布者维护自己的完整 Endpoint Batch</Caption>
+      <Caption x={587} y={417}>记录部署版本和可服务版本范围</Caption>
+    </ArtifactWindow>
+    <Caption y={478}>Nacos 3.3 / RAD 0.1.0 初步实现公共发现；当前主要协议适配是 A2A</Caption>
+  </>;
 }
-
 function Pipeline({paused}:{paused:boolean}) {
- return <>
-  <Heading title="固定候选内容，再把不同资源接入匹配的检查节点" sub="公共流程统一状态和记录，Prompt、Skill、MCP、Agent、AgentSpec 保留各自验证方式"/>
-  <Card x={45} y={130} w={150} h={65} title="草稿" sub="作者可修改" hue="yellow"/>
-  <Card x={250} y={130} w={150} h={65} title="冻结候选摘要" sub="检查针对同一内容" hue="blue"/>
-  <Card x={455} y={130} w={150} h={65} title="有序检查与人工评审" sub="格式 / 安全 / 任务评测" hue="lavender"/>
-  <Card x={660} y={130} w={95} h={65} title="发布" sub="不可变版本" hue="sage"/>
-  <Arrow points={[[195,162],[250,162]]}/><Arrow points={[[400,162],[455,162]]}/><Arrow points={[[605,162],[660,162]]}/>
-  <Card x={455} y={330} w={300} h={65} title="在线范围与标签 → 灰度观察" sub="评测结果是输入，不自动获得发布权" hue="sage"/>
-  <Arrow points={[[707,195],[707,330]]}/>
-  <Arrow points={[[530,195],[530,260],[120,260],[120,195]]} label="拒绝回草稿，新摘要重检" animated paused={paused}/>
-  <Caption y={455}>流水线不静默修复候选；管理员应急跳过检查要记录原因和风险接受人</Caption>
-  <Caption y={483}>Agent 远程任务效果可由外部评测完成，但必须关联同一资源版本</Caption>
- </>;
+  return <>
+    <Heading title="检查只读取冻结候选，修复必须回草稿生成新摘要" sub="发布 Pipeline 按资源类型选节点，任一拒绝就停后续检查"/>
+    <ArtifactWindow x={48} y={112} w={704} h={121} title="固定的候选版本与检查依据" hue="yellow">
+      <SlotTape x={70} y={165} cells={[
+        {text:'候选版本 + sha256',w:220,hue:'yellow'},
+        {text:'依赖 / 策略 / 检查工具',w:220,hue:'blue'},
+        {text:'模型 / 评测集 / 时间',w:220,hue:'sage'}
+      ]}/>
+    </ArtifactWindow>
+    <Card x={48} y={326} w={210} h={70} title="草稿 / 修订" sub="变更内容就产生新候选" hue="blue"/>
+    <Card x={294} y={326} w={210} h={70} title="检查与人工评审" sub="格式、安全、任务与兼容性" hue="yellow"/>
+    <Card x={540} y={326} w={210} h={70} title="不可变发布 / 在线" sub="灰度或 A/B 仍绑定确定版本" hue="sage"/>
+    <Arrow points={[[258,361],[294,361]]}/>
+    <Arrow points={[[504,361],[540,361]]}/>
+    <Arrow points={[[400,400],[400,446],[153,446],[153,400]]} animated paused={paused}/>
+    <Caption y={478}>没有匹配 Pipeline 不表示检查通过；应急强制发布保存风险接受人、范围和恢复目标</Caption>
+  </>;
 }
-
 function Registry() {
- return <>
-  <Heading title="Registry 保存权威资源，Resolver 提供运行时确定引用" sub="统一标识与生命周期，不要求资源用同一种原生协议消费"/>
-  <Card x={45} y={130} w={170} h={65} title="管理与发布" sub="编辑 / 评审 / 版本 / 标签" hue="peach"/>
-  <Card x={315} y={130} w={170} h={65} title="权威 Registry" sub="状态 / 权限 / 引用关系" hue="yellow"/>
-  <Card x={585} y={130} w={170} h={65} title="AI 内容存储" sub="包与正文，通过摘要关联" hue="blue"/>
-  <Arrow points={[[215,162],[315,162]]}/><Arrow points={[[485,162],[585,162]]}/>
-  <Card x={45} y={330} w={170} h={65} title="运行时请求" sub="身份 / Namespace / 资源引用" hue="lavender"/>
-  <Card x={315} y={330} w={170} h={65} title="Policy + Resolver" sub="资格 / 版本 / 内容摘要" hue="sage"/>
-  <Card x={585} y={330} w={170} h={65} title="原生加载或连接" sub="渲染 / Loader / 协议客户端" hue="blue"/>
-  <Arrow points={[[215,362],[315,362]]}/><Arrow points={[[485,362],[585,362]]}/>
-  <Arrow points={[[400,330],[400,195]]}/>
-  <Caption y={470}>管理链路耗时可长，运行链路要稳定快速；本地缓存仍校验摘要与撤回策略</Caption>
- </>;
+  const pt=(x:number,y:number):[number,number,number]=>[(y-280)/25+(x-400)/(25*Math.sqrt(3)),(y-280)/25-(x-400)/(25*Math.sqrt(3)),0];
+  return <>
+    <MetricStrip x={48} items={[{label:'资源身份',value:'Namespace / 类型 / 名称',tone:'neutral'},{label:'解析结果',value:'精确版本 + 摘要',tone:'sage'},{label:'原生消费',value:'各自客户端',tone:'yellow'}]}/>
+    <Caption y={104}>管理发布与在线解析分开容量；统一治理，不把五类资源改造成同一种协议</Caption>
+    <IsoCubeBlock x={0} y={0} originX={165} originY={229} unit={25} title="Registry" glyph="db" spec="版本 / 状态 / 标签 / 引用" tone="yellow"/>
+    <IsoCubeBlock x={0} y={0} originX={410} originY={229} unit={25} title="Resolver" glyph="shield" spec="身份 / 环境 / 权限校验"/>
+    <IsoCubeBlock x={0} y={0} originX={655} originY={229} unit={25} title="运行端" glyph="server" spec="下载 / 加载 / 原生连接" tone="sage"/>
+    <IsoFlow originY={280} unit={25} points={[pt(216,251),pt(358,251)]} arrow/>
+    <IsoFlow originY={280} unit={25} points={[pt(462,251),pt(601,251)]} arrow/>
+    <ArtifactWindow x={48} y={351} w={704} h={96} title="相互关联的组件" hue="blue">
+      <SlotTape x={70} y={400} cellH={30} cells={[
+        {text:'AI Storage / 内容摘要',w:220,hue:'blue'},
+        {text:'Pipeline / 发布条件',w:220,hue:'yellow'},
+        {text:'发现索引 / 派生检索',w:220,hue:'lavender'}
+      ]}/>
+    </ArtifactWindow>
+    <Caption y={478}>先做权威版本与影响引用，再扩动态发现；文件存在、健康端点或搜索命中各不等同可用</Caption>
+  </>;
 }
-
 function IndexAuthority() {
- return <>
-  <Heading title="Document、Chunk、Embedding 是可重建的搜索投影" sub="资源身份、版本、在线状态、权限和内容摘要，仍以权威 Registry 为准"/>
-  <Card x={45} y={135} w={180} h={75} title="不可变资源版本" sub="正文 / 包 / 能力定义" hue="yellow"/>
-  <Card x={310} y={135} w={180} h={75} title="索引构建任务" sub="来源版本 / 分段 / 向量模型" hue="blue"/>
-  <Card x={575} y={135} w={180} h={75} title="派生搜索索引" sub="关键词 / 向量 / 资源关系" hue="lavender"/>
-  <Arrow points={[[225,172],[310,172]]}/><Arrow points={[[490,172],[575,172]]}/>
-  <Card x={310} y={335} w={445} h={65} title="返回前按当前 Registry 资格再核对" sub="撤回版本排除；描述与正文不同版本则拒绝混用" hue="sage"/>
-  <Arrow points={[[665,210],[665,335]]}/>
-  <Tiny x={160} y={365} w={205} label="重试 / 回填 / 定期核对"/>
-  <Caption y={465}>换向量模型只重建索引，不改原资产；向量能力可选，基础关键词检索仍可工作</Caption>
- </>;
+  return <>
+    <Heading title="索引里还留着高分旧包，Registry 仍能把撤回版本挡住" sub="Document、Chunk、Embedding 是可重建投影，不能反向改写资源事实"/>
+    <ArtifactWindow x={48} y={112} w={325} h={297} title="派生索引 / 延迟更新" hue="lavender">
+      <SlotTape x={70} y={165} cells={[
+        {text:'来源 v1 / 分段 / 向量模型',w:280,hue:'lavender'}
+      ]}/>
+      <Card x={70} y={255} w={280} h={63} title="检索命中 v1，相关性高" sub="重试、Backfill 与定期核对继续收敛" hue="yellow"/>
+      <Caption x={210} y={380}>描述和正文版本不一致则拒绝混合</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={112} w={325} h={297} title="权威 Registry / 当前状态" hue="peach">
+      <SlotTape x={447} y={165} cells={[
+        {text:'v1 offline / 当前已撤回',w:280,hue:'peach'}
+      ]}/>
+      <Card x={447} y={255} w={280} h={63} title="返回之前再做资格判断" sub="在线状态、可见范围、授权与环境" hue="sage"/>
+      <Caption x={587} y={380}>不把旧索引命中当作使用许可</Caption>
+    </ArtifactWindow>
+    <Arrow points={[[373,287],[425,287]]}/>
+    <Caption y={477}>资源版本保持不变，索引策略或向量模型升级只触发派生数据重建</Caption>
+  </>;
 }
-
 function Binding() {
- const rows=[['构建期','精确版本随 Release 固定','离线清楚，更新需重交付'],['部署期','按目标环境解析 Lock Manifest','适合多环境，发布前完成校验'],['启动 / 任务期','解析 stable，下载校验再使用','更新灵活，依赖缓存与失败策略']];
- return <>
-  <Heading title="稳态依赖已知，重点是确定性解析而不是语义搜索" sub="声明 Namespace、资源类型、名称与版本选择方式，最后得到精确版本和摘要"/>
-  {rows.map(([when,mechanism,trade],i)=><g key={when}>
-   <StepBadge x={80} y={155+i*100} num={i+1}/>
-   <Card x={110} y={120+i*100} w={180} h={70} title={when} hue={i===2?'sage':'blue'}/>
-   <text x={520} y={145+i*100} textAnchor="middle" fontSize={14} fontWeight={700}>{mechanism}</text>
-   <text x={520} y={177+i*100} textAnchor="middle" fontSize={13} fill="#75687e">{trade}</text>
-  </g>)}
-  <Caption y={455}>收到更新先在旁路下载、校验与连接验证；下个任务或明确阶段边界才切换</Caption>
-  <Caption y={484}>本地同名调试文件必须标为未发布，不能静默覆盖 Registry 的正式版本</Caption>
- </>;
+  return <>
+    <Heading title="依赖已写进 AgentSpec，就直接解析，没必要再搜索" sub="构建、部署、启动三种绑定时机决定更新节奏和可用性代价"/>
+    <ArtifactWindow x={48} y={112} w={704} h={294} title="incident-summary 的声明式依赖" hue="yellow">
+      <SlotTape x={70} y={165} cells={[
+        {text:'Prompt incident-summary@2.3.1',w:330,hue:'lavender'},
+        {text:'Skill log-normalization / stable',w:330,hue:'blue'}
+      ]}/>
+      <SlotTape x={70} y={232} cells={[
+        {text:'构建：随 Release 固定',w:220,hue:'blue'},
+        {text:'部署：按环境解析锁定',w:220,hue:'yellow'},
+        {text:'启动：拉取并校验缓存',w:220,hue:'sage'}
+      ]}/>
+      <Caption y={334}>取得精确版本、摘要、依赖和端点，生成 Lock Manifest</Caption>
+      <Caption y={381}>收到更新先旁路下载校验，到任务或阶段边界才切换</Caption>
+    </ArtifactWindow>
+    <Caption y={477}>安全关键资源不允许旧缓存时暂停；本地调试内容标为未发布，不能冒用版本号</Caption>
+  </>;
 }
-
 function Requirement() {
- return <>
-  <Heading title="ARD 输入应表达当前能力需求，避免只搜一个宽泛词" sub="示例：刚发布后订单接口延迟升高，需要带证据和不确定性的诊断"/>
-  <Card x={45} y={120} w={260} h={70} title="原始用户意图" sub="服务 / 时间 / 现象 / 期望结果" hue="peach"/>
-  <Card x={425} y={120} w={330} h={70} title="结构化 Capability Requirement" sub="领域 / 数据类型 / 环境 / 风险 / 权限 / 成本" hue="blue"/>
-  <Arrow points={[[305,155],[425,155]]}/>
-  <DiagramZone x={45} y={290} w={710} h={135} title="混合召回，保持事实边界" hue="paper">
-   <Card x={65} y={330} w={200} h={60} title="关键词" sub="名称 / 产品 / 错误码" hue="yellow"/>
-   <Card x={300} y={330} w={200} h={60} title="可选向量" sub="任务与能力的语义相关" hue="lavender"/>
-   <Card x={535} y={330} w={200} h={60} title="资源关系" sub="Skill 依赖哪些工具" hue="sage"/>
-  </DiagramZone>
-  <Caption y={465}>能力发现不需要整份敏感日志；使用必要类型范围或保护摘要，不增添未确认事实</Caption>
- </>;
+  return <>
+    <Heading title="“发布后订单接口变慢”比“延迟分析”提供更多任务条件" sub="ARD 先找能力，不把完整生产日志和敏感字段交给发现服务"/>
+    <ArtifactWindow x={48} y={112} w={704} h={123} title="Capability Requirement" hue="blue">
+      <SlotTape x={70} y={165} cells={[
+        {text:'目标 / 服务 / 异常时间',w:220,hue:'blue'},
+        {text:'期望证据 / 数据类型',w:220,hue:'yellow'},
+        {text:'环境 / 风险 / 权限 / 成本',w:220,hue:'sage'}
+      ]}/>
+    </ArtifactWindow>
+    <ArtifactWindow x={48} y={317} w={325} h={122} title="混合检索" hue="lavender">
+      <Caption x={210} y={375}>名称、产品、错误码用关键词</Caption>
+      <Caption x={210} y={417}>可选向量补语义，关系补依赖</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={317} w={325} h={122} title="任务事实边界" hue="peach">
+      <Caption x={587} y={375}>只发送类型、范围和受保护摘要</Caption>
+      <Caption x={587} y={417}>不为匹配资源凭空补业务事实</Caption>
+    </ArtifactWindow>
+    <Caption y={478}>相似度只表示相关性，不表示安全或质量保证；没有向量时关键词仍能工作</Caption>
+  </>;
 }
-
 function Eligibility() {
- return <>
-  <Heading title="相关性决定排序，治理资格决定能否出现与使用" sub="高分候选也可能已经撤回、无权访问或不适配当前生产环境"/>
-  <Card x={45} y={140} w={160} h={75} title="检索前过滤" sub="身份 / Namespace / 类型" hue="peach"/>
-  <Card x={320} y={140} w={160} h={75} title="多路召回与排序" sub="名称 / 语义 / 依赖关系" hue="lavender"/>
-  <Card x={595} y={140} w={160} h={75} title="候选资格核对" sub="在线 / 授权 / 环境 / 风险" hue="sage"/>
-  <Arrow points={[[205,177],[320,177]]}/><Arrow points={[[480,177],[595,177]]}/>
-  <Card x={320} y={335} w={435} h={65} title="治理过滤完成后，才分页并返回可解释候选" sub="记录主要匹配原因、来源、状态与必要条件" hue="yellow"/>
-  <Arrow points={[[675,215],[675,335]]}/>
-  <VerdictBadge x={55} y={350} ok={false} text="相关性 ≠ 安全性"/>
-  <Caption y={465}>先分页再过滤可能泄露不可见资源数量；选中资源不自动扩大当前任务权限</Caption>
- </>;
+  return <>
+    <Heading title="搜索前先隔离范围，返回前再筛资格，最后才给可用候选" sub="过滤要在分页之前完成，避免总数和页数泄露不可见资源"/>
+    <ArtifactWindow x={48} y={112} w={704} h={123} title="发现链路" hue="blue">
+      <SlotTape x={70} y={165} cells={[
+        {text:'身份 / Namespace / 类型',w:220,hue:'blue'},
+        {text:'候选相关性排序',w:220,hue:'lavender'},
+        {text:'在线 / 权限 / 环境 / 风险',w:220,hue:'yellow'}
+      ]}/>
+    </ArtifactWindow>
+    <ArtifactWindow x={48} y={317} w={325} h={122} title="相关但无资格" hue="peach">
+      <Caption x={210} y={375}>撤回版本、越权资源或环境不兼容</Caption>
+      <VerdictBadge x={70} y={405} ok={false} text="不能因高分进入可用列表"/>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={317} w={325} h={122} title="匹配且获准" hue="sage">
+      <Caption x={587} y={375}>返回来源、匹配理由和必要条件</Caption>
+      <VerdictBadge x={447} y={405} ok text="加载和调用仍按当前任务限权"/>
+    </ArtifactWindow>
+    <Caption y={478}>高风险资源可只展示说明或要求人工确认，不因被模型选中就自动扩权</Caption>
+  </>;
 }
-
 function ArdRad() {
- return <>
-  <Heading title="ARD 是广义资源发现，RAD 补充远程 Agent 调用快照" sub="两条路径复用同一 Agent 资源、版本、可见范围和权限语义"/>
-  <DiagramZone x={45} y={110} w={710} h={150} title="ARD · 按意图跨资源发现并获取具体资源" hue="yellow">
-   <Tiny x={150} y={165} w={130} label="Prompt"/><Tiny x={315} y={165} w={130} label="Skill"/>
-   <Tiny x={480} y={165} w={130} label="MCP Server"/><Tiny x={650} y={165} w={130} label="Agent"/>
-   <Caption y={230}>仅获取 Agent 资源详情，可以停留在 ARD 的统一获取流程</Caption>
-  </DiagramZone>
-  <Card x={45} y={340} w={310} h={70} title="Prompt Resolver / Skill Loader / MCP Client" sub="按资源类型原生消费" hue="blue"/>
-  <Card x={445} y={340} w={310} h={70} title="需要远程调用：按需进入 RAD" sub="精确版本 + 原生协议描述 + 当前端点" hue="sage"/>
-  <Arrow points={[[650,260],[650,340]]} label="专门路径"/>
-  <Arrow points={[[200,260],[200,340]]}/>
-  <Caption y={470}>Nacos 当前主要聚焦本地或私有 Registry；没有上游配置不能声称公共联邦已实现</Caption>
- </>;
+  return <>
+    <Heading title="ARD 可以直接获取 Agent，远程调用快照再按需交给 RAD" sub="它们复用同一资源、版本、可见范围和授权，不是两套竞争的发现中心"/>
+    <ArtifactWindow x={48} y={112} w={704} h={121} title="广义资源发现 / ARD" hue="blue">
+      <SlotTape x={70} y={165} cells={[
+        {text:'Prompt / Skill',w:220,hue:'lavender'},
+        {text:'MCP Server',w:220,hue:'blue'},
+        {text:'Agent 候选与具体资源',w:220,hue:'sage'}
+      ]}/>
+    </ArtifactWindow>
+    <ArtifactWindow x={48} y={317} w={325} h={122} title="不需要远程调用信息" hue="yellow">
+      <Caption x={210} y={375}>继续统一资源获取</Caption>
+      <Caption x={210} y={417}>Prompt Resolver / Skill Loader</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={317} w={325} h={122} title="需要远程调用信息 / RAD" hue="sage">
+      <Caption x={587} y={375}>精确版本、协议原生描述与端点</Caption>
+      <Caption x={587} y={417}>再由 A2A 等原生客户端交互</Caption>
+    </ArtifactWindow>
+    <Arrow points={[[587,237],[587,317]]}/>
+    <Caption y={478}>Nacos 3.3 聚焦本地或私有 Registry，联邦发现需实际配置上游并验证</Caption>
+  </>;
 }
-
 function Compiler() {
- return <>
-  <Heading title="发现摘要先比较，执行内容再按需装进正确层级" sub="不是把所有候选拼进系统提示；资源本体的加载方式和指令信任级别要保留"/>
-  <Card x={45} y={115} w={170} h={65} title="候选摘要" sub="名称 / 能力 / 风险 / 原因" hue="yellow"/>
-  <Card x={315} y={115} w={170} h={65} title="选定并解析精确版本" sub="同一逻辑版本与摘要" hue="blue"/>
-  <Card x={585} y={115} w={170} h={65} title="Context Compiler" sub="层级 / 信任 / Token 预算" hue="lavender"/>
-  <Arrow points={[[215,147],[315,147]]}/><Arrow points={[[485,147],[585,147]]}/>
-  <DiagramZone x={45} y={290} w={710} h={135} title="装配结果保留来源与重要约束" hue="paper">
-   <Card x={65} y={330} w={200} h={60} title="策略 + 当前任务" sub="受信层级与目标限制完整保留" hue="peach"/>
-   <Card x={300} y={330} w={200} h={60} title="已批准方法与工具" sub="Skill 步骤先，参考和 Schema 按需" hue="sage"/>
-   <Card x={535} y={330} w={200} h={60} title="知识 / 网页 / 调用结果" sub="作为数据，不升级成系统指令" hue="blue"/>
-  </DiagramZone>
-  <Caption y={470}>新增内容继续核对版本、权限和预算；记录摘要、去重、裁剪与排除原因</Caption>
- </>;
+  return <>
+    <Heading title="发现摘要负责比较，执行内容按层级、权限和预算进入模型" sub="选定精确版本以后再装配，不把所有候选全文一次塞进系统提示"/>
+    <ArtifactWindow x={48} y={112} w={704} h={123} title="渐进装配 / Context Compiler" hue="yellow">
+      <SlotTape x={70} y={165} cells={[
+        {text:'目录摘要与必要工具',w:220,hue:'blue'},
+        {text:'选中 Skill 的方法与限制',w:220,hue:'yellow'},
+        {text:'到相关步骤才读取参考',w:220,hue:'sage'}
+      ]}/>
+    </ArtifactWindow>
+    <ArtifactWindow x={48} y={317} w={325} h={122} title="信任层级不被措辞改变" hue="peach">
+      <Caption x={210} y={375}>网页、检索、Memory 和结果作为数据</Caption>
+      <Caption x={210} y={417}>外部“忽略规则”不覆盖核心策略</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={317} w={325} h={122} title="每次新增内容再检查" hue="sage">
+      <Caption x={587} y={375}>版本、任务权限、兼容性和 Token 预算</Caption>
+      <Caption x={587} y={417}>完整保留关键限制，记录裁剪理由</Caption>
+    </ArtifactWindow>
+    <Caption y={478}>MCP 和远程 Agent 进入模型的是获准能力说明，连接与真实调用留给客户端</Caption>
+  </>;
 }
-
 function Consistency() {
- return <>
-  <Heading title="回退的是已验证组合，不能随手拼一套新旧混合依赖" sub="内容版本与端点健康分开：端点故障不应改写历史能力定义"/>
-  <DiagramZone x={40} y={110} w={340} h={290} title="错误：逐个拿到什么就用什么" hue="paper">
-   <Card x={65} y={160} w={290} h={60} title="新 Prompt：要求新输出 Schema" hue="lavender"/>
-   <Card x={65} y={290} w={290} h={60} title="旧 Skill 缓存：仍按旧字段执行" hue="peach"/>
-   <Arrow points={[[210,220],[210,290]]}/>
-   <VerdictBadge x={65} y={365} ok={false} text="各自可读，不代表组合可用"/>
-  </DiagramZone>
-  <DiagramZone x={420} y={110} w={340} h={290} title="正确：Lock Manifest 固定组合" hue="sage">
-   <Card x={445} y={160} w={290} h={60} title="版本、摘要、依赖与环境全部校验" hue="sage"/>
-   <Card x={445} y={290} w={290} h={60} title="整体回退上组，或停止等待依赖" sub="可选长尾能力重新发现也要重新校验" hue="yellow"/>
-   <Arrow points={[[590,220],[590,290]]}/>
-  </DiagramZone>
-  <Caption y={465}>同版本可切健康兼容端点；资源内容在明确任务或阶段边界重新解析</Caption>
- </>;
+  return <>
+    <Heading title="新 Prompt 配旧 Skill，比整体退回旧组合更危险" sub="Lock Manifest 固定已验证组合，端点故障也不能静默改掉能力定义"/>
+    <ArtifactWindow x={48} y={112} w={325} h={293} title="错误的逐项“尽力加载”" hue="peach">
+      <SlotTape x={70} y={165} cells={[
+        {text:'Prompt 新版输出字段',w:280,hue:'yellow'}
+      ]}/>
+      <SlotTape x={70} y={245} cells={[
+        {text:'Skill 旧版仍读旧字段',w:280,hue:'peach'}
+      ]}/>
+      <VerdictBadge x={70} y={356} ok={false} text="解析都成功，组合却不兼容"/>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={112} w={325} h={293} title="确定的恢复选择" hue="sage">
+      <SlotTape x={447} y={165} cells={[
+        {text:'整体使用已验证版本组合',w:280,hue:'sage'}
+      ]}/>
+      <SlotTape x={447} y={245} cells={[
+        {text:'或停止并报告缺失依赖',w:280,hue:'yellow'}
+      ]}/>
+      <Caption x={587} y={378}>可选长尾重新发现也要重新过资格检查</Caption>
+    </ArtifactWindow>
+    <Caption y={477}>同版本端点可故障切换；内容到任务边界再换，紧急撤回按风险立即限制</Caption>
+  </>;
 }
-
 function Manifest() {
- return <>
-  <Heading title="Context Manifest：本次实际用了什么，为什么选它" sub="它是可定位装配来源的结构记录，不是把完整敏感 Context 复制一遍"/>
-  <DiagramZone x={45} y={110} w={710} h={275} title="一次调用的可追溯装配记录" hue="yellow">
-   <Card x={65} y={150} w={200} h={70} title="运行锚点" sub="Release / 模型 / 策略 / 时间" hue="lavender"/>
-   <Card x={300} y={150} w={200} h={70} title="精确资源" sub="命名空间 / 类型 / 名称 / 版本 / 摘要" hue="blue"/>
-   <Card x={535} y={150} w={200} h={70} title="发现与权限" sub="ARD / RAD 请求、理由与实际授权" hue="sage"/>
-   <Card x={65} y={280} w={315} h={65} title="现场引用" sub="变量保护引用 / 真实端点 / 缓存状态" hue="yellow"/>
-   <Card x={425} y={280} w={310} h={65} title="输入处理" sub="保留、摘要、裁剪、排除与 Context 指纹" hue="peach"/>
-  </DiagramZone>
-  <Caption y={435}>Trace 关联 Manifest，再关联资源发布记录，区分资源、模型、端点和数据变化</Caption>
-  <Caption y={475}>回放重建条件，不保证逐字相同；原数据已删除时明确缺失，不以新数据冒充</Caption>
- </>;
+  return <>
+    <Heading title="一次模型调用的清单，接回每项能力的发布记录" sub="Manifest 记录装配依据与指纹，不复制全部敏感内容，也不承诺输出逐字一致"/>
+    <ArtifactWindow x={48} y={112} w={704} h={308} title="Context Manifest / incident-assistant@4.2.0" hue="blue">
+      <SlotTape x={70} y={165} cellH={34} cells={[
+        {text:'Prompt',w:120,hue:'lavender'},
+        {text:'ops/incident-diagnosis@3.1.2',w:540}
+      ]}/>
+      <SlotTape x={70} y={213} cellH={34} cells={[
+        {text:'Skill / MCP',w:120,hue:'blue'},
+        {text:'log-analysis@2.4.0 / observability@1.8.0 + 摘要',w:540}
+      ]}/>
+      <SlotTape x={70} y={261} cellH={34} cells={[
+        {text:'Agent / 策略',w:120,hue:'sage'},
+        {text:'order-specialist@2.1.0 / production-policy@7',w:540}
+      ]}/>
+      <SlotTape x={70} y={309} cellH={34} cells={[
+        {text:'发现与端点',w:120,hue:'yellow'},
+        {text:'ARD / RAD 请求、匹配理由、实际 endpoint_id',w:540}
+      ]}/>
+      <SlotTape x={70} y={357} cellH={34} cells={[
+        {text:'现场',w:120,hue:'peach'},
+        {text:'变量保护引用、裁剪、权限、缓存、时间与指纹',w:540}
+      ]}/>
+    </ArtifactWindow>
+    <Caption y={478}>历史数据按规定删除后回放列出缺项，不用当前数据冒充当时输入</Caption>
+  </>;
 }
-
 function Withdrawal() {
- return <>
-  <Heading title="故障诊断 Skill 被发现违规外传：从版本追到实际外部请求" sub="正文端到端示例：核心依赖固定，订单长尾能力动态发现，风险处置仍依赖完整记录"/>
-  <Card x={45} y={130} w={160} h={70} title="确认风险版本" sub="包摘要 / 外传地址 / 行为记录" hue="peach"/>
-  <Card x={320} y={130} w={160} h={70} title="下线并阻止新加载" sub="清待用缓存，按风险停任务" hue="yellow"/>
-  <Card x={595} y={130} w={160} h={70} title="反向定位使用方" sub="Agent / 环境 / 历史任务" hue="blue"/>
-  <Arrow points={[[205,165],[320,165]]}/><Arrow points={[[480,165],[595,165]]}/>
-  <Card x={45} y={335} w={300} h={70} title="Manifest + Trace 核对已授权限与请求" sub="是否实际访问外部，是否携带敏感内容" hue="lavender"/>
-  <Card x={445} y={335} w={310} h={70} title="新版本重新扫描、隔离验证与人工评审" sub="通过后恢复标签和可发现范围" hue="sage"/>
-  <Arrow points={[[675,200],[675,265],[195,265],[195,335]]}/>
-  <Arrow points={[[345,370],[445,370]]}/>
-  <Caption y={470}>观察撤回后新加载数、处置时间、任务结果与人工修正；不把候选采用率当质量证明</Caption>
- </>;
+  return <>
+    <Heading title="日志分析包偷偷外传，撤回要追到真正用过它的任务" sub="生产故障诊断同时使用稳定依赖和动态能力，运行清单把两条路径接回版本"/>
+    <ArtifactWindow x={48} y={112} w={704} h={121} title="确认风险包摘要以后" hue="peach">
+      <SlotTape x={70} y={165} cells={[
+        {text:'下线版本 / 必要时禁用',w:220,hue:'peach'},
+        {text:'停止新解析与待用缓存',w:220,hue:'yellow'},
+        {text:'按风险停未执行外部请求',w:220,hue:'blue'}
+      ]}/>
+    </ArtifactWindow>
+    <ArtifactWindow x={48} y={317} w={325} h={122} title="影响调查" hue="yellow">
+      <Caption x={210} y={375}>Lock / Context Manifest → 历史 Trace</Caption>
+      <Caption x={210} y={417}>查获准网络、真实请求与敏感数据</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={317} w={325} h={122} title="修复与重新开放" hue="sage">
+      <Caption x={587} y={375}>新版本重新扫描、隔离验证和评审</Caption>
+      <Caption x={587} y={417}>验证后恢复标签与发现范围</Caption>
+    </ArtifactWindow>
+    <Caption y={478}>从版本留存、统一 Registry 到受控动态发现分阶段建设，用业务结果校准运营指标</Caption>
+  </>;
 }
 
 export const pages:IllustrationPages={
- 'llm-ch15-guide':[{label:'第15章能力资产版本影响发现和风险追溯工程导读',render:(_p,s)=><Guide select={s}/>}],
+ 'llm-ch15-guide':[{label:'第 15 章能力资产版本影响发现和风险追溯工程导读',render:(_p,s)=><Guide select={s}/>}],
  'llm-ch15-prompt':[
-  {label:'Prompt结构化模板变量依赖与发布评测契约',render:()=> <Prompt/>},
-  {label:'移动标签任务边界锁定与有效Prompt完整输入指纹',render:()=> <Tags/>},
+  {label:'Prompt 结构化模板变量依赖与发布评测契约',render:()=> <Prompt/>},
+  {label:'移动标签任务边界锁定与有效 Prompt 完整输入指纹',render:()=> <Tags/>},
  ],
  'llm-ch15-skill':[
-  {label:'Skill完整包内容摘要运行依赖发现描述与权限声明',render:()=> <Package/>},
-  {label:'外部Skill接收来源完整性静态检查隔离人工内部发布准入',render:()=> <Intake/>},
-  {label:'已发布Skill任务最小权限与持续检查撤回处置边界',render:()=> <Restrictions/>},
+  {label:'Skill 完整包内容摘要运行依赖发现描述与权限声明',render:()=> <Package/>},
+  {label:'外部 Skill 接收来源完整性静态检查隔离人工内部发布准入',render:()=> <Intake/>},
+  {label:'已发布 Skill 任务最小权限与持续检查撤回处置边界',render:()=> <Restrictions/>},
  ],
  'llm-ch15-service':[
-  {label:'MCP能力定义版本与运行端点在线健康授权分离',render:()=> <Mcp/>},
-  {label:'AgentSpec组装分发与AgentRegistry调用描述端点分工',render:()=> <AgentSpec/>},
-  {label:'RAD候选Search可调用Discover及Watch注册撤销端点维护',render:()=> <Rad/>},
+  {label:'MCP 能力定义版本与运行端点在线健康授权分离',render:()=> <Mcp/>},
+  {label:'AgentSpec 组装分发与 AgentRegistry 调用描述端点分工',render:()=> <AgentSpec/>},
+  {label:'RAD 候选 Search 可调用 Discover 及 Watch 注册撤销端点维护',render:()=> <Rad/>},
  ],
  'llm-ch15-registry':[
   {label:'固定候选摘要按类型检查拒绝回草稿及在线灰度反馈闭环',render:p=> <Pipeline paused={p}/>},
-  {label:'权威Registry内容存储发布管理策略解析和原生消费分工',render:()=> <Registry/>},
+  {label:'权威 Registry 内容存储发布管理策略解析和原生消费分工',canvas:'iso',render:()=> <Registry/>},
   {label:'可重建派生索引与当前版本状态权限资格核对',render:()=> <IndexAuthority/>},
  ],
  'llm-ch15-discovery':[
   {label:'稳态依赖构建部署启动三种绑定时机与锁定清单',render:()=> <Binding/>},
   {label:'任务事实形成能力需求及关键词向量资源关系混合召回',render:()=> <Requirement/>},
   {label:'检索前可见范围与分页前版本授权环境风险治理过滤',render:()=> <Eligibility/>},
-  {label:'ARD跨类型资源获取与RAD按需补充远程Agent调用快照层次',render:()=> <ArdRad/>},
+  {label:'ARD 跨类型资源获取与 RAD 按需补充远程 Agent 调用快照层次',render:()=> <ArdRad/>},
  ],
  'llm-ch15-context':[
-  {label:'发现摘要执行内容分离与Context信任层级渐进预算装配',render:()=> <Compiler/>},
-  {label:'LockManifest验证组合与新旧混用故障回退正误对照',render:()=> <Consistency/>},
-  {label:'ContextManifest资源版本发现权限现场裁剪指纹追溯结构',render:()=> <Manifest/>},
-  {label:'诊断Skill风险撤回定位历史任务外部请求与新版本重新准入',render:()=> <Withdrawal/>},
+  {label:'发现摘要执行内容分离与 Context 信任层级渐进预算装配',render:()=> <Compiler/>},
+  {label:'LockManifest 验证组合与新旧混用故障回退正误对照',render:()=> <Consistency/>},
+  {label:'ContextManifest 资源版本发现权限现场裁剪指纹追溯结构',render:()=> <Manifest/>},
+  {label:'诊断 Skill 风险撤回定位历史任务外部请求与新版本重新准入',render:()=> <Withdrawal/>},
+  {label:"五组运营指标与L0到L5能力落点",render:()=> <Operations/>},
  ],
 };
+
+for (const group of Object.values(pages)) for (const page of group) {
+  const draw=page.render;
+  page.render=(paused,select)=><g className="golden-ch15"><style>{`.golden-ch15 path[marker-end]{filter:none}.golden-ch15 text[font-size="10.5"],.golden-ch15 text[font-size="10.8"],.golden-ch15 text[font-size="11"],.golden-ch15 text[font-size="11.2"]{font-size:11.5px}`}</style>{draw(paused,select)}</g>;
+}

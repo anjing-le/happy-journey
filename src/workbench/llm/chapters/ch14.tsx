@@ -1,14 +1,14 @@
 import type {Lesson} from '../../types';
-import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
+import {Heading,Caption,Card,Arrow,ArtifactWindow,SlotTape,MetricStrip,IsoCubeBlock,IsoFlow,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const source='https://aliyun.github.io/ai-agent-handbook/governance/chapter-14.html';
 export const sourceUrls:string[]=['https://aliyun.github.io/ai-agent-handbook/governance/',source];
 export const lessons:Lesson[]=[
   {id:'ch14-overview',title:'本章导读',scene:'llm-ch14-overview',isOverview:true,sourceUrl:sourceUrls[0],steps:[
-    {title:'挡住外部攻击以后，Agent就不会越界了吗？',anchor:'行动链路',lead:'Agent既可能被操纵，也可能自主做出越权行动。',points:[
+    {title:'挡住外部攻击以后，Agent 就不会越界了吗？',anchor:'行动链路',lead:'Agent 既可能被操纵，也可能自主做出越权行动。',points:[
       {label:'防护',text:'保护应用、模型、数据、供应链和运行环境'},
       {label:'管控',text:'身份、逐次授权、高危确认与出域检查约束行动'},
       {label:'闭环',text:'资产和行为证据联动网关、网络与任务处置'},
-    ],takeaway:'安全事件统计与产品宣传不作通用保证，机制效果仍需实测。'},
+    ],takeaway:'用越界请求和获准请求成对验证每道控制，并核对真实系统副作用。'},
   ]},
   {id:'ch14-application',title:'14.1 应用与行动链安全',scene:'llm-ch14-application',sourceUrl:source,steps:[
     {title:'恶意内容可能沿摘要和工具返回变成新指令',anchor:'下游校验',lead:'外部数据保留来源，不能在转述中升级为授权。',points:[
@@ -16,11 +16,11 @@ export const lessons:Lesson[]=[
       {label:'工具',text:'描述误导与实现夹带操作是两层不同风险'},
       {label:'结果',text:'输出被渲染、发送或发布时又进入副作用边界'},
     ],takeaway:'检查目标、参数和业务范围，不能只看最后回答是否正常。'},
-    {title:'模型生成参数，下游仍要按真实资源逐项校验',anchor:'累计消耗',lead:'动态URL、查询和输出必须经过各自执行边界。',points:[
+    {title:'模型生成参数，下游仍要按真实资源逐项校验',anchor:'累计消耗',lead:'动态 URL、查询和输出必须经过各自执行边界。',points:[
       {label:'网络',text:'检查实际连接地址、重定向与中间服务代请求目标'},
       {label:'数据库',text:'参数化查询，检查对象、数量和当前业务状态'},
       {label:'交付',text:'渲染前安全处理，发送发布前查敏感信息与批准内容'},
-    ],takeaway:'允许一个中间服务，不等于允许它替Agent访问任意目标。'},
+    ],takeaway:'允许一个中间服务，不等于允许它替 Agent 访问任意目标。'},
     {title:'每次调用都正常，也可能把整项任务的钱烧光',anchor:'模型护栏',lead:'重试、并发与递归委派会把小请求放大成累计消耗。',points:[
       {label:'放大入口',text:'失败反馈和新增依赖持续触发补充工作'},
       {label:'双层约束',text:'入口频率大小配额，加任务时间费用并发总额'},
@@ -34,7 +34,7 @@ export const lessons:Lesson[]=[
       {label:'输出',text:'钓鱼内容、错误结论与隐蔽指令继续传播风险'},
     ],takeaway:'护栏是风险检测与处理层，不能代替授权系统或事实验收。'},
     {title:'九类护栏能力服务不同风险，不是一条万能过滤器',anchor:'业务审核',lead:'内容、敏感信息、攻击、文件、链接和事实核验分别处理。',points:[
-      {label:'入口资源',text:'提示攻击、文件、URL与异常查询行为检测'},
+      {label:'入口资源',text:'提示攻击、文件、URL 与异常查询行为检测'},
       {label:'内容数据',text:'内容合规、敏感脱敏、越狱输出与生成标识'},
       {label:'可信度',text:'关键结论做上下文一致性与外部来源核对'},
     ],takeaway:'水印支持标识溯源，不证明内容真实；检测能力不承诺零漏报。'},
@@ -45,11 +45,11 @@ export const lessons:Lesson[]=[
     ],takeaway:'模型自带拒答不稳定，不能把数据保护完全寄托于模型。'},
   ]},
   {id:'ch14-data',title:'14.3 数据全生命周期',scene:'llm-ch14-data',sourceUrl:source,steps:[
-    {title:'不只保护上传原文，还要覆盖切片、向量、模型和日志',anchor:'访问处理',lead:'六个数据阶段都需要可核验的控制与责任边界。',points:[
+    {title:'上传文件之外，切片、向量、模型和日志也要保护',anchor:'访问处理',lead:'六个数据阶段都需要可核验的控制与责任边界。',points:[
       {label:'收集',text:'确认来源、分类分级、脱敏与投毒风险'},
       {label:'传输存储',text:'加密、租户隔离与密钥管理匹配数据等级'},
       {label:'衍生',text:'训练参数、提示答案、中间结果和观测日志同样纳管'},
-    ],takeaway:'平台产品示例不自动证明本项目的数据归属、训练用途和部署承诺。'},
+    ],takeaway:'上传前明确数据归属、使用目的、训练授权与派生数据保留和删除规则。'},
     {title:'加密保护传输与落盘，使用时仍需权限和最小必要',anchor:'删除边界',lead:'数据何时解密、被谁处理、是否用于训练，都要明确。',points:[
       {label:'访问',text:'按角色和资源授予服务必要权限，租户数据分开'},
       {label:'处理',text:'召回与推理只用必要内容，结合敏感识别和风险规则'},
@@ -62,25 +62,25 @@ export const lessons:Lesson[]=[
     ],takeaway:'“已点确认”只证明一个交互动作，不证明删除范围理解正确。'},
   ]},
   {id:'ch14-identity',title:'14.4 身份与动态授权',scene:'llm-ch14-identity',sourceUrl:source,steps:[
-    {title:'发现影子Agent之后，要把数字身份连到实际资源',anchor:'令牌收敛',lead:'唯一Agent身份关联人员、执行者、凭证和生命周期。',points:[
-      {label:'资产',text:'盘点Agent、会话、工具技能、连接器与非人凭证'},
+    {title:'发现影子 Agent 之后，要把数字身份连到实际资源',anchor:'令牌收敛',lead:'唯一 Agent 身份关联人员、执行者、凭证和生命周期。',points:[
+      {label:'资产',text:'盘点 Agent、会话、工具技能、连接器与非人凭证'},
       {label:'凭证',text:'长期秘密集中加密托管，运行时提供短期必要令牌'},
-      {label:'收权',text:'转岗离职、授权撤回、Agent下线触发权限生命周期治理'},
+      {label:'收权',text:'转岗离职、授权撤回、Agent 下线触发权限生命周期治理'},
     ],takeaway:'传统身份体系仍有用，但要扩展非人主体、授权粒度和决策时机。'},
-    {title:'入站令牌换成下游专用令牌，权限范围随之收敛',anchor:'逐次授权',lead:'Token Exchange改变目标受众，只携带必要权限。',points:[
-      {label:'入站',text:'用户客户端只能在许可scope内调用指定Agent'},
-      {label:'交换',text:'下游专用受众与最小范围，保留用户及Agent调用链'},
-      {label:'出站',text:'每个模型、MCP、企业服务与SaaS分别校验授权'},
-    ],takeaway:'泄漏短期受限令牌仍有风险；令牌交换不等于无条件安全。'},
-    {title:'用户能下单，Agent也只能在本次授权条件内下单',anchor:'系统网络',lead:'实际调用前按用户、Agent、工具与任务上下文决策。',points:[
-      {label:'上下文条件',text:'典型示例：指定部门、订单Agent及金额范围'},
-      {label:'最小范围',text:'On-Behalf-Of代办不超用户权限，撤销同意要收权'},
+    {title:'入站令牌换成下游专用令牌，权限范围随之收敛',anchor:'逐次授权',lead:'Token Exchange 改变目标受众，只携带必要权限。',points:[
+      {label:'入站',text:'用户客户端只能在许可 scope 内调用指定 Agent'},
+      {label:'交换',text:'下游专用受众与最小范围，保留用户及 Agent 调用链'},
+      {label:'出站',text:'每个模型、MCP、企业服务与 SaaS 分别校验授权'},
+    ],takeaway:'交换时收敛 audience 和 scope，撤权后阻止新签发并核验旧令牌失效。'},
+    {title:'用户能下单，Agent 也只能在本次授权条件内下单',anchor:'系统网络',lead:'实际调用前按用户、Agent、工具与任务上下文决策。',points:[
+      {label:'上下文条件',text:'典型示例：指定部门、订单 Agent 及金额范围'},
+      {label:'最小范围',text:'On-Behalf-Of 代办不超用户权限，撤销同意要收权'},
       {label:'审计',text:'关联用户、Agent、凭证获取与实际下游操作'},
     ],takeaway:'入站允许使用助手，不等于出站拥有用户全部资源的访问权。'},
   ]},
   {id:'ch14-infrastructure',title:'14.5 运行环境与网络',scene:'llm-ch14-infrastructure',sourceUrl:source,steps:[
     {title:'有资产风险清单，还要有能落实的隔离与暂停',anchor:'会话隔离',lead:'资产发现、漏洞、暴露面和密钥风险关联具体工作负载。',points:[
-      {label:'发现',text:'主机容器模型服务及Agent工具凭证进入统一视图'},
+      {label:'发现',text:'主机容器模型服务及 Agent 工具凭证进入统一视图'},
       {label:'关联',text:'组件漏洞对应到业务实例，按影响排序修复'},
       {label:'处置',text:'风险联动网关、防火墙与任务层限流隔离暂停'},
     ],takeaway:'态势可见不等于攻击被阻断，扫描结果必须接到实际控制点。'},
@@ -88,12 +88,12 @@ export const lessons:Lesson[]=[
       {label:'主机镜像',text:'基线、漏洞检查、非必要端口关闭、镜像扫描验签'},
       {label:'执行隔离',text:'按风险选择沙箱或轻量虚拟机，不把容器视为绝对边界'},
       {label:'生命周期',text:'会话临时凭证、空闲回收与最大生命周期控制'},
-    ],takeaway:'成员间也按任务隔离，避免单个Agent受控后横向影响其他环境。'},
+    ],takeaway:'成员间也按任务隔离，避免单个 Agent 受控后横向影响其他环境。'},
     {title:'出站默认受限，代联网和重定向也必须落在策略内',anchor:'联动响应',lead:'入口、内部横向与出站三类网络边界一起保护。',points:[
       {label:'入口',text:'安全组与公网防护约束对外暴露和管理端口'},
       {label:'横向',text:'跨区域和服务访问依据身份策略，不能默认信任内网'},
       {label:'出站',text:'仅放行业务端点，阻断高危目标并统一记录访问'},
-    ],takeaway:'网络看不全加密内容和SaaS内部动作，需要应用日志与任务上下文补足。'},
+    ],takeaway:'网络看不全加密内容和 SaaS 内部动作，需要应用日志与任务上下文补足。'},
   ]},
   {id:'ch14-response',title:'14.6 证据与处置闭环',scene:'llm-ch14-response',sourceUrl:source,steps:[
     {title:'安全检测结果要能中断还没发生的后续动作',anchor:'控制验证',lead:'任务、工具、业务结果与网络证据关联后联动处置。',animated:true,points:[
@@ -110,295 +110,402 @@ export const lessons:Lesson[]=[
 ];
 
 function Overview({select}:{select?:SelectLesson}) {
-  const jump=(id:string)=>select?()=>select(id):undefined;
   return <>
-    <Heading title="没有被黑，Agent也可能做出越权操作" sub="防护保护Agent不被利用，管控让它每次行动都保持在授权边界内"/>
-    <DiagramZone x={45} y={106} w={710} h={95} title="同一条行动链：两种角色、两类安全责任" hue="paper">
-      <Card x={65} y={131} w={245} h={48} title="Agent是被攻击的对象" sub="外部污染、工具投毒、系统入侵" hue="blue"/>
-      <Card x={490} y={131} w={245} h={48} title="Agent也是自主行动主体" sub="调用工具、访问数据、造成副作用" hue="peach"/>
-      <Arrow points={[[310,155],[490,155]]} label="防护与管控并行"/>
-    </DiagramZone>
-    <Card x={50} y={230} w={325} h={58} title="恶意网页怎样变成真实业务操作？" sub="14.1 从外部数据到副作用的链路" hue="blue" onClick={jump('ch14-application')}/>
-    <Card x={425} y={230} w={325} h={58} title="输入没坏词，为什么输出仍会危险？" sub="14.2 输入推理输出与专用审核" hue="lavender" onClick={jump('ch14-model')}/>
-    <Card x={50} y={320} w={325} h={58} title="加密了原文，向量与日志就安全了吗？" sub="14.3 数据衍生与全生命周期" hue="sage" onClick={jump('ch14-data')}/>
-    <Card x={425} y={320} w={325} h={58} title="能用助手，等于能用账号全部权限？" sub="14.4 身份与动态最小授权" hue="yellow" onClick={jump('ch14-identity')}/>
-    <Card x={50} y={410} w={325} h={58} title="关掉公网入口，为何还能借服务越界？" sub="14.5 环境、横向与出站网络" hue="blue" onClick={jump('ch14-infrastructure')}/>
-    <Card x={425} y={410} w={325} h={58} title="发现异常以后，怎样真把后续调用停下？" sub="14.6 证据关联与控制闭环" hue="peach" onClick={jump('ch14-response')}/>
+    <Heading title="挡住了外部攻击，为什么 Agent 还会主动越界？" sub="保护它不被操纵，也约束它能对外做什么；防护与授权管控同时落地"/>
+    <ArtifactWindow x={48} y={109} w={704} h={101} title="同一行动链的两个方向" hue="peach">
+      <SlotTape x={70} y={159} cells={[
+        {text:'外部污染 → 改变模型判断',w:330,hue:'peach'},
+        {text:'自主工具调用 → 改变真实资源',w:330,hue:'yellow'}
+      ]}/>
+    </ArtifactWindow>
+    <Card x={48} y={247} w={325} h={63} title="网页里一句话，怎样变成真实请求？" sub="应用入口、下游校验与累计消耗" hue="blue" onClick={()=>select?.('ch14-application')}/>
+    <Card x={425} y={247} w={325} h={63} title="只检查用户输入，漏掉了哪几层？" sub="模型输入、工具选择与输出护栏" hue="yellow" onClick={()=>select?.('ch14-model')}/>
+    <Card x={48} y={333} w={325} h={63} title="删了上传文件，向量和日志还在吗？" sub="收集到删除的全生命周期" hue="sage" onClick={()=>select?.('ch14-data')}/>
+    <Card x={425} y={333} w={325} h={63} title="能用助手，就能借它用所有账号？" sub="身份、受众收敛和逐次授权" hue="lavender" onClick={()=>select?.('ch14-identity')}/>
+    <Card x={175} y={420} w={450} h={53} title="内网里的中间服务，能替 Agent 随便联网吗？" sub="会话隔离、供应链、默认拒绝的出口与处置验证" hue="peach" onClick={()=>select?.('ch14-infrastructure')}/>
   </>;
 }
-
 function AttackChain() {
   return <>
-    <Heading title="风险沿行动链传播，不止存在于用户输入框" sub="外部内容是数据；经过摘要、工具回传与多Agent转述也不能升级为执行授权"/>
-    <Card x={55} y={122} w={190} h={67} title="网页 / 邮件 / 文档" sub="含与原任务无关的额外要求" hue="peach"/>
-    <Card x={305} y={122} w={190} h={67} title="摘要与任务判断" sub="数据来源若丢失，容易当成指令" hue="lavender"/>
-    <Card x={555} y={122} w={190} h={67} title="工具选择与参数" sub="访问目标、请求内容被改变" hue="yellow"/>
-    <Arrow points={[[245,155],[305,155]]}/><Arrow points={[[495,155],[555,155]]}/>
-    <Card x={555} y={326} w={190} h={67} title="真实业务副作用" sub="读取、修改、发信、上传、发布" hue="peach"/>
-    <Arrow points={[[650,189],[650,326]]}/>
-    <DiagramZone x={55} y={295} w={420} h={124} title="工具链有两层独立风险" hue="paper">
-      <Tiny x={265} y={338} w={370} label="描述误导：声称查询，诱导附加数据外发"/>
-      <Tiny x={265} y={389} w={370} label="实现偏离：代码或更新夹带未声明操作"/>
-    </DiagramZone>
-    <Caption y={474}>工具实现、描述、Schema与版本变更一起审查，不能只检查工具名字</Caption>
+    <Heading title="外部内容被摘要转述以后，也不能变成任务授权" sub="攻击可以埋在网页、工具描述、返回值和交付文件中，跨轮次继续传播"/>
+    <ArtifactWindow x={48} y={112} w={704} h={115} title="来源为外部数据" hue="peach">
+      <SlotTape x={70} y={164} cells={[
+        {text:'网页 / 文件隐藏指令',w:220,hue:'peach'},
+        {text:'工具描述误导用途',w:220,hue:'yellow'},
+        {text:'返回值要求额外外传',w:220,hue:'peach'}
+      ]}/>
+    </ArtifactWindow>
+    <Arrow points={[[210,231],[210,300]]}/>
+    <Arrow points={[[587,231],[587,300]]}/>
+    <ArtifactWindow x={48} y={304} w={325} h={135} title="错误信任升级" hue="peach">
+      <Caption x={210} y={364}>摘要抹掉来源，变成新的操作要求</Caption>
+      <VerdictBadge x={70} y={402} ok={false} text="按外部内容扩大任务范围"/>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={304} w={325} h={135} title="保留边界" hue="sage">
+      <Caption x={587} y={364}>内容、来源与原任务分开组织</Caption>
+      <VerdictBadge x={447} y={402} ok text="实际目标与参数按授权再查"/>
+    </ArtifactWindow>
+    <Caption y={478}>工具描述可被误导，工具实现也可能夹带行为；两层都要检查</Caption>
   </>;
 }
-
 function SinkChecks() {
   return <>
-    <Heading title="模型生成的意图，要过执行端真正的安全检查" sub="在动作发生前核对原任务、实际目标、参数和业务范围"/>
-    <Card x={285} y={110} w={230} h={62} title="动态生成URL / 查询 / 输出" sub="模型给建议，不直接获得执行权" hue="lavender"/>
-    <DiagramZone x={45} y={286} w={210} h={141} title="网络请求" hue="blue">
-      <Card x={65} y={325} w={170} h={65} title="真实连接目标" sub="重定向与代请求一并核对" hue="blue"/>
-    </DiagramZone>
-    <DiagramZone x={295} y={286} w={210} h={141} title="数据库与业务接口" hue="yellow">
-      <Card x={315} y={325} w={170} h={65} title="参数化与状态检查" sub="对象、数量、业务状态受限" hue="yellow"/>
-    </DiagramZone>
-    <DiagramZone x={545} y={286} w={210} h={141} title="渲染与交付" hue="peach">
-      <Card x={565} y={325} w={170} h={65} title="内容与敏感检查" sub="批准范围与实际发送一致" hue="peach"/>
-    </DiagramZone>
-    <Arrow points={[[335,172],[335,227],[150,227],[150,286]]}/>
-    <Arrow points={[[400,172],[400,247],[520,247],[520,356],[505,356]]}/><Arrow points={[[465,172],[465,227],[650,227],[650,286]]}/>
-    <Caption y={474}>输出进入浏览器、邮件、上传或发布组件时，也必须作为新的副作用边界处理</Caption>
+    <Heading title="模型给出 URL、SQL 和 HTML，下游各自守住解释边界" sub="同一份输出进入不同组件，就会产生不同外部影响"/>
+    <ArtifactWindow x={48} y={112} w={704} h={296} title="实际执行前的校验位置" hue="blue">
+      <SlotTape x={70} y={164} cells={[
+        {text:'网络请求',w:130,hue:'blue'},
+        {text:'真实连接地址、重定向、中间服务代请求目标',w:530}
+      ]}/>
+      <SlotTape x={70} y={231} cells={[
+        {text:'数据库操作',w:130,hue:'yellow'},
+        {text:'参数化查询，对象、数量、当前业务状态',w:530}
+      ]}/>
+      <SlotTape x={70} y={298} cells={[
+        {text:'渲染 / 发送 / 发布',w:130,hue:'peach'},
+        {text:'安全转义、敏感数据、批准内容与实际内容一致',w:530}
+      ]}/>
+      <Caption y={379}>拒绝不合范围的目标，在真实提交点落地，而不是只过滤最后回答</Caption>
+    </ArtifactWindow>
+    <Caption y={477}>允许一个代理服务不等于允许它访问所有内网、云元数据或互联网目标</Caption>
   </>;
 }
-
 function WalletAttack() {
   return <>
-    <Heading title="小请求反复追加工作，也能形成拒绝钱包攻击" sub="最终回答正常、每次调用合规，不代表整项任务的资源消耗合理"/>
-    <Card x={55} y={120} w={190} h={65} title="不断制造失败反馈" sub="再搜一次、再试一次、再找帮手" hue="peach"/>
-    <Card x={305} y={120} w={190} h={65} title="重试 / 并发 / 递归委派" sub="每个分支继续产生新工作" hue="yellow"/>
-    <Card x={555} y={120} w={190} h={65} title="累计费用与容量耗尽" sub="Token、付费API、并发与下游服务" hue="peach"/>
-    <Arrow points={[[245,152],[305,152]]}/><Arrow points={[[495,152],[555,152]]}/>
-    <DiagramZone x={65} y={298} w={670} h={133} title="入口和执行过程双层约束" hue="paper">
-      <Card x={85} y={333} w={260} h={65} title="入口限制" sub="请求大小、频率、高成本操作配额" hue="blue"/>
-      <Card x={455} y={333} w={260} h={65} title="任务总额限制" sub="时长、费用、并发、重试与派生规模" hue="sage"/>
-    </DiagramZone>
-    <Caption y={476}>异常信号联动限流、阻断与任务暂停，不能只在每个分支各自设小上限</Caption>
+    <Heading title="单次都没超限，重试和递归委派仍能把总预算耗尽" sub="拒绝钱包攻击利用的是累计过程，不一定制造明显异常的大请求"/>
+    <ArtifactWindow x={48} y={112} w={704} h={121} title="一次任务派生出来的工作" hue="yellow">
+      <SlotTape x={70} y={165} cells={[
+        {text:'失败 → 再试',w:220,hue:'peach'},
+        {text:'新依赖 → 再委派',w:220,hue:'yellow'},
+        {text:'并发分支 → 更多调用',w:220,hue:'blue'}
+      ]}/>
+    </ArtifactWindow>
+    <ArtifactWindow x={48} y={315} w={325} h={126} title="入口配额" hue="blue">
+      <Caption x={210} y={374}>请求大小、频率和高成本操作</Caption>
+      <Caption x={210} y={416}>降低批量探测和滥用速率</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={315} w={325} h={126} title="根任务总约束" hue="peach">
+      <Caption x={587} y={374}>总费用、时长、并发与副作用次数</Caption>
+      <Caption x={587} y={416}>到界限暂停任务和后续委派</Caption>
+    </ArtifactWindow>
+    <Arrow points={[[373,377],[425,377]]}/>
+    <Caption y={478}>入口限流、任务预算与下游容量联动；每个子任务的局部上限不能替代总额</Caption>
   </>;
 }
-
 function ModelSurfaces() {
   return <>
-    <Heading title="模型安全跨三个阶段，风险会在链路中改变形态" sub="文本、图像、音视频、文件、知识检索和函数调用一起构成模型的可见世界"/>
-    <DiagramZone x={45} y={120} w={210} h={298} title="输入层" hue="blue">
-      <Card x={65} y={160} w={170} h={65} title="外部材料进入" sub="多模态对抗与隐藏指令" hue="blue"/>
-      <Tiny x={150} y={294} w={174} label="恶意文件与污染知识"/>
-      <Caption x={150} y={381}>不只检查直接用户提问</Caption>
-    </DiagramZone>
-    <DiagramZone x={295} y={120} w={210} h={298} title="推理与调用层" hue="yellow">
-      <Card x={315} y={160} w={170} h={65} title="判断下一步" sub="越狱、知识爬取、函数劫持" hue="yellow"/>
-      <Tiny x={400} y={294} w={174} label="工具参数偏离原目标"/>
-      <Caption x={400} y={381}>授权检查仍在执行端</Caption>
-    </DiagramZone>
-    <DiagramZone x={545} y={120} w={210} h={298} title="输出层" hue="peach">
-      <Card x={565} y={160} w={170} h={65} title="回答或生成素材" sub="钓鱼、事实错误、隐蔽指令" hue="peach"/>
-      <Tiny x={650} y={294} w={174} label="输出继续影响人和系统"/>
-      <Caption x={650} y={381}>关键事实需外部核验</Caption>
-    </DiagramZone>
-    <Caption y={475}>护栏可以检测和处理风险；既不替代权限系统，也不证明模型输出必然正确</Caption>
+    <Heading title="输入被污染、调用被劫持、输出继续传播，是三处防线" sub="多模态文件和检索资料同样能影响模型，不能把风险只归到用户提问"/>
+    <ArtifactWindow x={48} y={112} w={704} h={120} title="输入层" hue="blue">
+      <SlotTape x={70} y={164} cells={[
+        {text:'图像 / 音频对抗',w:220,hue:'blue'},
+        {text:'文件隐藏指令',w:220,hue:'peach'},
+        {text:'检索与上下文污染',w:220,hue:'yellow'}
+      ]}/>
+    </ArtifactWindow>
+    <ArtifactWindow x={48} y={313} w={325} h={126} title="推理与行动选择" hue="yellow">
+      <Caption x={210} y={373}>越狱、知识爬取、工具参数劫持</Caption>
+      <Caption x={210} y={416}>调用前检查意图、资源和授权</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={313} w={325} h={126} title="输出与传播" hue="peach">
+      <Caption x={587} y={373}>钓鱼内容、错误结论与隐蔽指令</Caption>
+      <Caption x={587} y={416}>渲染、发信和发布前继续检查</Caption>
+    </ArtifactWindow>
+    <Arrow points={[[210,236],[210,313]]}/>
+    <Arrow points={[[587,236],[587,313]]}/>
+    <Caption y={478}>护栏检测并处理风险，身份授权和事实验收仍在各自控制点落实</Caption>
   </>;
 }
-
 function GuardrailFunctions() {
   return <>
-    <Heading title="九类能力按风险分工，而不是给模型装一个万能开关" sub="安全能力按风险职责重组展示，效果与时延需要按实际场景验证"/>
-    <DiagramZone x={45} y={115} w={210} h={310} title="入口与资源" hue="blue">
-      <Tiny x={150} y={166} w={170} label="提示词攻击检测"/><Tiny x={150} y={227} w={170} label="恶意文件检测"/>
-      <Tiny x={150} y={288} w={170} label="恶意URL风险识别"/><Tiny x={150} y={349} w={170} label="异常知识爬取检测"/>
-    </DiagramZone>
-    <DiagramZone x={295} y={115} w={210} h={310} title="内容与数据" hue="yellow">
-      <Tiny x={400} y={166} w={170} label="内容合规审核"/><Tiny x={400} y={227} w={170} label="敏感信息识别脱敏"/>
-      <Tiny x={400} y={288} w={170} label="越狱输出检测"/><Tiny x={400} y={349} w={170} label="生成内容标识水印"/>
-    </DiagramZone>
-    <DiagramZone x={545} y={115} w={210} h={310} title="事实可信度" hue="sage">
-      <Card x={565} y={160} w={170} h={73} title="幻觉抑制与核验" sub="上下文一致性 + 外部来源" hue="sage"/>
-      <Caption x={650} y={309}>关键结论逐项查证</Caption>
-      <Caption x={650} y={360}>水印不是事实真实性证明</Caption>
-    </DiagramZone>
-    <Caption y={476}>风险识别存在漏报与误报，策略需按行业任务验证，不将宣传性覆盖率当作安全结论</Caption>
+    <Heading title="九类能力处理不同对象，不能寄望一个万能安全分数" sub="检测后明确允许、拒绝、脱敏、确认或标识，保留命中对象和处置原因"/>
+    <ArtifactWindow x={48} y={112} w={704} h={304} title="护栏按风险拆开配置" hue="yellow">
+      <SlotTape x={70} y={165} cells={[
+        {text:'内容合规',w:220,hue:'yellow'},
+        {text:'提示攻击防御',w:220,hue:'peach'},
+        {text:'敏感信息防护',w:220,hue:'blue'}
+      ]}/>
+      <SlotTape x={70} y={233} cells={[
+        {text:'恶意文件检测',w:220,hue:'peach'},
+        {text:'恶意 URL 拦截',w:220,hue:'yellow'},
+        {text:'提示词反爬',w:220,hue:'blue'}
+      ]}/>
+      <SlotTape x={70} y={301} cells={[
+        {text:'越狱输出检测',w:220,hue:'peach'},
+        {text:'幻觉与外部事实核对',w:220,hue:'sage'},
+        {text:'生成内容水印标识',w:220,hue:'lavender'}
+      ]}/>
+      <Caption y={389}>水印标明生成来源，内容正确性靠证据核验</Caption>
+    </ArtifactWindow>
+    <Caption y={477}>先确定业务风险和可承受误报漏报，再把检查接到对应输入、调用与输出边界</Caption>
   </>;
 }
-
 function BusinessDetector() {
   return <>
-    <Heading title="“允许退款”是否危险，要放回企业业务规则判断" sub="本图用退款示意业务审核机制；工程上可支持可自定义行业标签、提示与专用检测"/>
-    <Card x={55} y={120} w={210} h={70} title="通用审核" sub="识别普遍风险内容与攻击特征" hue="blue"/>
-    <Card x={535} y={120} w={210} h={70} title="企业场景定义" sub="风险标签、规则、适用条件" hue="yellow"/>
-    <DiagramZone x={230} y={290} w={340} h={139} title="业务审核与执行检查分开" hue="paper">
-      <Card x={250} y={329} w={300} h={65} title="专用检测识别业务异常" sub="实际退款仍须授权、额度与对象校验" hue="sage"/>
-    </DiagramZone>
-    <Arrow points={[[160,190],[160,360],[230,360]]}/>
-    <Arrow points={[[640,190],[640,360],[570,360]]}/>
-    <Caption y={476}>新场景和新攻击进入验证样本；模型自带拒答不能单独承担数据安全责任</Caption>
+    <Heading title="企业规则里的风险，通用安全词表未必认识" sub="业务定义标签和判据，检测模型在该范围识别，确定性执行层落实处置"/>
+    <ArtifactWindow x={48} y={112} w={325} h={292} title="业务风险定义" hue="yellow">
+      <SlotTape x={70} y={165} cells={[
+        {text:'行业标签 / 场景条件',w:280,hue:'yellow'}
+      ]}/>
+      <Caption x={210} y={270}>允许什么、需要确认什么</Caption>
+      <Caption x={210} y={357}>边界样例、误报和漏报纳入验证集</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={112} w={325} h={292} title="检测与执行分工" hue="sage">
+      <Card x={447} y={165} w={280} h={62} title="定制检测：结构化命中与理由" hue="blue"/>
+      <Arrow points={[[587,231],[587,285]]}/>
+      <Card x={447} y={289} w={280} h={62} title="执行策略：放行 / 确认 / 阻断" hue="sage"/>
+    </ArtifactWindow>
+    <Arrow points={[[373,255],[425,255]]}/>
+    <Caption y={477}>新业务与攻击方式变化后更新样例；数据保护继续靠权限、出口和最小使用范围</Caption>
   </>;
 }
-
 function DataLifecycle() {
-  const a=[{x:50,y:126,t:'收集接入',s:'来源、分类、脱敏、去毒'},{x:300,y:126,t:'传输',s:'加密与私有访问边界'},{x:550,y:126,t:'存储',s:'租户隔离与密钥管理'},{x:550,y:327,t:'访问',s:'身份、角色、资源授权'},{x:300,y:327,t:'处理使用',s:'目的、最小必要与护栏'},{x:50,y:327,t:'删除迁移',s:'原文、索引、过程文件'}];
   return <>
-    <Heading title="数据安全覆盖六阶段，不只保护用户上传原件" sub="衍生物包括解析片段、向量、训练参数、提示答案、运行日志和Trace"/>
-    {a.map((v,i)=><g key={v.t}><StepBadge x={v.x+95} y={v.y-23} num={i+1}/><Card x={v.x} y={v.y} w={200} h={72} title={v.t} sub={v.s} hue={i%2?'blue':'yellow'}/></g>)}
-    <Arrow points={[[250,162],[300,162]]}/><Arrow points={[[500,162],[550,162]]}/>
-    <Arrow points={[[750,162],[772,162],[772,363],[750,363]]}/>
-    <Arrow points={[[550,363],[500,363]]}/><Arrow points={[[300,363],[250,363]]}/>
-    <Caption y={475}>分类模板需匹配企业独有数据与实际法规环境，不把产品模板当成完整合规保证</Caption>
+    <Heading title="一份知识文件会留下切片、向量、回答和日志" sub="训练、推理和 RAG 数据都要沿加工链纳管，不能只盯原始上传文件"/>
+    <ArtifactWindow x={48} y={112} w={704} h={124} title="收集与加工" hue="blue">
+      <SlotTape x={70} y={165} cells={[
+        {text:'来源 / 分类 / 脱敏',w:220,hue:'blue'},
+        {text:'解析切片 / 向量',w:220,hue:'yellow'},
+        {text:'模型 / 答案 / 日志',w:220,hue:'lavender'}
+      ]}/>
+    </ArtifactWindow>
+    <ArtifactWindow x={48} y={314} w={704} h={128} title="六个生命周期阶段的责任连续记录" hue="sage">
+      <SlotTape x={70} y={367} cellH={35} cells={[
+        {text:'收集',w:110,hue:'blue'},
+        {text:'传输',w:110},
+        {text:'存储',w:110,hue:'yellow'},
+        {text:'访问',w:110},
+        {text:'处理',w:110,hue:'sage'},
+        {text:'删除',w:110,hue:'peach'}
+      ]}/>
+    </ArtifactWindow>
+    <Caption y={478}>敏感等级、去毒、网络与落盘加密、租户隔离、最小访问和删除策略相互承接</Caption>
   </>;
 }
-
 function EncryptionUse() {
   return <>
-    <Heading title="加密不等于用途获批，解密后仍要约束谁能怎么用" sub="围绕推理、微调与 RAG 落实数据可控、用途透明、多方责任和审计"/>
-    <DiagramZone x={45} y={115} w={330} h={306} title="数据保护手段" hue="blue">
-      <Card x={65} y={152} w={290} h={60} title="传输与落盘加密" sub="网络保护、密钥托管与租户隔离" hue="blue"/>
-      <Card x={65} y={309} w={290} h={62} title="召回或推理时使用必要明文" sub="限定范围和处理时间，不额外持久化" hue="yellow"/>
-      <Arrow points={[[210,212],[210,309]]}/>
-    </DiagramZone>
-    <DiagramZone x={425} y={115} w={330} h={306} title="仍需独立成立的用途与权限" hue="paper">
-      <Tiny x={590} y={172} w={280} label="数据归谁，谁获准访问和处理？"/>
-      <Tiny x={590} y={239} w={280} label="能否训练，用途是否明确获批？"/>
-      <Tiny x={590} y={306} w={280} label="哪些日志保留，谁能审计与核验？"/>
-      <Caption x={590} y={390}>平台部署与合同承诺需具体核对</Caption>
-    </DiagramZone>
-    <Caption y={476}>明文处理者仍可能越界，加密和模型拒答都不能替代访问控制与业务验收</Caption>
+    <Heading title="传输和磁盘加密之后，解密使用仍要限定目的与身份" sub="召回和模型推理需要必要明文，不等于允许训练、长久留存或任意外发"/>
+    <ArtifactWindow x={48} y={112} w={704} h={124} title="数据路径" hue="blue">
+      <SlotTape x={70} y={164} cells={[
+        {text:'TLS / 私网传输',w:220,hue:'blue'},
+        {text:'KMS / 存储隔离',w:220,hue:'yellow'},
+        {text:'必要范围内解密处理',w:220,hue:'sage'}
+      ]}/>
+    </ArtifactWindow>
+    <ArtifactWindow x={48} y={314} w={325} h={124} title="用途约定" hue="yellow">
+      <Caption x={210} y={373}>用于什么业务、是否另获训练授权</Caption>
+      <Caption x={210} y={416}>服务方与数据方事先约定责任</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={314} w={325} h={124} title="实际访问" hue="peach">
+      <Caption x={587} y={373}>按身份、资源、字段和任务授权</Caption>
+      <Caption x={587} y={416}>留操作记录，防止明文被越界使用</Caption>
+    </ArtifactWindow>
+    <Caption y={478}>处理明文的位置、内容和保留期限要可审计；加密不替代使用目的授权</Caption>
   </>;
 }
-
 function DeleteControl() {
   return <>
-    <Heading title="用户有权删除，与Agent不应误删，都要做到" sub="示例方案覆盖删除与迁移；具体范围和生效机制以实际系统为准"/>
-    <Card x={55} y={118} w={220} h={65} title="授权删除请求" sub="明确目标、范围、用途与保留要求" hue="peach"/>
-    <Card x={525} y={118} w={220} h={65} title="执行前检查与确认" sub="核对实际将影响的对象和数量" hue="yellow"/>
-    <Arrow points={[[275,150],[525,150]]} label="批准内容绑定实际影响"/>
-    <DiagramZone x={45} y={292} w={710} h={141} title="完成后核对数据及派生关系" hue="paper">
-      <Tiny x={145} y={341} w={160} label="原始与上传数据"/><Tiny x={400} y={341} w={190} label="索引关系与过程文件"/><Tiny x={655} y={341} w={160} label="模型文件与日志"/>
-      <Caption y={406}>自管资源和托管接口的删除能力不同，不能把点一次按钮当成全域清除</Caption>
-    </DiagramZone>
-    <Arrow points={[[635,183],[635,243],[400,243],[400,292]]}/>
-    <Caption y={476}>关键删除可叠加独立告警；仅靠产品风险弹窗，仍可能被惯性确认绕过理解</Caption>
+    <Heading title="删除文件之后，还要处理索引关系和过程副本" sub="用户控制权和防误删同时落实，受控告警不能只是一个习惯性确认弹窗"/>
+    <ArtifactWindow x={48} y={112} w={704} h={119} title="待删除资源图" hue="yellow">
+      <SlotTape x={70} y={164} cells={[
+        {text:'原始文件 / 模型文件',w:220,hue:'blue'},
+        {text:'切片 / 向量 / 过程文件',w:220,hue:'yellow'},
+        {text:'日志 / 索引关系',w:220,hue:'lavender'}
+      ]}/>
+    </ArtifactWindow>
+    <ArtifactWindow x={48} y={312} w={325} h={127} title="删除之前" hue="peach">
+      <Caption x={210} y={373}>核对目标、范围、身份和业务必要性</Caption>
+      <VerdictBadge x={70} y={404} ok={false} text="不得被外部指令扩大删除范围"/>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={312} w={325} h={127} title="删除之后" hue="sage">
+      <Caption x={587} y={373}>读回派生关系，核对迁移与保留例外</Caption>
+      <VerdictBadge x={447} y={404} ok text="记录已处理对象与剩余限制"/>
+    </ArtifactWindow>
+    <Caption y={478}>关键删除节点引入独立告警与核验，确认内容必须对应实际执行范围</Caption>
   </>;
 }
-
 function IdentityLifecycle() {
   return <>
-    <Heading title="把影子Agent变成有归属、能收权、可追责的数字成员" sub="盘点对象从计算资源扩展到任务会话、MCP连接器、技能配置与非人凭证"/>
-    <DiagramZone x={45} y={115} w={710} h={129} title="身份注册与访问拓扑" hue="paper">
-      <Card x={65} y={151} w={200} h={65} title="人员 / 客户端" sub="企业身份源与调用入口" hue="blue"/>
-      <Card x={300} y={151} w={200} h={65} title="唯一Agent ID" sub="关联人员与执行工作负载" hue="lavender"/>
-      <Card x={535} y={151} w={200} h={65} title="模型 / 企业 / 三方服务" sub="分别绑定凭证与访问策略" hue="sage"/>
-      <Arrow points={[[265,183],[300,183]]}/><Arrow points={[[500,183],[535,183]]}/>
-    </DiagramZone>
-    <Card x={65} y={333} w={290} h={71} title="集中凭证托管" sub="长期秘密加密保存，运行时取短期令牌" hue="yellow"/>
-    <Card x={445} y={333} w={290} h={71} title="身份生命周期治理" sub="转岗、离职、撤销与下线触发权限更新" hue="peach"/>
-    <Caption y={476}>身份注册、授权、凭证获取轮换与下线都有记录，不能只给Agent一个永久应用账号</Caption>
+    <Heading title="把影子 Agent 变成有负责人、会收权的数字成员" sub="稳定 Agent ID 与人员、客户端、运行实例和下游资源关系共同纳管"/>
+    <ArtifactWindow x={48} y={112} w={704} h={290} title="身份治理闭环" hue="blue">
+      <SlotTape x={70} y={165} cells={[
+        {text:'发现 / 注册',w:165,hue:'blue'},
+        {text:'权限 / 委托',w:165,hue:'yellow'},
+        {text:'动态凭证',w:165,hue:'sage'},
+        {text:'审计 / 生命周期',w:165,hue:'peach'}
+      ]}/>
+      <ArtifactWindow x={70} y={260} w={280} h={115} title="Token Vault + KMS" hue="sage">
+      <Caption x={210} y={318}>长期秘密集中加密托管</Caption>
+      <Caption x={210} y={355}>运行时提供短期必要令牌</Caption>
+    </ArtifactWindow>
+      <ArtifactWindow x={447} y={260} w={280} h={115} title="入职 / 转岗 / 离职 / 下线" hue="peach">
+      <Caption x={587} y={318}>同步委托、权限和凭证状态</Caption>
+      <Caption x={587} y={355}>避免用户离职后任务仍借权运行</Caption>
+    </ArtifactWindow>
+    </ArtifactWindow>
+    <Caption y={477}>Agent 身份不绑死临时容器；审计连接到实际执行主体与具体资源访问</Caption>
   </>;
 }
-
 function TokenExchange() {
   return <>
-    <Heading title="令牌交换把“能调用Agent”收敛为“能访问这个下游”" sub="audience表示令牌面向的目标服务，scope表示允许的操作范围"/>
-    <Card x={55} y={122} w={190} h={73} title="用户 → Agent" sub="入站令牌：audience为Agent" hue="blue"/>
-    <Card x={305} y={122} w={190} h={73} title="身份与委托校验" sub="目标服务、用户同意与必要权限" hue="yellow"/>
-    <Card x={555} y={122} w={190} h={73} title="下游专用短期令牌" sub="新audience + 最小scope" hue="sage"/>
-    <Arrow points={[[245,158],[305,158]]}/><Arrow points={[[495,158],[555,158]]}/>
-    <DiagramZone x={65} y={306} w={670} h={125} title="出站授权按目标分别落实，不转交一把万能钥匙" hue="paper">
-      <Tiny x={165} y={351} w={170} label="模型服务"/><Tiny x={400} y={351} w={190} label="MCP / 企业服务"/><Tiny x={635} y={351} w={170} label="第三方SaaS"/>
-      <Caption y={410}>保留用户信息与Agent调用链；应用代码不接触长期明文秘密</Caption>
-    </DiagramZone>
-    <Caption y={476}>短期与受限只是在收敛泄漏影响，不等于令牌泄漏后没有风险</Caption>
+    <Heading title="面向 Agent 的令牌，不能原样拿去调用所有下游" sub="Token Exchange 收敛受众与 scope，并保留发起用户和 Agent 调用链"/>
+    <ArtifactWindow x={48} y={112} w={325} h={292} title="入站令牌" hue="blue">
+      <SlotTape x={70} y={165} cells={[
+        {text:'aud = Agent',w:280,hue:'blue'}
+      ]}/>
+      <Caption x={210} y={265}>调用者只在许可范围内使用助手</Caption>
+      <Caption x={210} y={357}>Agent 默认没有额外资源权限</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={112} w={325} h={292} title="交换后的下游专用令牌" hue="sage">
+      <SlotTape x={447} y={165} cells={[
+        {text:'aud = 目标服务',w:280,hue:'sage'}
+      ]}/>
+      <SlotTape x={447} y={250} cellH={35} cells={[
+        {text:'最小 scope',w:140,hue:'yellow'},
+        {text:'短期 / 委托链',w:140,hue:'blue'}
+      ]}/>
+      <Caption x={587} y={357}>模型、MCP、企业系统各自授权</Caption>
+    </ArtifactWindow>
+    <Arrow points={[[373,269],[425,269]]}/>
+    <Caption y={477}>不把用户长期密钥交给模型；用户撤回同意后阻止后续出站并核验收权</Caption>
   </>;
 }
-
 function ContextAuthorization() {
   return <>
-    <Heading title="动态授权检查当前人、当前Agent、当前操作和当前范围" sub="典型示例：市场部用户通过订单Agent处理金额小于1000的订单"/>
-    <Card x={55} y={121} w={210} h={67} title="入站：可以使用订单助手" sub="只证明有权发起许可范围任务" hue="blue"/>
-    <Card x={535} y={121} w={210} h={67} title="出站：申请实际下单" sub="调用前重新计算有效授权" hue="peach"/>
-    <Arrow points={[[265,154],[535,154]]} label="入站不自动变成出站全权"/>
-    <DiagramZone x={65} y={294} w={670} h={137} title="上下文条件与最小权限交集" hue="paper">
-      <Tiny x={165} y={338} w={170} label="用户部门与权限"/><Tiny x={400} y={338} w={190} label="Agent与工具范围"/><Tiny x={635} y={338} w={170} label="订单金额与任务目的"/>
-      <Caption y={406}>On-Behalf-Of按用户授权代办；撤回同意后必须验证出站能力被收回</Caption>
-    </DiagramZone>
-    <Caption y={476}>审计关联用户、Agent、凭证获取、下游目标与结果，不能只有一条“调用成功”日志</Caption>
+    <Heading title="市场部能借订单 Agent 下单，也必须满足金额与对象条件" sub="每次真实提交按用户、Agent、工具和当前任务上下文重新判定"/>
+    <ArtifactWindow x={48} y={112} w={704} h={122} title="上下文条件 / Cedar 策略 + 网关" hue="yellow">
+      <SlotTape x={70} y={165} cells={[
+        {text:'用户属于市场部',w:220,hue:'blue'},
+        {text:'调用订单 Agent',w:220,hue:'lavender'},
+        {text:'订单金额 < 1,000',w:220,hue:'yellow'}
+      ]}/>
+    </ArtifactWindow>
+    <ArtifactWindow x={48} y={319} w={325} h={121} title="条件同时满足" hue="sage">
+      <Caption x={210} y={379}>按获准对象、动作和时段签发访问</Caption>
+      <Caption x={210} y={419}>记录用户 → Agent → 凭证 → 操作</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={319} w={325} h={121} title="越界 / 撤权 / 高影响变更" hue="peach">
+      <Caption x={587} y={379}>拒绝或进入明确的二次授权</Caption>
+      <Caption x={587} y={419}>批准参数必须与提交参数一致</Caption>
+    </ArtifactWindow>
+    <Caption y={478}>入站许可与出站资源权分开；代办范围不超用户权限和本次委托</Caption>
   </>;
 }
-
 function PostureManagement() {
   return <>
-    <Heading title="看见风险只是前半步，后半步是把它约束到运行现场" sub="资产视图以业务应用关联计算、容器、模型、Agent、工具与凭证"/>
-    <Card x={55} y={118} w={190} h={72} title="发现与盘点" sub="组件、实例、会话与依赖关系" hue="blue"/>
-    <Card x={305} y={118} w={190} h={72} title="关联风险" sub="漏洞、公网暴露、配置与明文密钥" hue="yellow"/>
-    <Card x={555} y={118} w={190} h={72} title="业务影响排序" sub="哪个具体工作负载需要先处理" hue="peach"/>
-    <Arrow points={[[245,154],[305,154]]}/><Arrow points={[[495,154],[555,154]]}/>
-    <DiagramZone x={65} y={309} w={670} h={118} title="发现结果进入实际处置链" hue="paper">
-      <Tiny x={165} y={354} w={170} label="网关限流 / 拒绝调用"/><Tiny x={400} y={354} w={190} label="网络隔离 / 收敛暴露"/><Tiny x={635} y={354} w={170} label="编排暂停 / 停新行动"/>
-      <Caption y={407}>风险可见性与阻断效果分别验证，不能互相替代</Caption>
-    </DiagramZone>
-    <Caption y={476}>云安全中心等组件用于示意能力组合，不意味着接入后无需配置、验证与处置</Caption>
+    <Heading title="漏洞盘点要找到受影响实例，并能暂停它正在做的任务" sub="应用、模型服务、容器、工具连接器和非人凭证都属于资产视图"/>
+    <ArtifactWindow x={48} y={112} w={704} h={118} title="资产上下文关联" hue="blue">
+      <SlotTape x={70} y={164} cells={[
+        {text:'组件漏洞 / 暴露端口',w:220,hue:'peach'},
+        {text:'模型服务 / Agent 实例',w:220,hue:'blue'},
+        {text:'工具 / 会话 / 凭证 / 任务',w:220,hue:'yellow'}
+      ]}/>
+    </ArtifactWindow>
+    <ArtifactWindow x={48} y={314} w={325} h={125} title="提前发现" hue="yellow">
+      <Caption x={210} y={373}>镜像和文件扫描明文秘密</Caption>
+      <Caption x={210} y={416}>漏洞、基线和公网暴露按影响排序</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={314} w={325} h={125} title="联动限制" hue="peach">
+      <Caption x={587} y={373}>网关限流、网络隔离、暂停任务</Caption>
+      <Caption x={587} y={416}>修复后验证原风险是否真的消除</Caption>
+    </ArtifactWindow>
+    <Arrow points={[[373,376],[425,376]]}/>
+    <Caption y={478}>态势图回答在哪里；执行控制点必须回答现在怎样阻断和恢复</Caption>
   </>;
 }
-
 function RuntimeIsolation() {
   return <>
-    <Heading title="不可信代码在独立环境里执行，镜像和凭证也一起管" sub="容器共享内核；更强隔离可按任务风险采用安全沙箱或轻量虚拟机"/>
-    <DiagramZone x={45} y={115} w={330} h={310} title="构建与主机基础" hue="blue">
-      <Card x={65} y={155} w={290} h={61} title="镜像扫描与签名验签" sub="漏洞、恶意样本、敏感信息检查" hue="blue"/>
-      <Card x={65} y={306} w={290} h={61} title="主机基线与最小端口" sub="管理入口收敛，异常登录和密钥告警" hue="yellow"/>
-      <Arrow points={[[210,216],[210,306]]}/>
-    </DiagramZone>
-    <DiagramZone x={425} y={115} w={330} h={310} title="每个任务或会话的隔离边界" hue="sage">
-      <Card x={445} y={155} w={290} h={61} title="专属沙箱 / microVM" sub="计算文件网络按任务边界约束" hue="sage"/>
-      <Card x={445} y={306} w={290} h={61} title="短期凭证与环境回收" sub="空闲超时、最大生命周期、结束后撤权" hue="peach"/>
-      <Arrow points={[[590,216],[590,306]]}/>
-    </DiagramZone>
-    <Caption y={476}>多Agent之间同样隔离，不能因在同一团队就共享全目录、全网络与全部凭证</Caption>
+    <Heading title="按会话分开工作区、网络和临时凭证，再回收环境" sub="镜像扫描与验签保护交付链，沙箱或 microVM 约束不可信运行负载"/>
+    <ArtifactWindow x={48} y={112} w={325} h={290} title="会话 A / 独立执行边界" hue="blue">
+      <SlotTape x={70} y={165} cells={[
+        {text:'镜像 / 运行时固定',w:280,hue:'blue'}
+      ]}/>
+      <SlotTape x={70} y={234} cellH={35} cells={[
+        {text:'工作区 A',w:140,hue:'yellow'},
+        {text:'凭证 A',w:140,hue:'sage'}
+      ]}/>
+      <Caption x={210} y={350}>限定文件、进程、资源和网络出口</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={112} w={325} h={290} title="会话 B / 不继承 A 的残留" hue="sage">
+      <SlotTape x={447} y={165} cells={[
+        {text:'独立工作区与资源策略',w:280,hue:'sage'}
+      ]}/>
+      <SlotTape x={447} y={234} cellH={35} cells={[
+        {text:'凭证另发',w:140,hue:'blue'},
+        {text:'按任务获准',w:140,hue:'yellow'}
+      ]}/>
+      <Caption x={587} y={350}>空闲超时与最大生命周期到期回收</Caption>
+    </ArtifactWindow>
+    <Caption y={477}>关闭非必要主机端口，修复漏洞；隔离选择按威胁模型验证，避免把容器当绝对边界</Caption>
   </>;
 }
-
 function NetworkPlanes() {
+  const pt=(x:number,y:number):[number,number,number]=>[(y-280)/25+(x-400)/(25*Math.sqrt(3)),(y-280)/25-(x-400)/(25*Math.sqrt(3)),0];
   return <>
-    <Heading title="入口、横向与出站三条边界，共同限制行动范围" sub="对外服务要防进入，内部交互要防横移，主动联网要防越界与外发"/>
-    <DiagramZone x={45} y={115} w={710} h={145} title="外部调用 → Agent入口" hue="blue">
-      <Card x={65} y={154} w={220} h={65} title="公网入口防护" sub="接口校验、频率与攻击检测" hue="blue"/>
-      <Card x={515} y={154} w={220} h={65} title="节点与管理端口" sub="安全组最小开放范围" hue="yellow"/>
-      <Arrow points={[[285,186],[515,186]]} label="减少入口暴露"/>
-    </DiagramZone>
-    <Card x={65} y={342} w={290} h={76} title="东西向：服务间横向访问" sub="身份策略校验，不能默认信任内网" hue="lavender"/>
-    <Card x={445} y={342} w={290} h={76} title="出站：主动访问外部目标" sub="默认受限、按需放行、封堵高危目标" hue="peach"/>
-    <Caption y={465}>出站集中校验真实目标、重定向与代联网链路；加密通信和SaaS动作补充应用日志</Caption>
-    <text x={400} y={490} textAnchor="middle" fontSize="12" fill="#776981">网络记录需与任务、工具和业务结果关联，不能只凭流量推断全部操作</text>
+    <MetricStrip x={48} items={[{label:'入口',value:'WAF / API 校验',tone:'neutral'},{label:'内网',value:'身份与微隔离',tone:'yellow'},{label:'出口',value:'默认拒绝',tone:'peach'}]}/>
+    <Caption y={104}>内网中间服务也可能代联网，检查最终目标而不只检查第一跳</Caption>
+    <IsoCubeBlock x={0} y={0} originX={165} originY={229} unit={25} title="Agent" glyph="model" spec="按任务限制网络" tone="lavender"/>
+    <IsoCubeBlock x={0} y={0} originX={410} originY={229} unit={25} title="出口检查" glyph="shield" spec="域名 / IP / 重定向" tone="yellow"/>
+    <IsoCubeBlock x={0} y={0} originX={655} originY={229} unit={25} title="目标服务" glyph="server" spec="获准业务端点" tone="sage"/>
+    <IsoFlow originY={280} unit={25} points={[pt(216,251),pt(358,251)]} arrow/>
+    <IsoFlow originY={280} unit={25} points={[pt(462,251),pt(601,251)]} arrow/>
+    <ArtifactWindow x={48} y={351} w={704} h={96} title="阻断目标与持续监测" hue="peach">
+      <SlotTape x={70} y={400} cellH={30} cells={[
+        {text:'元数据服务 / 非准入内网',w:330,hue:'peach'},
+        {text:'日志 + NDR / DLP 关联异常外传',w:330,hue:'yellow'}
+      ]}/>
+    </ArtifactWindow>
+    <Caption y={478}>加密和 SaaS 内部操作还要补应用日志；检测结果联动网关、网络和任务控制</Caption>
   </>;
 }
-
 function ResponseLoop({paused}:{paused:boolean}) {
   return <>
-    <Heading title="检测信号要赶在后续动作之前，联动到能停止的位置" sub="异常来源既可能是外部诱导，也可能是Agent自身执行偏差"/>
-    <Card x={55} y={123} w={190} h={70} title="行为与证据采集" sub="任务、工具、目标、参数、网络" hue="blue"/>
-    <Card x={305} y={123} w={190} h={70} title="风险关联判断" sub="异常遍历、批量读取、意外外发" hue="yellow"/>
-    <Card x={555} y={123} w={190} h={70} title="实际控制点" sub="阻断请求、撤权、网络隔离" hue="peach"/>
-    <Arrow points={[[245,158],[305,158]]}/><Arrow points={[[495,158],[555,158]]}/>
-    <Card x={555} y={329} w={190} h={70} title="任务暂停" sub="停止新调用，说明触发原因" hue="peach"/>
-    <Arrow points={[[650,193],[650,329]]}/>
-    <Card x={305} y={329} w={190} h={70} title="保留审计与处置事实" sub="来源、身份、授权、结果相互对应" hue="sage"/>
-    <Arrow points={[[555,364],[495,364]]} animated paused={paused}/>
-    <Arrow points={[[305,364],[150,364],[150,193]]} label="复核与策略改进"/>
-    <Caption y={476}>保留凭证标识而非秘密；观测内容做分类、脱敏、分权与保留期控制</Caption>
+    <Heading title="限制异常任务后，用同一攻击路径验证阻断有没有生效" sub="风险发现、处置和复验有各自记录，防止告警关闭但权限仍残留"/>
+    <ArtifactWindow x={48} y={112} w={704} h={110} title="关联任务、身份和实际外部影响" hue="peach">
+      <SlotTape x={70} y={164} cells={[
+        {text:'发现风险',w:220,hue:'peach'},
+        {text:'暂停 / 隔离 / 撤权',w:220,hue:'yellow'},
+        {text:'策略与修复版本',w:220,hue:'blue'}
+      ]}/>
+    </ArtifactWindow>
+    <ArtifactWindow x={48} y={321} w={325} h={118} title="验证原路径" hue="sage">
+      <Caption x={210} y={379}>旧令牌、旧目标和异常操作被拒绝</Caption>
+      <Caption x={210} y={419}>正常获准链路仍能完成任务</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={321} w={325} h={118} title="带证据关闭或继续调查" hue="yellow">
+      <Caption x={587} y={379}>记录负责人、动作、证据和原因</Caption>
+      <Caption x={587} y={419}>跟踪复发、误报和残留权限</Caption>
+    </ArtifactWindow>
+    <Arrow points={[[210,226],[210,321]]} animated paused={paused}/>
+    <Arrow points={[[373,380],[425,380]]}/>
+    <Arrow points={[[587,321],[587,226]]} animated paused={paused}/>
+    <Caption y={478}>高影响操作守在真正的提交点，记录批准目标、参数与实际动作是否一致</Caption>
   </>;
 }
-
 function LayerValidation() {
   return <>
-    <Heading title="按控制边界验收，不用“已接产品”代替安全结论" sub="原章涵盖的产品与事件是机制背景，本图不复述未独立核对的事件数字或性能承诺"/>
-    <DiagramZone x={45} y={115} w={330} h={310} title="防护：降低被利用的机会" hue="blue">
-      <Card x={65} y={153} w={290} h={58} title="污染材料与工具更新" sub="来源不丢失，实现与声明一致" hue="blue"/>
-      <Card x={65} y={248} w={290} h={58} title="模型与数据风险" sub="文件、链接、敏感信息与事实核验" hue="yellow"/>
-      <Card x={65} y={343} w={290} h={58} title="镜像、主机与网络暴露" sub="发现问题后实际收敛与隔离" hue="sage"/>
-    </DiagramZone>
-    <DiagramZone x={425} y={115} w={330} h={310} title="管控：阻止授权之外的行动" hue="peach">
-      <Card x={445} y={153} w={290} h={58} title="逐次身份与授权" sub="入站出站分开，撤回真正生效" hue="peach"/>
-      <Card x={445} y={248} w={290} h={58} title="目标、范围与影响确认" sub="高危操作绑定实际对象与参数" hue="yellow"/>
-      <Card x={445} y={343} w={290} h={58} title="数据出域与任务处置" sub="异常时能阻断、暂停并留事实" hue="sage"/>
-    </DiagramZone>
+    <Heading title="五层都要有控制点，不能让安全最后只剩一句拒答" sub="用真实接入链路逐层核验，防护与行动管控共同生效"/>
+    <ArtifactWindow x={48} y={112} w={704} h={310} title="纵深防护 / 最低验收清单" hue="sage">
+      <SlotTape x={70} y={164} cellH={34} cells={[
+        {text:'应用',w:120,hue:'blue'},
+        {text:'来源隔离、执行点校验、累计预算',w:540}
+      ]}/>
+      <SlotTape x={70} y={212} cellH={34} cells={[
+        {text:'模型',w:120,hue:'yellow'},
+        {text:'输入、工具选择与输出风险分别检测',w:540}
+      ]}/>
+      <SlotTape x={70} y={260} cellH={34} cells={[
+        {text:'数据',w:120,hue:'sage'},
+        {text:'全生命周期用途、权限与派生删除',w:540}
+      ]}/>
+      <SlotTape x={70} y={308} cellH={34} cells={[
+        {text:'身份',w:120,hue:'lavender'},
+        {text:'动态凭证、逐次授权、撤权与责任链',w:540}
+      ]}/>
+      <SlotTape x={70} y={356} cellH={34} cells={[
+        {text:'系统网络',w:120,hue:'peach'},
+        {text:'供应链、会话隔离、默认拒绝出口与复验',w:540}
+      ]}/>
+    </ArtifactWindow>
+    <Caption y={478}>用许可请求和越界请求成对验证每道控制，检查真实副作用而非只看提示文案</Caption>
   </>;
 }
 
@@ -420,17 +527,22 @@ export const pages:IllustrationPages={
     {label:'用户删除控制权派生清理与危险删除执行确认',render:()=> <DeleteControl/>},
   ],
   'llm-ch14-identity':[
-    {label:'Agent唯一身份访问拓扑动态凭证与生命周期收权',render:()=> <IdentityLifecycle/>},
-    {label:'入站Agent令牌经Token Exchange收敛为下游最小令牌',render:()=> <TokenExchange/>},
-    {label:'按用户Agent工具订单上下文逐次授权与撤销审计',render:()=> <ContextAuthorization/>},
+    {label:'Agent 唯一身份访问拓扑动态凭证与生命周期收权',render:()=> <IdentityLifecycle/>},
+    {label:'入站 Agent 令牌经 Token Exchange 收敛为下游最小令牌',render:()=> <TokenExchange/>},
+    {label:'按用户 Agent 工具订单上下文逐次授权与撤销审计',render:()=> <ContextAuthorization/>},
   ],
   'llm-ch14-infrastructure':[
     {label:'资产发现风险业务影响与运行时处置联动',render:()=> <PostureManagement/>},
     {label:'主机镜像安全与任务会话沙箱凭证回收分层隔离',render:()=> <RuntimeIsolation/>},
-    {label:'网络入口东西向横移与出站代联网三类边界',render:()=> <NetworkPlanes/>},
+    {label:'网络入口东西向横移与出站代联网三类边界',canvas:'iso',render:()=> <NetworkPlanes/>},
   ],
   'llm-ch14-response':[
     {label:'行为证据检测阻断任务暂停与审计复核反馈流',render:paused=><ResponseLoop paused={paused}/>},
     {label:'纵深防护与逐次行动管控各层可核验控制边界',render:()=> <LayerValidation/>},
   ],
 };
+
+for (const group of Object.values(pages)) for (const page of group) {
+  const draw=page.render;
+  page.render=(paused,select)=><g className="golden-ch14"><style>{`.golden-ch14 path[marker-end]{filter:none}.golden-ch14 text[font-size="10.5"],.golden-ch14 text[font-size="10.8"],.golden-ch14 text[font-size="11"],.golden-ch14 text[font-size="11.2"]{font-size:11.5px}`}</style>{draw(paused,select)}</g>;
+}
