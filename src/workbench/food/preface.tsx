@@ -101,46 +101,86 @@ function Chain() {
 function Doors({ select }: { select?: SelectLesson }) {
   return (
     <>
-      <Heading title="带着一个厨房困惑开始读" sub="从最想解决的现场进入，也可以按顺序把四种机制连起来" />
-      <StepBadge x={79} y={142} num={1} />
+      <Heading title="带着一个厨房困惑开始读" sub="从熟悉的失手进入，逐步把八种厨房判断连成日常本领" />
+      <StepBadge x={56} y={143} num={1} />
       <Card
-        x={106}
+        x={78}
         y={111}
-        w={622}
-        h={66}
-        title="煎土豆总外焦内硬：热怎样到中心？"
+        w={300}
+        h={64}
+        title="外焦内硬：热怎样到中心？"
         hue="peach"
         onClick={() => select?.("fd-heat")}
       />
-      <StepBadge x={79} y={236} num={2} />
+      <StepBadge x={420} y={143} num={2} />
       <Card
-        x={106}
-        y={205}
-        w={622}
-        h={66}
-        title="蛋羹出水、芡汁结团：哪种结构变了？"
+        x={442}
+        y={111}
+        w={300}
+        h={64}
+        title="蛋羹出水：哪种结构变了？"
         hue="yellow"
         onClick={() => select?.("fd-protein")}
       />
-      <StepBadge x={79} y={330} num={3} />
+      <StepBadge x={56} y={237} num={3} />
       <Card
-        x={106}
-        y={299}
-        w={622}
-        h={66}
-        title="酱汁刚搅匀又分层：谁来稳住小油滴？"
+        x={78}
+        y={205}
+        w={300}
+        h={64}
+        title="油水分开：怎样稳住小滴？"
         hue="sage"
         onClick={() => select?.("fd-emulsion")}
       />
-      <StepBadge x={79} y={424} num={4} />
+      <StepBadge x={420} y={237} num={4} />
       <Card
-        x={106}
-        y={393}
-        w={622}
-        h={66}
-        title="一碗汤总调不准：缺的是味还是香？"
+        x={442}
+        y={205}
+        w={300}
+        h={64}
+        title="汤不好喝：缺味还是缺香？"
         hue="lavender"
         onClick={() => select?.("fd-flavor")}
+      />
+      <StepBadge x={56} y={331} num={5} />
+      <Card
+        x={78}
+        y={299}
+        w={300}
+        h={64}
+        title="想脆想软：该煎烤还是煮蒸？"
+        hue="yellow"
+        onClick={() => select?.("fd-method-goal")}
+      />
+      <StepBadge x={420} y={331} num={6} />
+      <Card
+        x={442}
+        y={299}
+        w={300}
+        h={64}
+        title="手忙脚乱：先切什么、做什么？"
+        hue="sage"
+        onClick={() => select?.("fd-cut-size")}
+      />
+      <StepBadge x={56} y={425} num={7} />
+      <Card
+        x={78}
+        y={393}
+        w={300}
+        h={64}
+        title="生熟交接：安全吗、怎么存？"
+        hue="blue"
+        onClick={() => select?.("fd-cross")}
+      />
+      <StepBadge x={420} y={425} num={8} />
+      <Card
+        x={442}
+        y={393}
+        w={300}
+        h={64}
+        title="整餐怎么搭，下次怎么重做？"
+        hue="lavender"
+        onClick={() => select?.("fd-meal")}
       />
     </>
   );
@@ -177,7 +217,7 @@ export const lesson: Lesson = {
       anchor: "追踪一块土豆",
       points: [
         { label: "入口", text: "先解决最熟悉的一类厨房问题" },
-        { label: "连读", text: "再把热、结构、乳化和调味连起来" },
+        { label: "连读", text: "再把机制、方法、安全与整餐搭配连起来" },
       ],
       takeaway: "用同一道简单菜做对照，逐次验证读到的机制。",
     },
@@ -187,6 +227,6 @@ export const pages: IllustrationPages = {
   "fd-preface": [
     { label: "外焦出水与分层三个真实厨房困惑", render: () => <Dinner /> },
     { label: "热水结构口感与试味反馈因果链", render: () => <Chain /> },
-    { label: "四个已完成核心章节的可点击入口", render: (_p, s) => <Doors select={s} /> },
+    { label: "八个完整章节的可点击厨房问题入口", render: (_p, s) => <Doors select={s} /> },
   ],
 };

@@ -499,7 +499,7 @@ export const lessons: Lesson[] = [
       {
         title: "下一次成功，需要保留原因",
         lead: "把条件与口感连起来，才能稳步改善。",
-        anchor: "回看热与水",
+        anchor: "选择加热方法",
         points: [
           { label: "条件", text: "厚薄、装锅量和水分影响受热" },
           { label: "结构", text: "软硬、增稠与乳化各有不同机制" },
