@@ -1,348 +1,16 @@
 {
-  "date": "2026-11-30",
-  "tracks": [
-    {
-      "track": "computer",
-      "chapter": 0,
-      "iso": 0,
-      "total": 3,
-      "ratio": 0
-    },
-    {
-      "track": "computer",
-      "chapter": 1,
-      "iso": 9,
-      "total": 13,
-      "ratio": 0.6923076923076923
-    },
-    {
-      "track": "computer",
-      "chapter": 2,
-      "iso": 9,
-      "total": 13,
-      "ratio": 0.6923076923076923
-    },
-    {
-      "track": "computer",
-      "chapter": 3,
-      "iso": 9,
-      "total": 13,
-      "ratio": 0.6923076923076923
-    },
-    {
-      "track": "computer",
-      "chapter": 4,
-      "iso": 9,
-      "total": 13,
-      "ratio": 0.6923076923076923
-    },
-    {
-      "track": "computer",
-      "chapter": 5,
-      "iso": 9,
-      "total": 13,
-      "ratio": 0.6923076923076923
-    },
-    {
-      "track": "computer",
-      "chapter": 6,
-      "iso": 9,
-      "total": 13,
-      "ratio": 0.6923076923076923
-    },
-    {
-      "track": "computer",
-      "chapter": 7,
-      "iso": 9,
-      "total": 13,
-      "ratio": 0.6923076923076923
-    },
-    {
-      "track": "computer",
-      "chapter": 8,
-      "iso": 9,
-      "total": 13,
-      "ratio": 0.6923076923076923
-    },
-    {
-      "track": "computer",
-      "chapter": 9,
-      "iso": 9,
-      "total": 13,
-      "ratio": 0.6923076923076923
-    },
-    {
-      "track": "computer",
-      "chapter": 10,
-      "iso": 9,
-      "total": 13,
-      "ratio": 0.6923076923076923
-    },
-    {
-      "track": "computer",
-      "chapter": 11,
-      "iso": 9,
-      "total": 13,
-      "ratio": 0.6923076923076923
-    },
-    {
-      "track": "computer",
-      "chapter": 12,
-      "iso": 9,
-      "total": 13,
-      "ratio": 0.6923076923076923
-    },
-    {
-      "track": "computer",
-      "chapter": 13,
-      "iso": 9,
-      "total": 13,
-      "ratio": 0.6923076923076923
-    },
-    {
-      "track": "computer",
-      "chapter": 14,
-      "iso": 9,
-      "total": 13,
-      "ratio": 0.6923076923076923
-    },
-    {
-      "track": "computer",
-      "chapter": 15,
-      "iso": 9,
-      "total": 13,
-      "ratio": 0.6923076923076923
-    },
-    {
-      "track": "computer",
-      "chapter": 16,
-      "iso": 12,
-      "total": 16,
-      "ratio": 0.75
-    },
-    {
-      "track": "llm",
-      "chapter": 0,
-      "iso": 0,
-      "total": 3,
-      "ratio": 0
-    },
-    {
-      "track": "llm",
-      "chapter": 1,
-      "iso": 12,
-      "total": 18,
-      "ratio": 0.6666666666666666
-    },
-    {
-      "track": "llm",
-      "chapter": 2,
-      "iso": 14,
-      "total": 18,
-      "ratio": 0.7777777777777778
-    },
-    {
-      "track": "llm",
-      "chapter": 3,
-      "iso": 14,
-      "total": 18,
-      "ratio": 0.7777777777777778
-    },
-    {
-      "track": "llm",
-      "chapter": 4,
-      "iso": 15,
-      "total": 19,
-      "ratio": 0.7894736842105263
-    },
-    {
-      "track": "llm",
-      "chapter": 5,
-      "iso": 15,
-      "total": 19,
-      "ratio": 0.7894736842105263
-    },
-    {
-      "track": "llm",
-      "chapter": 6,
-      "iso": 15,
-      "total": 19,
-      "ratio": 0.7894736842105263
-    },
-    {
-      "track": "llm",
-      "chapter": 7,
-      "iso": 15,
-      "total": 19,
-      "ratio": 0.7894736842105263
-    },
-    {
-      "track": "llm",
-      "chapter": 8,
-      "iso": 16,
-      "total": 20,
-      "ratio": 0.8
-    },
-    {
-      "track": "llm",
-      "chapter": 9,
-      "iso": 17,
-      "total": 21,
-      "ratio": 0.8095238095238095
-    },
-    {
-      "track": "llm",
-      "chapter": 10,
-      "iso": 15,
-      "total": 19,
-      "ratio": 0.7894736842105263
-    },
-    {
-      "track": "llm",
-      "chapter": 11,
-      "iso": 16,
-      "total": 20,
-      "ratio": 0.8
-    },
-    {
-      "track": "llm",
-      "chapter": 12,
-      "iso": 14,
-      "total": 18,
-      "ratio": 0.7777777777777778
-    },
-    {
-      "track": "llm",
-      "chapter": 13,
-      "iso": 12,
-      "total": 16,
-      "ratio": 0.75
-    },
-    {
-      "track": "llm",
-      "chapter": 14,
-      "iso": 15,
-      "total": 19,
-      "ratio": 0.7894736842105263
-    },
-    {
-      "track": "llm",
-      "chapter": 15,
-      "iso": 17,
-      "total": 21,
-      "ratio": 0.8095238095238095
-    },
-    {
-      "track": "llm",
-      "chapter": 16,
-      "iso": 12,
-      "total": 16,
-      "ratio": 0.75
-    },
-    {
-      "track": "llm",
-      "chapter": 17,
-      "iso": 17,
-      "total": 21,
-      "ratio": 0.8095238095238095
-    },
-    {
-      "track": "llm",
-      "chapter": 18,
-      "iso": 18,
-      "total": 19,
-      "ratio": 0.9473684210526315
-    },
-    {
-      "track": "llm",
-      "chapter": 19,
-      "iso": 16,
-      "total": 17,
-      "ratio": 0.9411764705882353
-    },
-    {
-      "track": "llm",
-      "chapter": 20,
-      "iso": 12,
-      "total": 16,
-      "ratio": 0.75
-    },
-    {
-      "track": "llm",
-      "chapter": 21,
-      "iso": 12,
-      "total": 16,
-      "ratio": 0.75
-    },
-    {
-      "track": "llm",
-      "chapter": 22,
-      "iso": 18,
-      "total": 19,
-      "ratio": 0.9473684210526315
-    },
-    {
-      "track": "llm",
-      "chapter": 23,
-      "iso": 15,
-      "total": 16,
-      "ratio": 0.9375
-    },
-    {
-      "track": "llm",
-      "chapter": 24,
-      "iso": 15,
-      "total": 16,
-      "ratio": 0.9375
-    },
-    {
-      "track": "llm",
-      "chapter": 25,
-      "iso": 36,
-      "total": 38,
-      "ratio": 0.9473684210526315
-    },
-    {
-      "track": "llm",
-      "chapter": 26,
-      "iso": 15,
-      "total": 16,
-      "ratio": 0.9375
-    },
-    {
-      "track": "llm",
-      "chapter": 27,
-      "iso": 15,
-      "total": 16,
-      "ratio": 0.9375
-    },
-    {
-      "track": "llm",
-      "chapter": 28,
-      "iso": 16,
-      "total": 17,
-      "ratio": 0.9411764705882353
-    },
-    {
-      "track": "llm",
-      "chapter": 29,
-      "iso": 48,
-      "total": 54,
-      "ratio": 0.8888888888888888
-    },
-    {
-      "track": "llm",
-      "chapter": 30,
-      "iso": 18,
-      "total": 19,
-      "ratio": 0.9473684210526315
-    }
-  ],
+  "scope": "computer only",
+  "baseline": "163e6bd",
+  "branch": "rewrite/human-first-computer",
+  "chapters": 16,
+  "coreSections": 65,
+  "pages": 214,
   "builds": {
-    "basePathHappyJourney": "passed",
-    "basePathRoot": "passed"
+    "BASE_PATH=/happy-journey/ npm run build": "passed",
+    "npm run build": "passed"
   },
-  "browser": {
+  "chrome": {
+    "transport": "file://",
     "viewports": [
       [
         1440,
@@ -353,17 +21,30 @@
         720
       ]
     ],
-    "canvasChecks": 1634,
-    "fullWorkbenchPageChecks": 1634,
-    "guideClickChecks": 98,
-    "textOverlap": 0,
-    "arrowThroughText": 0,
-    "foregroundClipping": 0,
-    "cardTextOverflow": 0,
-    "navigationErrors": 0,
-    "truncatedTitlesOrButtons": 0,
+    "svgRenders": 428,
+    "safeBounds": [
+      36,
+      16,
+      764,
+      484
+    ],
+    "minimumFontSize": 11.5,
+    "geometryIssues": 0,
+    "fullAppNavigationChecks": 428,
+    "guideClicks": 34,
+    "bidirectionalWheelChecks": 6,
     "runtimeErrors": 0
   },
-  "protectedFilesUnchanged": 47,
-  "measurementPolicy": "Mechanism examples and explicit counted states; not production benchmarks."
+  "humanReadingSamples": [
+    "chapter 2 - address slots and pointer chain",
+    "chapter 8 - 64 B cache lines and ownership",
+    "chapter 16 - DNS delegation and cache expansion"
+  ],
+  "evidenceDirectory": "/tmp/computer-human-first",
+  "removedTemplates": [
+    "runtime-layout.tsx",
+    "chapters/firstHalfSupport.tsx"
+  ],
+  "sharedFilesChanged": false,
+  "published": false
 }

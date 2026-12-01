@@ -4,7 +4,7 @@ const fs=require('node:fs');const root=path.resolve(__dirname,'../../../..')+'/'
 for(const ext of ['.tsx','.ts'])require.extensions[ext]=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{jsx:ts.JsxEmit.ReactJSX,module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText,f);
 const React=require(root+'node_modules/react'),{renderToStaticMarkup}=require(root+'node_modules/react-dom/server');
 const allowed=process.argv[2]||'all'; const output=process.env.JOURNEY_QA_OUTPUT||'/tmp/journey-offline';fs.mkdirSync(output,{recursive:true});let all=[],stats=[],errors=[];
-for(const track of ['computer','llm']) {
+for(const track of ['computer']) {
  const shared=require(root+`src/workbench/${track}/shared.tsx`);
  const reg=require(root+`src/workbench/${track}/registry.ts`);
  const pre=require(root+`src/workbench/${track}/preface.tsx`);

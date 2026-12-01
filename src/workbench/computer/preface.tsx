@@ -1,52 +1,21 @@
 import type { Lesson } from '../types';
 import type { IllustrationPages, SelectLesson } from './shared';
-import { Heading, Caption, Card, Arrow, DiagramZone, StepBadge, VerdictBadge } from './shared';
-import { Slots, Note } from './runtime-layout';
-export const computerOverview: Lesson = {
-    id: 'cs-book-overview', title: '前言与学习地图', scene: 'cs-book-overview', isOverview: true,
-    steps: [
-        { anchor: '贯通四层', title: '业务代码为什么撞上生产黑盒', lead: '慢、内存涨与连接耗尽，往往发生在不同层。', points: [{ label: '慢查询', text: '规模与索引结构决定要做多少次访问' }, { label: '内存暴涨', text: '工作集、分配和回收决定资源如何消耗' }, { label: '连接耗尽', text: '传输状态与入口速率决定何时失去进展' }], takeaway: '先确认哪层资源在等待，别只盯业务函数。' },
-        { anchor: '选条路线', title: '从一行代码到跨网交付', lead: '四大件共同完成一次计算，没有哪层能独立兜底。', points: [{ label: '组织工作', text: '算法减少工作量，组成原理解释机器怎么执行' }, { label: '共享资源', text: '操作系统隔离、调度并管理内存与 I/O' }, { label: '跨网交付', text: '网络用寻址、确认与反馈穿过不可靠链路' }], takeaway: '点击篇章，从它承担的交付责任开始学。' },
-        { anchor: '进入课程', title: '按正在发生的故障切入', lead: '带一个具体问题读，比背一串名词更有效。', points: [{ label: '性能', text: '先区分计算、访存、I/O 和排队时间' }, { label: '容量', text: '看活跃工作集、执行槽与连接生命周期' }, { label: '网络', text: '从字节进度、窗口与拥塞反馈逐层定位' }], takeaway: '每次只验证一个假设，用指标确认机制是否生效。' },
-    ]
-};
-const parts = [
-    { name: '数据结构与算法', id: 'cs-ch01-guide', hint: '减少比较、搬运与索引访问', example: '全扫 10000 次 → 哈希定位' },
-    { name: '计算机组成原理', id: 'cs-ch05-guide', hint: '指令、位表示与存储阶梯', example: '寄存器 → Cache → 主存' },
-    { name: '操作系统', id: 'cs-ch09-index', hint: '隔离地址、调度执行与管理 I/O', example: '线程现场 / 页表 / 就绪队列' },
-    { name: '计算机网络', id: 'cs-ch13-index', hint: '封装、寻址、可靠交付与扩展', example: 'SEQ / ACK / 窗口 / 路由' },
-];
-function Problems() {
-    return <><Heading title="同样一行业务代码，为什么生产现场会失控？" sub="接口超时是结果；真正的消耗可能藏在计算、内存或网络里"/>
- {[
-            ['查一条记录', '每次全表扫描', '数据翻倍，访问次数继续涨'],
-            ['并发跑任务', '热点页争抢主存', '反复换页，CPU 等待存储'],
-            ['短连接请求', '连接状态来不及释放', '端口、fd 与等待队列吃紧'],
-        ].map(([title, mechanism, result], i) => <DiagramZone key={title} x={48 + i * 238} y={128} w={226} h={270} title={title} hue={(['blue', 'yellow', 'peach'] as const)[i]}>
- <StepBadge x={82 + i * 238} y={164} num={i + 1}/><text x={161 + i * 238} y={211} textAnchor="middle" fontSize={14} fontWeight={700}>{mechanism}</text>
- <Slots x={66 + i * 238} y={247} cell={47} values={i === 0 ? ['查', '查', '查', '查'] : i === 1 ? ['换入', '换出', '换入', '换出'] : ['SYN', '连接', '关闭', '等待']} active={[0, 1, 2, 3]}/>
- <Note x={161 + i * 238} y={355}>{result}</Note>
- </DiagramZone>)}
- <VerdictBadge x={172} y={438} ok text="先拆开资源与等待，再决定改代码、改结构还是扩容量"/></>;
-}
-function Map({ select }: {
-    select?: SelectLesson;
-}) {
-    return <><Heading title="一次交付：四层责任上下咬合" sub="算法决定做多少工作；硬件执行；系统共享资源；网络把结果送达"/>
- {parts.map((p, i) => <g key={p.id}><Card x={48 + (i % 2) * 366} y={115 + Math.floor(i / 2) * 163} w={338} h={127} title={p.name} sub={p.hint} hue={i % 2 ? 'sage' : 'blue'} active onClick={() => select?.(p.id)}/><Note x={217 + (i % 2) * 366} y={219 + Math.floor(i / 2) * 163}>{p.example}</Note></g>)}
- <Arrow points={[[388, 173], [410, 173]]}/><Arrow points={[[582, 248], [582, 268]]}/><Arrow points={[[410, 337], [388, 337]]}/>
- <Caption>负载跨层传播：网络变慢会占住连接，连接积压又会增加内存与调度压力。</Caption></>;
-}
-function Routes({ select }: {
-    select?: SelectLesson;
-}) {
-    const routes = [['接口变慢', '先分清计算、访存还是 I/O', 'cs-ch01-guide', '复杂度与规模', 'cs-ch07-guide', '存储与局部性'], ['内存暴涨', '看活跃集与页的归属', 'cs-ch09-index', '进程与上下文', 'cs-ch11-index', '虚拟内存'], ['并发卡死', '看执行槽、锁与等待环', 'cs-ch10-index', '调度与锁竞争', 'cs-ch12-index', 'I/O 事件'], ['网络抖动', '看丢失、窗口与排队反馈', 'cs-ch14-index', 'TCP 可靠传输', 'cs-ch15-index', '窗口与拥塞']];
-    return <><Heading title="从你正在排查的问题开始" sub="每条路线对应一组可核验的机制，不以调参代替诊断"/>
- {routes.map(([problem, hint, a, at, b, bt], i) => <g key={problem}><Card x={45} y={114 + i * 83} w={280} h={65} title={problem} sub={hint}/><Arrow points={[[330, 147 + i * 83], [357, 147 + i * 83]]}/><Card x={365} y={114 + i * 83} w={183} h={65} title={at} sub="点击拆解" hue="blue" active onClick={() => select?.(a)}/><Card x={568} y={114 + i * 83} w={183} h={65} title={bt} sub="点击拆解" hue="sage" active onClick={() => select?.(b)}/></g>)}
- <Caption y={484}>四篇 · 十六章：每节用同一现场逐步改变一个关键条件</Caption></>;
-}
-export const pages: IllustrationPages = { 'cs-book-overview': [
-        { label: computerOverview.steps[0].title, canvas: '2d', render: () => <Problems /> },
-        { label: computerOverview.steps[1].title, canvas: '2d', render: (_paused, select) => <Map select={select}/> },
-        { label: computerOverview.steps[2].title, canvas: '2d', render: (_paused, select) => <Routes select={select}/> },
+import { C, T, B, A, Row, H, Note } from './ink';
+export const computerOverview: Lesson = { id: 'cs-book-overview', title: '前言与学习地图', scene: 'cs-book-overview', isOverview: true, steps: [
+        { anchor: '贯通四层机制', title: '超时只是表面，时间究竟花在哪', lead: '一次请求会同时消耗计算、内存、系统和网络资源。', points: [{ label: '计算', 'text': '数据量扩大后，重复比较可能先拖慢接口。' }, { label: '等待', 'text': '缓存缺失、读盘和网络往返都让执行停下来。' }], takeaway: '先把总耗时拆成计算、搬运和等待，再选择优化入口。' },
+        { anchor: '按问题选入口', title: '一行代码背后，四层机制接力', lead: '每一层改变的状态，都会成为下一层的输入。', points: [{ label: '向下', 'text': '算法访问数据，硬件执行指令，内核分配资源。' }, { label: '向外', 'text': '网络把字节发出去，还要靠反馈控制发送速度。' }], takeaway: '沿着数据路径找最长等待，避免在无关层反复调参数。' },
+        { anchor: '观察规模增长', title: '带着一个具体困惑开始读', lead: '同一种慢，可能来自完全不同的资源瓶颈。', points: [{ label: '选入口', 'text': '从眼前症状进入，再顺着图里的地址、字节和队列找原因。' }, { label: '连起来', 'text': '看清一层后，继续追踪它把多少压力传给下一层。' }], takeaway: '每次先验证一个瓶颈假设，再比较修改前后的同一组指标。' },
     ] };
+const routes = [['数据越多越慢', 'cs-ch01-guide', '比较次数与增长'], ['CPU 忙却没进展', 'cs-ch07-guide', '缓存行与存储等待'], ['线程活着却卡住', 'cs-ch10-index', '锁与调度队列'], ['带宽够却跑不满', 'cs-ch15-index', '窗口与往返时延']];
+function Intro({ s, select }: {
+    s: number;
+    select?: SelectLesson;
+}) {
+    if (s === 0)
+        return <><H>一次查图请求，四种不同的时间账单</H><Row x={65} y={120} values={['扫描 10,000 次', '缓存缺失 100 ns', '读盘 100 μs', '往返 100 ms']} w={168} active={[0, 1, 2, 3]} fill={C.yellow}/><T x={400} y={225}>比较次数　→　执行指令　→　内核等待　→　网络确认</T><B x={130} y={300} w={540} h={90} fill={C.blue}>总响应时间 = 真正做事的时间 + 等别人做事的时间</B><Note>先找到时间账单的大头，再决定换算法、改布局还是减少往返</Note></>;
+    if (s === 1)
+        return <><H>同一份数据，在四层之间不断换形态</H>{[['键 42 → 桶 6', '算法减少候选'], ['load [0x108]', '硬件访问缓存'], ['read(fd, 4)', '内核安排 I/O'], ['SEQ 1001 / ACK', '网络追踪交付']].map(([a, b], i) => <g key={a}><B x={80 + (i % 2) * 370} y={125 + Math.floor(i / 2) * 165} w={270} h={95} fill={i % 2 ? C.green : C.blue}/><T x={215 + (i % 2) * 370} y={160 + Math.floor(i / 2) * 165}>{a}</T><T x={215 + (i % 2) * 370} y={194 + Math.floor(i / 2) * 165} size={12}>{b}</T></g>)}<A points={[[350, 170], [440, 170]]}/><A points={[[585, 220], [585, 280]]}/><A points={[[450, 335], [360, 335]]}/><Note>工作量、硬件等待、资源共享和传输反馈，合起来才是一条完整路径</Note></>;
+    return <><H>挑一个最近遇到的问题，直接进入现场</H>{routes.map(([text, id, hint], i) => <g key={id} role="button" tabIndex={0} onClick={() => select?.(id)} onKeyDown={e => { if (e.key === 'Enter')
+        select?.(id); }} style={{ cursor: 'pointer' }}><B x={90} y={105 + i * 85} w={620} h={68} fill={i % 2 ? C.green : C.blue}/><T x={270} y={145 + i * 85} size={16}>{text}</T><T x={565} y={145 + i * 85} size={13}>{hint} →</T></g>)}<Note>四篇 · 十六章，先看具体变化，再把规律带回自己的代码</Note></>;
+}
+export const pages: IllustrationPages = { 'cs-book-overview': computerOverview.steps.map((step, s) => ({ label: step.title, canvas: '2d', render: (_paused, select) => <Intro s={s} select={select}/> })) };
