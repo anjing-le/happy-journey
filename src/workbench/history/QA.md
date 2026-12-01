@@ -133,3 +133,42 @@ HISTORY_FROM=13 HISTORY_TO=15 JOURNEY_QA_OUTPUT=/tmp/golden-history-d/verified n
 - 人工逐张读完三章十页联系图，额外检查两视口的太平洋双岸路线、工厂法、独轮车与护照页。图文主题一致；路线绕过实际陆地，法律与权利没有从一项凭据过度外推。
 
 最终证据 `/tmp/golden-history-d/verified/report.json` 与 60 张逐页截图；联系图 `/tmp/golden-history-d/contact-ch13.png`、`contact-ch14.png`、`contact-ch15.png`；结构报告 `/tmp/golden-history-d/structure.json`；两份构建日志在同一 /tmp 目录。浏览器使用本任务独立 profile、port 0 与 file://，未启动预览服务，结束后清理 profile。
+
+## E 批与历史全书收尾（2026-12-01）
+
+独立分支 `golden/history-a`，干净工作区合并 `main` 后的实际基线 `2bd8fad`。本批只改 16—18 及历史内部的注册/清理/维护资料；前言与 01—15、共享 SDK、工作台外壳、首页和其他专栏没有本批内容改动。
+
+### 新增三章
+
+每章 1 页问题导读 + 3 小节 × 3 页，共 30 页，模块分别 437/449/425 行。使用官方 ArtifactWindow、DiagramZone、Card、SlotTape、StepBadge、VerdictBadge、Arrow；没有自建绘图工厂、裸 rect 卡片、伪遥测或装饰粒子。
+
+- 16：主食的加工与燃料、梅凯特雷墓面包工场模型、辣椒进入厨房、儿童不同劳动关系、忙季任务叠加、1563 年七年学徒制度、生育砖与实际支持、出勤石片与病后供给、1601 年教区救济及晚年依靠。
+- 17：四种载体的物质结构、抄写校订收藏、868 年雕版与可重排活字、盖伦/侯奈因和伊本·西那医典的两条传译关系、1291 年也门星盘、书面与现场训练、航海配套、不同印刷需求、纬度板与地点匹配。
+- 18：1338—1339 年墓地/古 DNA/交通证据、1377 年 30 天停留隔离、1351 年劳工法令、17 世纪前半叶北美马的考古观察点、开垦商品化、维护水土反馈、缺雨与异地调粮、1943 年孟加拉的粮食与获取、全书物质—制度—生计的因果回收。
+
+已逐页审读三章联系图；具体史实、日期口径和材料范围见 SOURCES。没有把埃及工场模型当作所有家户，把一条病假记录当作已经证明断粮，或把隔离、技术和人口冲击画成自动带来同一种结果。
+
+### 运行清理与完整注册
+
+- 删除 `history/Ink.tsx`、`Plates1.tsx`—`Plates6.tsx`，全仓无相关失效导入。
+- `Illustrations.tsx` 只汇总前言和 ch01—ch18 的显式 pages，移除旧图与通用导读 fallback。
+- `data.ts` 只注册固定章节标题与每章 lessons，移除重复 guide 文案生成与旧 prose fallback。part1—6 留作命题底料，不再被运行目录导入。
+- 6 篇、18 章、18 个章导读、54 个核心小节、162 页正文及 3 页前言，共 **183/183 页** 全部走分章图版。ID、分篇与标题保持原有关系；结构检查缺失 scene 为 0。
+
+### 最终完整验收
+
+```sh
+BASE_PATH=/happy-journey/ npm run build && npm run build
+HISTORY_FROM=16 HISTORY_TO=18 JOURNEY_QA_OUTPUT=/tmp/golden-history-e/batch node src/workbench/history/qa.mjs
+HISTORY_FROM=0 HISTORY_TO=18 JOURNEY_QA_OUTPUT=/tmp/golden-history-e/full node src/workbench/history/qa.mjs
+```
+
+双路径 TypeScript/Vite/SSR 零报错。批次检查：两视口共 **60 页次、18 精确跳转、6 组双向滚轮**，issues/duplicates/errors 全 0。全书在 `1440×900` 与 `860×720` 逐页检查；选择/翻页后固定等待 **320ms + 双帧**，无 opacity 中间态截图。
+
+全书最终实际结果：**366 页次、120 次精确导读跳转、36 组双向滚轮，issues/duplicates/errors 全 0**；前言第二、三页的六个入口逐项断言具体目标，不再只判断是否跳到任意有效页面。所有章节页和 step 的场景、序号、右文标题、下一页预告与实际配置一致。
+
+检查包含 SVG 文本/图形安全区、字体 ≥12、文字重叠、箭头穿字、内部按钮 `.wb-btn-next span` 截断、左栏标题截断、代码横溢、禁用文案、左右长句复读和运行异常。没有为了检查通过修改共享外壳或已封板页。
+
+人工重新逐张看完 **前言 + 全部 18 章** 的联系图；另外查看两视口的星盘、雕版/活字、隔离、主食与饥荒完整页面。全量联系图 `/tmp/golden-history-e/full-contact-ch00.png` 至 `full-contact-ch18.png`。本批三章单独联系图 `/tmp/golden-history-e/contact-ch16.png` 至 `contact-ch18.png`。完整机器报告 `/tmp/golden-history-e/full/report.json`，批次报告 `/tmp/golden-history-e/batch/report.json`，结构报告 `/tmp/golden-history-e/structure.json`，构建日志在同目录。
+
+浏览器为本任务 Chrome 独立 profile、port 0 与 file://；没有启动本地预览服务。截图和临时核查脚本只留在 /tmp，结束后清理 Chrome profile。全书报告已完成核对，提交后交主代理独立复审、合并与推送。
