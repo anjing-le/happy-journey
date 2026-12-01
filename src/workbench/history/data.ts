@@ -1,15 +1,8 @@
 import type { TrackJourneyConfig,Lesson } from '../types';
-export const historyPreface:Lesson={id:'hi-preface',title:'前言与世界观察图',scene:'hi-preface',isOverview:true,steps:[
- {anchor:'并排看时间',title:'把世界放在一起，才看得见不同的选择',lead:'同一时期，各地区可能面对不同条件并走出不同路径。',points:[{label:'空间',text:'先看区域、环境与联系，再看后来的国名'},{label:'并行',text:'按共同年份对齐，保留各地区自己的分期'},{label:'边界',text:'同一地区可有多个政权，不等于单一文明'}],takeaway:'地图只定位观察区域，不替历史政权画疆界。'},
- {anchor:'换个问题',title:'公元 1000 年前后，世界不只一条主线',lead:'把材料放到共同时间窗里，才能辨认谁与谁同时存在。',points:[{label:'并存',text:'东亚的北宋与辽需要同时放进视野'},{label:'尺度',text:'王朝存续、统治者在位与材料年代要分开'},{label:'留白',text:'西非材料的时间范围不能硬当王朝起止'}],takeaway:'条带表示时间，不比较疆域、国力或文明高低。'},
- {anchor:'回看全景',title:'比较之前，先约定同一个问题',lead:'先用同一问题阅读不同地区，再区分证据与解释。',points:[{label:'提问',text:'国家、交换、知识与日常生活是不同观察面'},{label:'证据',text:'记录、器物、遗址与后世叙述各有盲区'},{label:'因果',text:'同时发生不证明有联系，更不证明因果'}],takeaway:'当前开放导览；具体章节会逐一核对、逐一制作。'},
-]};
-const entries=[
- ['比较的工具','01 · 时间、地图与证据'],['比较的工具','02 · 怎样比较不同文明'],['比较的工具','03 · 地理、迁徙与环境'],
- ['早期社会','04 · 食物、聚落与人口'],['早期社会','05 · 城市、文字与国家'],['早期社会','06 · 早期交流网络'],
- ['多中心的古代世界','07 · 国家怎样组织资源'],['多中心的古代世界','08 · 秩序、身份与法律'],['多中心的古代世界','09 · 信仰、思想与共同体'],
- ['跨区域的网络','10 · 陆路、海路与迁徙'],['跨区域的网络','11 · 网络中的区域国家'],['跨区域的网络','12 · 技术、战争与政治重组'],
- ['全球连接与变局','13 · 海洋贸易与殖民'],['全球连接与变局','14 · 工业与社会变迁'],['全球连接与变局','15 · 战争与全球秩序'],
- ['跨文明主题','16 · 普通人的一生'],['跨文明主题','17 · 知识、宗教与技术'],['跨文明主题','18 · 疾病、生态与环境'],
-];
-export const historyJourney:TrackJourneyConfig={id:'history',name:'图解历史',theme:{accent:'#9cae86',accentSoft:'#eef2e6',accentMid:'#cad6bc',accentInk:'#425b3c',tabFill:'#cedbbe',tabRest:'rgba(156,174,134,.14)'},chapters:[{id:'hi-intro',title:'',swatch:'#9cae86',lessons:[historyPreface]},...entries.map(([part,title],i)=>({id:`hi-ch${i+1}`,part,title,swatch:'#9cae86',lessons:[]}))]};
+import {part1} from './part1';import {part2} from './part2';import {part3} from './part3';import {part4} from './part4';import {part5} from './part5';import {part6} from './part6';
+export const authoredChapters=[...part1,...part2,...part3,...part4,...part5,...part6];
+export const historyPreface:Lesson={id:'hi-preface',title:'前言 · 世界同时在生活',scene:'hi-preface',isOverview:true,steps:[{title:'别把世界讲成一场接力赛',lead:'同一时期，不同地方的人正在回答不同的生活难题。',points:[{label:'并排',text:'把共同年份放在同一把尺上，保留各地自己的节奏。'},{label:'联系',text:'从船、商队、作物和文书寻找真正发生的往来。'}],takeaway:'从一个具体问题出发，把地点、年代和人一起放进来。',anchor:'进入时间地图'}]};
+const guideLeads=["把同一年、同一地点和同一份材料对齐，再开始解释。","先从共同生活问题比较，再拆开笼统的文明标签。","河谷、草原与海洋给出条件，人们仍要作选择。","驯化、定居与储藏，改变食物也改变人际关系。","陌生人的协作，让城市、账目与统治互相生长。","跟着蓝石、铜锡和船货，看见早期世界的远方。","把粮食、金钱与服役时间，追到地方和家庭。","法条、公民资格与契约，为不同的人打开不同的门。","从祭宴、译经与朝圣，看共同体如何维持联系。","沿水源、季风和停留点，追踪货物与人的行程。","把宋辽、朱罗与西非并排，看国家怎样嵌进网络。","从补给、制造和征收，理解战场之外的胜负条件。","作物、白银与强迫劳动，把几片大陆拉进同一段历史。","机器重组劳动，也把远方原料接进工厂与城市。","战争动员、国界与独立，把全球秩序带进日常。","从一顿饭、一天工作与照料，看见普通人的历史。","载体、翻译与使用，让知识在流动中不断变化。","疫病和生态沿网络变化，社会制度决定如何承受。"];
+const guideAnchors=["并排看年代","比较粮食来路","寻找落脚地方","打开世界餐桌","走近城市田野","追踪蓝色石头","粮食开始上路","走进古代法庭","节庆聚起人群","绿洲串起道路","宋辽并排看","军队如何吃饭","大洋两边餐桌","家中原有工场","战争动员全景","三个地方餐桌","看看知识载体","追查疫病线索"];
+const parts=['比较的工具','早期社会','多中心的古代世界','跨区域的网络','全球连接与变局','跨文明主题'];
+export const historyJourney:TrackJourneyConfig={id:'history',name:'图解历史',theme:{accent:'#9cae86',accentSoft:'#eef2e6',accentMid:'#cad6bc',accentInk:'#425b3c',tabFill:'#cedbbe',tabRest:'rgba(156,174,134,.14)'},chapters:[{id:'hi-intro',title:'',swatch:'#9cae86',lessons:[historyPreface]},...authoredChapters.map((c,i)=>({id:`hi-ch${i+1}`,part:parts[Math.floor(i/3)],title:`${String(i+1).padStart(2,'0')} · ${c.title}`,swatch:'#9cae86',lessons:[{id:`hi-guide-${i+1}`,scene:`hi-guide-${i+1}`,title:'导读 · 从一个问题出发',isOverview:true,steps:[{title:c.hook,lead:guideLeads[i],points:c.sections.map((s,j)=>({label:['生活','联系','变化'][j],text:s.pages[0].lead})),takeaway:`先从${c.sections[0].title}看起，逐步接上另外两条线索。`,anchor:guideAnchors[i]}]},...c.sections.map(s=>({id:s.id,scene:s.id,title:s.title,steps:s.pages}))]}))]};
