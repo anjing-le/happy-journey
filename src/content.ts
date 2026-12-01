@@ -32,13 +32,13 @@ export const tracks: Track[] = [
   },
   {
     id:'vibe-coding',name:'Vibe Coding',seriesTitle:'图解 Vibe Coding',
-    scope:'360 概念 · 9 章实战',
-    description:'360 个概念、官网实战与界面品控，把 AI 编程变成可核验的交付',
+    scope:'6 篇 · 16 章',
+    description:'从页面和交互到数据与发布，沿着真实任务看懂 AI 编程',
     href:'vibe-coding/',
   },
   {
     id:'history',name:'历史',seriesTitle:'图解历史',
-    scope:'世界并行 · 导览',
+    scope:'6 篇 · 18 章',
     description:'用共同时间窗看世界，沿区域、交流与日常生活比较不同社会',
     href:'history/',
   },

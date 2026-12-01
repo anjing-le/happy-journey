@@ -527,12 +527,7 @@ export default function WorkbenchApp({
 
   const isFirstOverall = currentIdx === 0 && safeStepIndex === 0;
   const isLastStepInLesson = safeStepIndex === currentLesson.steps.length - 1;
-  const cleanNextLessonTitle = linearNextLesson?.title.replace(/^\d+(?:\.\d+)?\s*/, '') ?? '';
-  const nextButtonText = !isLastStepInLesson
-    ? currentStep.anchor
-    : linearNextLesson
-      ? cleanNextLessonTitle
-      : '回到开头';
+  const nextButtonText = isLastStepInLesson && !linearNextLesson ? '回到开头' : currentStep.anchor;
 
   const activeScaleN = scaleOverride ?? (safeStepIndex === 0 ? 2 : safeStepIndex === 1 ? 4 : 8);
 

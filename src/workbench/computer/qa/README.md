@@ -7,6 +7,7 @@ npm ci
 BASE_PATH=/happy-journey/ npm run build
 npm run build
 JOURNEY_QA_OUTPUT=/tmp/computer-human-first node src/workbench/computer/qa/render.cjs
+JOURNEY_QA_OUTPUT=/tmp/computer-human-first node src/workbench/computer/qa/adjacent.cjs
 JOURNEY_QA_OUTPUT=/tmp/computer-human-first node src/workbench/computer/qa/browser.mjs
 JOURNEY_QA_OUTPUT=/tmp/computer-human-first node src/workbench/computer/qa/full-app.mjs
 ```
