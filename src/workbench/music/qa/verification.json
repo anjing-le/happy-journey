@@ -34,5 +34,9 @@
     "baseHappyJourney": "passed",
     "baseRoot": "passed"
   },
-  "scope": "Static SVG and type/build checks; real music route integration pending root verification"
+  "scope": "Full static SVG and integrated workbench verification; online release checked by root",
+  "workbenchChecks": 166,
+  "exactGuideClicks": 64,
+  "wheelRoundTrips": 16,
+  "runtimeIssues": 0
 }

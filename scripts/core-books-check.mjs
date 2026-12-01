@@ -30,7 +30,9 @@ for(const [name,prefix] of [['finance','fn-'],['music','mu-'],['food','fd-'],['f
  }
  const files=fs.readdirSync(root+'/src/workbench/'+name,{recursive:true});
  if(files.some(f=>/(^|\/)ink\.tsx$/i.test(f)))errors.push(name+': private ink');
- reports.push({book:name,chapters:journey.chapters.length-1,lessons:lessonCount,pages:count});
+ const parts=new Set(journey.chapters.map(c=>c.part).filter(Boolean)).size;
+ if(track.scope!==`${parts ? parts+' 篇 · ' : ''}${journey.chapters.length-1} 章`)errors.push(name+': shelf scope mismatch');
+ reports.push({book:name,parts,chapters:journey.chapters.length-1,lessons:lessonCount,pages:count});
 }
 const baseline='76e8a2a197d883c70f756df2dafcc7ffa96ea2a6';
 const protectedPaths=['AGENTS.md','src/style.css','src/workbench/WorkbenchApp.tsx','src/workbench/workbench.css','src/workbench/StageCanvas.tsx','src/workbench/IllustrationPrimitives.tsx','src/workbench/IsoPrimitives.tsx','src/workbench/llm','src/workbench/llmData.ts','src/workbench/LlmIllustrations.tsx','src/workbench/computer','src/workbench/computerData.ts','src/workbench/ComputerIllustrations.tsx','src/workbench/vibe','src/workbench/history'];
