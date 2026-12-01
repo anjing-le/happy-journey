@@ -1,10 +1,20 @@
-import { useRef, type ReactNode } from 'react';
+import { useRef, useEffect, type ReactNode } from 'react';
 /** Local panning for new interactive specimens. Does not change the workbench's page gestures. */
 export function ReadingSurface({children,className,panX=false,interactive=false,label}:{children:ReactNode;className:string;panX?:boolean;interactive?:boolean;label?:string}){
  const element=useRef<HTMLDivElement>(null);
  const drag=useRef<{id:number;x:number;y:number;left:number;top:number}|null>(null);
+ useEffect(()=>{
+  const el=element.current;if(!el||!panX)return;
+  const wheel=(event:WheelEvent)=>{
+   const delta=event.shiftKey&&!event.deltaX?event.deltaY:event.deltaX;
+   if(!delta||(!event.shiftKey&&Math.abs(event.deltaY)>=Math.abs(event.deltaX)))return;
+   const max=el.scrollWidth-el.clientWidth,next=Math.max(0,Math.min(max,el.scrollLeft+delta));
+   if(next===el.scrollLeft)return;
+   event.preventDefault();event.stopPropagation();el.scrollLeft=next;
+  };
+  el.addEventListener('wheel',wheel,{passive:false});return()=>el.removeEventListener('wheel',wheel);
+ },[panX]);
  return <div ref={element} className={className} tabIndex={panX?0:undefined} aria-label={label}
- onWheel={e=>{if(panX||interactive)e.stopPropagation()}}
  onPointerDown={e=>{
   if(!panX&&!interactive)return;
   e.stopPropagation();

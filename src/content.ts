@@ -31,9 +31,9 @@ export const tracks: Track[] = [
     href: 'computer/',
   },
   {
-    id:'vibe-coding',name:'Vibe Coding',seriesTitle:'Vibe Coding 图解',
+    id:'vibe-coding',name:'Vibe Coding',seriesTitle:'图解 Vibe Coding',
     scope:'360 概念 · 9 章实战',
-    description:'360个概念、官网实战与界面品控，把AI编程变成可核验的交付',
+    description:'360 个概念、官网实战与界面品控，把 AI 编程变成可核验的交付',
     href:'vibe-coding/',
   },
   {

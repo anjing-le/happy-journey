@@ -42,7 +42,7 @@ export function SavePlayground({step}:{step:number}){
  const reset=()=>{if(timer.current)clearTimeout(timer.current);busy.current=false;ledger.current.clear();operation.current=null;serial.current=0;setStored(initial);setStatus('idle');setAttempts(0);setReceipt('尚无已核验回执');setDraft('安静的新昵称');};
  const text:Record<Status,string>={idle:'保存昵称',pending:'正在保存…',success:'✓ 已核验保存',error:'重试这次保存',unknown:'先核对这次结果'};
  return <ReadingSurface className="vc-lab" interactive label="保存按钮交互实验"><header><h2>{['亲手改昵称，再按下保存','点击后等待，别急着宣布成功','成功、失败、回执丢失，都试一遍'][step]}</h2><p>教学模拟 · 不发送真实请求 · 刷新网页会重置演示</p></header>
- <div className="vc-demo" onKeyDown={e=>e.stopPropagation()} onWheel={e=>e.stopPropagation()}>
+ <div className="vc-demo" onKeyDown={e=>e.stopPropagation()}>
  <div className="vc-demo__scenarios" role="group" aria-label="模拟返回场景">
  {([['success','正常写入'],['failure','明确失败'],['lost','回执丢失']] as const).map(([value,label])=><button key={value} type="button" disabled={status==='pending'||status==='unknown'} aria-pressed={outcome===value} onClick={()=>setOutcome(value)}>{label}</button>)}
  <button type="button" onClick={reset}>重置演示</button>

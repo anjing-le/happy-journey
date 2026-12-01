@@ -215,17 +215,29 @@ function ComputerMiniDiagram() {
   );
 }
 
-function NewBookPreview({history=false}:{history?:boolean}){
+function VibeMiniDiagram() {
  return <svg viewBox="0 0 460 162" className="shelf-preview__svg" aria-hidden="true">
-  <rect x="12" y="12" width="436" height="138" rx="16" fill={history?'#eef2e6':'#f8f0d9'}/>
-  {history?<>
-    <text x="30" y="40" fontSize="13" fontWeight="750" fill="#425b3c">同一时间，世界有不同的经历</text>
-    <line x1="248" x2="248" y1="55" y2="135" stroke="#7a9066" strokeWidth="3"/>
-    {['东亚','南亚','东地中海'].map((v,i)=><g key={v}><text x="32" y={74+i*28} fontSize="11">{v}</text><rect x={135+i*18} y={60+i*28} width={235-i*30} height="20" rx="6" fill={['#e8d7a2','#c7d7b8','#d8d0e5'][i]} stroke="#52634a"/></g>)}
-  </>:<>
-    <text x="30" y="40" fontSize="13" fontWeight="750" fill="#654e26">“保存成功”，需要哪几份证据？</text>
-    {['输入草稿','等待回执','核对记录'].map((v,i)=><g key={v}><rect x={28+i*139} y="62" width="120" height="66" rx="11" fill={['#fffdf8','#eee3bd','#d5e2c6'][i]} stroke="#40382a" strokeWidth="1.7"/><text x={88+i*139} y="90" textAnchor="middle" fontSize="12" fontWeight="700">{v}</text><text x={88+i*139} y="113" textAnchor="middle" fontSize="10">{['本地还没保存','请求还在途中','结果可查回'][i]}</text></g>)}
-  </>}
+  <defs><marker id="vibe-mini-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L8 5L1 9" fill="none" stroke="#32291d" strokeWidth="1.6"/></marker></defs>
+  <rect x="12" y="13" width="436" height="137" rx="14" fill="#faf4e4" stroke="#32291d" strokeWidth="1.6"/>
+  <text x="27" y="33" fontSize="12" fontWeight="750">一次点击，三层不同的进度</text>
+  <g className="shelf-preview__node shelf-preview__node--a"><rect x="27" y="45" width="114" height="80" rx="8" fill="#fffdf7" stroke="#32291d" strokeWidth="1.5"/><text x="37" y="62" fontSize="11.5">昵称：安静</text><rect x="38" y="72" width="91" height="23" rx="6" fill="#d4d0c4"/><text x="83" y="88" fontSize="11.5" textAnchor="middle">保存中…</text><text x="39" y="113" fontSize="11.5" fill="#7b6140">草稿尚未确认</text></g>
+  <path d="M143 85H173" stroke="#32291d" strokeWidth="1.7" markerEnd="url(#vibe-mini-arrow)"/>
+  <g className="shelf-preview__node shelf-preview__node--b"><text x="188" y="59" fontSize="11.5" fontWeight="750">网络 / op-7</text><path d="M184 72H278 M278 98H184" stroke="#32291d" strokeWidth="1.5" markerEnd="url(#vibe-mini-arrow)"/><circle cx="224" cy="72" r="4" fill="#e8cd82" stroke="#32291d"/><text x="229" y="88" textAnchor="middle" fontSize="11.5">请求 → 回执</text><text x="188" y="117" fontSize="11.5" fill="#526c43">核对 id 与版本</text></g>
+  <g className="shelf-preview__node shelf-preview__node--c"><path d="M310 61v42c0 11 106 11 106 0V61" fill="#d6e3ca" stroke="#32291d" strokeWidth="1.6"/><ellipse cx="363" cy="61" rx="53" ry="12" fill="#eef3e5" stroke="#32291d" strokeWidth="1.6"/><text x="363" y="91" textAnchor="middle" fontSize="11.5" fontWeight="700">id 7 · v8</text><text x="363" y="130" textAnchor="middle" fontSize="11.5">刷新后读回新值</text></g>
+  <path d="M288 85H306" stroke="#32291d" strokeWidth="1.7" markerEnd="url(#vibe-mini-arrow)"/>
+  <text x="28" y="143" fontSize="11.5" fill="#796343">界面等待</text><text x="177" y="143" fontSize="11.5" fill="#796343">关联这次操作</text>
+ </svg>;
+}
+function HistoryMiniDiagram() {
+ return <svg viewBox="0 0 460 162" className="shelf-preview__svg" aria-hidden="true">
+  <rect x="12" y="13" width="436" height="137" rx="14" fill="#f1f2e6" stroke="#37432d" strokeWidth="1.6"/>
+  <text x="27" y="33" fontSize="12" fontWeight="750">公元 1000 年前后，同一张世界截面</text>
+  <line x1="131" y1="50" x2="428" y2="50" stroke="#7c846c"/><text x="136" y="46" fontSize="11.5">900</text><text x="267" y="46" fontSize="11.5">1000</text><text x="394" y="46" fontSize="11.5">1100</text>
+  <line x1="289" y1="52" x2="289" y2="135" stroke="#a08951" strokeDasharray="3 3"/>
+  <text x="27" y="71" fontSize="11.5">东亚</text><rect x="212" y="56" width="215" height="20" rx="5" fill="#e5d39d" stroke="#586448"/><text x="225" y="70" fontSize="11.5">宋、辽并立 · 城市与边界</text>
+  <text x="27" y="96" fontSize="11.5">印度洋</text><rect x="134" y="81" width="293" height="20" rx="5" fill="#c7d8c3" stroke="#586448"/><text x="148" y="95" fontSize="11.5">港口借季风往返，货物跨海接力</text>
+  <text x="27" y="121" fontSize="11.5">地中海</text><rect x="134" y="106" width="293" height="20" rx="5" fill="#d7cde3" stroke="#586448"/><text x="148" y="120" fontSize="11.5">拜占庭与伊斯兰诸政权交往</text>
+  <circle cx="155" cy="140" r="3" fill="#b19e62"/><text x="165" y="144" fontSize="11.5">陆路驿站</text><path d="M250 140H279" stroke="#668b92" strokeWidth="2"/><text x="287" y="144" fontSize="11.5">季风海路</text>
  </svg>;
 }
 
@@ -276,7 +288,7 @@ function FeaturedTrackCard({ track }: { track: Track }) {
       aria-label={`${title}：${track.description}`}
     >
       <div className="featured-card__preview">
-        {track.id === 'llm' ? <LlmMiniDiagram /> : track.id === 'computer' ? <ComputerMiniDiagram /> : <NewBookPreview history={track.id==='history'}/>}
+        {track.id === 'llm' ? <LlmMiniDiagram /> : track.id === 'computer' ? <ComputerMiniDiagram /> : track.id==='vibe-coding'?<VibeMiniDiagram/>:<HistoryMiniDiagram/>}
       </div>
 
       <div className="featured-card__body">

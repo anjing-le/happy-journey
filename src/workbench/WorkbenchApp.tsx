@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { computerJourney } from './computerData';
 import { StageCanvas } from './StageCanvas';
 import type { Lesson, SceneRendererProps, TrackJourneyConfig } from './types';
 import './workbench.css';
@@ -18,10 +17,10 @@ type FlatLessonItem = {
 };
 
 export default function WorkbenchApp({
-  config = computerJourney,
+  config,
   renderScene,
 }: {
-  config?: TrackJourneyConfig;
+  config: TrackJourneyConfig;
   renderScene?: (props: SceneRendererProps) => ReactNode;
 }) {
   const base = import.meta.env.BASE_URL || '/';
