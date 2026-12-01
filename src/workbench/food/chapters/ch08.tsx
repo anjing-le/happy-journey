@@ -440,7 +440,7 @@ export const lessons: Lesson[] = [
   },
   {
     id: "fd-recipe",
-    title: "8.2 把菜谱变成可复现条件",
+    title: "8.2 记录复现条件",
     scene: "fd-recipe",
     steps: [
       {
