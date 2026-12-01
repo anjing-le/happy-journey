@@ -1,19 +1,585 @@
-import { useState } from 'react';
-import { T, R, Line, Switch, gold, sage, blue, rose } from '../../ink';
-import { bind, step, type VibeChapter } from '../../bookTypes';
-import type { Lesson } from '../../../types';
-function Box({ s }: {
-    s: number;
-}) { const [borderBox, set] = useState(s === 2); return <><T x={60} y={58} weight={750}>一张宽 240 px 的记录卡</T><R x={150} y={97} w={500} h={305} fill="#eee6d4" rx={0}><T x={170} y={122}>外边距：隔开相邻对象</T><R x={195} y={144} w={410} h={218} fill={gold} rx={0}><T x={212} y={167}>边框 2 + 内边距 24</T><R x={246} y={192} w={308} h={119} fill={blue} rx={0}><T x={268} y={230}>内容宽 {borderBox ? '188' : '240'} px</T><T x={268} y={266}>标题与正文放在这里</T></R></R></R>{s === 0 ? <T x={150} y={452}>背景涂到边框，点击面积也包括内边距</T> : <><Line points={[[195, 379], [605, 379]]} arrow={false}/><T x={400} y={397} anchor="middle">总宽：{borderBox ? '240' : '292'} px = 内容 + 48 px 内边距 + 4 px 边框</T><Switch x={150} y={455} on={borderBox} label="切换 border-box：让总宽固定" onChange={() => set(!borderBox)}/></>}</>; }
-function Flex({ s }: {
-    s: number;
-}) { const [wrap, set] = useState(s === 2); const y = s === 1 ? 175 : 150; return <><T x={60} y={58} weight={750}>三个操作，每个至少需要 150 px</T><T x={80} y={102}>父容器：{s === 0 ? '560' : '380'} px　主轴 →　交叉轴 ↓</T><R x={80} y={125} w={s === 0 ? 600 : 430} h={wrap ? 230 : 130} fill="#eee8d9" rx={0}/>{['保存草稿', '发布记录', '更多操作'].map((v, i) => <R key={v} x={100 + (wrap && i === 2 ? 0 : i * 170)} y={wrap && i === 2 ? 230 : y} w={150} h={64} fill={i === 2 && s === 1 && !wrap ? rose : sage}><T x={175 + (wrap && i === 2 ? 0 : i * 170)} y={(wrap && i === 2 ? 230 : y) + 38} anchor="middle">{v}</T></R>)}{s > 0 && <Line points={[[510, 125], [510, 364]]} dash arrow={false} color="#aa6c53"/>}<T x={80} y={395}>{wrap ? '放不下的项换到下一行，文字和按钮都保住了' : s === 0 ? '宽度充足：沿主轴排开，组内垂直对齐' : '不换行又不许收缩，最后一个按钮顶出边界'}</T><Switch x={80} y={452} on={wrap} label="flex-wrap：允许换行" onChange={() => set(!wrap)}/></>; }
-function Grid({ s }: {
-    s: number;
-}) { const [narrow, set] = useState(s > 0), [fixed, fix] = useState(s !== 1); const cols = narrow ? (fixed ? 1 : 3) : 3, w = narrow ? 235 : 610; return <><T x={60} y={58} weight={750}>同样三段内容，换屏幕后先保住阅读顺序</T><R x={76} y={94} w={w} h={315} fill="#f1ecdf"/>{['路线', '当日见闻', '旅程回顾'].map((v, i) => <R key={v} x={91 + (i % cols) * (narrow && !fixed ? 77 : 195)} y={114 + Math.floor(i / cols) * 88} w={narrow ? (fixed ? 205 : 70) : 180} h={73} fill={[gold, blue, sage][i]}><T x={narrow && !fixed ? 98 + i * 77 : 106 + (i % cols) * 195} y={s === 2 ? 151 + Math.floor(i / cols) * 88 : 151 + Math.floor(i / cols) * 88} size={narrow && !fixed ? 12 : 14}>{narrow && !fixed ? v.slice(0, 2) : v}</T>{narrow && !fixed && <T x={98 + i * 77} y={174} size={12} fill="#a85d47">挤！</T>}</R>)}<T x={narrow ? 400 : 95} y={narrow ? 152 : 255}>① 先读用途</T><T x={narrow ? 400 : 95} y={narrow ? 201 : 292}>② 再看完整示例</T><T x={narrow ? 400 : 95} y={narrow ? 250 : 329}>③ 最后处理限制</T><T x={narrow ? 400 : 95} y={narrow ? 326 : 376}>{cols === 1 ? '重排，不把桌面缩成邮票' : '网格管行列，卡内再用 Flex 对齐'}</T><Switch x={80} y={450} on={narrow} label="切换窄屏" onChange={() => set(!narrow)}/><Switch x={375} y={450} on={fixed} label="窄屏改成单列" onChange={() => fix(!fixed)}/></>; }
+import { useState } from "react";
+import {
+  ArtifactWindow,
+  Arrow,
+  BudgetBar,
+  Card,
+  DiagramZone,
+  SlotTape,
+  VerdictBadge,
+} from "../../shared";
+import { bind, step, type VibeChapter, type VibePages } from "../../bookTypes";
+import type { Lesson } from "../../../types";
+
+function Box({ s }: { s: number }) {
+  const [borderBox, setBorderBox] = useState(s === 2);
+  const [padding, setPadding] = useState(24);
+  const content = borderBox ? 240 - 2 * padding - 4 : 240;
+  const outer = borderBox ? 240 : 240 + 2 * padding + 4;
+  return (
+    <>
+      <text x={48} y={48} fontSize={21} fontWeight={750}>
+        width: 240px，为什么外框不止 240？
+      </text>
+      <ArtifactWindow
+        x={48}
+        y={80}
+        w={412}
+        h={315}
+        title="真实 CSS 尺寸"
+        badge={borderBox ? "border-box" : "content-box"}
+        hue="yellow"
+      >
+        <foreignObject x={64} y={124} width={378} height={252}>
+          <div className="vc-lab">
+            <div
+              style={{
+                background: "#ebe3d2",
+                padding: "14px 10px",
+                minHeight: 137,
+              }}
+            >
+              <div
+                data-box-lab
+                style={{
+                  boxSizing: borderBox ? "border-box" : "content-box",
+                  width: 240,
+                  padding,
+                  border: "2px solid #302c25",
+                  background: "#dfebd5",
+                  fontSize: 14,
+                }}
+              >
+                <div style={{ background: "#e0e8f2", minHeight: 42 }}>
+                  内容 {content} px
+                </div>
+              </div>
+            </div>
+            <p style={{ marginTop: 10 }}>实际外框：{outer} px · 容器：358 px</p>
+            {s > 0 && (
+              <div className="vc-controls" style={{ marginTop: 14 }}>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={borderBox}
+                    onChange={(e) => setBorderBox(e.target.checked)}
+                  />{" "}
+                  border-box
+                </label>
+                <label>
+                  padding{" "}
+                  <select
+                    value={padding}
+                    onChange={(e) => setPadding(Number(e.target.value))}
+                  >
+                    <option value={12}>12 px</option>
+                    <option value={24}>24 px</option>
+                    <option value={40}>40 px</option>
+                  </select>
+                </label>
+              </div>
+            )}
+          </div>
+        </foreignObject>
+      </ArtifactWindow>
+      <DiagramZone
+        x={491}
+        y={103}
+        w={257}
+        h={263}
+        title="外框怎样分配"
+        hue="blue"
+      >
+        <SlotTape
+          x={505}
+          y={145}
+          cells={[
+            { text: "2", sub: "边框", w: 47, hue: "peach" },
+            { text: String(padding), sub: "内距", w: 56, hue: "yellow" },
+            { text: String(content), sub: "内容", w: 71, hue: "blue" },
+            { text: String(padding), sub: "内距", w: 56, hue: "yellow" },
+          ]}
+        />
+        <text x={507} y={229} fontSize={13}>
+          右侧再加 2 px 边框
+        </text>
+        <text x={507} y={260} fontSize={16} fontWeight={750}>
+          {borderBox
+            ? `240 − ${2 * padding} − 4 = ${content}`
+            : `240 + ${2 * padding} + 4 = ${outer}`}
+        </text>
+        <text x={507} y={299} fontSize={13}>
+          {borderBox ? "外框不变，内容区域缩小" : "内容不变，外框向外扩张"}
+        </text>
+        <text x={507} y={337} fontSize={13}>
+          margin 在外面，不进这笔账
+        </text>
+      </DiagramZone>
+      <VerdictBadge
+        x={48}
+        y={418}
+        ok={s === 2}
+        text={
+          s === 0
+            ? "加外边距不会扩大按钮内部点击面"
+            : s === 1
+              ? "指定宽度不一定等于最终占宽"
+              : "先约定外框，再检查长内容换行"
+        }
+      />
+      <text x={48} y={469} fontSize={14}>
+        {s === 0
+          ? "灰色是外部空间，绿色是内边距，蓝色才是可排文字的内容。"
+          : "切换盒模型，再增减内边距：观察到底是哪一块空间在变化。"}
+      </text>
+    </>
+  );
+}
+
+function Flex({ s }: { s: number }) {
+  const [wrap, setWrap] = useState(s === 2);
+  const [narrow, setNarrow] = useState(s > 0);
+  const available = narrow ? 330 : 660;
+  const [lastAction, setLastAction] = useState("尚未触发操作");
+  return (
+    <>
+      <text x={48} y={48} fontSize={21} fontWeight={750}>
+        三个 150 px 按钮，加上两个 12 px 间距
+      </text>
+      <ArtifactWindow
+        x={48}
+        y={80}
+        w={700}
+        h={274}
+        title="Flex 操作组"
+        badge={wrap ? "wrap" : "nowrap"}
+        hue="sage"
+      >
+        <foreignObject x={64} y={124} width={668} height={210}>
+          <div className="vc-lab">
+            <div
+              style={{
+                width: available,
+                maxWidth: "100%",
+                borderRight: "3px dashed #a8654b",
+                background: "#efe9dc",
+                padding: "12px 0",
+                minHeight: 128,
+              }}
+            >
+              <div
+                data-flex-lab
+                style={{
+                  display: "flex",
+                  flexWrap: wrap ? "wrap" : "nowrap",
+                  gap: 12,
+                }}
+              >
+                {["保存草稿", "发布记录", "更多操作"].map((label) => (
+                  <button
+                    key={label}
+                    onClick={() => setLastAction(`已选择：${label}`)}
+                    style={{
+                      display: "inline-flex",
+                      justifyContent: "center",
+                      alignItems: "center",
+                      flex: "0 0 150px",
+                      height: 44,
+                    }}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="vc-controls" style={{ marginTop: 15 }}>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={narrow}
+                  onChange={(e) => setNarrow(e.target.checked)}
+                />{" "}
+                容器缩到 330 px
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={wrap}
+                  onChange={(e) => setWrap(e.target.checked)}
+                />{" "}
+                允许换行
+              </label>
+              <span role="status">{lastAction}</span>
+            </div>
+          </div>
+        </foreignObject>
+      </ArtifactWindow>
+      <SlotTape
+        x={48}
+        y={389}
+        cellH={48}
+        cells={[
+          {
+            text: "最低所需 474 px",
+            sub: "150 × 3 + 12 × 2",
+            w: 225,
+            hue: "yellow",
+          },
+          {
+            text: `可用 ${available} px`,
+            sub: narrow ? "少了 144 px" : "剩余 186 px",
+            w: 225,
+            hue: narrow ? "peach" : "blue",
+          },
+          {
+            text:
+              narrow && wrap
+                ? "2 项 + 1 项"
+                : narrow
+                  ? "末项顶出容器"
+                  : "3 项同排",
+            sub: "DOM 与键盘顺序不变",
+            w: 250,
+            hue: narrow && !wrap ? "peach" : "sage",
+          },
+        ]}
+      />
+      <text x={48} y={472} fontSize={14}>
+        不能收缩的项目遇到窄容器，需要换行或重排；裁掉末项只是把问题藏起来。
+      </text>
+    </>
+  );
+}
+
+function Grid({ s }: { s: number }) {
+  const [narrow, setNarrow] = useState(s > 0);
+  const [responsive, setResponsive] = useState(s === 2);
+  const cols = narrow && responsive ? 1 : 3;
+  return (
+    <>
+      <text x={48} y={48} fontSize={21} fontWeight={750}>
+        手机上不是把桌面缩成一张邮票
+      </text>
+      <ArtifactWindow
+        x={48}
+        y={80}
+        w={700}
+        h={322}
+        title="旅程详情 · Grid"
+        badge={narrow ? "300 px" : "650 px"}
+        hue="blue"
+      >
+        <foreignObject x={64} y={124} width={668} height={259}>
+          <div className="vc-lab">
+            <div
+              style={{
+                display: narrow ? "flex" : "block",
+                gap: 24,
+                alignItems: "flex-start",
+              }}
+            >
+              <div
+                data-grid-lab
+                style={{
+                  width: narrow ? 300 : 650,
+                  display: "grid",
+                  gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
+                  gap: 12,
+                }}
+              >
+                {[
+                  ["① 路线", "杭州 → 宁波"],
+                  ["② 当日见闻", "沿海步行与街市记录"],
+                  ["③ 旅程回顾", "3 条记录 · 2 张照片"],
+                ].map(([title, text], i) => (
+                  <section
+                    key={title}
+                    style={{
+                      padding: 10,
+                      minWidth: 0,
+                      background: ["#f1e2b9", "#dce8ef", "#e0ebd3"][i],
+                      borderRadius: 8,
+                    }}
+                  >
+                    <h2 style={{ fontSize: 15 }}>{title}</h2>
+                    <p style={{ marginTop: 5 }}>{text}</p>
+                  </section>
+                ))}
+              </div>
+              <div
+                className="vc-controls"
+                style={{
+                  marginTop: narrow ? 8 : 16,
+                  flexDirection: narrow ? "column" : "row",
+                  alignItems: "flex-start",
+                  maxWidth: narrow ? 265 : undefined,
+                }}
+              >
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={narrow}
+                    onChange={(e) => setNarrow(e.target.checked)}
+                  />{" "}
+                  窄屏
+                </label>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={responsive}
+                    onChange={(e) => setResponsive(e.target.checked)}
+                  />{" "}
+                  窄屏重排单列
+                </label>
+                {narrow && (
+                  <p>
+                    一列 300 px
+                    <br />
+                    三列每列 92 px
+                    <br />
+                    文字和操作不会等比缩小
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+        </foreignObject>
+      </ArtifactWindow>
+      <BudgetBar
+        x={48}
+        y={433}
+        w={700}
+        h={30}
+        title="300 px 三列：每列只剩 92 px"
+        segments={[
+          { label: "92 px", ratio: 30.67, hue: "yellow" },
+          { label: "间距", ratio: 4, hue: "muted" },
+          { label: "92 px", ratio: 30.66, hue: "blue" },
+          { label: "间距", ratio: 4, hue: "muted" },
+          { label: "92 px", ratio: 30.67, hue: "sage" },
+        ]}
+      />
+    </>
+  );
+}
+
 const lessons: Lesson[] = [
-    { id: 'vc-box', title: '留白到底加在哪里', scene: 'vc-box', steps: [step('别用外边距补按钮内部的拥挤', '内部留白会扩大背景和可点击区域。', '内部', '文字到边框之间由 padding 控制', '外部', '相邻对象的间隔用 gap 或 margin', '按钮点击面积不够时，先检查内边距和最小尺寸。', '算清总宽'), step('多出的宽度从哪里来', '内容盒的指定宽度没有包含内边距和边框。', '计算', '左右内边距与边框都要加入总宽', '现象', '固定宽容器会被额外空间撑开', '需要稳定尺寸的表单控件统一使用 border-box。', '锁定外框宽度'), step('让外框服从布局约定', '固定总宽时，内边距会挤占内容而不是撑开父级。', '空间', '给真实长标题留下换行空间', '检查', '框内文字和框间间距分别调整', '改内边距后复查输入、长标题和按钮是否仍完整。', '把按钮排起来')] },
-    { id: 'vc-flex', title: '一排按钮为什么挤坏', scene: 'vc-flex', steps: [step('一条轴先排好，再谈对齐', 'Flex 适合安排一行或一列中的对象关系。', '主轴', 'justify-content 处理分布', '交叉轴', 'align-items 处理侧向对齐', '先确定方向和最小尺寸，再调整两条轴的对齐。', '缩窄可用空间'), step('宽度不够，必须做选择', '不换行又不给收缩空间，内容就会顶出容器。', '选择', '收缩、换行或改变布局各有代价', '底线', '不能靠裁掉主要操作消除横滚', '给按钮设合理最小宽度，并允许操作组换行。', '让末项换行'), step('把下一行当正常布局', '换行能保住按钮大小，但顺序仍要连贯。', '顺序', '视觉顺序应与键盘顺序一致', '距离', '用统一 gap 保持组内关系', '窄屏先让操作换行，再考虑收纳次要入口。', '改排内容网格')] },
-    { id: 'vc-grid', title: '手机页面要重新排', scene: 'vc-grid', steps: [step('行列关系交给网格', 'Grid 让多张卡片共享行列约束。', '外层', '按内容最小宽度决定列数', '内层', '卡片里面可继续用 Flex', '卡片最小宽度要由真实文字和操作决定。', '缩成手机宽度'), step('没有横滚也可能很难用', '把三列硬塞进窄屏，会先损坏信息和操作。', '内容', '重点顺序不能被列数绑死', '触屏', '按钮不能随着画面一起缩成小点', '检查窄屏实际内容，不只检查有没有滚动条。', '按优先级重排'), step('布局改变，任务仍连贯', '响应式要重排层次，而不是缩小整张桌面。', '主线', '用途、示例和行动保持先后关系', '宽项', '表格与代码必要时单独滚动', '先保证主要阅读流，再给宽内容设置局部查看方式。', '整理列表入口')] }
+  {
+    id: "vc-box",
+    title: "留白到底加在哪里",
+    scene: "vc-box",
+    steps: [
+      step(
+        "先分清内外两种空间",
+        "内边距属于元素内部，外边距分隔相邻元素。",
+        "内部",
+        "背景和点击区域包含 padding。",
+        "外部",
+        "margin 不会增加按钮本身的点击面积。",
+        "按钮难点中，先增大内部留白或最小尺寸。",
+        "算清最终宽度",
+      ),
+      step(
+        "内容宽度之外还有开销",
+        "默认盒模型会把内边距和边框加到指定宽度外。",
+        "计算",
+        "固定宽布局要把两侧空间都算进去。",
+        "故障",
+        "几个看似正好的子项相加，仍可能撑出横滚。",
+        "排查溢出时查看实际边框盒尺寸，别只读 width。",
+        "固定边框宽度",
+      ),
+      step(
+        "外框固定，内部重新分配",
+        "border-box 把尺寸约束放在边框外沿。",
+        "取舍",
+        "内边距增大时，留给内容的宽度就减少。",
+        "复查",
+        "长标题、输入内容和按钮仍要能换行或合理容纳。",
+        "表单控件统一盒模型，再用真实长内容检查布局。",
+        "排开一组操作",
+      ),
+    ],
+  },
+  {
+    id: "vc-flex",
+    title: "一排按钮为什么挤坏",
+    scene: "vc-flex",
+    steps: [
+      step(
+        "一维关系先确定主轴",
+        "Flex 沿主轴分配空间，再处理交叉轴对齐。",
+        "方向",
+        "row 与 column 会改变主轴方向。",
+        "预算",
+        "子项宽度与间距一起占用可用空间。",
+        "先确定方向和最小尺寸，再调 justify-content。",
+        "缩窄可用空间",
+      ),
+      step(
+        "装不下时必须改变约束",
+        "不许收缩又不换行，末项就会越过容器。",
+        "选择",
+        "收缩、换行、收纳各自影响可读性和可达性。",
+        "底线",
+        "主要操作不能被 overflow: hidden 悄悄裁掉。",
+        "用最长按钮文案检查最窄屏，不只检查空白模板。",
+        "允许末项换行",
+      ),
+      step(
+        "换行之后仍是一组操作",
+        "自动折行能保住尺寸，但顺序还要连贯。",
+        "次序",
+        "视觉顺序与 DOM 顺序保持一致。",
+        "间距",
+        "用 gap 管组内距离，不给每项单独凑外边距。",
+        "窄屏先允许操作组换行，再考虑收进次要菜单。",
+        "改排内容网格",
+      ),
+    ],
+  },
+  {
+    id: "vc-grid",
+    title: "手机页面要重新排",
+    scene: "vc-grid",
+    steps: [
+      step(
+        "行列约束交给外层网格",
+        "Grid 适合让多项内容共享二维排布规则。",
+        "外层",
+        "列宽和间距共同决定每项的真实空间。",
+        "内层",
+        "卡片内部仍可用 Flex 安排局部对齐。",
+        "先按内容需要确定最小列宽，再决定能放几列。",
+        "观察手机三列",
+      ),
+      step(
+        "没有横滚也可能很难读",
+        "强压列宽会先破坏文字和触屏操作。",
+        "识别",
+        "逐字断行与过小按钮都是布局失败信号。",
+        "主线",
+        "重要内容不能因为屏幕窄就消失。",
+        "验收窄屏要读完真实内容，不能只看滚动条。",
+        "切为单列阅读",
+      ),
+      step(
+        "重排之后任务继续",
+        "响应式改变布局，保留内容的意义和次序。",
+        "层次",
+        "用途、示例和行动仍按任务顺序出现。",
+        "宽项",
+        "表格与代码需要独立的查看策略。",
+        "先保住主阅读流，再为必要宽内容设置局部滚动。",
+        "组织对象入口",
+      ),
+    ],
+  },
 ];
-export const chapter: VibeChapter = { chapter: { id: 'vc-human-02', title: '02 · 盒模型与响应式布局', part: '前端界面与布局', swatch: '#d6bc7b', lessons }, pages: bind(lessons, [s => <Box s={s}/>, s => <Flex s={s}/>, s => <Grid s={s}/>]) };
+
+const guide: Lesson = {
+  id: "vc-guide-2",
+  title: "本章导读",
+  scene: "vc-guide-2",
+  isOverview: true,
+  steps: [
+    step(
+      "手机上的最后一个按钮去哪了",
+      "宽度问题要从尺寸分配逐层找起。",
+      "尺寸",
+      "指定宽度、内边距和边框先算清。",
+      "布局",
+      "一组操作与整页网格需要不同的排布规则。",
+      "拿真实文案缩到最窄屏，观察空间先在哪里用完。",
+      "量出盒子边界",
+    ),
+  ],
+};
+const guides: VibePages = {
+  "vc-guide-2": [
+    {
+      label: "最后一个按钮越过了容器",
+      render: (_p, select) => (
+        <>
+          <text x={48} y={48} fontSize={21} fontWeight={750}>
+            三个按钮，本来正好；换到手机就少了一个。
+          </text>
+          <ArtifactWindow
+            x={48}
+            y={85}
+            w={700}
+            h={124}
+            title="先把空间账算出来"
+            hue="peach"
+          >
+            <SlotTape
+              x={65}
+              y={136}
+              cells={[
+                { text: "3 × 150", sub: "按钮最小宽", w: 220, hue: "yellow" },
+                { text: "+ 2 × 12", sub: "组内间距", w: 220, hue: "blue" },
+                {
+                  text: "= 474 px",
+                  sub: "手机仅剩 330 px",
+                  w: 220,
+                  hue: "peach",
+                },
+              ]}
+            />
+          </ArtifactWindow>
+          <Card
+            x={48}
+            y={251}
+            w={216}
+            h={139}
+            title="多出的宽从哪来？"
+            sub="内容与边框的尺寸账"
+            hue="yellow"
+            onClick={() => select?.("vc-box")}
+          />
+          <Card
+            x={290}
+            y={251}
+            w={216}
+            h={139}
+            title="一行放不下怎么办？"
+            sub="收缩或换行的取舍"
+            hue="sage"
+            onClick={() => select?.("vc-flex")}
+          />
+          <Card
+            x={532}
+            y={251}
+            w={216}
+            h={139}
+            title="整页该怎样重排？"
+            sub="从三列到单列阅读"
+            hue="blue"
+            onClick={() => select?.("vc-grid")}
+          />
+          <text x={48} y={457} fontSize={14}>
+            从占宽算式查到布局策略，别拿裁切掩盖主要操作。
+          </text>
+        </>
+      ),
+    },
+  ],
+};
+
+export const chapter: VibeChapter = {
+  chapter: {
+    id: "vc-human-02",
+    title: "02 · 盒模型与响应式布局",
+    part: "前端界面与布局",
+    swatch: "#d6bc7b",
+    lessons: [guide, ...lessons],
+  },
+  pages: {
+    ...bind(lessons, [
+      (s) => <Box s={s} />,
+      (s) => <Flex s={s} />,
+      (s) => <Grid s={s} />,
+    ]),
+    ...guides,
+  },
+};

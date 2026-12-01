@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import type { Chapter, Lesson } from '../types';
 export type VibePage = {
     label: string;
+    canvas?: '2d' | 'iso';
     render: (paused: boolean, select?: (id: string) => void) => ReactNode;
 };
 export type VibePages = Record<string, VibePage[]>;
