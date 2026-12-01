@@ -1,12 +1,13 @@
 # 图解历史：编辑来源与判断范围
 
-核对日期：2026-12-01。本文件供维护者复核，不进入读者界面。6 篇 18 章均已开放：18 个导读、54 个核心小节、162 页正文，另有 1 页前言。文字为重新撰写的普及叙述，不逐句翻译来源。
+核对日期：2026-12-01。本文件供维护者复核，不进入读者界面。6 篇 18 章均已开放：18 个导读、54 个核心小节、162 页正文，另有 3 页前言，共 183 页。当前黄金原语迁移已完成前言与 01—04 章，其余章节保留既有内容，分批迁移。文字为重新撰写的普及叙述，不逐句翻译来源。
 
 ## 第一篇：比较的工具（01—03）
 
 - 大都会博物馆，[东亚 1000—1400 年年代](https://www.metmuseum.org/toah/ht/07/eac.html)、[南亚南部 1000—1400 年年代](https://www.metmuseum.org/toah/ht/07/sss.html)。用于宋辽与朱罗的同时代对照。900—1150 是图的观察窗口，绝不是朱罗或拜占庭政权的完整存续日期。辽的前身起于 907 年，正式建国日期也常用 916 年，图沿用博物馆年代框架。
 - Smithsonian Human Origins，[Humans Change the World](https://humanorigins.si.edu/human-characteristics/humans-change-world)。用于驯化、环境改造与人口变化的大尺度关系；没有把农业写成唯一发源后单向传播。
 - NOAA，[Polynesian Navigation](https://vos.noaa.gov/MWL/aug_08/navigation_tools.shtml)。用于星辰、涌浪与鸟类等远洋导航知识；船图为舟船结构示意，不作某座岛某一年代船型的考古复原。
+- Polynesian Voyaging Society，[Ka Hoʻokele ʻAna – Navigation](https://hokulea.com/ka-hookele-ana-navigation/)、[Polynesian Wayfinding](https://hokulea.com/polynesian-wayfinding/)。补核航海者如何综合星辰、浪涌与陆栖鸟类活动；不把现代复兴航法的完整星位命名图冒充所有古代岛群共有的标准仪表。
 - 大都会博物馆，[Trade and Travel](https://www.metmuseum.org/pt/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-seven/chapter-one/trade-and-travel)。用于丝路作为多条道路的网络、中间转手与人和物的移动。
 - 图上的地层、测年范围、家户和仓储均是解释结构的示意，没有制造具体遗址的出土数量或统计结果。碳十四测年对象限定为适合的有机样本；不把邻近样本年代直接等同器物年代。
 

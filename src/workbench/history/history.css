@@ -1,5 +1,10 @@
-/* Only this book's canvas; keep the workbench shell and navigation untouched. */
-.hi-scene{position:relative}.hi-viewport{width:100%;height:100%;display:flex;align-items:center;justify-content:center}.hi-canvas-zoom{display:none}
-@media(max-width:720px){.hi-canvas-zoom{display:block;position:absolute;top:5px;right:4px;z-index:2;border:1.5px solid #728466;background:#fffdf6;border-radius:8px;padding:6px 10px;font:12px system-ui;color:#425b3c;cursor:pointer}.hi-viewport--zoom{display:block;overflow:auto;touch-action:none}.hi-viewport--zoom .stage-svg{width:800px;height:500px;max-height:none;flex:none}}
-.hi-door{cursor:pointer;outline:none}.hi-door:hover rect,.hi-door:focus-visible rect{stroke-width:3;fill:#f3e8c4}
-@media(max-width:1000px){.hi-canvas-zoom{display:block;position:absolute;top:5px;right:4px;z-index:2;border:1.5px solid #728466;background:#fffdf6;border-radius:8px;padding:6px 10px;font:12px system-ui;color:#425b3c;cursor:pointer}.hi-viewport--zoom{display:block;overflow:auto;touch-action:none}.hi-viewport--zoom .stage-svg{width:800px;height:500px;max-height:none;flex:none}}
+/* Local drawing typography; the shared workbench shell remains untouched. */
+.hi-scene { width:100%; height:100%; display:flex; align-items:center; justify-content:center; }
+.hi-golden text { fill:#231f1d; }
+.hi-golden path[marker-end] { filter:none; }
+.hi-golden text[font-size="10.5"],
+.hi-golden text[font-size="10.8"],
+.hi-golden text[font-size="11"],
+.hi-golden text[font-size="11.2"],
+.hi-golden text[font-size="11.5"],
+.hi-golden text[font-size="11.8"] { font-size:12px; }
