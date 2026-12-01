@@ -30,11 +30,11 @@ export const lessons: Lesson[] = [
             text: "固定工具和任务条件，才有依据解释数字变化",
           },
           {
-            label: "选择真正有用的指标",
+            label: "选对观察指标",
             text: "过程与结果分别记录，指标要回答目标问题",
           },
           {
-            label: "把坚持做得容易一些",
+            label: "让坚持更容易",
             text: "缩小门槛并准备替代方案，让中断后仍能继续",
           },
         ],
@@ -99,7 +99,7 @@ export const lessons: Lesson[] = [
   },
   {
     id: "ft-ch08-metrics",
-    title: "8.2 选择真正有用的指标",
+    title: "8.2 选对观察指标",
     scene: "ft-ch08-metrics",
     steps: [
       {
@@ -154,7 +154,7 @@ export const lessons: Lesson[] = [
   },
   {
     id: "ft-ch08-habit",
-    title: "8.3 把坚持做得容易一些",
+    title: "8.3 让坚持更容易",
     scene: "ft-ch08-habit",
     steps: [
       {
