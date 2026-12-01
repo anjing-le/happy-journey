@@ -194,7 +194,7 @@ export const lessons: Lesson[] = [
         [
           ["目标不存在", "写入前查询并确认目标工作表"],
           ["公式不完整", "提交前检查公式括号与格式"],
-          ["结果未核验", "完成后回读目标单元格"],
+          ["新增验收", "完成后回读目标单元格"],
           ["验证范围", "原失败、原成功和不应触发任务一起检验"],
         ],
         "SkillForge 可生成候选，维护者仍需审查有效方法是否被保留。",
@@ -692,11 +692,11 @@ function Statistics() {
     </>
   );
 }
-function Sheet() {
+function SpreadsheetFailures() {
   return (
     <>
       <Heading title="两次表格写入失败，得到三条能逐项核对的补丁" />
-      <ArtifactWindow x={48} y={103} w={700} h={344} title="表格 Agent · 失败轨迹与对应修改" hue="peach">
+      <ArtifactWindow x={48} y={103} w={700} h={344} title="表格 Agent · 两处已发生错误与新增验收" hue="peach">
         <SlotTape
           x={65}
           y={158}
@@ -717,7 +717,7 @@ function Sheet() {
           x={65}
           y={290}
           cells={[
-            { text: "写入后结果未知", w: 250, hue: "yellow" },
+            { text: "新增验收要求", w: 250, hue: "yellow" },
             { text: "完成后回读目标单元格", w: 412, hue: "sage" },
           ]}
         />
@@ -863,7 +863,7 @@ export const pages: IllustrationPages = {
   "llm-ch23-assets": [
     { label: "经验 Skill SQL 脚本工具与 Workflow 的不同职责", render: () => <AssetTypes /> },
     { label: "失败率统计口径 参数化查询与新任务实际使用验证", render: () => <Statistics /> },
-    { label: "表格失败对应目标确认 公式检查与写入回读三条补丁", render: () => <Sheet /> },
+    { label: "表格失败对应目标确认 公式检查与写入回读三条补丁", render: () => <SpreadsheetFailures /> },
   ],
   "llm-ch23-adoption": [
     { label: "重复提交三状态与中断压缩真实触发验收", render: () => <Recovery /> },

@@ -1,89 +1,254 @@
-import {spawn} from 'node:child_process';
-import fs from 'node:fs/promises';
-import {createServer} from 'vite';
-import {createHash} from 'node:crypto';
-import path from 'node:path';
-const output=process.env.LLM_QA_OUT||'/tmp/llm-book-qa';
-const only=process.env.LLM_QA_CHAPTERS?.split(',').map(Number);
-const server=await createServer({server:{middlewareMode:true}});
-let lessons,allLessons;
-try {
- const {llmJourney}=await server.ssrLoadModule('/src/workbench/llmData.ts');
- allLessons=llmJourney.chapters.flatMap((c,index)=>c.lessons.map(l=>({...l,chapter:index})));
- lessons=allLessons.filter(l=>!only||only.includes(l.chapter));
-} finally {await server.close();}
-const geometry=await fs.readFile(new URL('./geometry-check.js',import.meta.url),'utf8');
-await fs.mkdir(output,{recursive:true});
-const sourceFiles=await fs.readdir('src/workbench/llm',{recursive:true});
-const hash=createHash('sha256');
-for(const name of sourceFiles.filter(n=>n.endsWith('.tsx')||n==='registry.ts').sort())hash.update(await fs.readFile(path.join('src/workbench/llm',name)));
-for(const name of ['llmData.ts','llmIndex.ts','LlmIllustrations.tsx'])hash.update(await fs.readFile('src/workbench/'+name));
-const fingerprint=hash.digest('hex');
-const port=Number(process.env.LLM_QA_PORT||9438);
-const chrome=spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',['--headless=new','--disable-gpu','--no-first-run',`--remote-debugging-port=${port}`,`--user-data-dir=${output}/profile`,'about:blank'],{stdio:'ignore'});
-const wait=ms=>new Promise(r=>setTimeout(r,ms));let ws;const results=[],exceptions=[],links=[];
-if(process.env.LLM_QA_RESUME==='1'){
- try{const old=JSON.parse(await fs.readFile(`${output}/checkpoint.json`,'utf8'));
-  if(old.fingerprint!==fingerprint)throw Error('Content changed; use a fresh audit directory');
-  results.push(...old.results);exceptions.push(...old.exceptions);links.push(...old.links);
- }catch(e){if(e.code!=='ENOENT')throw e;}
+import fs from "node:fs";
+import path from "node:path";
+import { spawn } from "node:child_process";
+import { createRequire } from "node:module";
+import { fileURLToPath, pathToFileURL } from "node:url";
+const root = process.cwd(),
+  require = createRequire(path.join(root, "package.json")),
+  ts = require("typescript");
+for (const ext of [".ts", ".tsx"])
+  require.extensions[ext] = (m, f) =>
+    m._compile(
+      ts.transpileModule(fs.readFileSync(f, "utf8"), { compilerOptions: { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true } })
+        .outputText,
+      f,
+    );
+const configs = [require(root + "/src/workbench/llmData.ts").llmJourney];
+const only = process.env.LLM_QA_CHAPTERS?.split(",").map(Number);
+const dir = process.env.LLM_QA_OUT || process.env.JOURNEY_QA_OUTPUT || "/tmp/llm-golden-book";
+fs.mkdirSync(dir, { recursive: true });
+for (const route of ["", ...configs.map((c) => c.id)])
+  fs.writeFileSync(
+    dir + "/" + (route || "home") + ".html",
+    fs.readFileSync(`${root}/dist/${route ? route + "/" : ""}index.html`, "utf8").replace(/(["'])\/(?:happy-journey\/)?assets\//g, `$1file://${root}/dist/assets/`),
+  );
+const profile = dir + "/chrome-" + process.pid,
+  chrome = spawn(
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    [
+      "--headless=new",
+      "--no-first-run",
+      "--allow-file-access-from-files",
+      "--disable-gpu",
+      "--disable-background-timer-throttling",
+      "--disable-renderer-backgrounding",
+      "--remote-debugging-port=0",
+      "--user-data-dir=" + profile,
+      "about:blank",
+    ],
+    { stdio: "ignore" },
+  );
+process.on("exit", () => chrome.kill());
+let tab;
+for (let i = 0; i < 100; i++) {
+  try {
+    const port = fs.readFileSync(profile + "/DevToolsActivePort", "utf8").split("\n")[0];
+    tab = (await (await fetch("http://127.0.0.1:" + port + "/json")).json()).find((x) => x.type === "page");
+    break;
+  } catch {
+    await new Promise((r) => setTimeout(r, 80));
+  }
 }
-try{
- let target;
- for(let i=0;i<100;i++){try{target=(await(await fetch(`http://127.0.0.1:${port}/json`)).json()).find(x=>x.type==='page');if(target)break;}catch{}await wait(100);}
- ws=new WebSocket(target.webSocketDebuggerUrl);await new Promise(r=>ws.addEventListener('open',r,{once:true}));
- let seq=0;const calls=new Map();ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id&&calls.has(m.id)){calls.get(m.id)(m);calls.delete(m.id);}if(m.method==='Runtime.exceptionThrown')exceptions.push(m.params);});
- const call=(method,params={})=>new Promise(resolve=>{const id=++seq;calls.set(id,resolve);ws.send(JSON.stringify({id,method,params}));});
- const evaluate=async expression=>{
-  for(let attempt=0;attempt<80;attempt++){
-   const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});
-   if(r.error){
-    if(/context|navigat|reload/i.test(r.error.message)){await wait(25);continue;}
-    throw Error(JSON.stringify(r.error));
-   }
-   if(r.result?.exceptionDetails)throw Error(JSON.stringify(r.result.exceptionDetails));
-   return r.result?.result?.value;
+if (!tab) throw Error("Chrome failed");
+const ws = new WebSocket(tab.webSocketDebuggerUrl);
+await new Promise((r) => ws.addEventListener("open", r, { once: true }));
+let seq = 0;
+const pending = new Map();
+ws.onmessage = (e) => {
+  const d = JSON.parse(e.data);
+  if (d.id) {
+    pending.get(d.id)?.(d);
+    pending.delete(d.id);
   }
-  throw Error('Browser context unavailable after reload');
- };
- const waitFor=async expression=>{for(let i=0;i<160;i++){if(await evaluate(expression))return;await wait(25);}throw Error('Page readiness timeout: '+expression);};
- await call('Runtime.enable');await call('Page.enable');await call('Page.navigate',{url:'http://127.0.0.1:4187/ai-agent/'});await waitFor("Boolean(document.querySelector('.llm-illustration'))");
- const key=await evaluate("Object.keys(localStorage).find(k=>k.includes('llm'))");
- if(!key)throw Error('Missing journey state key');
- for(const [width,height] of [[1440,900],[860,720]]){
-  await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
-  for(const lesson of lessons){
-   if(lesson.steps.every((_,step)=>results.some(r=>r.width===width&&r.lesson===lesson.id&&r.step===step)))continue;
-   await evaluate(`localStorage.setItem(${JSON.stringify(key)},JSON.stringify({lessonId:${JSON.stringify(lesson.id)},stepIndex:0}))`);
-   await call('Page.reload');await waitFor(`document.querySelector('.llm-illustration')?.dataset.llmScene===${JSON.stringify(lesson.scene)}&&document.querySelector('.llm-illustration')?.dataset.llmPage==='0'`);
-   for(let step=0;step<lesson.steps.length;step++){
-    await evaluate(`document.querySelectorAll('.wb-segment')[${step}]?.click()`);await waitFor(`document.querySelector('.llm-illustration')?.dataset.llmPage===${JSON.stringify(String(step))}`);await wait(20);
-    const result=await evaluate(geometry);
-    if(result.scene!==lesson.scene||result.step!==step)throw Error(`Wrong page: ${lesson.id}/${step}: ${result.scene}/${result.step}`);
-    result.motionMismatch=Boolean(lesson.steps[step].animated)!==Boolean(result.motions);
-    result.expectedControls=Boolean(lesson.steps[step].animated);
-    const filename=`${width}-${lesson.id}-${step}.png`;
-    if(process.env.LLM_QA_SHOTS!=='0'){
-     const shot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await fs.writeFile(`${output}/${filename}`,Buffer.from(shot.result.data,'base64'));
-    }
-    results.push({width,height,lesson:lesson.id,step,file:filename,...result});
-    const clickable=await evaluate("[...document.querySelectorAll('.llm-illustration g[role=button]')].map((g,i)=>({index:i,label:g.textContent}))");
-    for(const card of clickable){
-     // A DOM click invokes React's actual handler, including all onSelectLesson bindings.
-     await evaluate(`document.querySelectorAll('.llm-illustration g[role=button]')[${card.index}].dispatchEvent(new MouseEvent('click',{bubbles:true}))`);await waitFor(`Boolean(document.querySelector('.llm-illustration')?.dataset.llmScene)&&document.querySelector('.llm-illustration')?.dataset.llmScene!==${JSON.stringify(lesson.scene)}`);
-     const target=await evaluate("document.querySelector('.llm-illustration')?.dataset.llmScene");
-     const validTarget=allLessons.find(l=>l.scene===target);
-     links.push({width,lesson:lesson.id,step,label:card.label,target,targetLesson:validTarget?.id,pass:Boolean(target&&target!==lesson.scene&&validTarget&&(lesson.chapter===0||validTarget.chapter===lesson.chapter))});
-     await evaluate(`localStorage.setItem(${JSON.stringify(key)},JSON.stringify({lessonId:${JSON.stringify(lesson.id)},stepIndex:${step}}))`);
-     await call('Page.reload');await waitFor(`document.querySelector('.llm-illustration')?.dataset.llmScene===${JSON.stringify(lesson.scene)}&&document.querySelector('.llm-illustration')?.dataset.llmPage===${JSON.stringify(String(step))}`);
-    }
-   }
-   await fs.writeFile(`${output}/checkpoint.json`,JSON.stringify({fingerprint,results,exceptions,links}));
-   console.log(JSON.stringify({width,lesson:lesson.id,pages:lesson.steps.length}));
+};
+const call = (method, params = {}) =>
+  new Promise((resolve, reject) => {
+    const id = ++seq;
+    pending.set(id, (d) => (d.error ? reject(d.error) : resolve(d.result)));
+    ws.send(JSON.stringify({ id, method, params }));
+  });
+const ev = async (expression) => {
+  const r = await call("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
+  if (r.exceptionDetails) throw Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
+  return r.result.value;
+};
+const frame = () => ev("new Promise(r=>setTimeout(r,320))");
+await call("Page.enable");
+await call("Runtime.enable");
+const errors = [],
+  issues = [],
+  samples = [],
+  wheels = [],
+  duplicates = [];
+let checked = 0,
+  links = 0;
+ws.addEventListener("message", (e) => {
+  const d = JSON.parse(e.data);
+  if (d.method === "Runtime.exceptionThrown") errors.push(d.params.exceptionDetails);
+});
+async function open(route, vp) {
+  await call("Emulation.setDeviceMetricsOverride", { ...vp, deviceScaleFactor: 1, mobile: false });
+  await call("Page.navigate", { url: pathToFileURL(`${dir}/${route || "home"}.html`).href });
+  await ev("new Promise(r=>setTimeout(r,170))");
+  if (route) {
+    await ev(`localStorage.removeItem('happy-journey:${route}:v6')`);
+    await call("Page.reload");
+    await ev("new Promise(r=>setTimeout(r,170))");
   }
- }
- const issues=results.filter(r=>r.shapeClipped.length||r.overflow.length||r.ellipsis.length||!r.buttonFits||r.symbols.length||r.symbolSpacing.length||!r.badgeOrder||r.motionMismatch||r.controls!==(r.expectedControls?2:0)||r.overlaps.length||r.textClipped.length||r.cardIssues.length||r.cardOverlaps.length||r.arrowText.length||r.badgeCards.length||r.labelsOverCards.length||!r.docFits);
- await fs.writeFile(`${output}/report.json`,JSON.stringify({fingerprint,frames:results.length,results,issues,exceptions,links},null,2));
- console.log(JSON.stringify({frames:results.length,issues:issues.length,exceptions:exceptions.length,links:links.length,brokenLinks:links.filter(l=>!l.pass)}));
- if(issues.length||exceptions.length||links.some(l=>!l.pass))process.exitCode=1;
-}finally{ws?.close();chrome.kill();}
+}
+async function select(config, ch, l) {
+  const list = `wb-${config.id}-${ch.id}-lessons`;
+  if (ch.title && !(await ev(`!!document.getElementById(${JSON.stringify(list)})`))) {
+    await ev(
+      `(()=>{const b=[...document.querySelectorAll('.wb-chapter__head--btn')].find(b=>b.querySelector('.wb-chapter__title').textContent===${JSON.stringify(ch.title)});if(!b)throw Error('missing chapter');b.click()})()`,
+    );
+    await frame();
+  }
+  await ev(
+    `(()=>{const list=document.getElementById(${JSON.stringify(list)});const b=[...list.querySelectorAll('.wb-tab')].find(b=>b.querySelector('.wb-tab__title').textContent===${JSON.stringify(l.title)});if(!b)throw Error('missing tab');b.click()})()`,
+  );
+  await frame();
+}
+const inspect = fs.readFileSync(new URL("./geometry-check.js", import.meta.url), "utf8");
+const stateExpr = `(()=>{const e=document.querySelector('[data-vc-scene],[data-cs-scene],[data-hi-scene],[data-llm-scene]');return{scene:e?.dataset.vcScene??e?.dataset.csScene??e?.dataset.hiScene??e?.dataset.llmScene,index:Number(e?.dataset.vcPage??e?.dataset.csPage??e?.dataset.hiPage??e?.dataset.llmPage),title:document.querySelector('.wb-step-title')?.textContent,anchor:document.querySelector('.wb-btn-next span')?.textContent,truncated:[...document.querySelectorAll('.wb-tab__title,.wb-chapter__title,.wb-btn-next,.wb-btn-next span,pre')].filter(e=>e.getBoundingClientRect().width>0&&e.scrollWidth>e.clientWidth+1).map(e=>e.textContent),overflow:document.body.scrollWidth>innerWidth+1,text:[...document.querySelectorAll('.wb-stage-card,.wb-panel')].flatMap(root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const values=[];let n;while(n=w.nextNode())values.push(n.textContent);return values}).join('\\n')}})()`;
+
+const renderers = Object.assign({}, require(root + "/src/workbench/llm/preface.tsx").pages, ...require(root + "/src/workbench/llm/registry.ts").chapterModules.map((m) => m.pages));
+function guideTargets(scene, index) {
+  const targets = [];
+  let current;
+  const node = renderers[scene][index].render(true, (lessonId, stepIndex = 0) => {
+    current = { lessonId, stepIndex };
+  });
+  function visit(n) {
+    if (!n || typeof n !== "object") return;
+    if (Array.isArray(n)) {
+      n.forEach(visit);
+      return;
+    }
+    if (typeof n.type === "function") {
+      if (n.type.name === "Card" || n.type.name === "DiagramCard") {
+        if (n.props.onClick) {
+          current = undefined;
+          n.props.onClick();
+          if (!current) throw Error("Guide card did not select a lesson");
+          targets.push(current);
+        }
+        return;
+      }
+      visit(n.type(n.props));
+      return;
+    }
+    visit(n.props?.children);
+  }
+  visit(node);
+  return targets;
+}
+
+for (const vp of [
+  { width: 1440, height: 900 },
+  { width: 860, height: 720 },
+]) {
+  await open("", vp);
+  const home = await ev("({titles:[...document.querySelectorAll('.featured-card__title')].map(e=>e.textContent),overflow:document.body.scrollWidth>innerWidth+1})");
+  if (home.titles.join("|") !== "图解 AI Agent|图解计算机基础|图解 Vibe Coding|图解历史" || home.overflow) issues.push({ kind: "home", vp, home });
+  const shot = await call("Page.captureScreenshot", { format: "png" });
+  fs.writeFileSync(`${dir}/home-${vp.width}.png`, Buffer.from(shot.data, "base64"));
+  for (const config of configs) {
+    await open(config.id, vp);
+    let flat = config.chapters.flatMap((c) => c.lessons);
+    for (const [ci, ch] of config.chapters.entries())
+      for (const l of !only || only.includes(ci) ? ch.lessons : []) {
+        await select(config, ch, l);
+        for (const [i, s] of l.steps.entries()) {
+          const actual = await ev(stateExpr),
+            geo = await ev(inspect);
+          checked++;
+          const last = l === flat.at(-1) && i === l.steps.length - 1;
+          const next = flat[flat.indexOf(l) + 1];
+          const expected = i < l.steps.length - 1 ? s.anchor : next ? next.title.replace(/^\d+(?:\.\d+)?\s*/, "") : "回到开头";
+          let bad =
+            actual.scene !== l.scene ||
+            actual.index !== i ||
+            actual.title !== s.title ||
+            actual.anchor !== expected ||
+            actual.truncated.length ||
+            actual.overflow ||
+            Object.values(geo).some((a) => a.length);
+          // Do not mistake technical compounds such as 版本文件 for reader-facing 本文.
+          if (/原文|原书|原站|白皮书|(?<![版文日])本文|本站|不连接真实|教学模拟|生产实测|未完成的章节|机制演示/.test(actual.text)) {
+            issues.push({ kind: "forbidden", track: config.id, lesson: l.id, index: i });
+            bad = true;
+          }
+          const copy = await ev(
+            `(()=>{const texts=[...document.querySelectorAll('.wb-illustration svg text')].map(e=>e.textContent.trim());return texts.filter(t=>t.length>=12&&[${JSON.stringify(s.title)},${JSON.stringify(s.lead)},...${JSON.stringify((s.points || []).map((p) => p.text))}].some(r=>r===t))})()`,
+          );
+          if (copy.length) duplicates.push({ track: config.id, lesson: l.id, index: i, copy });
+          if (bad) issues.push({ track: config.id, chapter: ci, lesson: l.id, index: i, vp, actual, geo });
+          if (true) {
+            const snap = await call("Page.captureScreenshot", { format: "png" });
+            const file = `${dir}/${config.id}-${ci}-${l.id}-${i}-${vp.width}.png`;
+            fs.writeFileSync(file, Buffer.from(snap.data, "base64"));
+            samples.push(file);
+          }
+          if (i < l.steps.length - 1) {
+            await ev("document.querySelector('.wb-btn-next').click()");
+            await frame();
+          }
+        }
+        if (l.isOverview) {
+          for (let page = 0; page < l.steps.length; page++) {
+            const targets = guideTargets(l.scene, page);
+            await select(config, ch, l);
+            for (let x = 0; x < page; x++) {
+              await ev("document.querySelector('.wb-btn-next').click()");
+              await frame();
+            }
+            const buttons = await ev("document.querySelectorAll('.wb-illustration svg [role=button]').length");
+            if (buttons !== targets.length) issues.push({ kind: "guide-button-count", lesson: l.id, page, buttons, expected: targets.length });
+            for (let n = 0; n < buttons; n++) {
+              await select(config, ch, l);
+              for (let x = 0; x < page; x++) {
+                await ev("document.querySelector('.wb-btn-next').click()");
+                await frame();
+              }
+              await ev(`document.querySelectorAll('.wb-illustration svg [role=button]')[${n}].dispatchEvent(new MouseEvent('click',{bubbles:true}))`);
+              await frame();
+              const target = await ev(stateExpr);
+              const expectedTarget = flat.find((x) => x.id === targets[n]?.lessonId);
+              if (!expectedTarget || target.scene !== expectedTarget.scene || target.index !== targets[n].stepIndex)
+                issues.push({ kind: "guide-click", track: config.id, lesson: l.id, page, n, target });
+              links++;
+            }
+          }
+        }
+      }
+    for (const ci of config.chapters.map((_, i) => i).filter((i) => i > 0 && (!only || only.includes(i)))) {
+      const ch = config.chapters[ci],
+        l = ch.lessons.find((l) => !l.isOverview && l.steps.length > 1);
+      if (!l) continue;
+      await select(config, ch, l);
+      await ev("new Promise(r=>setTimeout(r,350))");
+      const p = await ev("(()=>{const r=document.querySelector('.wb-illustration').getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}})()");
+      for (let n = 0; n < 4; n++) {
+        await call("Input.dispatchMouseEvent", { type: "mouseWheel", ...p, deltaX: 0, deltaY: 42 });
+        await ev("new Promise(r=>setTimeout(r,17))");
+      }
+      await ev("new Promise(r=>setTimeout(r,360))");
+      const f = await ev(stateExpr);
+      for (let n = 0; n < 4; n++) {
+        await call("Input.dispatchMouseEvent", { type: "mouseWheel", ...p, deltaX: 0, deltaY: -42 });
+        await ev("new Promise(r=>setTimeout(r,17))");
+      }
+      await ev("new Promise(r=>setTimeout(r,360))");
+      const b = await ev(stateExpr);
+      wheels.push({ track: config.id, ci, vp, forward: f.index, back: b.index });
+      if (f.index !== 1 || b.index !== 0) issues.push({ kind: "wheel", track: config.id, ci, vp, f, b });
+    }
+    console.log(JSON.stringify({ track: config.id, vp, checked, issues: issues.length, duplicates: duplicates.length, links }));
+  }
+}
+fs.writeFileSync(dir + "/report.json", JSON.stringify({ checked, links, wheels, duplicates, issues, errors, samples }, null, 2));
+console.log(JSON.stringify({ checked, links, wheels: wheels.length, duplicates: duplicates.length, issues: issues.length, errors }));
+ws.close();
+chrome.kill();
+process.exitCode = issues.length || errors.length || duplicates.length ? 1 : 0;

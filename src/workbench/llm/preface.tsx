@@ -45,28 +45,28 @@ function PrefaceWhy() {
     {y:246,title:'✕ 组织化断层',sub:'Agent 孤岛 → 融入核心业务流程与权责'},
   ];
   const values=[
-    {x:35,w:170,title:'自洽的共同语言',sub:'跨团队说同一种话'},
-    {x:225,w:170,title:'真实的选型判断',sub:'按目标和风险作取舍'},
-    {x:415,w:170,title:'一线生产经验',sub:'多方依赖里走过的路'},
-    {x:605,w:160,title:'显式的失败教训',sub:'把不该做的事写下来'},
+    {x:48,w:166,title:'自洽的共同语言',sub:'跨团队说同一种话'},
+    {x:229,w:166,title:'真实的选型判断',sub:'按目标和风险作取舍'},
+    {x:410,w:166,title:'一线生产经验',sub:'多方依赖里走过的路'},
+    {x:591,w:166,title:'显式的失败教训',sub:'把不该做的事写下来'},
   ];
   return <>
     <Heading title="智以致用：廉价的思考 ≠ 可靠的结果" sub="AI 一分钟能生成十份方案，为什么生产落地依然频频受阻？"/>
-    <DiagramZone x={35} y={112} w={140} h={198} title="智" hue="lavender">
-      <Card x={50} y={160} w={110} h={65} title="模型认知" sub="理解 / 推理 / 生成" hue="lavender"/>
-      <Caption x={105} y={268}>供给 ↑ 成本 ↓</Caption><Caption x={105} y={292}>思考更充沛</Caption>
+    <DiagramZone x={48} y={112} w={140} h={198} title="智" hue="lavender">
+      <Card x={63} y={160} w={110} h={65} title="模型认知" sub="理解 / 推理 / 生成" hue="lavender"/>
+      <Caption x={118} y={268}>供给 ↑ 成本 ↓</Caption><Caption x={118} y={292}>思考更充沛</Caption>
     </DiagramZone>
-    <DiagramZone x={625} y={112} w={140} h={198} title="用" hue="sage">
-      <Card x={640} y={160} w={110} h={65} title="任务成功" sub="可核验的业务结果" hue="sage"/>
-      <Caption x={695} y={268}>可靠 / 安全</Caption><Caption x={695} y={292}>低成本 / 有责任</Caption>
+    <DiagramZone x={612} y={112} w={140} h={198} title="用" hue="sage">
+      <Card x={627} y={160} w={110} h={65} title="任务成功" sub="可核验的业务结果" hue="sage"/>
+      <Caption x={682} y={268}>可靠 / 安全</Caption><Caption x={682} y={292}>低成本 / 有责任</Caption>
     </DiagramZone>
     <text x="400" y="114" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#8b5a4d">直接调模型，横亘着三道现实断层</text>
     {gaps.map(g=><g key={g.title}>
-      <path d={`M175 ${g.y+23}H220M580 ${g.y+23}H625`} stroke="#b5a6ad" strokeWidth="1.6" strokeDasharray="4 4"/>
+      <path d={`M188 ${g.y+23}H220M580 ${g.y+23}H612`} stroke="#b5a6ad" strokeWidth="1.6" strokeDasharray="4 4"/>
       <Card x={222} y={g.y} w={356} h={46} title={g.title} sub={g.sub} hue="peach"/>
     </g>)}
     <Card x={185} y={326} w={430} h={50} title="✓ 以 = Harness 工程体系（破局之桥）" sub="把智能组织起来、约束起来，再可靠交付出去" hue="yellow"/>
-    <Arrow points={[[105,310],[105,351],[185,351]]}/><Arrow points={[[615,351],[695,351],[695,310]]}/>
+    <Arrow points={[[118,310],[118,351],[185,351]]}/><Arrow points={[[615,351],[682,351],[682,310]]}/>
     <Caption x={400} y={404}>生成文字容易，仍需长期沉淀的四种稀缺工程价值</Caption>
     {values.map(v=><Card key={v.title} x={v.x} y={418} w={v.w} h={52} title={v.title} sub={v.sub}/>)}
   </>;
@@ -95,7 +95,7 @@ function BookOverview({onSelectLesson}:{onSelectLesson?:SelectLesson}) {
     <Arrow points={[[155,370],[155,320]]} label="实证校验"/>
     <Arrow points={[[530,405],[515,405],[515,437],[500,437]]}/>
     <Caption x={400} y={350}>运行事实 → 评估 → 新版本</Caption>
-    <Caption x={400} y={489}>7 篇 · 30 章：点击任一篇章直接进入对应导读</Caption>
+    <Caption x={400} y={471}>7 篇 · 30 章：点击任一篇章直接进入对应导读</Caption>
   </>;
 }
 
@@ -119,7 +119,7 @@ function ReadingRoutes({onSelectLesson}:{onSelectLesson?:SelectLesson}) {
         })}
       </g>;
     })}
-    <Caption x={400} y={489}>不必从头通读，按当前面对的工程问题切入即可</Caption>
+    <Caption x={400} y={471}>不必从头通读，按当前面对的工程问题切入即可</Caption>
   </>;
 }
 
@@ -128,3 +128,8 @@ export const pages:IllustrationPages={'llm-book-overview': [
     {label:'七篇三十章围绕任务交付的分工与反馈闭环',render:(_paused,select)=><BookOverview onSelectLesson={select}/>},
     {label:'五类读者的针对性阅读路线',render:(_paused,select)=><ReadingRoutes onSelectLesson={select}/>},
   ]};
+
+for (const set of Object.values(pages)) for (const page of set) {
+ const draw=page.render;
+ page.render=(paused,select)=><g className="golden-preface"><style>{`.golden-preface path[marker-end]{filter:none}.golden-preface text[font-size="10.5"],.golden-preface text[font-size="10.8"],.golden-preface text[font-size="11"],.golden-preface text[font-size="11.2"]{font-size:11.5px}`}</style>{draw(paused,select)}</g>;
+}

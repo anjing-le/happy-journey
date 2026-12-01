@@ -247,7 +247,7 @@ export const lessons: Lesson[] = [
       },
       {
         title: "不必为了全球化想象，先建一整套边缘原生 Agent",
-        anchor: "回看分层",
+        anchor: "看指标进决策",
         lead: "先加速保护，再迁合适能力，最后按规模评估两级运行时。",
         points: [
           { label: "阶段一", text: "网络接入、加速和安全增强，先做区域基线与效果验证" },
@@ -255,6 +255,17 @@ export const lessons: Lesson[] = [
           { label: "阶段三", text: "两级运行时按权威和副作用分工，容灾版本契约补齐" },
         ],
         takeaway: "用户集中单区或缓存收益不足时，停在最低充分阶段。",
+      },
+      {
+        title: "节点铺得广，为什么优化仍可能只停在独立看板",
+        anchor: "回看分层取舍",
+        lead: "成熟度看指标怎样参与决策，不看边缘节点有多少。",
+        points: [
+          { label: "L1 与 L2", text: "直连或基础加速，边缘数据尚未进入任务发布准入" },
+          { label: "L3 门禁", text: "任务正确性与地区性能、缓存、安全共同决定是否发布" },
+          { label: "L4 反馈", text: "轨迹形成路由等候选，灰度验证后采用，异常可回滚" },
+        ],
+        takeaway: "先把指标接进发布门禁，再考虑策略自动调优。",
       },
     ],
   },
@@ -840,18 +851,10 @@ function MaturityStages() {
           ]}
         />
       </ArtifactWindow>
-      <ArtifactWindow x={48} y={392} w={700} h={82} title="优化闭环成熟度，独立于部署拓扑判断" hue="lavender">
-        <SlotTape
-          x={65}
-          y={435}
-          cellH={27}
-          cells={[
-            { text: "L1 无边缘", w: 165, hue: "muted" },
-            { text: "L2 独立看板", w: 165, hue: "blue" },
-            { text: "L3 联合准入", w: 165, hue: "yellow" },
-            { text: "L4 受控反馈", w: 167, hue: "sage" },
-          ]}
-        />
+      <ArtifactWindow x={48} y={392} w={700} h={82} title="部署先回应当前业务的空间与资源约束" hue="lavender">
+        <text x={65} y={446} fontSize={14}>
+          先问用户在哪、瓶颈在哪，再决定需要哪一段部署。
+        </text>
       </ArtifactWindow>
     </>
   );
@@ -894,6 +897,73 @@ function CapabilityBoundary() {
   );
 }
 
+function EdgeMaturity() {
+  return (
+    <>
+      <Heading title="部署拓扑与优化成熟度，是两条独立的尺" sub="看边缘证据如何进入发布与策略决策，不把所有业务推向最高一级" />
+      <DiagramZone x={48} y={345} w={162} h={125} title="L1 · 直连" hue="paper">
+        <text x={64} y={393} fontSize={13}>
+          Region 完成任务
+        </text>
+        <text x={64} y={422} fontSize={13}>
+          用户主要在同区
+        </text>
+        <text x={64} y={451} fontSize={13}>
+          暂不加边缘层
+        </text>
+      </DiagramZone>
+      <DiagramZone x={228} y={295} w={162} h={175} title="L2 · 独立看板" hue="blue">
+        <text x={244} y={343} fontSize={13}>
+          接入加速与安全
+        </text>
+        <text x={244} y={375} fontSize={13}>
+          单独观察边缘指标
+        </text>
+        <text x={244} y={407} fontSize={13}>
+          尚未进入发布门禁
+        </text>
+        <text x={244} y={439} fontSize={13}>
+          可观察，未强制
+        </text>
+      </DiagramZone>
+      <DiagramZone x={408} y={245} w={162} h={225} title="L3 · 联合准入" hue="yellow">
+        <text x={424} y={294} fontSize={13}>
+          指标进入 Release
+        </text>
+        <text x={424} y={326} fontSize={13}>
+          正确性 + 地区 P95
+        </text>
+        <text x={424} y={358} fontSize={13}>
+          缓存与安全门槛
+        </text>
+        <text x={424} y={390} fontSize={13}>
+          不达标就阻断提升
+        </text>
+        <text x={424} y={422} fontSize={13}>
+          版本与策略绑定
+        </text>
+      </DiagramZone>
+      <DiagramZone x={588} y={195} w={162} h={275} title="L4 · 受控反馈" hue="sage">
+        <text x={604} y={252} fontSize={13}>
+          轨迹驱动策略候选
+        </text>
+        <text x={604} y={294} fontSize={13}>
+          路由、缓存与安全
+        </text>
+        <text x={604} y={336} fontSize={13}>
+          灰度验证后采用
+        </text>
+        <text x={604} y={378} fontSize={13}>
+          异常按版本回滚
+        </text>
+        <text x={604} y={420} fontSize={13}>
+          全程保留采用依据
+        </text>
+      </DiagramZone>
+    </>
+  );
+}
+
 export const pages: IllustrationPages = {
   "llm-ch24-overview": [{ label: "跨洋体验与中心边缘协作五个可点击问题入口", render: (_paused, select) => <Overview select={select} /> }],
   "llm-ch24-runtime": [
@@ -921,6 +991,7 @@ export const pages: IllustrationPages = {
     { label: "上线前仿真生产边缘真实观测与参数回流新场景", render: (paused) => <SimulationFeedback paused={paused} /> },
     { label: "开发灰度生产版本提升与任务质量全成本联合检查", render: () => <EdgeGrayRelease /> },
     { label: "边缘基础增强部分能力与两级运行时三个最低充分阶段", render: () => <MaturityStages /> },
+    { label: "L1直连L2独立看板L3联合发布准入L4灰度验证反馈", render: () => <EdgeMaturity /> },
   ],
 };
 
