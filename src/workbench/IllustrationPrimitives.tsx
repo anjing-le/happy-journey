@@ -328,3 +328,234 @@ export function VerdictBadge({
     </g>
   );
 }
+
+/**
+ * Tactile Specimen / Terminal / Browser / Document Window Card
+ * Use for concrete artifacts (code diff, prompt payload, HTTP packet, UI card, log trace)
+ * instead of plain raw wireframe rectangles.
+ */
+export function ArtifactWindow({
+  x,
+  y,
+  w,
+  h,
+  title,
+  hue = 'paper',
+  badge,
+  dimmed = false,
+  children,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  title: string;
+  hue?: IlluHue;
+  badge?: string;
+  dimmed?: boolean;
+  children?: ReactNode;
+}) {
+  const c = resolveHue(hue);
+  return (
+    <g style={{ opacity: dimmed ? 0.36 : 1, transition: 'opacity 240ms ease' }}>
+      <rect x={x + 3} y={y + 3.5} width={w} height={h} rx={15} fill="#231f1d" opacity={dimmed ? 0.3 : 0.88} />
+      <rect
+        x={x}
+        y={y}
+        width={w}
+        height={h}
+        rx={15}
+        fill={c.bg}
+        stroke="#231f1d"
+        strokeWidth="1.85"
+        filter="url(#sketch-line)"
+      />
+      <path
+        d={`M ${x} ${y + 30} H ${x + w}`}
+        stroke="#231f1d"
+        strokeWidth="1.4"
+      />
+      <rect
+        x={x + 1}
+        y={y + 1}
+        width={w - 2}
+        height={28}
+        rx={13}
+        fill={c.header}
+        opacity="0.72"
+      />
+      <circle cx={x + 15} cy={y + 15} r={3.4} fill="#eaa390" stroke="#231f1d" strokeWidth="1.2" />
+      <circle cx={x + 25.5} cy={y + 15} r={3.4} fill="#f5df98" stroke="#231f1d" strokeWidth="1.2" />
+      <circle cx={x + 36} cy={y + 15} r={3.4} fill="#c2ddc0" stroke="#231f1d" strokeWidth="1.2" />
+      <text x={x + 48} y={y + 19.5} fontSize="11.8" fontWeight="750" fill="#231f1d">
+        {title}
+      </text>
+      {badge && (
+        <text x={x + w - 14} y={y + 19.5} textAnchor="end" fontSize="11" fontWeight="700" fill={c.ink}>
+          {badge}
+        </text>
+      )}
+      {children}
+    </g>
+  );
+}
+
+/**
+ * Contiguous Slot / Memory / Packet Header / Pipeline Cycle Tape
+ * Renders crisp indexed cells with tactile offset shadow and per-cell crayon highlights.
+ */
+export function SlotTape({
+  x,
+  y,
+  cells,
+  cellH = 42,
+  label,
+}: {
+  x: number;
+  y: number;
+  cells: {
+    text: string;
+    sub?: string;
+    w?: number;
+    hue?: IlluHue;
+    active?: boolean;
+  }[];
+  cellH?: number;
+  label?: string;
+}) {
+  const widths = cells.map((c) => c.w ?? 64);
+  const totalW = widths.reduce((a, b) => a + b, 0);
+  let curX = x;
+
+  return (
+    <g>
+      {label && (
+        <text x={x} y={y - 10} fontSize="12.5" fontWeight="750" fill="#231f1d">
+          {label}
+        </text>
+      )}
+      <rect x={x + 2.5} y={y + 3} width={totalW} height={cellH} rx={10} fill="#231f1d" opacity="0.86" />
+      <rect x={x} y={y} width={totalW} height={cellH} rx={10} fill="#fffdf9" stroke="#231f1d" strokeWidth="1.8" />
+      {cells.map((cell, idx) => {
+        const w = widths[idx];
+        const cx = curX;
+        curX += w;
+        const c = resolveHue(cell.hue ?? (cell.active ? 'yellow' : 'paper'));
+        return (
+          <g key={`${cell.text}-${idx}`}>
+            {(cell.hue || cell.active) && (
+              <rect
+                x={cx + (idx === 0 ? 1.5 : 0.5)}
+                y={y + 1.5}
+                width={w - (idx === 0 || idx === cells.length - 1 ? 2 : 1)}
+                height={cellH - 3}
+                rx={idx === 0 || idx === cells.length - 1 ? 8 : 2}
+                fill={cell.active ? c.header : c.bg}
+              />
+            )}
+            {idx > 0 && (
+              <line x1={cx} y1={y + 1} x2={cx} y2={y + cellH - 1} stroke="#231f1d" strokeWidth="1.4" />
+            )}
+            <text
+              x={cx + w / 2}
+              y={y + cellH / 2 + 4.5}
+              textAnchor="middle"
+              fontSize="12.2"
+              fontWeight={cell.active ? '800' : '650'}
+              fill="#231f1d"
+            >
+              {cell.text}
+            </text>
+            {cell.sub && (
+              <text
+                x={cx + w / 2}
+                y={y + cellH + 16}
+                textAnchor="middle"
+                fontSize="10.8"
+                fontWeight="600"
+                fill="#6a6258"
+              >
+                {cell.sub}
+              </text>
+            )}
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
+/**
+ * Proportional Segmented Capacity / Context Window / Memory Budget Bar
+ * Ideal for visualizing context window fullness, disk page splits, or latency breakdown.
+ */
+export function BudgetBar({
+  x,
+  y,
+  w,
+  h = 34,
+  title,
+  capLabel,
+  segments,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  h?: number;
+  title?: string;
+  capLabel?: string;
+  segments: { label: string; ratio: number; hue: Exclude<IlluHue, 'paper'> }[];
+}) {
+  let curX = x + 3;
+  const innerW = w - 6;
+
+  return (
+    <g>
+      {title && (
+        <text x={x} y={y - 9} fontSize="12.2" fontWeight="750" fill="#231f1d">
+          {title}
+        </text>
+      )}
+      {capLabel && (
+        <text x={x + w} y={y - 9} textAnchor="end" fontSize="11.5" fontWeight="700" fill="#5e564d">
+          {capLabel}
+        </text>
+      )}
+      <rect x={x + 2.5} y={y + 3} width={w} height={h} rx={11} fill="#231f1d" opacity="0.86" />
+      <rect x={x} y={y} width={w} height={h} rx={11} fill="#f4efe6" stroke="#231f1d" strokeWidth="1.8" />
+      {segments.map((seg) => {
+        const segW = Math.max(0, Math.round((innerW * Math.min(100, Math.max(0, seg.ratio))) / 100));
+        if (segW < 4) return null;
+        const sx = curX;
+        curX += segW;
+        const c = resolveHue(seg.hue);
+        return (
+          <g key={seg.label}>
+            <rect
+              x={sx}
+              y={y + 3}
+              width={Math.min(segW - 2, x + w - 3 - sx)}
+              height={h - 6}
+              rx={7}
+              fill={c.header}
+              stroke="#231f1d"
+              strokeWidth="1.3"
+            />
+            {segW >= 54 && (
+              <text
+                x={sx + segW / 2 - 1}
+                y={y + h / 2 + 4.2}
+                textAnchor="middle"
+                fontSize="11.2"
+                fontWeight="750"
+                fill="#231f1d"
+              >
+                {seg.label}
+              </text>
+            )}
+          </g>
+        );
+      })}
+    </g>
+  );
+}

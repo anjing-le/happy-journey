@@ -1,0 +1,604 @@
+{
+  "lessons": [
+    {
+      "id": "llm-book-overview",
+      "step": {
+        "title": "智以致用：思考便宜，结果却未必可靠",
+        "anchor": "任务版图",
+        "lead": "思考供给再充沛，也不会自动带来可靠交付。",
+        "points": [
+          {
+            "label": "工程化",
+            "text": "把概率智能变成能承担关键任务的生产力"
+          },
+          {
+            "label": "规模化",
+            "text": "跨过安全、稳定、性能与成本的综合门槛"
+          },
+          {
+            "label": "组织化",
+            "text": "走出 Agent 孤岛，真正进入核心业务流程"
+          },
+          {
+            "label": "稀缺价值",
+            "text": "共同语言、选型判断、一线经验与失败教训"
+          }
+        ],
+        "takeaway": "中间的“以”，是组织、约束并交付智能的工程体系。"
+      }
+    },
+    {
+      "id": "llm-ch01-index",
+      "title": "本章导读",
+      "scene": "llm-ch01-index",
+      "isOverview": true,
+      "sourceUrl": "https://aliyun.github.io/ai-agent-handbook/architecture/",
+      "steps": [
+        {
+          "title": "既想让 AI 真干活，又怕把系统做失控",
+          "anchor": "内容到任务",
+          "lead": "自主性每增加一分，就要有对应的执行与控制能力。",
+          "points": [
+            {
+              "label": "验收凭据",
+              "text": "从建议到实际变更，什么结果才算真正完成"
+            },
+            {
+              "label": "形态取舍",
+              "text": "六种形态怎么适配，何时才需要持续与分工"
+            },
+            {
+              "label": "职责边界",
+              "text": "模型、工程系统、业务应用和平台各负什么责"
+            },
+            {
+              "label": "够用可靠",
+              "text": "选择最低充分架构，防重放与操作越权"
+            }
+          ],
+          "takeaway": "边界别拖到编码时再定，否则运行、治理与调优都会失序。"
+        }
+      ]
+    },
+    {
+      "id": "ai-native-tasks",
+      "title": "1.1 从内容到任务",
+      "scene": "llm-tasks",
+      "steps": [
+        {
+          "title": "交付对象变了，验收也要变",
+          "anchor": "执行闭环",
+          "lead": "内容看回答，任务还要看真实变更。",
+          "points": [
+            {
+              "label": "上一阶段",
+              "text": "问答、检索、辅助工具仍适合内容交付"
+            },
+            {
+              "label": "新要求",
+              "text": "同时检查工具、文件、环境与最终结果"
+            },
+            {
+              "label": "决策权",
+              "text": "执行路径由预设或人控制，走向受控动态判断"
+            }
+          ],
+          "takeaway": "回答“完成了”，不能代替任务完成的证据。"
+        },
+        {
+          "title": "Coding Agent：执行结果回到判断里",
+          "anchor": "执行保障",
+          "lead": "读库、改文件、跑测试，靠反馈形成闭环。",
+          "animated": true,
+          "points": [
+            {
+              "label": "先定位",
+              "text": "搜索相关代码，准备当前所需上下文"
+            },
+            {
+              "label": "再执行",
+              "text": "工具写文件、跑命令，失败后调整动作"
+            },
+            {
+              "label": "再验收",
+              "text": "用测试、构建和文件差异核对实际交付"
+            },
+            {
+              "label": "人参与",
+              "text": "目标、计划、高风险动作与验收需人引导"
+            }
+          ],
+          "takeaway": "一段越来越长的对话，承担不了完整执行系统。"
+        },
+        {
+          "title": "跨领域复用的是执行保障",
+          "anchor": "应用形态",
+          "lead": "研究、分析与运维也需要同一套工程保障。",
+          "points": [
+            {
+              "label": "信息",
+              "text": "筛选上下文、保留摘要，避免装入整个仓库"
+            },
+            {
+              "label": "进度",
+              "text": "计划、状态和检查点独立保存，支持续跑"
+            },
+            {
+              "label": "控制",
+              "text": "隔离、授权、审批与评估约束实际行动"
+            },
+            {
+              "label": "复用",
+              "text": "通用保障共享，业务目标和验收仍各自定义"
+            }
+          ],
+          "takeaway": "提取共同能力，不把所有业务做成同一个 Agent。"
+        }
+      ]
+    },
+    {
+      "id": "ai-native-forms",
+      "title": "1.2 怎样选应用形态",
+      "scene": "llm-forms",
+      "steps": [
+        {
+          "title": "先看谁决定下一步",
+          "anchor": "单智能体",
+          "lead": "问答、工作流与辅助工具，都有适合的位置。",
+          "points": [
+            {
+              "label": "问答检索",
+              "text": "Chat/RAG 主要交付内容，由人阅读判断"
+            },
+            {
+              "label": "工作流",
+              "text": "步骤与分支预先确定，适合稳定的业务规则"
+            },
+            {
+              "label": "辅助工具",
+              "text": "Copilot 辅助，人持续决定目标和下一步"
+            }
+          ],
+          "takeaway": "不是看聊天界面，而是看谁掌握执行路径。"
+        },
+        {
+          "title": "Single-Agent：一个受限的任务循环",
+          "anchor": "长程机制",
+          "lead": "一个 Agent 根据反馈，持续选择本任务的下一步。",
+          "points": [
+            {
+              "label": "信息",
+              "text": "一个角色维护当前目标、相关文件和工具反馈"
+            },
+            {
+              "label": "行动",
+              "text": "在授权工具集内读文件、改代码和运行测试"
+            },
+            {
+              "label": "基准局限",
+              "text": "只存会话内的进度，换会话后无法可靠接续"
+            },
+            {
+              "label": "何时分工",
+              "text": "上下文、权限或独立评审受限时再考虑协作"
+            }
+          ],
+          "takeaway": "单智能体是基准；长程解决持续，协作解决分工。"
+        },
+        {
+          "title": "Long-Horizon：让任务跨过一次会话",
+          "anchor": "协作机制",
+          "lead": "长程把任务进度从单次会话和进程中独立出来。",
+          "points": [
+            {
+              "label": "基准限制",
+              "text": "只存会话内的状态，会随实例结束而失去接点"
+            },
+            {
+              "label": "新增部件",
+              "text": "持久状态、检查点和恢复调度独立保存任务"
+            },
+            {
+              "label": "具体动作",
+              "text": "研究报告暂停后，读取进度并核对结果再继续"
+            },
+            {
+              "label": "运行代价",
+              "text": "增加调度、隔离、恢复与成本控制的要求"
+            }
+          ],
+          "takeaway": "不是单次调用更久，而是换实例后仍能正确续跑。"
+        },
+        {
+          "title": "Multi-Agent：分开信息、权限与评审权",
+          "anchor": "混合使用",
+          "lead": "协作的价值在角色隔离与检查，不在多调用模型。",
+          "points": [
+            {
+              "label": "规划角色",
+              "text": "独立上下文，只读仓库，交付修改计划"
+            },
+            {
+              "label": "编写角色",
+              "text": "只接必要计划与文件，授权写入并提交证据"
+            },
+            {
+              "label": "评审角色",
+              "text": "独立读取要求与差异，可退回修改"
+            },
+            {
+              "label": "协作代价",
+              "text": "交接、共享状态和错误传播都需要额外管理"
+            }
+          ],
+          "takeaway": "这是代码协作示例；一个 Agent 也能做长任务。"
+        },
+        {
+          "title": "Hybrid：固定骨架容纳动态判断",
+          "anchor": "组成边界",
+          "lead": "固定流程、受限 Agent 和人工审批可以共存。",
+          "points": [
+            {
+              "label": "固定部分",
+              "text": "校验与既定操作复用已测试流程"
+            },
+            {
+              "label": "动态部分",
+              "text": "异常调查交给受限 Agent，必要时调用可靠方法"
+            },
+            {
+              "label": "高影响",
+              "text": "执行前检查与审批，风险越高约束越明确"
+            }
+          ],
+          "takeaway": "六种形态不是替代链；持续和分工可分别采用。"
+        }
+      ]
+    },
+    {
+      "id": "ai-native-agent",
+      "title": "1.3 组成与职责边界",
+      "scene": "llm-agent",
+      "steps": [
+        {
+          "title": "Agent = Model + Harness",
+          "anchor": "任务三面",
+          "lead": "模型作判断，工程系统组织受控执行。",
+          "points": [
+            {
+              "label": "模型",
+              "text": "理解、推理、生成和选择动作"
+            },
+            {
+              "label": "工程职责",
+              "text": "此处广义指模型外的工程职责集合"
+            },
+            {
+              "label": "信息分工",
+              "text": "上下文管当下，状态管进度，记忆管可复用经验"
+            },
+            {
+              "label": "行动分工",
+              "text": "工具负责执行，技能组织方法，协议约定连接"
+            }
+          ],
+          "takeaway": "接上业务、数据与交互，才是完整 Agent 应用。"
+        },
+        {
+          "title": "观察面 ①—③：目标、判断与外部行动",
+          "anchor": "保障三面",
+          "lead": "先看任务为什么做、怎样选步骤、是否真正行动。",
+          "points": [
+            {
+              "label": "①目标",
+              "text": "给出结果合格标准，而不只是一句问题"
+            },
+            {
+              "label": "②调整",
+              "text": "根据工具结果改变下一步，不只走固定脚本"
+            },
+            {
+              "label": "③行动",
+              "text": "通过 API、文件或命令实际操作外部环境"
+            }
+          ],
+          "takeaway": "这三项看任务怎么推进，下一页看推进时怎样受控。"
+        },
+        {
+          "title": "观察面 ④—⑥：状态、限制与改进",
+          "anchor": "应用平台",
+          "lead": "再看能否记住进度、强制约束并核验改进。",
+          "points": [
+            {
+              "label": "④状态",
+              "text": "跨步骤保存任务，必要时支持暂停和恢复"
+            },
+            {
+              "label": "⑤限制",
+              "text": "权限、沙箱、预算与审批由系统强制执行"
+            },
+            {
+              "label": "⑥改进",
+              "text": "留下轨迹与评估，新版本经回归和灰度验证"
+            }
+          ],
+          "takeaway": "六个观察面用于判断，不是要求全部开启所有功能。"
+        },
+        {
+          "title": "框架、应用、平台，边界各不相同",
+          "anchor": "运行保障",
+          "lead": "构建工具不等于业务应用，共享平台也不替业务验收。",
+          "points": [
+            {
+              "label": "业务应用",
+              "text": "定义目标、成功标准并接入业务环境"
+            },
+            {
+              "label": "构建编排",
+              "text": "狭义 Harness 准备上下文并组织模型与工具"
+            },
+            {
+              "label": "共享平台",
+              "text": "提供调度、沙箱、持久化、预算与审计"
+            },
+            {
+              "label": "治理责任",
+              "text": "负责者定授权与发布策略，平台执行检查"
+            }
+          ],
+          "takeaway": "平台能力更强，不代表应用必须改成多智能体。"
+        }
+      ]
+    },
+    {
+      "id": "ai-native-production",
+      "title": "1.4 从演示到稳定运行",
+      "scene": "llm-production",
+      "steps": [
+        {
+          "title": "成熟度标尺：在够用的位置落脚",
+          "anchor": "构建责任",
+          "lead": "L1–L4 用来找缺口，不是催着系统升级。",
+          "points": [
+            {
+              "label": "L1 生成",
+              "text": "内容与检索辅助，人负责后续执行和验收"
+            },
+            {
+              "label": "L2 受控",
+              "text": "固定流程与审批，适合规则稳定的业务"
+            },
+            {
+              "label": "L3 执行",
+              "text": "动态工具、持久状态与恢复，也要控成本风险"
+            },
+            {
+              "label": "L4 运营",
+              "text": "共享资源、统一治理与持续优化，不是新形态"
+            }
+          ],
+          "takeaway": "用目标、成本与风险都能接受的最低充分架构。"
+        },
+        {
+          "title": "架构先定责任，工具再来填位",
+          "anchor": "恢复任务",
+          "lead": "先确定目标、风险与分工，再选择技术组件。",
+          "points": [
+            {
+              "label": "架构构建",
+              "text": "定自主范围，再组合模型、信息、工具与循环"
+            },
+            {
+              "label": "运行",
+              "text": "排队调度、保存状态、隔离执行与恢复中断"
+            },
+            {
+              "label": "治理",
+              "text": "明确责任、身份、审批、审计和异常处理"
+            },
+            {
+              "label": "调优",
+              "text": "依据轨迹评估，回归、灰度，不合格可回滚"
+            }
+          ],
+          "takeaway": "架构先划边界，构建、运行、治理与调优持续迭代。"
+        },
+        {
+          "title": "容器健康，不等于任务恢复",
+          "anchor": "操作授权",
+          "lead": "重启进程后，先核对进度与外部变更再续跑。",
+          "points": [
+            {
+              "label": "错误重放",
+              "text": "盲目重跑可能再次修改已更新的外部系统"
+            },
+            {
+              "label": "正确续跑",
+              "text": "读取 Run 状态，核对已做动作与待审批项"
+            },
+            {
+              "label": "结果不明",
+              "text": "先查实际结果，再决定重试、撤销或补偿"
+            },
+            {
+              "label": "基础设施",
+              "text": "云与 Kubernetes 提供支撑，任务层保障仍需接上"
+            }
+          ],
+          "takeaway": "执行实例可更换，任务进度不能跟着丢失。"
+        },
+        {
+          "title": "启动获准，不等于每次操作获准",
+          "anchor": "本章小结",
+          "lead": "每次高影响动作，都要经过不可绕过的检查。",
+          "points": [
+            {
+              "label": "逐次检查",
+              "text": "按当前身份、资源与策略判断本次动作"
+            },
+            {
+              "label": "人工介入",
+              "text": "需要时等待审批，权限和预算可收回"
+            },
+            {
+              "label": "共享保障",
+              "text": "运行与治理机制统一，业务决策仍归业务"
+            },
+            {
+              "label": "尚未定论",
+              "text": "Agentic OS 的产品范围仍在探索"
+            }
+          ],
+          "takeaway": "Agent 提出操作，系统强制约束，治理方负责授权。"
+        }
+      ]
+    },
+    {
+      "id": "ai-native-summary",
+      "title": "1.5 本章小结",
+      "scene": "llm-summary",
+      "steps": [
+        {
+          "title": "选对形态，补齐保障，核验交付",
+          "anchor": "回到导读",
+          "lead": "应用形态看任务组织，成熟度看运行与治理。",
+          "points": [
+            {
+              "label": "任务",
+              "text": "模型与工程系统协作，交付可核验结果"
+            },
+            {
+              "label": "选型",
+              "text": "固定与动态可混合，持续与分工可独立"
+            },
+            {
+              "label": "工程",
+              "text": "补齐状态、权限、恢复、观测与评估"
+            },
+            {
+              "label": "下一章",
+              "text": "第 02 章再展开完整参考架构"
+            }
+          ],
+          "takeaway": "先把简单方案做可靠，再为明确限制增加复杂度。"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "id": "llm-book-overview",
+      "scene": "llm-book-overview",
+      "stepIndex": 0,
+      "sha256": "dbcd09eb1d22aaab3245471a0b65eb83aadc7d1ef46ab45defebc59b139a199e"
+    },
+    {
+      "id": "llm-ch01-index",
+      "scene": "llm-ch01-index",
+      "stepIndex": 0,
+      "sha256": "f7ba909664ca85705469d3ab3e0818ace3a4390ac2d5afe1e0aff92e48f6a507"
+    },
+    {
+      "id": "ai-native-tasks",
+      "scene": "llm-tasks",
+      "stepIndex": 0,
+      "sha256": "e471d34509baf3de472e532f5a03bbb602104e4b230e6c5d00fbb19015a9a41b"
+    },
+    {
+      "id": "ai-native-tasks",
+      "scene": "llm-tasks",
+      "stepIndex": 1,
+      "sha256": "fc4b031dbf88e3ae3245200d488758eeb53e1d326a788282ff44476780fecb7d"
+    },
+    {
+      "id": "ai-native-tasks",
+      "scene": "llm-tasks",
+      "stepIndex": 2,
+      "sha256": "daf88ca408cda376ad03a05a4055a902d20d5ce9e904b68202ccf4986af25a38"
+    },
+    {
+      "id": "ai-native-forms",
+      "scene": "llm-forms",
+      "stepIndex": 0,
+      "sha256": "9c81475ce27528cdadbda64833c41bdd5d6c54203e2f937521109920997fe7b0"
+    },
+    {
+      "id": "ai-native-forms",
+      "scene": "llm-forms",
+      "stepIndex": 1,
+      "sha256": "dfb819cfb05d587db3bb927c2696a0a87c868c1fd871b4072d067baaf9b7f212"
+    },
+    {
+      "id": "ai-native-forms",
+      "scene": "llm-forms",
+      "stepIndex": 2,
+      "sha256": "dae3a8d80cdd6fe49840c46ce29e6e5fc2a633d1ec6209fb08eed459c58ef823"
+    },
+    {
+      "id": "ai-native-forms",
+      "scene": "llm-forms",
+      "stepIndex": 3,
+      "sha256": "a99b0ee29da9cfa063d44e688d330ee9e928a995888678e18a7b417253238ad4"
+    },
+    {
+      "id": "ai-native-forms",
+      "scene": "llm-forms",
+      "stepIndex": 4,
+      "sha256": "a8748a2c6a3441d8da89bbdac6fdc20cff729f6a3515ec8f8409001464aa5ec8"
+    },
+    {
+      "id": "ai-native-agent",
+      "scene": "llm-agent",
+      "stepIndex": 0,
+      "sha256": "9e3ffb0064f7e4d33dc1706480bfb516403258d4821e7093101339c999e950eb"
+    },
+    {
+      "id": "ai-native-agent",
+      "scene": "llm-agent",
+      "stepIndex": 1,
+      "sha256": "acbb941f4101ca027bc8f90849ae913dd5a289bd167061fcfc1d4801842bc263"
+    },
+    {
+      "id": "ai-native-agent",
+      "scene": "llm-agent",
+      "stepIndex": 2,
+      "sha256": "936757d47fc06d56e81c3e9ebf8e222d59eb82ae02d10139154d6a9f038527b0"
+    },
+    {
+      "id": "ai-native-agent",
+      "scene": "llm-agent",
+      "stepIndex": 3,
+      "sha256": "d940d473370829f007194686170be8ef31d238256e59ccf6e0956b0ac55db1b5"
+    },
+    {
+      "id": "ai-native-production",
+      "scene": "llm-production",
+      "stepIndex": 0,
+      "sha256": "a6bd622a0efe588182536f5fa0b2c723ade25737c6059cb102d3b1f8aed9a82e"
+    },
+    {
+      "id": "ai-native-production",
+      "scene": "llm-production",
+      "stepIndex": 1,
+      "sha256": "f1bda40d6e4f9e30ab4b9daadaf63c912193608cb2e71c9f75dd76dca6a4067b"
+    },
+    {
+      "id": "ai-native-production",
+      "scene": "llm-production",
+      "stepIndex": 2,
+      "sha256": "134982766ccdedd01c051c84b6ed038955b86aa39c3c6a8d53344aa2ae295902"
+    },
+    {
+      "id": "ai-native-production",
+      "scene": "llm-production",
+      "stepIndex": 3,
+      "sha256": "251cea114b60745b4987435978813cac324e5d4790d050843993df6da1b14289"
+    },
+    {
+      "id": "ai-native-summary",
+      "scene": "llm-summary",
+      "stepIndex": 0,
+      "sha256": "b8b547226ea63dea51eff6c15c85b0b27e4635a4df65ef5cce3260626c21dc80"
+    }
+  ]
+}

@@ -1,7 +1,15 @@
 import type { ComponentProps, ReactNode } from 'react';
 import { DiagramArrow, DiagramCard } from '../IllustrationPrimitives';
 
-export { DiagramZone, IllustrationCanvas, StepBadge, VerdictBadge } from '../IllustrationPrimitives';
+export {
+  ArtifactWindow,
+  BudgetBar,
+  DiagramZone,
+  IllustrationCanvas,
+  SlotTape,
+  StepBadge,
+  VerdictBadge,
+} from '../IllustrationPrimitives';
 export type { IlluHue } from '../IllustrationPrimitives';
 export {
   CRAYON_PALETTE,
