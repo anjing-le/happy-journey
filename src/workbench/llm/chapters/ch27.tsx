@@ -199,7 +199,7 @@ function F2(s: number) {
 const sections: Section[] = [
   {
     id: "ch27-1",
-    title: "27.1 吉利：从告警风暴到业务定位",
+    title: "27.1 吉利：业务与证据",
     steps: [
       {
         title: "先把数据接成共同现场",
@@ -254,7 +254,7 @@ const sections: Section[] = [
   },
   {
     id: "ch27-2",
-    title: "27.2 塔斯汀：一张卡片贯穿处置",
+    title: "27.2 塔斯汀：事件卡闭环",
     steps: [
       {
         title: "多套告警汇入统一事件",
@@ -309,7 +309,7 @@ const sections: Section[] = [
   },
   {
     id: "ch27-3",
-    title: "27.3 畅捷通：看清、管住与闭环",
+    title: "27.3 畅捷通：体验与处置",
     steps: [
       {
         title: "体验指标连接资源指标",

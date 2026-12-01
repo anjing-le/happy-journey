@@ -274,7 +274,7 @@ const sections: Section[] = [
   },
   {
     id: "ch22-2",
-    title: "22.2 重跑企业 Agent 与同题比较",
+    title: "22.2 企业入口与同题对比",
     steps: [
       {
         title: "候选实验只改明确对象",
