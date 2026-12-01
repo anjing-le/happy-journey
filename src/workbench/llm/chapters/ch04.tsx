@@ -149,7 +149,7 @@ function Loop({paused}:{paused:boolean}) {
     <IsoFlow originY={280} unit={25} points={[point(650,278),point(650,313),point(203,313),point(203,345)]} active arrow paused={paused}/>
     <IsoFlow originY={280} unit={25} points={[point(110,345),point(110,310),point(150,310),point(150,279)]} active arrow paused={paused}/>
     <IsoFlow originY={280} unit={25} points={[point(400,242),point(400,303),point(589,303),point(589,345)]} active arrow paused={paused}/>
-    <IsoFlow originY={280} unit={25} points={[point(589,444),point(589,455),point(40,455),point(40,300),point(150,300),point(150,279)]} active arrow failed marbleFill="#e26b58" paused={paused}/>
+    <IsoFlow originY={280} unit={25} points={[point(589,444),point(589,455),point(44,455),point(44,300),point(150,300),point(150,279)]} active arrow failed marbleFill="#e26b58" paused={paused}/>
     <StageLegend x={48} y={474} items={[{label:'行动与反馈',color:'#f3d478'},{label:'验收缺口回流',color:'#e26b58',failed:true}]}/>
   </>;
 }
