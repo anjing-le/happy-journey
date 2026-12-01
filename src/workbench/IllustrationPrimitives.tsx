@@ -90,7 +90,7 @@ export function DiagramZone({
   const tagW = title ? Math.max(64, Math.ceil(cjk * 12.5 + asc * 7 + 22)) : 0;
 
   return (
-    <g style={{ opacity: dimmed ? 0.36 : 1, transition: 'opacity 240ms ease' }}>
+    <g style={{ opacity: dimmed ? 0.52 : 1, transition: 'opacity 240ms ease' }}>
       <rect
         x={x}
         y={y}
@@ -160,7 +160,7 @@ export function DiagramCard({
             }
           : undefined
       }
-      style={{ opacity: dimmed ? 0.34 : 1, transition: 'opacity 240ms ease, transform 160ms ease' }}
+      style={{ opacity: dimmed ? 0.5 : 1, transition: 'opacity 240ms ease, transform 160ms ease' }}
     >
       <rect
         x={x + (active ? 3.5 : 2)}
@@ -356,42 +356,48 @@ export function ArtifactWindow({
   children?: ReactNode;
 }) {
   const c = resolveHue(hue);
+  const compactBanner = !children && h <= 58;
+  const headerCy = compactBanner ? y + h / 2 : y + 15;
   return (
-    <g style={{ opacity: dimmed ? 0.36 : 1, transition: 'opacity 240ms ease' }}>
-      <rect x={x + 3} y={y + 3.5} width={w} height={h} rx={15} fill="#231f1d" opacity={dimmed ? 0.3 : 0.88} />
+    <g style={{ opacity: dimmed ? 0.52 : 1, transition: 'opacity 240ms ease' }}>
+      <rect x={x + 3} y={y + 3.5} width={w} height={h} rx={15} fill="#231f1d" opacity={dimmed ? 0.32 : 0.88} />
       <rect
         x={x}
         y={y}
         width={w}
         height={h}
         rx={15}
-        fill={c.bg}
+        fill={compactBanner ? c.header : c.bg}
         stroke="#231f1d"
         strokeWidth="1.85"
         filter="url(#sketch-line)"
       />
-      <path
-        d={`M ${x} ${y + 30} H ${x + w}`}
-        stroke="#231f1d"
-        strokeWidth="1.4"
-      />
-      <rect
-        x={x + 1}
-        y={y + 1}
-        width={w - 2}
-        height={28}
-        rx={13}
-        fill={c.header}
-        opacity="0.72"
-      />
-      <circle cx={x + 15} cy={y + 15} r={3.4} fill="#eaa390" stroke="#231f1d" strokeWidth="1.2" />
-      <circle cx={x + 25.5} cy={y + 15} r={3.4} fill="#f5df98" stroke="#231f1d" strokeWidth="1.2" />
-      <circle cx={x + 36} cy={y + 15} r={3.4} fill="#c2ddc0" stroke="#231f1d" strokeWidth="1.2" />
-      <text x={x + 48} y={y + 19.5} fontSize="11.8" fontWeight="750" fill="#231f1d">
+      {!compactBanner && (
+        <>
+          <path
+            d={`M ${x} ${y + 30} H ${x + w}`}
+            stroke="#231f1d"
+            strokeWidth="1.4"
+          />
+          <rect
+            x={x + 1}
+            y={y + 1}
+            width={w - 2}
+            height={28}
+            rx={13}
+            fill={c.header}
+            opacity="0.72"
+          />
+        </>
+      )}
+      <circle cx={x + 15} cy={headerCy} r={3.4} fill="#eaa390" stroke="#231f1d" strokeWidth="1.2" />
+      <circle cx={x + 25.5} cy={headerCy} r={3.4} fill="#f5df98" stroke="#231f1d" strokeWidth="1.2" />
+      <circle cx={x + 36} cy={headerCy} r={3.4} fill="#c2ddc0" stroke="#231f1d" strokeWidth="1.2" />
+      <text x={x + 48} y={headerCy + 4.5} fontSize="11.8" fontWeight="750" fill="#231f1d">
         {title}
       </text>
       {badge && (
-        <text x={x + w - 14} y={y + 19.5} textAnchor="end" fontSize="11" fontWeight="700" fill={c.ink}>
+        <text x={x + w - 14} y={headerCy + 4.5} textAnchor="end" fontSize="11" fontWeight="700" fill={c.ink}>
           {badge}
         </text>
       )}

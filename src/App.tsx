@@ -230,14 +230,14 @@ function VibeMiniDiagram() {
 }
 function HistoryMiniDiagram() {
  return <svg viewBox="0 0 460 162" className="shelf-preview__svg" aria-hidden="true">
-  <rect x="12" y="13" width="436" height="137" rx="14" fill="#f1f2e6" stroke="#37432d" strokeWidth="1.6"/>
-  <text x="27" y="33" fontSize="12" fontWeight="750">公元 1000 年前后，同一张世界截面</text>
-  <line x1="131" y1="50" x2="428" y2="50" stroke="#7c846c"/><text x="136" y="46" fontSize="11.5">900</text><text x="267" y="46" fontSize="11.5">1000</text><text x="394" y="46" fontSize="11.5">1100</text>
-  <line x1="289" y1="52" x2="289" y2="135" stroke="#a08951" strokeDasharray="3 3"/>
-  <text x="27" y="71" fontSize="11.5">东亚</text><rect x="212" y="56" width="215" height="20" rx="5" fill="#e5d39d" stroke="#586448"/><text x="225" y="70" fontSize="11.5">宋、辽并立 · 城市与边界</text>
-  <text x="27" y="96" fontSize="11.5">印度洋</text><rect x="134" y="81" width="293" height="20" rx="5" fill="#c7d8c3" stroke="#586448"/><text x="148" y="95" fontSize="11.5">港口借季风往返，货物跨海接力</text>
-  <text x="27" y="121" fontSize="11.5">地中海</text><rect x="134" y="106" width="293" height="20" rx="5" fill="#d7cde3" stroke="#586448"/><text x="148" y="120" fontSize="11.5">拜占庭与伊斯兰诸政权交往</text>
-  <circle cx="155" cy="140" r="3" fill="#b19e62"/><text x="165" y="144" fontSize="11.5">陆路驿站</text><path d="M250 140H279" stroke="#668b92" strokeWidth="2"/><text x="287" y="144" fontSize="11.5">季风海路</text>
+  <rect x="12" y="12" width="436" height="138" rx="14" fill="#f1f2e6" stroke="#37432d" strokeWidth="1.6"/>
+  <text x="27" y="30" fontSize="12" fontWeight="750">公元 1000 年前后，同一张世界截面</text>
+  <line x1="131" y1="51" x2="428" y2="51" stroke="#7c846c"/><text x="136" y="45" fontSize="11">900</text><text x="267" y="45" fontSize="11">1000</text><text x="394" y="45" fontSize="11">1100</text>
+  <line x1="289" y1="53" x2="289" y2="134" stroke="#a08951" strokeDasharray="3 3"/>
+  <text x="27" y="74" fontSize="11.5">东亚</text><rect x="212" y="59" width="215" height="19" rx="5" fill="#e5d39d" stroke="#586448"/><text x="225" y="72.5" fontSize="11">宋、辽并立 · 城市与边界</text>
+  <text x="27" y="98" fontSize="11.5">印度洋</text><rect x="134" y="83" width="293" height="19" rx="5" fill="#c7d8c3" stroke="#586448"/><text x="148" y="96.5" fontSize="11">港口借季风往返，货物跨海接力</text>
+  <text x="27" y="122" fontSize="11.5">地中海</text><rect x="134" y="107" width="293" height="19" rx="5" fill="#d7cde3" stroke="#586448"/><text x="148" y="120.5" fontSize="11">拜占庭与伊斯兰诸政权交往</text>
+  <circle cx="155" cy="140" r="3" fill="#b19e62"/><text x="165" y="144" fontSize="11">陆路驿站</text><path d="M250 140H279" stroke="#668b92" strokeWidth="2"/><text x="287" y="144" fontSize="11">季风海路</text>
  </svg>;
 }
 

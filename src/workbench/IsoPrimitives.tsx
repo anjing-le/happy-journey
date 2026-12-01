@@ -896,8 +896,14 @@ export function IsoCubeBlock({
   const loadText = loadLabel ?? (clampedLoad !== undefined ? `${Math.round(clampedLoad)}%` : '');
 
   const specW = spec ? measurePillText(spec, 11.5, 6.8, 22, 86) : 0;
-  const meterTextW = loadText ? measurePillText(loadText, 11.2, 6.8, 8, 28) : 0;
-  const meterW = clampedLoad !== undefined ? Math.max(102, 58 + meterTextW) : 0;
+  const meterTextW = loadText ? measurePillText(loadText, 11.6, 7, 10, 30) : 0;
+  const meterW = clampedLoad !== undefined ? Math.max(108, 76 + meterTextW) : 0;
+  const labelPlateW = Math.max(
+    measurePillText(title, 13.2, 7.6, 16, 54),
+    sub ? measurePillText(sub, 11, 6.4, 16, 54) : 0,
+  );
+  const labelPlateH = sub ? 34 : 20;
+  const labelPlateY = glyph ? (sub ? -4 : 1) : sub ? -16 : -9;
 
   return (
     <g
@@ -922,9 +928,19 @@ export function IsoCubeBlock({
         strokeWidth={1.9}
       />
 
-      {/* Glyph + Crisp Label Centered on Block */}
+      {/* Glyph + Crisp Label Centered on Block (with clean paper backing plate so cube seams never cut text) */}
       <g transform={`translate(${faceCenter.x.toFixed(1)}, ${faceCenter.y.toFixed(1)})`}>
-        {glyph && <g transform={`translate(0, ${sub ? -15 : -10})`}>{renderBlockGlyph(glyph)}</g>}
+        {glyph && <g transform={`translate(0, ${sub ? -18 : -13})`}>{renderBlockGlyph(glyph)}</g>}
+        <rect
+          x={-labelPlateW / 2}
+          y={labelPlateY}
+          width={labelPlateW}
+          height={labelPlateH}
+          rx={8}
+          fill="rgba(255, 253, 249, 0.92)"
+          stroke="rgba(35, 31, 29, 0.18)"
+          strokeWidth="1"
+        />
         <text
           x={0}
           y={glyph ? (sub ? 10 : 15) : sub ? -2 : 5}
@@ -932,9 +948,6 @@ export function IsoCubeBlock({
           fontSize="13"
           fontWeight="800"
           fill="#231f1d"
-          stroke="rgba(255,253,249,0.84)"
-          strokeWidth="3.5"
-          paintOrder="stroke"
         >
           {title}
         </text>
@@ -946,9 +959,6 @@ export function IsoCubeBlock({
             fontSize="10.8"
             fontWeight="650"
             fill="#4e4740"
-            stroke="rgba(255,253,249,0.82)"
-            strokeWidth="3"
-            paintOrder="stroke"
           >
             {sub}
           </text>
