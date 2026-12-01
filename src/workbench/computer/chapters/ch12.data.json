@@ -250,9 +250,13 @@
             {
               "label": "公平",
               "text": "预算耗尽而未读到 EAGAIN 时，自行续排，不干等新边沿"
+            },
+            {
+              "label": "结束",
+              "text": "流式 socket 返回 EOF 后，对端仍可能等待响应"
             }
           ],
-          "takeaway": "ET 模式读到 EAGAIN 或自行续排；read 返回零则按对端关闭处理。"
+          "takeaway": "ET 读到 EAGAIN 或自行续排；遇 EOF 按协议处理半关闭与待发响应。"
         }
       ]
     }

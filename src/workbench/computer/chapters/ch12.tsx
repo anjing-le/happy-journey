@@ -570,14 +570,14 @@ function Readiness({ step }: { step: number }) {
             <Caption y={416}>
               {step === 1
                 ? "注册集可由树等结构管理，就绪列表避免每轮把全部空闲项交给应用"
-                : "读到 EAGAIN 再等新通知；read = 0 表示对端已关闭"}
+                : "read(fd, buf, n > 0)：0 为接收 EOF，EAGAIN 为暂时无数据"}
             </Caption>
           </ArtifactWindow>
         </>
       )}
       <Caption y={474}>
         {step === 2
-          ? "若一次处理预算耗尽，需自行重新排队继续，不能只停下等下一次边沿"
+          ? "对端关写仍可能等响应；按协议处理半关闭与待发数据，再决定何时关闭连接"
           : "就绪回调里避免阻塞；忙业务交给受控工作队列，事件循环继续收发"}
       </Caption>
     </>
