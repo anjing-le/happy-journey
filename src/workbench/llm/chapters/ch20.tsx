@@ -226,7 +226,7 @@ const sections: Section[] = [
   },
   {
     id: "ch20-2",
-    title: "20.2 采样、模型加工与质量控制",
+    title: "20.2 采样、标注与质检",
     steps: [
       {
         title: "人工看不过来就分层采样",

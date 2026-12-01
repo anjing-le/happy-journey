@@ -269,7 +269,7 @@ const sections: Section[] = [
   },
   {
     id: "ch26-2",
-    title: "26.2 Vibe Designing 的设计工程",
+    title: "26.2 意图驱动设计",
     steps: [
       {
         title: "设计从意图与约束出发",

@@ -216,7 +216,7 @@ function F2(s: number) {
 const sections: Section[] = [
   {
     id: "ch28-1",
-    title: "28.1 MiniMax：长周期记忆的数据底座",
+    title: "28.1 MiniMax：长期记忆",
     steps: [
       {
         title: "长对话把存储变成核心依赖",
@@ -271,7 +271,7 @@ const sections: Section[] = [
   },
   {
     id: "ch28-2",
-    title: "28.2 信永中和与哔哩哔哩：材料变结果",
+    title: "28.2 办公服务与内容洞察",
     steps: [
       {
         title: "信永中和统一企业服务入口",
@@ -327,7 +327,7 @@ const sections: Section[] = [
   },
   {
     id: "ch28-3",
-    title: "28.3 滔搏：从单店试点到多店运营",
+    title: "28.3 滔搏：多店运营",
     steps: [
       {
         title: "先把单店任务做透",
