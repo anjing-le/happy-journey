@@ -519,7 +519,7 @@ function Compound({ step }: { step: number }) {
               1,000 + 100 + 100 = 1,200
             </Caption>
             <Caption x={213} y={393}>
-              第二年的利息不参与计息
+              第一年的利息不并入第二年计息本金
             </Caption>
           </ArtifactWindow>
           <ArtifactWindow
