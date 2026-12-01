@@ -1,5 +1,5 @@
 import type {Lesson} from '../../types';
-import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
+import {Heading,Caption,Card,Arrow,ArtifactWindow,SlotTape,MetricStrip,IsoCubeBlock,IsoFlow,type IllustrationPages,type SelectLesson} from '../shared';
 const source='https://aliyun.github.io/ai-agent-handbook/run/chapter-12.html';
 const guide='https://aliyun.github.io/ai-agent-handbook/run/';
 export const sourceUrls:string[]=[source,guide];
@@ -8,7 +8,7 @@ export const lessons:Lesson[]=[
   {title:'前端断线、Worker 换了，任务结果还能找回来吗？',anchor:'两轴地图',lead:'让业务标识、必要状态和结果获取独立于当前连接。',points:[{label:'两个坐标',text:'谁与谁通信，决定契约；怎样解耦，决定失效方式'},{label:'三类状态',text:'任务事实、执行检查点、消息消费位置分别负责'},{label:'逐段选型',text:'按时长、断连要求与恢复责任选择最低充分语义'}],takeaway:'流式、异步编程和后台任务不是同一回事。'},
  ]},
  {id:'ch12-map',title:'12.1 两轴与通信契约',scene:'llm-ch12-map',sourceUrl:source,steps:[
-  {title:'四个通信面，先辨认通信双方的责任',anchor:'交互地图',lead:'协议只覆盖部分契约，持久化、授权和恢复仍需实现。',points:[{label:'人机与能力',text:'用户看进度并输入，Agent 向工具和数据请求能力'},{label:'协作与内构',text:'Agent 交接任务，内部组件交换指令和结果'},{label:'责任边界',text:'通信传对象引用，不代替状态存储与任务验收'}],takeaway:'这是本章的分析分类，不是行业统一的标准分层。'},
+  {title:'四个通信面，先辨认通信双方的责任',anchor:'交互地图',lead:'协议只覆盖部分契约，持久化、授权和恢复仍需实现。',points:[{label:'人机与能力',text:'用户看进度并输入，Agent 向工具和数据请求能力'},{label:'协作与内构',text:'Agent 交接任务，内部组件交换指令和结果'},{label:'责任边界',text:'通信传对象引用，不代替状态存储与任务验收'}],takeaway:'先按通信双方确定责任，再分别补齐状态、授权与恢复契约。'},
   {title:'四档语义可逐段组合，不必全系统升级',anchor:'六项契约',lead:'从请求到持久通道，增加的是明确的解耦能力和代价。',points:[{label:'S1 / S2',text:'请求取结果，或当前请求内逐步收到事件'},{label:'S3 / S4',text:'任务句柄稍后查结果，持久通道补读与消费治理'},{label:'正交判断',text:'句柄是否独立、事件能否续传，需要分别声明'}],takeaway:'任务句柄不保证事件重播，事件序号不保证业务恢复。'},
   {title:'一份可用于生产的通信契约，至少回答六个问题',anchor:'同步边界',lead:'标识、顺序、投递、续传、生命周期与背压缺一项都要说明。',points:[{label:'对象与投递',text:'任务会话消息分别标识，保序作用域与去重键明确'},{label:'恢复与清理',text:'声明查询或续传位置，以及保留期和销毁条件'},{label:'过载行为',text:'限流、积压、重试和截止时间形成有界背压'}],takeaway:'回收前核对活跃任务、未确认消息与必要恢复窗口。'},
  ]},
@@ -19,7 +19,7 @@ export const lessons:Lesson[]=[
   {title:'S4：持久通道保存消息与消费位置',anchor:'协议分工',lead:'消息补读可以恢复观察进度，业务续行还依赖任务状态。',animated:true,points:[{label:'通道契约',text:'逻辑命名、序号位置、结果保留和未确认重投'},{label:'幂等',text:'断连后从确认位置补读，重复消息按去重规则处理'},{label:'运维代价',text:'增加存储保留、排队延迟、死信与背压治理'}],takeaway:'只有完整事件溯源契约，事件日志才可作为业务重建权威。'},
  ]},
  {id:'ch12-protocol',title:'12.3 MCP 与 A2A 分工',scene:'llm-ch12-protocol',sourceUrl:source,steps:[
-  {title:'MCP 会话收敛，状态责任上推应用显式句柄',anchor:'协作任务',lead:'协议无状态化，减少的是协议会话依赖，不是业务状态。',points:[{label:'版本变化',text:'从双端点到单端点，再到逐请求元数据与按需发现'},{label:'扩展边界',text:'Tasks 是可选扩展，订阅与核心工具调用分别验证'},{label:'重新请求',text:'新版核心不提供旧 SSE 续传，幂等与未知结果由应用处理'}],takeaway:'本章协议基线是 2026-07-28；实际能力必须绑定端点版本。'},
+  {title:'MCP 会话收敛，状态责任上推应用显式句柄',anchor:'协作任务',lead:'协议无状态化，减少的是协议会话依赖，不是业务状态。',points:[{label:'版本变化',text:'从双端点到单端点，再到逐请求元数据与按需发现'},{label:'扩展边界',text:'Tasks 是可选扩展，订阅与核心工具调用分别验证'},{label:'重新请求',text:'新版核心不提供旧 SSE 续传，幂等与未知结果由应用处理'}],takeaway:'锁定端点协议与扩展版本，断流后按原操作身份处理幂等和结果查询。'},
   {title:'A2A 用任务生命周期，表达持续的 Agent 交接',anchor:'协议组合',lead:'流式看过程，推送提醒变化，任务查询取得状态与产物。',points:[{label:'基本对象',text:'消息可直接返回；任务关联状态与产物'},{label:'等待状态',text:'执行中可需要输入或授权，连接不定义任务寿命'},{label:'取结果',text:'收到通知后按任务标识查询，不将回调当唯一结果保证'}],takeaway:'协议完成状态是互操作信息，业务最终验收仍需明确责任人。'},
   {title:'MCP 垂直调能力，A2A 水平交任务，可以一起用',anchor:'通道治理',lead:'两种协议管理不同关系，不能用有状态或无状态评优劣。',points:[{label:'能力关系',text:'工具、资源与提示访问，短调用也可用可选任务扩展'},{label:'协作关系',text:'Agent 之间交接目标、状态更新与产物引用'},{label:'组合方式',text:'编排者委派专业执行者，专业执行者再调工具'}],takeaway:'协议提供互操作，目录授权、持久化和恢复需要实现配套。'},
  ]},
@@ -37,311 +37,358 @@ export const lessons:Lesson[]=[
 ];
 
 function Guide({select}:{select?:SelectLesson}) {
- const jump=(id:string)=>select?()=>select(id):undefined;
- return <>
-  <Heading title="关掉网页，任务消失；换台机器，结果又找不到？" sub="先问状态放在哪、谁能查询和怎样补读，再问该选哪个中间件"/>
-  <DiagramZone x={45} y={105} w={710} h={90} title="四个不能继续默认成立的前提" hue="peach">
-   <Tiny x={145} y={150} w={160} label="调用耗时始终有界？"/><Tiny x={315} y={150} w={160} label="会话依赖这条连接？"/>
-   <Tiny x={485} y={150} w={160} label="等待不占额外资源？"/><Tiny x={655} y={150} w={160} label="物理端点永远不变？"/>
-  </DiagramZone>
-  <Card x={45} y={235} w={335} h={65} title="同样是异步，为什么断线后表现不同？" sub="两轴地图与六项可验证通信契约" hue="blue" onClick={jump('ch12-map')}/>
-  <Card x={420} y={235} w={335} h={65} title="SSE 开着，就等于任务能后台跑吗？" sub="请求、流式、句柄与持久通道各解什么" hue="yellow" onClick={jump('ch12-semantics')}/>
-  <Card x={45} y={330} w={335} h={65} title="MCP 无状态，A2A 有任务，是路线冲突？" sub="区分能力访问与持续任务交接" hue="lavender" onClick={jump('ch12-protocol')}/>
-  <Card x={420} y={330} w={335} h={65} title="十万会话怎样不把队列元数据拖垮？" sub="通道键、手脑分离与轻量逻辑通道" hue="sage" onClick={jump('ch12-channel')}/>
-  <Card x={200} y={425} w={400} h={55} title="手机断线后，怎样继续看进度并完成审批？" sub="观察视图、持久人工等待与最低充分选型" hue="peach" onClick={jump('ch12-human')}/>
- </>;
-}
+  return <>
+    <Heading title="关掉网页后，结果去哪查？换个节点后，消息从哪接？" sub="先检查标识、状态和恢复要求，再选择每一段的通信机制"/>
+    <ArtifactWindow x={48} y={109} w={704} h={100} title="不能继续默认成立的条件" hue="peach">
+      <SlotTape x={70} y={159} cellH={32} cells={[{text:'耗时有界？',w:165,hue:'yellow'},{text:'会话绑连接？',w:165,hue:'peach'},{text:'等待没成本？',w:165,hue:'blue'},{text:'端点不变？',w:165,hue:'lavender'}]}/>
 
+    </ArtifactWindow>
+    <Card x={48} y={246} w={325} h={63} title="同样叫异步，断线后为什么不一样？" sub="通信双方、四档语义与六项契约" hue="blue" onClick={()=>select?.('ch12-map')}/>
+    <Card x={425} y={246} w={325} h={63} title="SSE 开着，就代表任务可以后台跑？" sub="直接返回、流、句柄与持久通道" hue="yellow" onClick={()=>select?.('ch12-semantics')}/>
+    <Card x={48} y={333} w={325} h={63} title="MCP 无状态，A2A 有任务，是冲突？" sub="能力调用与持续交接的不同责任" hue="lavender" onClick={()=>select?.('ch12-protocol')}/>
+    <Card x={425} y={333} w={325} h={63} title="会话多了，怎样不压垮消息系统？" sub="按业务键治理、手脑分离、逻辑通道" hue="sage" onClick={()=>select?.('ch12-channel')}/>
+    <Card x={176} y={420} w={448} h={54} title="手机断线之后，怎样继续看进度和处理审批？" sub="观察窗口、持久待办与最低充分选型" hue="peach" onClick={()=>select?.('ch12-human')}/>
+  </>;
+}
 function Planes() {
- return <>
-  <Heading title="四个通信面：先看双方是谁，再定通信责任" sub="分类描述关系，不要求四面采用同一种协议或交互档位"/>
-  <Card x={310} y={205} w={180} h={80} title="Agent / Harness" sub="目标、上下文与任务控制" hue="lavender"/>
-  <Card x={45} y={90} w={190} h={70} title="人机面：用户 / 前端" sub="过程可见 / 输入 / 打断" hue="peach"/>
-  <Card x={565} y={90} w={190} h={70} title="能力面：工具 / 数据" sub="MCP 能力调用与访问" hue="blue"/>
-  <Card x={45} y={350} w={190} h={70} title="协作面：其他 Agent" sub="A2A 任务交接与产物" hue="sage"/>
-  <Card x={565} y={350} w={190} h={70} title="内构面：服务端组件" sub="内部 RPC / 队列 / 事件流" hue="yellow"/>
-  <Arrow points={[[235,125],[270,125],[270,230],[310,230]]}/>
-  <Arrow points={[[490,230],[530,230],[530,125],[565,125]]}/>
-  <Arrow points={[[310,265],[270,265],[270,385],[235,385]]}/>
-  <Arrow points={[[490,265],[530,265],[530,385],[565,385]]}/>
-  <Caption y={465}>人机连接最不可靠、工具耗时差异大、协作需信任、内部通道需规模治理</Caption>
- </>;
+  return <>
+    <Heading title="同一个 Agent 的四种通信关系，面对不同失效点" sub="分类用于分析双方责任，各条链路可以采用不同协议和交互语义"/>
+    <ArtifactWindow x={48} y={112} w={325} h={134} title="人机 / 用户或前端 ↔ Agent" hue="peach">
+      <SlotTape x={70} y={164} cellH={34} cells={[{text:'增量文本 / 状态',w:140},{text:'引导 / 人工批准',w:140,hue:'peach'}]}/>
+    <Caption x={210} y={226}>需要最高可见性，连接却最容易断</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={112} w={325} h={134} title="能力 / Agent ↔ 工具与数据" hue="blue">
+      <SlotTape x={447} y={164} cellH={34} cells={[{text:'MCP 工具调用',w:140,hue:'blue'},{text:'资源 / 提示',w:140}]}/>
+    <Caption x={587} y={226}>同一接口体系遇到毫秒与分钟级调用</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={48} y={312} w={325} h={134} title="协作 / Agent ↔ Agent" hue="sage">
+      <SlotTape x={70} y={364} cellH={34} cells={[{text:'任务交接',w:140,hue:'sage'},{text:'反馈 / 产物',w:140}]}/>
+    <Caption x={210} y={426}>耗时长，还要跨框架与组织建立信任</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={312} w={325} h={134} title="内构 / 服务端组件之间" hue="yellow">
+      <SlotTape x={447} y={364} cellH={34} cells={[{text:'指令 / 执行事件',w:140,hue:'yellow'},{text:'路由 / 背压',w:140}]}/>
+    <Caption x={587} y={426}>海量临时会话带来元数据和隔离成本</Caption>
+    </ArtifactWindow>
+    <Caption y={478}>协议接通后，持久化、身份、授权和恢复仍需有明确实现</Caption>
+  </>;
 }
-
 function Matrix() {
- const rows=[['人机','表单问答','增量 Token','待办 / 任务列表','多端会话通道'],['能力','直接工具调用','请求内工具进度','可选 Tasks 扩展','额外通道契约'],['协作','简单 Message','任务过程流','A2A 任务查询','Agent 消息网格'],['内构','内部 RPC','组件流式转发','任务表与认领','会话事件通道']];
- return <>
-  <Heading title="四个通信面 × 四档语义：按每一段链路组合" sub="列表示解耦能力，行表示通信关系；这不是必经升级路径"/>
-  {['通信面','S1 请求返回','S2 请求域流','S3 任务句柄','S4 持久通道'].map((t,i)=><text key={t} x={[95,240,400,560,710][i]} y={125} textAnchor="middle" fontSize={14} fontWeight={700}>{t}</text>)}
-  {rows.map((row,i)=><g key={row[0]}>
-   <rect x={40} y={155+i*60} width={720} height={48} rx={10} fill={i%2?'#ecf2e5':'#f4eedf'} stroke="#9d9186"/>
-   {row.map((t,j)=><text key={j} x={[95,240,400,560,710][j]} y={185+i*60} textAnchor="middle" fontSize={j?12:14} fontWeight={j?500:700}>{t}</text>)}
-  </g>)}
-  <Caption y={445}>独立任务句柄支持离线查询；独立消费位置支持保留范围内事件补读</Caption>
-  <Caption y={478}>两个条件互不推出，消息补读也不能直接恢复业务执行</Caption>
- </>;
-}
+  return <>
+    <Heading title="横看关系，纵看解耦：不是所有链路都需要最高档" sub="S1 / S2 依赖当前请求，S3 / S4 分别外置任务和消费位置"/>
+    <ArtifactWindow x={48} y={112} w={704} h={306} title="四面 × 四档 / 可组合的通信选择" hue="yellow">
+      <SlotTape x={70} y={163} cellH={35} cells={[{text:'关系',w:80,hue:'yellow'},{text:'S1 请求返回',w:145,hue:'blue'},{text:'S2 请求流',w:145,hue:'lavender'},{text:'S3 任务句柄',w:145,hue:'sage'},{text:'S4 持久通道',w:145,hue:'peach'}]}/>
+      <SlotTape x={70} y={214} cellH={35} cells={[{text:'人机',w:80,hue:'peach'},{text:'表单问答',w:145},{text:'Token 流',w:145},{text:'待办 / 任务',w:145},{text:'多端会话',w:145}]}/>
+      <SlotTape x={70} y={265} cellH={35} cells={[{text:'能力',w:80,hue:'blue'},{text:'短工具调用',w:145},{text:'工具当前进度',w:145},{text:'可选 Tasks',w:145},{text:'另配通道',w:145}]}/>
+      <SlotTape x={70} y={316} cellH={35} cells={[{text:'协作',w:80,hue:'sage'},{text:'简单 Message',w:145},{text:'任务流更新',w:145},{text:'任务查询推送',w:145},{text:'消息网格',w:145}]}/>
+      <SlotTape x={70} y={367} cellH={30} cells={[{text:'内构',w:80,hue:'yellow'},{text:'内部 RPC',w:145},{text:'组件流转',w:145},{text:'任务表认领',w:145},{text:'会话事件流',w:145}]}/>
 
+    </ArtifactWindow>
+    <Caption y={451}>句柄支持离线查结果，消费位置支持保留范围内补读，两项要分别验证</Caption>
+    <Caption y={478}>非阻塞编程省线程，流式增加可见性，任务异步拆开执行与请求寿命</Caption>
+  </>;
+}
 function Contract() {
- const items=[['标识','Task、Session、消息分别标识'],['顺序','按会话或任务保序，非全局有序'],['投递','声明重投与幂等去重键'],['续传','查询句柄与事件补读位置分开'],['生命周期','创建、保留、过期与回收条件'],['背压','积压、限流、重试与截止均有界']];
- return <>
-  <Heading title="通信契约六问：发生故障时，仍知道下一步怎么做" sub="消息日志、消费位置、执行检查点和业务状态可关联，但不能互相冒充"/>
-  {items.map(([title,sub],i)=><g key={title}>
-   <StepBadge x={85+(i%2)*390} y={140+Math.floor(i/2)*110} num={i+1}/>
-   <Card x={110+(i%2)*390} y={110+Math.floor(i/2)*110} w={245} h={70} title={title} sub={sub} hue={i%2?'blue':'yellow'}/>
-  </g>)}
-  <Caption y={465}>把标识绑定成消息线程，会限制后台任务、多人协作与跨渠道续接</Caption>
- </>;
-}
+  return <>
+    <Heading title="断线时还能继续的契约，要把六个问题说完整" sub="同一语音会话可要求内部保序，不必要求所有用户全局保序"/>
+    <ArtifactWindow x={48} y={112} w={704} h={307} title="一次会话通道 / 生产通信契约" hue="blue">
+      <SlotTape x={70} y={164} cellH={34} cells={[{text:'标识',w:92,hue:'blue'},{text:'session-s1 / task-t7 / message-m4 各自保留',w:568}]}/>
+      <SlotTape x={70} y={211} cellH={34} cells={[{text:'顺序 / 投递',w:92,hue:'yellow'},{text:'会话内序号；至少一次时用消息键去重',w:568}]}/>
+      <SlotTape x={70} y={258} cellH={34} cells={[{text:'续传点',w:92,hue:'sage'},{text:'通道 + 已确认序号；任务查询另有句柄',w:568}]}/>
+      <SlotTape x={70} y={305} cellH={34} cells={[{text:'生命周期',w:92,hue:'lavender'},{text:'创建、保留、过期与销毁，覆盖恢复窗口',w:568}]}/>
+      <SlotTape x={70} y={352} cellH={34} cells={[{text:'背压',w:92,hue:'peach'},{text:'限流、积压水位、重试和截止时间都有边界',w:568}]}/>
 
+    </ArtifactWindow>
+    <Caption y={451}>回收前检查活跃任务、未确认消息和恢复所需数据；不以连接关闭作为销毁条件</Caption>
+    <Caption y={478}>业务状态、执行检查点、消息日志和消费位置可以关联，但不能互相冒充</Caption>
+  </>;
+}
 function RequestResponse() {
- return <>
-  <Heading title="S1：短且可控的调用，用直接返回减少额外机制" sub="同步的简单性来自清楚的范围，不来自“绝不会重复执行”的假设"/>
-  <Card x={55} y={145} w={170} h={70} title="调用方" sub="输入 + 幂等键 + 截止时间" hue="lavender"/>
-  <Card x={575} y={145} w={170} h={70} title="可达服务端" sub="时长有界 / 返回值或错误" hue="blue"/>
-  <Arrow points={[[225,165],[575,165]]} label="请求"/>
-  <Arrow points={[[575,200],[225,200]]} label="当前请求取结果"/>
-  <DiagramZone x={55} y={310} w={690} h={110} title="结果未知：不能把超时当成尚未执行" hue="peach">
-   <Card x={75} y={345} w={280} h={50} title="按幂等键查询已发生的业务操作" hue="yellow"/>
-   <Card x={445} y={345} w={280} h={50} title="仅按明确契约决定重试或终止" hue="sage"/>
-   <Arrow points={[[355,370],[445,370]]}/>
-  </DiagramZone>
-  <Caption y={470}>跨进程仍需追踪；异步 I/O 可省线程，但连接、内存与等待费用仍存在</Caption>
- </>;
-}
+  return <>
+    <Heading title="短查询直接返回，仍需说明超时后的操作事实" sub="同步让控制路径简单，不自动消除跨进程重试和结果不明"/>
+    <ArtifactWindow x={48} y={112} w={210} h={128} title="调用方" hue="blue">
+      <Caption x={153} y={171}>输入 / 幂等键 / 截止时间</Caption>
+      <Caption x={153} y={217}>等待一次返回</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={540} y={112} w={210} h={128} title="服务端" hue="sage">
+      <Caption x={645} y={171}>时长可控的单次能力</Caption>
+      <Caption x={645} y={217}>返回结果或明确错误</Caption>
+    </ArtifactWindow>
+    <Arrow points={[[258,161],[540,161]]} label="请求"/>
+    <Arrow points={[[540,213],[258,213]]} label="返回值 / 错误"/>
+    <ArtifactWindow x={48} y={318} w={704} h={124} title="若写操作已发生但响应没回来" hue="peach">
+      <SlotTape x={70} y={369} cells={[{text:'超时：结果未知',w:220,hue:'peach'},{text:'按原键查实际状态',w:220,hue:'yellow'},{text:'再决定重试或处理',w:220,hue:'sage'}]}/>
 
+    </ArtifactWindow>
+    <Caption y={478}>短链路不必强加队列；跨进程仍需追踪，非阻塞 I/O 也要核算连接与内存</Caption>
+  </>;
+}
 function Stream() {
- return <>
-  <Heading title="S2：一个请求内看过程，连接本身不保证留住任务" sub="Token 与工具事件可逐步到达，但后台执行、持久查询和事件续传要分别声明"/>
-  <DiagramZone x={45} y={110} w={710} h={180} title="当前请求域" hue="blue">
-   <Card x={70} y={165} w={170} h={65} title="前端连接" sub="此刻接收增量变化" hue="peach"/>
-   <Card x={560} y={165} w={170} h={65} title="生成 / 执行服务" sub="逐步写入当前响应流" hue="lavender"/>
-   <Arrow points={[[560,197],[240,197]]} label="文本 / 工具进度 / 状态事件"/>
-  </DiagramZone>
-  <Tiny x={400} y={335} w={260} label="断连：下面三项都不能靠 SSE 推断"/>
-  <Card x={45} y={395} w={210} h={60} title="执行继续还是取消？" hue="yellow"/>
-  <Card x={295} y={395} w={210} h={60} title="结果是否仍可查询？" hue="sage"/>
-  <Card x={545} y={395} w={210} h={60} title="错过事件能否补齐？" hue="blue"/>
-  <Caption y={488}>只有流内临时状态时，断连或进程退出可能丢失未持久化内容</Caption>
- </>;
-}
+  return <>
+    <Heading title="当前流里收到 Token，与离线后取回任务，是两件事" sub="S2 按请求逐步返回事件，断连之后的行为要由端点契约说明"/>
+    <ArtifactWindow x={48} y={112} w={704} h={150} title="一次请求的响应体 / SSE" hue="lavender">
+      <SlotTape x={70} y={166} cells={[{text:'文本片段',w:165,hue:'lavender'},{text:'工具开始',w:165,hue:'yellow'},{text:'工具进度',w:165,hue:'blue'},{text:'连接中断',w:165,hue:'peach'}]}/>
+      <Caption y={240}>如果内容只在当前流和内存里，断连就可能形成永久缺口</Caption>
 
+    </ArtifactWindow>
+    <ArtifactWindow x={48} y={335} w={704} h={103} title="额外核对，不能从 SSE 三个字推导" hue="yellow">
+      <SlotTape x={70} y={386} cellH={32} cells={[{text:'后台是否继续？',w:220,hue:'peach'},{text:'结果按什么 ID 查？',w:220,hue:'sage'},{text:'丢的事件能否补？',w:220,hue:'blue'}]}/>
+
+    </ArtifactWindow>
+    <Caption y={478}>流结束与业务结束分开；流可以订阅持久任务，也可以只是一次临时调用</Caption>
+  </>;
+}
 function Handle() {
- return <>
-  <Heading title="S3：先返回句柄，稍后凭可信标识取回结果" sub="首次请求结束，任务仍可独立存在；保存多久、谁能读以及怎样恢复另有约定"/>
-  <Card x={45} y={130} w={160} h={65} title="客户端提交" sub="请求 + 授权身份" hue="peach"/>
-  <Card x={320} y={130} w={160} h={65} title="持久任务服务" sub="Task ID + 状态 + 结果引用" hue="blue"/>
-  <Card x={595} y={130} w={160} h={65} title="执行系统" sub="独立调度与任务恢复" hue="lavender"/>
-  <Arrow points={[[205,162],[320,162]]}/><Arrow points={[[480,162],[595,162]]}/>
-  <Card x={45} y={335} w={160} h={65} title="离线后重新接入" sub="凭 Task ID 再认证查询" hue="peach"/>
-  <Card x={320} y={335} w={160} h={65} title="读状态与结果" sub="可轮询或通知后拉取" hue="sage"/>
-  <Card x={595} y={335} w={160} h={65} title="保存执行结果" sub="按约定保留与授权访问" hue="yellow"/>
-  <Arrow points={[[675,195],[675,335]]}/><Arrow points={[[595,367],[480,367]]}/><Arrow points={[[205,367],[320,367]]}/>
-  <Caption y={465}>通知可能丢失，查询仍需可靠；Task ID 本身不自动保证事件重播</Caption>
- </>;
-}
+  return <>
+    <Heading title="先收下稳定句柄，之后从另一个连接查回结果" sub="S3 要明确任务和结果保存多久，以及调用方有什么查询权限"/>
+    <ArtifactWindow x={48} y={112} w={325} h={118} title="提交连接 A" hue="blue">
+      <SlotTape x={70} y={164} cellH={34} cells={[{text:'提交工作',w:140},{text:'返回 Task ID',w:140,hue:'sage'}]}/>
 
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={112} w={325} h={118} title="持久任务入口" hue="yellow">
+      <SlotTape x={447} y={164} cellH={34} cells={[{text:'任务当前状态',w:140,hue:'yellow'},{text:'结果引用',w:140,hue:'sage'}]}/>
+
+    </ArtifactWindow>
+    <ArtifactWindow x={48} y={318} w={325} h={118} title="查询连接 B / 稍后重新进入" hue="sage">
+      <SlotTape x={70} y={370} cellH={34} cells={[{text:'原 Task ID + 身份',w:140,hue:'blue'},{text:'取回当前结果',w:140,hue:'sage'}]}/>
+
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={318} w={325} h={118} title="通知 / 可按能力组合" hue="paper">
+      <Caption x={587} y={379}>轮询、回调或订阅提醒状态变化</Caption>
+      <Caption x={587} y={415}>丢通知后仍可查询任务</Caption>
+    </ArtifactWindow>
+    <Arrow points={[[373,171],[425,171]]}/>
+    <Arrow points={[[210,318],[210,277],[587,277],[587,234]]}/>
+    <Caption y={478}>任务 ID 不自动提供事件重播或故障恢复；这些保证分别定义和验证</Caption>
+  </>;
+}
 function Durable({paused}:{paused:boolean}) {
- return <>
-  <Heading title="S4：消息独立保留，消费者按确认位置继续" sub="重投和重播会产生重复，业务状态与外部副作用依旧需要幂等规则"/>
-  <Card x={45} y={140} w={160} h={65} title="生产者" sub="按逻辑通道发送" hue="lavender"/>
-  <DiagramZone x={280} y={110} w={240} h={240} title="通道 session-42" hue="yellow">
-   <Tiny x={400} y={165} w={190} label="保留消息：101 / 102 / 103"/>
-   <Card x={305} y={245} w={190} h={65} title="消费位置：已确认 101" sub="断线后从保留范围补读" hue="yellow"/>
-  </DiagramZone>
-  <Card x={595} y={140} w={160} h={65} title="新消费者实例" sub="补读 102、103 并去重" hue="blue"/>
-  <Arrow points={[[205,172],[280,172]]}/><Arrow points={[[520,172],[595,172]]} animated paused={paused}/>
-  <Arrow points={[[675,205],[675,277],[495,277]]} label="处理后确认"/>
-  <Tiny x={400} y={410} w={550} label="未确认按契约重投；越过保留窗口或位置丢失会出现缺口"/>
-  <Caption y={470}>重播消息不会自动恢复进程，也不能撤回或去重外部已完成操作</Caption>
- </>;
-}
+  return <>
+    <Heading title="S4 保留消息与消费位置，重连补读要处理重复" sub="逻辑通道与执行进程解耦，消息续传不直接等于业务任务续跑"/>
+    <ArtifactWindow x={48} y={112} w={704} h={128} title="通道 session-s1 / 保留窗口内" hue="yellow">
+      <SlotTape x={70} y={165} cells={[{text:'序号 101 已确认',w:220,hue:'sage'},{text:'102 未确认',w:220,hue:'yellow'},{text:'103 新消息',w:220,hue:'blue'}]}/>
 
+    </ArtifactWindow>
+    <ArtifactWindow x={48} y={319} w={325} h={119} title="断线后消费端" hue="blue">
+      <Caption x={210} y={377}>从已确认 101 补读 102、103</Caption>
+      <Caption x={210} y={416}>消息去重键避免重复更新</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={319} w={325} h={119} title="处理完成再确认" hue="sage">
+      <Caption x={587} y={377}>消费游标推进到 103</Caption>
+      <Caption x={587} y={416}>未确认则按契约再次投递</Caption>
+    </ArtifactWindow>
+    <Arrow points={[[210,244],[210,319]]} animated paused={paused}/>
+    <Arrow points={[[373,377],[425,377]]}/>
+    <Arrow points={[[587,319],[587,244]]} animated paused={paused}/>
+    <Caption y={478}>日志要成为业务权威，另需完整事件、顺序、版本和重建契约</Caption>
+  </>;
+}
 function McpEvolution() {
- const rows=[['2024-11-05','stdio / HTTP + SSE 双端点','管理常驻推送连接'],['2025-03-26','Streamable HTTP 单端点','会话头、可选事件重放'],['2025-11-25','保留会话，实验性 Tasks','长任务机制开始独立'],['2026-07-28','逐请求元数据 + 按需发现','核心无会话，Tasks 可选扩展']];
- return <>
-  <Heading title="MCP 演进：协议会话减少，业务状态需要更明确" sub="本章按通信语义比较版本，不把新版无状态核心解释为应用没有状态"/>
-  {rows.map(([date,form,state],i)=><g key={date}>
-   <StepBadge x={70} y={145+i*70} num={i+1}/>
-   <rect x={100} y={115+i*70} width={650} height={55} rx={10} fill={i===3?'#e7efd9':'#f2ecdf'} stroke="#9c8f80"/>
-   <text x={175} y={149+i*70} textAnchor="middle" fontSize={13} fontWeight={700}>{date}</text>
-   <text x={405} y={149+i*70} textAnchor="middle" fontSize={13}>{form}</text>
-   <text x={655} y={149+i*70} textAnchor="middle" fontSize={12}>{state}</text>
-  </g>)}
-  <Caption y={440}>反向输入改用多轮往返；变更通知仍可能使用显式订阅的持续连接</Caption>
-  <Caption y={475}>新版核心移除旧 SSE 续传：重新请求的幂等、任务保留与未知结果由应用负责</Caption>
- </>;
-}
+  return <>
+    <Heading title="MCP 减少协议会话，任务状态改用显式句柄管理" sub="协议无状态不等于业务无状态；核心与可选 Tasks 分别协商"/>
+    <ArtifactWindow x={48} y={112} w={704} h={250} title="传输演进 / 状态责任变化" hue="blue">
+      <SlotTape x={70} y={165} cellH={35} cells={[{text:'2024-11-05',w:140,hue:'blue'},{text:'stdio / HTTP 双端点，常驻推送',w:520}]}/>
+      <SlotTape x={70} y={218} cellH={35} cells={[{text:'2025-03-26',w:140,hue:'lavender'},{text:'Streamable HTTP 单端点，保留协议会话',w:520}]}/>
+      <SlotTape x={70} y={271} cellH={35} cells={[{text:'2025-11-25',w:140,hue:'yellow'},{text:'保留会话；加入实验性 Tasks',w:520}]}/>
+      <SlotTape x={70} y={324} cellH={25} cells={[{text:'2026-07-28',w:140,hue:'sage'},{text:'逐请求元数据、按需发现；Tasks 为官方可选扩展',w:520}]}/>
 
+    </ArtifactWindow>
+    <SlotTape x={70} y={410} cellH={36} cells={[{text:'server/discover',w:220,hue:'blue'},{text:'subscriptions/listen',w:220,hue:'yellow'},{text:'应用保存任务与结果',w:220,hue:'sage'}]}/>
+    <Caption y={478}>新核心移除旧 SSE 续传；多轮输入、幂等与未知结果按应用任务契约处理</Caption>
+  </>;
+}
 function A2a() {
- return <>
-  <Heading title="A2A：Task 持有生命周期，流式和通知各司其职" sub="简单交互可以直接返回 Message；持续工作才需要可查询的 Task 与 Artifact"/>
-  <DiagramZone x={45} y={110} w={710} h={105} title="任务生命周期示意 · 保留期与查询权限由服务端契约决定" hue="sage">
-   <Tiny x={140} y={165} w={130} label="已提交 / 执行中"/>
-   <Tiny x={400} y={165} w={210} label="需要输入 / 需要授权"/>
-   <Tiny x={660} y={165} w={150} label="完成 / 失败 / 取消"/>
-   <Arrow points={[[205,165],[295,165]]}/><Arrow points={[[505,165],[585,165]]}/>
-  </DiagramZone>
-  <Card x={55} y={315} w={200} h={80} title="请求内流式" sub="当前连接中的过程可见" hue="blue"/>
-  <Card x={300} y={315} w={200} h={80} title="推送通知" sub="提醒任务变化，触发拉取" hue="yellow"/>
-  <Card x={545} y={315} w={200} h={80} title="Task 查询" sub="取完整状态和可访问产物" hue="sage"/>
-  <Arrow points={[[500,355],[545,355]]}/>
-  <Caption y={460}>通知不是唯一送达保证；流完不代表任务结束，任务完成也不等于业务验收</Caption>
- </>;
-}
+  return <>
+    <Heading title="任务可以跨过输出连接，推送提醒你回来查询" sub="A2A 用 Task、Message、Artifact 表达持续交接，也允许简单消息直接返回"/>
+    <ArtifactWindow x={48} y={112} w={704} h={122} title="任务状态 / 独立于当前流" hue="sage">
+      <SlotTape x={70} y={165} cells={[{text:'submitted',w:132},{text:'working',w:132,hue:'blue'},{text:'需输入 / 授权',w:132,hue:'yellow'},{text:'完成 / 失败',w:132,hue:'sage'},{text:'取消 / 拒绝',w:132,hue:'peach'}]}/>
 
+    </ArtifactWindow>
+    <ArtifactWindow x={48} y={318} w={210} h={122} title="Stream / S2" hue="blue">
+      <Caption x={153} y={375}>连接期间看过程</Caption>
+      <Caption x={153} y={416}>当前请求完就断开</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={294} y={318} w={210} h={122} title="Push / S3 通知" hue="yellow">
+      <Caption y={375}>状态更新提醒查询</Caption>
+      <Caption y={416}>不是唯一结果交付路径</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={540} y={318} w={210} h={122} title="Query / S3" hue="sage">
+      <Caption x={645} y={375}>按 Task ID 读取</Caption>
+      <Caption x={645} y={416}>状态、完整结果与产物</Caption>
+    </ArtifactWindow>
+    <Arrow points={[[504,378],[540,378]]}/>
+    <Caption y={478}>按端点能力选轮询、流或推送，不要求三者齐全；保留期和查询授权必须明确</Caption>
+  </>;
+}
 function Composition() {
- return <>
-  <Heading title="能力调用与任务交接，允许同时出现在一个系统里" sub="MCP 更偏垂直访问能力，A2A 更偏水平委派工作，两者可以组合"/>
-  <Card x={55} y={155} w={180} h={75} title="编排 Agent" sub="交接目标与产物约束" hue="lavender"/>
-  <Card x={565} y={155} w={180} h={75} title="专业 Agent" sub="持续处理被委派任务" hue="sage"/>
-  <Arrow points={[[235,192],[565,192]]} label="A2A：Task / Message / Artifact"/>
-  <Card x={565} y={345} w={180} h={75} title="工具与数据" sub="查询 / 计算 / 受控操作" hue="blue"/>
-  <Arrow points={[[655,230],[655,345]]} label="MCP：能力调用"/>
-  <DiagramZone x={55} y={315} w={390} h={105} title="仍需平台补齐的责任" hue="paper">
-   <Caption x={250} y={357}>身份授权 / 目录 / 持久化 / 查询保留期</Caption>
-   <Caption x={250} y={395}>未知结果 / 幂等 / 业务验收与成果接受</Caption>
-  </DiagramZone>
-  <Caption y={470}>不要按协议“有状态 / 无状态”给整个应用选路线，应按通信关系做判断</Caption>
- </>;
+  return <>
+    <Heading title="编排者交任务，专业成员再调工具，两种协议可以串起来" sub="MCP 管垂直能力访问，A2A 管水平协作，不用状态多少判优劣"/>
+    <ArtifactWindow x={48} y={112} w={210} h={151} title="编排 Agent" hue="yellow">
+      <Caption x={153} y={174}>目标、约束与产物要求</Caption>
+      <Caption x={153} y={230}>记录业务 Task 映射</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={540} y={112} w={210} h={151} title="专业 Agent" hue="sage">
+      <Caption x={645} y={174}>接收 Task / 交付 Artifact</Caption>
+      <Caption x={645} y={230}>自己的 Harness 和上下文</Caption>
+    </ArtifactWindow>
+    <Arrow points={[[258,186],[540,186]]} label="A2A 委派与反馈"/>
+    <ArtifactWindow x={540} y={344} w={210} h={100} title="工具 / 数据" hue="blue">
+      <Caption x={645} y={406}>查询、计算与资源访问</Caption>
+    </ArtifactWindow>
+    <Arrow points={[[645,267],[645,344]]} label="MCP"/>
+    <ArtifactWindow x={48} y={344} w={325} h={100} title="应用继续负责" hue="peach">
+      <Caption x={210} y={404}>身份、授权、状态、外部操作与验收</Caption>
+    </ArtifactWindow>
+    <Caption y={478}>A2A 有三种传输绑定，MCP 可扩展长任务；协议名称不能替代端点能力核验</Caption>
+  </>;
 }
-
 function Voice() {
- return <>
-  <Heading title="语音会话：请求按会话保序，响应按当前订阅精准投递" sub="示意公开案例的通信机制，不把单组压测推成所有实现的性能上限"/>
-  <Card x={45} y={130} w={160} h={65} title="用户语音切片" sub="session_id = S42" hue="peach"/>
-  <Card x={320} y={130} w={160} h={65} title="请求分区顺序主题" sub="分区键 = Session" hue="yellow"/>
-  <Card x={595} y={130} w={160} h={65} title="模型 / ASR / TTS" sub="异步处理与结果生成" hue="lavender"/>
-  <Arrow points={[[205,162],[320,162]]}/><Arrow points={[[480,162],[595,162]]}/>
-  <Card x={595} y={335} w={160} h={65} title="响应通道 S42" sub="逻辑会话隔离与保留" hue="blue"/>
-  <Card x={320} y={335} w={160} h={65} title="当前网关节点订阅" sub="断连删订阅，重连续订" hue="sage"/>
-  <Card x={45} y={335} w={160} h={65} title="用户当前连接" sub="节点换了，仍看同一会话" hue="peach"/>
-  <Arrow points={[[675,195],[675,335]]}/><Arrow points={[[595,367],[480,367]]}/><Arrow points={[[320,367],[205,367]]}/>
-  <Caption y={465}>会话内顺序不代表全局有序；补读受通道保留期与任务有效期约束</Caption>
- </>;
-}
+  return <>
+    <Heading title="语音包按会话保序，响应去找用户当前连接" sub="智能语音链路把请求排序与响应路由分开，减少全链路节点粘滞"/>
+    <ArtifactWindow x={48} y={112} w={704} h={127} title="请求侧 / 分片音频" hue="blue">
+      <SlotTape x={70} y={165} cells={[{text:'s1: 音频 1',w:165,hue:'blue'},{text:'s1: 音频 2',w:165,hue:'blue'},{text:'s2: 音频 1',w:165,hue:'sage'},{text:'s1 内保持顺序',w:165,hue:'yellow'}]}/>
 
+    </ArtifactWindow>
+    <ArtifactWindow x={48} y={321} w={325} h={122} title="响应逻辑通道 s1" hue="yellow">
+      <Caption x={210} y={379}>异步模型 / 语音合成结果</Caption>
+      <Caption x={210} y={420}>保留窗口内可补读</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={321} w={325} h={122} title="用户当前网关节点" hue="sage">
+      <Caption x={587} y={379}>只订阅本节点关联会话</Caption>
+      <Caption x={587} y={420}>旧连接删除订阅，新节点续订</Caption>
+    </ArtifactWindow>
+    <Arrow points={[[373,380],[425,380]]}/>
+    <Caption y={478}>按通道积压定位消费者；请求会话内有序，不承诺跨会话全局有序</Caption>
+  </>;
+}
 function UserChannel() {
- return <>
-  <Heading title="通道以什么命名，就以什么业务粒度治理" sub="用户 A 的积压或暂停，不应让用户 B 的消费一起停住"/>
-  <DiagramZone x={45} y={110} w={335} h={290} title="网关限流：用户 × 模型" hue="blue">
-   <Card x={65} y={150} w={295} h={60} title="入口固定窗口：粗粒度硬上限" sub="请求进入独立逻辑限流通道" hue="blue"/>
-   <Tiny x={150} y={275} w={130} label="A × 模型甲"/><Tiny x={295} y={275} w={110} label="B × 模型甲"/>
-   <Caption x={210} y={345}>消费侧单通道挂起并到期恢复</Caption>
-   <Caption x={210} y={380}>节奏控制离开进程内等待队列</Caption>
-  </DiagramZone>
-  <DiagramZone x={425} y={110} w={330} h={290} title="资产中心：用户" hue="sage">
-   <Card x={445} y={150} w={290} h={60} title="消息只带元数据 + 对象存储索引" sub="白名单 / 内容安全 / 持久化" hue="sage"/>
-   <Tiny x={520} y={275} w={125} label="用户 A 通道"/><Tiny x={670} y={275} w={125} label="用户 B 通道"/>
-   <Caption x={590} y={345}>大图片与视频不随消息反复传输</Caption>
-   <Caption x={590} y={380}>通配订阅，临时通道按期回收</Caption>
-  </DiagramZone>
-  <Caption y={465}>验证活跃通道数、每通道积压、公平性与管理成本，不能仅凭队列名称判断</Caption>
- </>;
-}
+  return <>
+    <Heading title="同一用户突发，不该把其他人的流量一起堵死" sub="百炼网关和资产中心按真实业务并发单元选择通道键"/>
+    <ArtifactWindow x={48} y={112} w={704} h={133} title="网关 / 用户 × 模型：入口管硬上限，通道管节奏" hue="yellow">
+      <SlotTape x={70} y={166} cells={[{text:'用户 A × 模型 X',w:220,hue:'peach'},{text:'通道挂起，稍后恢复',w:220,hue:'yellow'},{text:'用户 B 不受牵连',w:220,hue:'sage'}]}/>
+      <Caption y={226}>漏桶排队移到进程外，不把几十万等待请求堆进 JVM</Caption>
 
+    </ArtifactWindow>
+    <ArtifactWindow x={48} y={319} w={704} h={125} title="资产中心 / 用户：素材元数据与对象存储索引" hue="blue">
+      <SlotTape x={70} y={371} cells={[{text:'用户 A 通道：积压',w:220,hue:'peach'},{text:'白名单 / 内容安全 / 落库',w:220,hue:'yellow'},{text:'用户 B 通道：继续',w:220,hue:'sage'}]}/>
+
+    </ArtifactWindow>
+    <Caption y={478}>消息不搬大文件；验收活跃通道数、公平性、积压和回收成本</Caption>
+  </>;
+}
 function BrainHands({paused}:{paused:boolean}) {
- return <>
-  <Heading title="脑决定下一步，手完成当前一棒，事实留在外部" sub="Qoder Cloud Agent 案例：会话常驻、计算流动、状态可续"/>
-  <Card x={45} y={130} w={175} h={75} title="脑：决策与状态推进" sub="任务目标 / 插话 / 多 Agent" hue="lavender"/>
-  <Card x={315} y={130} w={175} h={75} title="路：Session 消息通道" sub="指令 / 事件 / 异步工作项" hue="yellow"/>
-  <Card x={585} y={130} w={170} h={75} title="手：Sandbox Worker" sub="认领任务 / 按需计算" hue="blue"/>
-  <Arrow points={[[220,167],[315,167]]}/><Arrow points={[[490,167],[585,167]]}/>
-  <Card x={235} y={335} w={330} h={75} title="底：Session State 持久化事实" sub="接单 / 继续点 / 结果 / 等待条件" hue="sage"/>
-  <Arrow points={[[670,205],[670,372],[565,372]]}/>
-  <Arrow points={[[235,372],[132,372],[132,205]]} label="事件后重新接棒" animated paused={paused}/>
-  <Caption y={455}>先保存必要工作区与操作事实，才能释放 Worker 或换实例</Caption>
-  <Caption y={484}>指令削峰、结果保序与工作项弹性消费，可采用不同投递和顺序要求</Caption>
- </>;
-}
+  const pt=(x:number,y:number):[number,number,number]=>[(y-280)/25+(x-400)/(25*Math.sqrt(3)),(y-280)/25-(x-400)/(25*Math.sqrt(3)),0];
+  return <>
+    <MetricStrip x={48} items={[{label:'Qoder 决策侧',value:'推进 Session',tone:'accent'},{label:'会话通道',value:'同会话有序',tone:'yellow'},{label:'执行侧',value:'按需认领',tone:'sage'}]}/>
+    <Caption y={104}>脑决定下一步，路交接命令和事件，手只计算当前这一棒</Caption>
+    <IsoCubeBlock x={0} y={0} originX={165} originY={229} unit={25} title="Runtime" glyph="model" spec="决策 / 插话 / 多 Agent"/>
+    <IsoCubeBlock x={0} y={0} originX={410} originY={229} unit={25} title="RocketMQ" glyph="queue" spec="Session / 环境通道" tone="yellow"/>
+    <IsoCubeBlock x={0} y={0} originX={655} originY={229} unit={25} title="Worker" glyph="cpu" spec="认领 / 执行 / 释放" tone="sage"/>
+    <IsoFlow originY={280} unit={25} points={[pt(216,251),pt(358,251)]} arrow active paused={paused}/>
+    <IsoFlow originY={280} unit={25} points={[pt(462,251),pt(601,251)]} arrow active paused={paused}/>
+    <IsoFlow originY={280} unit={25} points={[pt(655,294),pt(655,322),pt(165,322),pt(165,294)]} arrow active paused={paused}/>
+    <ArtifactWindow x={48} y={351} w={704} h={95} title="Session State / 持久事实" hue="sage">
+      <SlotTape x={70} y={400} cellH={30} cells={[{text:'接单与等待',w:220,hue:'yellow'},{text:'原执行 / 结果 / 交付',w:220,hue:'sage'},{text:'环境 / 产物稳定引用',w:220,hue:'blue'}]}/>
 
+    </ArtifactWindow>
+    <Caption y={478}>通知、指令与执行事件有各自保证；会话常驻、计算流动、状态可续</Caption>
+  </>;
+}
 function Lightweight() {
- return <>
-  <Heading title="海量逻辑会话，共享物理存储而不复制完整主题资源" sub="以 LiteTopic 类机制为例，其他共享分区与索引实现也可满足相同契约"/>
-  <Tiny x={145} y={130} w={165} label="Session A 逻辑通道"/><Tiny x={400} y={130} w={165} label="Session B 逻辑通道"/><Tiny x={655} y={130} w={165} label="Session C 逻辑通道"/>
-  <DiagramZone x={45} y={240} w={710} h={165} title="少量父主题 · 共享物理消息存储" hue="yellow">
-   <Card x={65} y={285} w={200} h={65} title="轻量键 + 双向索引" sub="客户端 ↔ 通道，精准投递" hue="blue"/>
-   <Card x={300} y={285} w={200} h={65} title="就绪集合公平排空" sub="按活跃而非全订阅数调度" hue="sage"/>
-   <Card x={535} y={285} w={200} h={65} title="消费位置 + 生命周期" sub="单通道暂停 / 空闲回收" hue="peach"/>
-  </DiagramZone>
-  <Arrow points={[[145,143],[145,200],[30,200],[30,270],[165,270],[165,285]]}/><Arrow points={[[400,143],[400,240]]}/><Arrow points={[[655,143],[655,240]]}/>
-  <Caption y={450}>反例：每会话完整主题、全量广播过滤、每实例独立消费组都会增加不同成本</Caption>
-  <Caption y={480}>逻辑轻量化不能省掉持久性、隔离、确认、保序与恢复的验收</Caption>
- </>;
-}
+  return <>
+    <Heading title="十万会话，是十万个逻辑键，不必复制十万套主题资源" sub="LiteTopic 或等效复用机制把物理存储和逻辑通道分离"/>
+    <ArtifactWindow x={48} y={112} w={325} h={315} title="三种直觉方案的膨胀点" hue="peach">
+      <SlotTape x={70} y={166} cellH={40} cells={[{text:'会话 = 标准主题',w:140,hue:'peach'},{text:'元数据 / 路由更新',w:140}]}/>
+      <SlotTape x={70} y={241} cellH={40} cells={[{text:'全量广播',w:140,hue:'peach'},{text:'所有节点过滤全量',w:140}]}/>
+      <SlotTape x={70} y={316} cellH={40} cells={[{text:'每会话消费组',w:140,hue:'peach'},{text:'协调与状态爆炸',w:140}]}/>
+      <Caption x={210} y={400}>会话绑定常驻 Worker 还会锁住算力</Caption>
 
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={112} w={325} h={315} title="少量父主题共享物理存储" hue="sage">
+      <SlotTape x={447} y={166} cells={[{text:'s1',w:70,hue:'blue'},{text:'s2',w:70,hue:'yellow'},{text:'s3',w:70,hue:'sage'},{text:'s…',w:70,hue:'lavender'}]}/>
+      <Card x={447} y={241} w={280} h={56} title="双向索引：客户端 ↔ 逻辑通道" hue="blue"/>
+      <SlotTape x={447} y={329} cellH={35} cells={[{text:'就绪集合公平调度',w:140,hue:'sage'},{text:'空闲 TTL 自动回收',w:140,hue:'yellow'}]}/>
+      <Caption x={587} y={400}>单通道挂起立即释放线程</Caption>
+
+    </ArtifactWindow>
+    <Caption y={477}>压测活跃比例、索引和消费状态成本，连同持久性、保序与恢复一起验收</Caption>
+  </>;
+}
 function Frontend() {
- return <>
-  <Heading title="服务端任务是真相，多个客户端只是观察窗口" sub="AG-UI 事件表达界面交互，持久化与断连恢复仍由服务端契约补齐"/>
-  <DiagramZone x={45} y={110} w={710} h={120} title="服务端 · 独立于连接的 Task / 状态 / 结果" hue="sage">
-   <Card x={70} y={150} w={280} h={55} title="当前状态快照" sub="用于重建此刻的界面视图" hue="sage"/>
-   <Card x={450} y={150} w={280} h={55} title="保留事件与续传位置" sub="需要精确补读时另行约定" hue="yellow"/>
-  </DiagramZone>
-  <Card x={65} y={350} w={190} h={65} title="桌面窗口" sub="断开不定义任务终止" hue="blue"/>
-  <Card x={305} y={350} w={190} h={65} title="手机重连" sub="重新认证并绑定 Task" hue="peach"/>
-  <Card x={545} y={350} w={190} h={65} title="另一台浏览器" sub="共享视图，非共享权威" hue="lavender"/>
-  <Arrow points={[[160,230],[160,350]]}/><Arrow points={[[400,230],[400,350]]}/><Arrow points={[[640,230],[640,350]]}/>
-  <Caption y={465}>恢复当前视图可以只取快照；无缺口事件重播还需标识、保留窗口和去重</Caption>
- </>;
-}
+  return <>
+    <Heading title="手机和电脑都是观察窗，服务端任务不住在浏览器里" sub="Remote Control 的多端会话说明这一分工；事件格式与运行位置分开"/>
+    <ArtifactWindow x={48} y={112} w={704} h={111} title="服务端 / 独立任务与持久结果" hue="sage">
+      <SlotTape x={70} y={164} cells={[{text:'任务身份与授权',w:220,hue:'yellow'},{text:'状态 / 历史 / 产物',w:220,hue:'sage'},{text:'持久事件与保留范围',w:220,hue:'blue'}]}/>
 
+    </ArtifactWindow>
+    <ArtifactWindow x={48} y={319} w={325} h={121} title="电脑观察窗" hue="blue">
+      <Caption x={210} y={377}>断开只关闭当前连接</Caption>
+      <Caption x={210} y={417}>不默认为后台任务发送取消</Caption>
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={319} w={325} h={121} title="手机观察窗" hue="yellow">
+      <Caption x={587} y={377}>快照重建当前视图</Caption>
+      <Caption x={587} y={417}>要精确补读则另带有效事件游标</Caption>
+    </ArtifactWindow>
+    <Arrow points={[[210,227],[210,319]]}/>
+    <Arrow points={[[587,227],[587,319]]}/>
+    <Caption y={478}>AG-UI 表达文本、工具和状态事件；应用实现鉴权、持久化与恢复契约</Caption>
+  </>;
+}
 function HumanWait() {
- return <>
-  <Heading title="活跃会话的引导，与可能隔天才来的审批不同" sub="前者依赖此刻交互，后者必须有持久等待条件和可查询收件箱"/>
-  <DiagramZone x={40} y={115} w={340} h={290} title="实时引导 · 请求域流式可用" hue="blue">
-   <Card x={65} y={165} w={290} h={65} title="用户运行中修改方向" sub="当前任务活跃时接收修正" hue="peach"/>
-   <Card x={65} y={300} w={290} h={60} title="Harness 判断如何调整下一步" sub="以目标和当前状态为依据" hue="lavender"/>
-   <Arrow points={[[210,230],[210,300]]}/>
-  </DiagramZone>
-  <DiagramZone x={420} y={115} w={340} h={290} title="阻塞审批 · 持久状态" hue="yellow">
-   <Card x={445} y={165} w={290} h={65} title="保存 Task + 等待条件 + 审批范围" sub="客户端离线后仍可查询待办" hue="yellow"/>
-   <Card x={445} y={300} w={290} h={60} title="认证输入，核对当前等待再续行" sub="超时 / 撤销 / 重复输入分别处理" hue="sage"/>
-   <Arrow points={[[590,230],[590,300]]}/>
-  </DiagramZone>
-  <Caption y={465}>窗口关闭不能静默批准或取消业务操作；通知可丢，待办和任务状态不能凭空消失</Caption>
- </>;
-}
+  return <>
+    <Heading title="运行中补一句引导，与明天才来的审批，不能同样处理" sub="审批对象必须在前端消失后仍可查、可确认、可关联原任务"/>
+    <ArtifactWindow x={48} y={112} w={325} h={313} title="实时引导 / 当前任务活跃" hue="blue">
+      <Card x={70} y={168} w={280} h={66} title="调整当前分析方向" sub="当前请求域流式或控制通道" hue="blue"/>
+      <Caption x={210} y={294}>明确进入哪一轮执行</Caption>
+      <Caption x={210} y={376}>已发出的工具操作不能被文字撤销</Caption>
 
+    </ArtifactWindow>
+    <ArtifactWindow x={425} y={112} w={325} h={313} title="阻塞审批 / 持久收件箱" hue="yellow">
+      <SlotTape x={447} y={166} cellH={36} cells={[{text:'Task / 等待对象',w:140},{text:'审批版本 / 权限',w:140,hue:'yellow'}]}/>
+      <Arrow points={[[587,206],[587,264]]}/>
+      <Card x={447} y={268} w={280} h={64} title="服务端验证输入后接回原任务" sub="重复、过期、撤销分别处理" hue="sage"/>
+      <Caption x={587} y={393}>窗口关闭不批准，也不静默取消</Caption>
+
+    </ArtifactWindow>
+    <Caption y={477}>通知丢失时能查询待办；UI 副本不成为业务权威，审批超时依策略处理</Caption>
+  </>;
+}
 function Selection() {
- return <>
-  <Heading title="从每一段实际需求出发，选最低充分通信语义" sub="不是把整个系统统一改成消息驱动，而是在需要解耦的位置增加机制"/>
-  <Card x={45} y={130} w={160} h={65} title="短且可控" sub="S1 请求返回" hue="blue"/>
-  <Card x={320} y={130} w={160} h={65} title="还要过程可见" sub="叠加 S2 流式" hue="lavender"/>
-  <Arrow points={[[205,162],[320,162]]}/>
-  <Card x={595} y={130} w={160} h={65} title="离线后继续与取回" sub="S3 任务句柄" hue="sage"/>
-  <Arrow points={[[480,162],[595,162]]}/>
-  <Card x={315} y={335} w={440} h={70} title="需要补读、削峰、扇出或独立消费治理" sub="组合 S4 持久通道；确认保留、顺序与重投契约" hue="yellow"/>
-  <Arrow points={[[675,195],[675,335]]}/>
-  <DiagramZone x={45} y={305} w={220} h={120} title="新增机制也有账单" hue="peach">
-   <Caption x={155} y={350}>排队与持久化延迟</Caption>
-   <Caption x={155} y={385}>幂等 / 保留 / 追踪 / 死信</Caption>
-  </DiagramZone>
-  <text x="400" y="475" textAnchor="middle" fontSize="11.5" fill="#776981">按时长、断连要求、端点能力与运维成本逐段判断</text>
- </>;
+  return <>
+    <Heading title="只在真正需要解耦的地方，付出额外存储和运维成本" sub="同一应用可以保留直接查询，同时拥有后台任务与可补读通道"/>
+    <ArtifactWindow x={48} y={112} w={704} h={298} title="逐段判断 / 不把四档当升级任务" hue="yellow">
+      <SlotTape x={70} y={165} cells={[{text:'工具短调用',w:165,hue:'blue'},{text:'时长和失败路径可控',w:280},{text:'S1 直接返回',w:215}]}/>
+      <SlotTape x={70} y={228} cells={[{text:'用户看过程',w:165,hue:'lavender'},{text:'需要增量变化可见',w:280},{text:'叠加 S2 流式',w:215}]}/>
+      <SlotTape x={70} y={291} cells={[{text:'审批 / 长工具',w:165,hue:'sage'},{text:'离线后执行并取回结果',w:280},{text:'S3 稳定任务句柄',w:215}]}/>
+      <SlotTape x={70} y={354} cellH={32} cells={[{text:'组件独立消费',w:165,hue:'peach'},{text:'补读、扇出、削峰、通道治理',w:280},{text:'组合 S4 持久通道',w:215}]}/>
+
+    </ArtifactWindow>
+    <Caption y={451}>每增加一跳，都计入排队与持久化延迟、幂等、保留、死信和追踪成本</Caption>
+    <Caption y={478}>连接时限、任务保留与消息保留三张表分别维护，才能说明断线后怎样继续</Caption>
+  </>;
 }
 
 export const pages:IllustrationPages={
- 'llm-ch12-guide':[{label:'第12章连接实例变化的通信工程追问导读',render:(_p,s)=><Guide select={s}/>}],
+ 'llm-ch12-guide':[{label:'第 12 章连接实例变化的通信工程追问导读',render:(_p,s)=><Guide select={s}/>}],
  'llm-ch12-map':[
   {label:'人机能力协作内构四通信面和双方职责',render:()=> <Planes/>},
   {label:'四通信面与请求流式句柄持久通道的两轴选型矩阵',render:()=> <Matrix/>},
   {label:'标识顺序投递续传生命周期背压六项通信契约',render:()=> <Contract/>},
  ],
  'llm-ch12-semantics':[
-  {label:'S1直接请求返回和写操作超时未知结果的核对路径',render:()=> <RequestResponse/>},
-  {label:'S2请求域流式及断连后执行查询补读三个独立问题',render:()=> <Stream/>},
-  {label:'S3提交句柄独立执行及离线后认证查询结果',render:()=> <Handle/>},
-  {label:'S4持久通道序号位置重投去重处理确认闭环',render:p=> <Durable paused={p}/>},
+  {label:'S1 直接请求返回和写操作超时未知结果的核对路径',render:()=> <RequestResponse/>},
+  {label:'S2 请求域流式及断连后执行查询补读三个独立问题',render:()=> <Stream/>},
+  {label:'S3 提交句柄独立执行及离线后认证查询结果',render:()=> <Handle/>},
+  {label:'S4 持久通道序号位置重投去重处理确认闭环',render:p=> <Durable paused={p}/>},
  ],
  'llm-ch12-protocol':[
-  {label:'MCP四代传输与无状态核心应用状态任务扩展分界',render:()=> <McpEvolution/>},
-  {label:'A2A任务生命周期与流式推送查询三种机制分工',render:()=> <A2a/>},
-  {label:'编排Agent用A2A委派专业Agent再用MCP访问工具的组合',render:()=> <Composition/>},
+  {label:'MCP 四代传输与无状态核心应用状态任务扩展分界',render:()=> <McpEvolution/>},
+  {label:'A2A 任务生命周期与流式推送查询三种机制分工',render:()=> <A2a/>},
+  {label:'编排 Agent 用 A2A 委派专业 Agent 再用 MCP 访问工具的组合',render:()=> <Composition/>},
  ],
  'llm-ch12-channel':[
   {label:'语音会话请求分区保序与响应逻辑通道精准订阅',render:()=> <Voice/>},
   {label:'用户乘模型限流通道及资产中心用户元数据通道治理粒度',render:()=> <UserChannel/>},
-  {label:'Qoder脑路手底决策消息执行持久事实的手脑分离闭环',render:p=> <BrainHands paused={p}/>},
+  {label:'Qoder 脑路手底决策消息执行持久事实的手脑分离闭环',canvas:'iso',render:p=> <BrainHands paused={p}/>},
   {label:'海量逻辑通道复用父主题物理存储与索引活跃调度机制',render:()=> <Lightweight/>},
  ],
  'llm-ch12-human':[
@@ -350,3 +397,8 @@ export const pages:IllustrationPages={
   {label:'短调用过程可见长等待与消费治理的最低充分选型路径',render:()=> <Selection/>},
  ],
 };
+
+for (const group of Object.values(pages)) for (const page of group) {
+  const draw=page.render;
+  page.render=(paused,select)=><g className="golden-ch12"><style>{`.golden-ch12 path[marker-end]{filter:none}.golden-ch12 text[font-size="10.5"],.golden-ch12 text[font-size="10.8"],.golden-ch12 text[font-size="11"],.golden-ch12 text[font-size="11.2"]{font-size:11.5px}`}</style>{draw(paused,select)}</g>;
+}
