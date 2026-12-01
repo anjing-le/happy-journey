@@ -578,7 +578,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "vc-debounce",
-    title: "防抖和防重复各管什么",
+    title: "防抖与重复提交",
     scene: "vc-debounce",
     steps: [
       step(

@@ -488,7 +488,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "vc-navigation",
-    title: "导航与视图如何分工",
+    title: "导航与视图分工",
     scene: "vc-navigation",
     steps: [
       step(

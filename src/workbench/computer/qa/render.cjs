@@ -22,9 +22,11 @@ for(const track of ['computer']) {
    const svg=renderToStaticMarkup(React.createElement(p.canvas==='iso'?shared.IsoSceneCanvas:shared.IllustrationCanvas,{label:p.label},p.render(true,()=>{})));
    all.push({track,chapter,scene:l.scene,index:i,canvas:p.canvas||'2d',title:step.title,lessonId:l.id,lessonTitle:l.title,chapterTitle:m.title||'',svg,clicks});
    if([...step.lead].length>34)errors.push({track,chapter,scene:l.scene,index:i,kind:'lead-length',value:step.lead.length});
-   if([...step.anchor].length>8)errors.push({track,chapter,scene:l.scene,index:i,kind:'anchor-length',value:step.anchor.length});
+   if([...step.anchor].length<4||[...step.anchor].length>7)errors.push({track,chapter,scene:l.scene,index:i,kind:'anchor-length',value:step.anchor.length});
+   if(step.title===step.lead)errors.push({track,chapter,scene:l.scene,index:i,kind:'repeated-lead'});
+   if(!step.points||step.points.length<2||step.points.length>4)errors.push({track,chapter,scene:l.scene,index:i,kind:'point-count'});
    if(step.sourceUrl||l.sourceUrl)errors.push({track,chapter,kind:'sourceUrl'});
-   if(/原文|原书|原站|白皮书|本文|本站|原文 ↗/.test(svg+JSON.stringify(step)))errors.push({track,chapter,scene:l.scene,index:i,kind:'forbidden-reference'});
+   if(/原文|原书|原站|白皮书|本文|本站|本书|机制演示|不代表生产实测|原文 ↗/.test(svg+JSON.stringify(step)))errors.push({track,chapter,scene:l.scene,index:i,kind:'forbidden-reference'});
   }
   stats.push({track,chapter,iso,total,ratio:iso/total});
  }

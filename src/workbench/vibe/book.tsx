@@ -1,28 +1,58 @@
-import { preface, prefacePages } from './preface';
-import type { Lesson, TrackJourneyConfig } from '../types';
-import { T, R, Line, Action, gold, sage, blue, rose } from './ink';
-import { S, type VibePages } from './bookTypes';
-import { chapter as c01 } from './chapters/human/ch01';
-import { chapter as c02 } from './chapters/human/ch02';
-import { chapter as c03 } from './chapters/human/ch03';
-import { chapter as c04 } from './chapters/human/ch04';
-import { chapter as c05 } from './chapters/human/ch05';
-import { chapter as c06 } from './chapters/human/ch06';
-import { chapter as c07 } from './chapters/human/ch07';
-import { chapter as c08 } from './chapters/human/ch08';
-import { chapter as c09 } from './chapters/human/ch09';
-import { chapter as c10 } from './chapters/human/ch10';
-import { chapter as c11 } from './chapters/human/ch11';
-import { chapter as c12 } from './chapters/human/ch12';
-import { chapter as c13 } from './chapters/human/ch13';
-import { chapter as c14 } from './chapters/human/ch14';
-import { chapter as c15 } from './chapters/human/ch15';
-import { chapter as c16 } from './chapters/human/ch16';
-const modules = [c01, c02, c03, c04, c05, c06, c07, c08, c09, c10, c11, c12, c13, c14, c15, c16];
-const hooks = [['“顶部改一下”为什么连首屏都被重写？', '让人先看懂什么？', '相同卡片怎样一起改？', '哪里需要更醒目？'], ['按钮为什么顶出了手机屏幕？', '留白加在里还是外？', '一行放不下怎么办？', '手机上先保住什么？'], ['为什么什么都有，用户还是找不到？', '对象要怎么比较？', '去哪里和怎么看？', '浮层关了回到哪里？'], ['一份表单，怎样才算能顺畅填完？', '输入规则怎样表达？', '填错之后怎么恢复？', '连点五次会怎样？'], ['刷新以后，新标题怎么又变回去了？', '状态从哪里修改？', '内容要留多久？', '先变画面还是先确认？'], ['地址能打开，为什么接口还是接不通？', '请求真的去哪了？', '网页能读取回执吗？', '双方到底依赖哪些字段？'], ['已经登录，为什么仍然不能改这条记录？', '后续请求怎样认人？', '谁能改哪个对象？', '哪些校验不能交给页面？'], ['接口接受了，后台真的做完了吗？', '记录怎样精确定位？', '失败会留下半份结果吗？', '重投会不会做两次？'], ['AI 又忘了最开始的限制，漏在了哪里？', '本轮究竟带了什么？', '谁真正执行工具动作？', '新会话怎样取回约束？'], ['同一个模型名，为什么行为和账单都变了？', '实际连接了谁？', '什么动作需要谁批准？', '哪一轮花掉了预算？'], ['本地绿灯之后，别人为什么还是复现失败？', '改动保存在哪一层？', '每盏绿灯查了什么？', '工具负责哪一段？'], ['发布完成了，用户为什么还在用旧版？', '正确产物到用户了吗？', '新变化先影响谁？', '异常能对上哪次发布？'], ['页面很漂亮，访客却不知道为什么要用？', '先验证哪个问题？', '首屏怎样交代价值？', '主张、费用和限制可信么？'], ['电脑能用，手机上的主任务为什么断了？', '窄屏操作怎样接力？', '一次保存怎样确认？', '别人能重复验收吗？'], ['换上风格以后，内容为什么反而难读？', '信息先按什么组织？', '材质带来什么代价？', '谁在做什么决定？'], ['看起来像成品，用起来为什么满是别扭？', '句子增加了什么信息？', '装饰表达了什么关系？', '点下去真的有结果吗？']];
-export const pages: VibePages = Object.assign({}, ...modules.map(m => m.pages));
-const guideNotes = [["按访客的疑问安排内容，再划清组件职责。", "改动前写清组件范围、影响对象和验收路径。", "结构：导航负责定位，正文负责解释，入口负责动作", "维护：同职责的结构复用，数据通过明确参数传入", "看访客怎样阅读"], ["先量清可用空间，再决定收缩、换行还是重排。", "用真实长标题和按钮确定最小宽度，再调整间距。", "尺寸：内容、内边距和边框共同占据空间", "布局：一维对齐用 Flex，行列约束用 Grid", "量出盒子边界"], ["比较对象、切换位置和补充信息需要不同界面。", "把目的地、对象内容与呈现方式分开命名。", "组织：表格方便逐列比较，卡片围绕独立对象", "退出：浮层关闭后恢复焦点和浏览位置", "先比较三条记录"], ["输入规则、即时反馈与恢复路径一起构成表单。", "空值、错误、等待、失败恢复都走通再交付。", "填写：单选多选取决于值之间是否互斥", "触发：合并短时事件不负责服务端业务去重", "先选输入规则"], ["界面从状态计算，持久记录还需要单独落地。", "把持久数据、可清缓存和临时草稿分开存放。", "寿命：内存、浏览器与服务端保留范围不同", "反馈：先更新画面时必须准备冲突和回滚", "从一份状态出发"], ["地址、协议和字段约定共同决定调用能否接通。", "保存出错先查完整请求与回执，再决定重试。", "定位：域名、端口、路径和参数分层排查", "约定：状态码、响应字段和业务结果对应着读取", "把地址拆开看"], ["认出用户之后，仍要逐项检查对象和动作范围。", "每次敏感请求都检查身份、对象和动作。", "身份：会话标识按范围携带并持续检查有效性", "权限：对象归属、角色、权益和额度分别判断", "建立会话标识"], ["业务完成要跨过记录定位、提交和重复处理。", "重复任务先原子查领，再执行外部副作用。", "数据：稳定主键定位，相关变更共同提交", "异步：接受排队以后，还要追踪执行与恢复", "按主键找记录"], ["AI 的下一步取决于它得到的材料与真实观察。", "每轮保目标和约束，长日志按证据位置取回。", "上下文：给任务与结果留预算，不重复堆旧材料", "行动：应用校验工具调用，并用结果判断是否继续", "打开本轮窗口"], ["连接、访问边界和用量是三组不同的配置。", "核对提供方、完整地址、模型和密钥归属。", "链路：协议兼容不保证能力和数据处理方式相同", "边界：资源限制、关键审批和角色分工要分别落实", "顺着连接找服务"], ["版本、检查和工具各自提供不同层的证据。", "提交范围、测试范围和发布范围分别留证据。", "历史：工作区、暂存、本地提交和远端逐层推进", "质量：单元、契约、集成与端到端覆盖不同风险", "查看工作区变化"], ["产物真正抵达用户之后，还要能发现和止住异常。", "发布前定回退条件，发布后核版本与主流程。", "发布：配置、流量与数据库变更分别安排", "观测：请求、版本和错误时间窗互相对应", "从提交开始构建"], ["官网内容跟着访客的判断顺序，而非模板来排列。", "先用完整示例说明价值，再交代费用和限制。", "目标：先验证用户在哪一步被阻碍", "决策：界面证据、价格口径与真实疑问一起处理", "看用户卡在哪里"], ["把桌面已经完成的任务，在手机上重新走通。", "在窄屏实际走一遍菜单、错误、等待与读回。", "操作：导航开闭、触屏焦点和固定栏都能接续", "交付：范围、产物和线上主流程可以重复验收", "走一遍手机任务"], ["风格应帮助内容和操作，而不是盖住它们。", "去掉装饰后仍可使用，再保留有用材质。", "秩序：网格、字阶和面积先安排重点", "场景：用户决策和任务影响风格的适用范围", "比较阅读结构"], ["表达和交互都要给读者增加可用的信息。", "每句增加信息，每个入口产生可观察结果。", "文字：具体对象与动作代替夸张姿态", "界面：名称、状态、结果和恢复保持一致", "找出模糊表达"]];
-const guideTitles = ["先划内容职责，局部改动才可控", "宽度问题从尺寸分配查起", "入口种类取决于用户想做什么", "填错以后还能继续，表单才完整", "先决定状态由谁保存、活多久", "沿连接到业务逐层找断点", "认出用户后继续检查操作范围", "业务结果需要清楚的提交与重试边界", "先给足证据，再约束行动范围", "连接、权限和成本分开核对", "用不同层的证据支持一次变更", "发布连同回退和观测一起设计", "内容帮助访客作出有依据的选择", "真实设备上的任务路径更重要", "先有内容秩序，再有风格个性", "去掉套话，让动作和结果更清楚"];
-const chapters = modules.map((m, i) => { if (m.chapter.lessons[0]?.isOverview) return m.chapter; const id = `vc-guide-${i + 1}`; const guide: Lesson = { id, title: '本章导读', scene: id, isOverview: true, steps: [S(guideTitles[i], guideNotes[i][0], guideNotes[i][1], guideNotes[i][4], guideNotes[i][2], guideNotes[i][3])] }; pages[id] = [{ label: hooks[i][0], render: (_p, select) => <><T x={60} y={63} size={23} weight={750}>{hooks[i][0]}</T>{m.chapter.lessons.map((l, j) => <Action key={l.id} x={83} y={163 + j * 110} w={628} label={hooks[i][j + 1]} onClick={() => select?.(l.id)}/>)}<T x={85} y={463}>先看具体东西怎么变，再把它变成自己的判断。</T></> }]; return { ...m.chapter, lessons: [guide, ...m.chapter.lessons] }; });
-Object.assign(pages, prefacePages);
-export const vibeJourney: TrackJourneyConfig = { id: 'vibe-coding', name: '图解 Vibe Coding', theme: { accent: '#c6a65e', accentSoft: '#f7f0dc', accentMid: '#e4d29e', accentInk: '#654e26', tabFill: '#ead7a3', tabRest: 'rgba(198,166,94,.14)' }, chapters: [{ id: 'vc-intro', title: '', swatch: '#d2b46b', lessons: [preface] }, ...chapters] };
+import { preface, prefacePages } from "./preface";
+import type { TrackJourneyConfig } from "../types";
+import type { VibePages } from "./bookTypes";
+import { chapter as c01 } from "./chapters/human/ch01";
+import { chapter as c02 } from "./chapters/human/ch02";
+import { chapter as c03 } from "./chapters/human/ch03";
+import { chapter as c04 } from "./chapters/human/ch04";
+import { chapter as c05 } from "./chapters/human/ch05";
+import { chapter as c06 } from "./chapters/human/ch06";
+import { chapter as c07 } from "./chapters/human/ch07";
+import { chapter as c08 } from "./chapters/human/ch08";
+import { chapter as c09 } from "./chapters/human/ch09";
+import { chapter as c10 } from "./chapters/human/ch10";
+import { chapter as c11 } from "./chapters/human/ch11";
+import { chapter as c12 } from "./chapters/human/ch12";
+import { chapter as c13 } from "./chapters/human/ch13";
+import { chapter as c14 } from "./chapters/human/ch14";
+import { chapter as c15 } from "./chapters/human/ch15";
+import { chapter as c16 } from "./chapters/human/ch16";
+const modules = [
+  c01,
+  c02,
+  c03,
+  c04,
+  c05,
+  c06,
+  c07,
+  c08,
+  c09,
+  c10,
+  c11,
+  c12,
+  c13,
+  c14,
+  c15,
+  c16,
+];
+export const pages: VibePages = Object.assign(
+  {},
+  ...modules.map((m) => m.pages),
+  prefacePages,
+);
+export const vibeJourney: TrackJourneyConfig = {
+  id: "vibe-coding",
+  name: "图解 Vibe Coding",
+  theme: {
+    accent: "#c6a65e",
+    accentSoft: "#f7f0dc",
+    accentMid: "#e4d29e",
+    accentInk: "#654e26",
+    tabFill: "#ead7a3",
+    tabRest: "rgba(198,166,94,.14)",
+  },
+  chapters: [
+    { id: "vc-intro", title: "", swatch: "#d2b46b", lessons: [preface] },
+    ...modules.map((m) => m.chapter),
+  ],
+};
