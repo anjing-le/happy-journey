@@ -1,6 +1,6 @@
 # 图解历史：编辑来源与判断范围
 
-核对日期：2026-12-01。本文件供维护者复核，不进入读者界面。6 篇 18 章均已开放：18 个导读、54 个核心小节、162 页正文，另有 3 页前言，共 183 页。当前黄金原语迁移已完成前言与 01—12 章，其余章节保留既有内容，分批迁移。文字为重新撰写的普及叙述，不逐句翻译来源。
+核对日期：2026-12-01。本文件供维护者复核，不进入读者界面。6 篇 18 章均已开放：18 个导读、54 个核心小节、162 页正文，另有 3 页前言，共 183 页。当前黄金原语迁移已完成前言与 01—15 章，其余章节保留既有内容，分批迁移。文字为重新撰写的普及叙述，不逐句翻译来源。
 
 ## 第一篇：比较的工具（01—03）
 
@@ -120,3 +120,43 @@
 ### 制图与阅读边界
 
 所有海岸取同一地理数据的区域裁切，城市经纬度投影保持一致；裁切边界不是海岸或古代政治边界。陆上路线表达经由节点的廊道，海路绕真实陆地，均不构成精确历史道路测绘。器物采用官方手绘容器承载轮廓与结构，不拼造馆藏照片，不仿写无法核对的铭文。每页直接呈现年代与地点；不把跨世纪的教学比较误画成同一现场。
+
+
+## 黄金迁移 D：13—15 章新增核验（2026-12-01）
+
+本批保留海洋贸易与殖民、工业社会变迁、战争与全球秩序的既有九个小节命题与稳定 ID。增加具体器物、法律节点和路线，说明这些命题怎样进入普通人的劳动、食物与身份；不以虚构人物经历替代历史。
+
+### 13：海洋贸易与殖民
+
+- Nathan Nunn、Nancy Qian，[The Columbian Exchange: A History of Disease, Food, and Ideas](https://www.aeaweb.org/articles?id=10.1257%2Fjep.24.2.163)。核对 1492 年后食物、病原、人员与技术的长期交流。玉米、马铃薯、番茄与小麦、欧亚多种家畜仅为并列例子，非穷尽清单；不声称美洲没有驯养动物。Smithsonian National Zoo，[Alpaca](https://nationalzoo.si.edu/animals/alpaca) 补核安第斯羊驼、美洲驼的长期驯养。引种、适应和进入日常饮食分别讲，不虚构统一采用日期。
+- Getty Research Institute，[Florentine Codex](https://www.getty.edu/projects/florentine-codex/)、[Digital Florentine Codex](https://florentinecodex.getty.edu/en/)、[Getty Magazine Summer 2020](https://www.getty.edu/about/whatwedo/getty_magazine/gettymag_summer2020.pdf) 的抄本说明。核对 1520 年墨西哥天花和 1577 年抄本完成时间；分别标出所述事件与文本形成的年代。没有抄用人口损失比例，未把 1545/1576 年病因争论混作已定论；图强调疾病、征服和生计破坏的叠加。
+- Bibliothèque nationale de France，[Habitation Sucrière](https://heritage.bnf.fr/france-ameriques/en/habitation-sucriere-sugar-plantation)。核对种植、收割、压榨与炼糖的组织联系、紧凑劳动节奏和奴役条件，以及被奴役者的逃亡、家庭与文化生活。压榨图表达相向辊与蔗汁加工关系，不宣称它是某座具体种植园或某年代三辊机的测绘复原。
+- 跨洋强迫迁移的西非—加勒比、西中非—巴西采用实际海陆方位，只展示两组廊道，不把全部跨大西洋奴隶贸易化成一个固定三角形，不提供未经核对的航次、人数或死亡比例。人的被迫迁移与货物流动用页面标题和叙述明确区分。
+- Haiti Embassy，[Key Dates](https://www.haiti.org/key-dates/)、美国国务院历史办公室，[The Haitian Revolution, 1791–1804](https://history.state.gov/milestones/1784-1800/haitian-rev)。核对 1791 年起义与 1804 年宣布独立；不将全部反奴役行动写成外部改革的产物。
+- UK National Archives，[British transatlantic slave trade records](https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/british-transatlantic-slave-trade-records/)、UK Parliament，[West Indian colonies and emancipation](https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/parliament-and-empire/parliament-and-the-american-colonies-before-1765/the-west-indian-colonies-and-emancipation/)。核对 1807 年禁奴隶贸易、1834 年废奴法生效与 1838 年学徒制结束。这一行明确限定英国加勒比，不把其法规扩成全球同步废奴，也不把 1833 年通过与 1834 年生效混同。
+- UNESCO，[City of Potosí](https://whc.unesco.org/en/list/420)。核对塞罗里科、矿业水道/蓄水设施/水力磨矿、造币组织、殖民米塔劳动与地方空间。图不制造矿井实际剖面、蓄水池数量、劳工人数或产银比例，也不把所有劳动者写成同一制度。殖民米塔与前殖民印加劳动动员分别理解。
+- 大都会博物馆，[The Manila Galleon Trade, 1565–1815](https://www.metmuseum.org/essays/the-manila-galleon-trade-1565-1815)。核对亚洲商品、美洲白银与马尼拉—阿卡普尔科联系，采用稳健的“16 世纪后期”而不把马尼拉建城前的路线全部叫作已有马尼拉港。同一等距投影分别裁切亚洲/美洲太平洋岸：商品东行绕较北纬度，白银西行采用较低纬度；经线断口放在海面，未横穿欧亚大陆。图表达风流航段差异，不是逐日航海复原。
+- 现金缴税与粮价的图为制度关系：在现金税额不变时，卖价下降会提高需要出售的数量。不编造某年某户的税额、银价折线或全球通用传导幅度。
+
+### 14：工业与社会变迁
+
+- UK National Archives，[Arkwright’s spinning frame](https://www.nationalarchives.gov.uk/education/resources/georgian-britain-age-modernity/arkwrights-spinning-frame/)、Historic England，[Cromford Mill](https://historicengland.org.uk/education/schools-resources/educational-images/cromford-mill-cromford-derbyshire-aa039338)、[official entry](https://historicengland.org.uk/listing/the-list/list-entry/1488614)。核对 1771 年水力棉纺厂与集中动力的组织条件；水轮和传动图解释关系，不冒充现场设备的尺寸、传动比与精确水道复原，不采用“第一座工厂”绝对断言。
+- UK National Archives，[1833 Factory Act](https://www.nationalarchives.gov.uk/education/resources/1833-factory-act/) 的索引摘要及[档案教育 PDF](https://cdn.nationalarchives.gov.uk/documents/education/factory-actdoc.pdf)，另参 [UK Parliament](https://www.parliament.uk/about/living-heritage/transformingsociety/livinglearning/19thcentury/overview/factoryact/)。核对儿童年龄、每日 9/12 小时限制、学校与检查员。网页正文在本次抓取返回 403，未声称成功阅读全文；公开档案摘要及 PDF 可核对条文。图限定英国多数纺织厂，不把年龄限制扩大为所有成人工人统一八小时，也不把丝织例外抹去。
+- National Gallery of Art，[Industrial Revolution](https://www.nga.gov/educational-resources/uncovering-america/industrial-revolution) 与前述市场/棉纺来源。核对英国机器加工、远程原棉、美国奴隶劳动及政策联系。棉布纹理是说明织造与染整的结构，不标为某件具体馆藏纹样；印度洋与欧洲消费者并列，未将亚洲产业缩成机器到来以前的空白。
+- UNESCO/ICOMOS，[Tomioka evaluation](https://whc.unesco.org/archive/2014/whc14-38com-inf8B1-en.pdf)、[nomination](https://whc.unesco.org/uploads/nominations/1449.pdf)。核对日本政府于 1872 年建设富冈制丝厂、法国技术人员/企业与地方养蚕的联系。与英国棉纺并列时明确这是缫丝，不混作三国同一产品的产量排名；印度 17—18 世纪棉布、英国 1771 年水力工厂、日本 1872 年缫丝是三个不同时间/部门的比较，未虚构同步工业起跑线。
+- UK National Archives，[Public health and epidemics](https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/public-health-epidemics-19th-20th-centuries)、UK Parliament 的 1842 年卫生报告材料。核对调查与 1848 年公共卫生法的制度回应。饮水/排污图表达应分离的设施，不声称 1848 年全英住户立即接通，也不把当时卫生理论当作已经掌握所有病原机制。
+- 铁路枢纽图不对应一条未经查证的实际线路，不编造速度、运价或人口增幅；通过实际的轨道/枢纽/旧路径关系，解释便利、征地、劳动与地方受益差异。
+
+### 15：战争与全球秩序
+
+- National Army Museum，[Chinese Labour Corps wheelbarrow](https://collection.nam.ac.uk/detail.php?acc=1994-11-18-1)、Imperial War Museums，[A Chinese Labour Contingent](https://film.iwmcollections.org.uk/record/1913)。核对西线使用的独轮车与 1917 年劳工影像；车图只保留中央轮与承载/把手的结构。中国劳工、殖民地士兵和妇女劳动并列但不混同身份，没有说中国因是殖民地而被征来，也不把劳工都当战斗兵。
+- UK National Archives，[The need for food control](https://www.nationalarchives.gov.uk/education/resources/home-front-1939-1945-part-two/the-need-for-food-control/) 中对 1918 年糖配给及其后其他食品的回顾。页面编入二战教学资源但此项历史日期属于一战，图明确标 1918 年；不把另附二战配给册复原为 1918 年的具体馆藏件，也不编份额/票号/个人姓名。
+- United States Holocaust Memorial Museum，[German Jews’ passports declared invalid](https://encyclopedia.ushmm.org/content/en/timeline-event/holocaust/1933-1938/reich-ministry-of-the-interior-invalidates-all-german-passports-held-by-jew)、[Passports issued to a German Jewish couple](https://encyclopedia.ushmm.org/content/en/photo/passports-issued-to-a-german-jewish-couple)。核对 1938 年 10 月政策及红色 J 标记。画面只重现文件被标记的关系，不仿造姓名、照片、证件号码或个人经历；行政识别与歧视/驱逐/系统性屠杀的联系明确限定纳粹针对犹太人的路径，未混称所有战区暴力机制相同。
+- Yale Avalon，[Treaty of Versailles, Article 156](https://avalon.law.yale.edu/imt/partiv.asp)。直接核对德国在山东的胶州、胶济铁路、矿山、电缆等相关权益转给日本。图不写成“整个山东主权从德国交给日本”；自决承诺与特权转交分别讨论，没有把所有和会参与者写成同等拥有决定权。
+- UNHCR，[Identity Documents for Refugees](https://www.unhcr.org/publications/identity-documents-refugees-0)、[Note on Travel Documents for Refugees](https://www.unhcr.org/excom/scip/3ae68cce14/note-travel-documents-refugees.html)。核对 1922 年最初为俄国难民设计、兼具身份和旅行用途的证明；最初是一张纸，不是现代护照册。身份文件不等于授予国籍、无条件入境或普遍工作权，地方手续另列。
+- United Nations，[History](https://www.un.org/about-us/history-of-the-un)、[Charter Chapter V](https://www.un.org/en/about-us/un-charter/chapter-5)、[Security Council voting system](https://main.un.org/securitycouncil/en/content/voting-system)。区分国际联盟 1920 年、联合国 1945 年；15 席及 9 票规则标“现行”，没有误写成 1945 年创设时即 15 席。非程序性事项与程序性事项分开，常任成员弃权不等于否决；不把一个表决步骤当作已实际执行。
+- 印度政府，[Independence Day](https://www.india.gov.in/explore-india/facts-of-india/independence-day/)、UN，[former Trust and Non-Self-Governing Territories](https://www.un.org/dppa/decolonization/en/history/former-trust-and-nsgts)、法国 Archives nationales d’outre-mer，[Algérie française](https://archives-nationales-outre-mer.culture.gouv.fr/faire-une-recherche/algerie-francaise) 及阿尔及利亚 [1962 年政府公报](https://www.joradp.dz/FTP/Jo-Francais/1962/F1962001.pdf)。核对 1947 印度、1957 加纳、1962 阿尔及利亚。独立路径以地方争取为中心，不把印度分治的暴力抹成无代价谈判，也不把联合国入会日期当独立日。
+- 美国国务院历史办公室，[The Suez Crisis, 1956](https://history.state.gov/milestones/1953-1960/suez)，UN，[Suez Crisis archival film](https://www.youtube.com/watch?v=cnkgrXHsxNQ)。核对 7 月 26 日运河公司国有化、10 月 29 日以色列进攻及随后英法行动、美国反对盟友军事干预与联合国停火/维和。页面不把危机画成美苏各自动操纵一边的简单棋盘，也未把冷战阵营写成始终一致行动。该国务院专题已停止维护，但日期事件可与档案交叉检查。
+- Bank of Ghana，[Evolution of Currency](https://www.bog.gov.gh/bank-notes-coins/evolution-of-currency-in-ghana/)、[About the Bank](https://www.bog.gov.gh/about-the-bank/)。核对 1958 年加纳镑、1965 年 7 月引入塞地；1957 年独立与货币更替分别列出。没有把 1965 年塞地和后来的新塞地/2007 年重定值混同，也不由发行货币推出已经经济独立。教育、基础设施、贸易/债务与分配讲的是新国家面对的资源问题，不杜撰某年的加纳预算或债务规模。
+
+海岸、城市与路线继续使用同一地理坐标系；区域裁切不等于古代/现代政治疆界。生产链、家户、供水与铁路图解释结构，不给没有来源支持的比例。年代明确的节点与跨地区的一般关系分开标示，不把所有事件压为一个同时发生的现场。

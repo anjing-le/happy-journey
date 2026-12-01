@@ -104,3 +104,32 @@ HISTORY_FROM=9 HISTORY_TO=12 JOURNEY_QA_OUTPUT=/tmp/golden-history-c/accepted no
 - 人工读图：四章十页联系图全部逐张审阅，另检查 860×720 的宋辽时间尺、骑兵/水草切面和完整桌面器物/地图页。时间尺区间与色带对齐，骑兵资源不只用词条；伊儿汗国的区域点由中亚方向调回伊朗区域。
 
 最终证据：`/tmp/golden-history-c/accepted/report.json`、逐页 PNG、`/tmp/golden-history-c/contact-ch09.png` 至 `contact-ch12.png`、`/tmp/golden-history-c/structure.json` 及两份构建日志。Chrome 结束后清理本任务 profile；截图和报告仅在 /tmp。几何巡检不声称历史图与考古原物一比一复原，相关判断范围留在来源记录中。
+
+## D 批：13—15 章（2026-12-01）
+
+独立工作区 `/Users/lvxianghe/project/anjing/.golden-batches/history`、分支 `golden/history-a`。干净工作区合并 `main` 后的本批基线为 `8eda683`。只迁移海洋贸易与殖民、工业社会变迁、战争与全球秩序；16—18 与最终 Ink/Plates 清理未动，其余已封板章节及共享 SDK/外壳/首页均未修改。
+
+三章各含 1 页可点击导读与 3 个小节 × 3 页，共 30 页；独立章节模块为 429/423/434 行，导出真实图版、自然提要和下一页预告。全部 lesson/scene ID 保留；全书仍为 18 章、183 页。前言至 15 章已迁移 153 页；16—18 保留既有 30 页，legacy 注册仅剩 Plates6。
+
+### 图型与事实收敛
+
+- 13：1492 年前农业/家畜并列实物；引种到收获、保存和餐桌；1520 年墨西哥天花与 1577 年形成的记述；甘蔗—压榨—熬煮的实际生产关系；两组大西洋强迫迁移廊道；海地与英国加勒比不同的争取自由节点；波托西水力矿业；太平洋东/西行不同风流航段；卖收成凑现金税的条件变化。
+- 14：家户纺车/织机与商人；1771 年克罗姆福德共同水力与传动；1833 年工厂法年龄/工时/检查要求；印度织造染整；原棉从美国南部接向英国；印度棉布、英国棉纺和日本 1872 年富冈缫丝的不同组合；厂旁拥挤住处；铁路枢纽与被绕过路径；饮水/排污及公共卫生建设。
+- 15：1917 年西线中国劳工与独轮车；1918 年英国糖配给；1938 年证件歧视标记与国家迫害机制；1919 年条约山东权益而非全省主权；1922 年南森单纸身份证明；集体规则与现行安理会非程序投票；不同独立道路；1956 年苏伊士危机中的地方目标与盟友分歧；加纳独立、1958 年加纳镑、1965 年塞地与后续经济社会资源问题。
+
+人工看图后补清美洲也有本地驯养动物；保留迫害证件 J 的历史红色标记；纠正马尼拉海域标题为“太平洋西岸”，避免“亚洲西岸”的地理用词错误；把水轮进水、驱动与出水接清，避免水道只在旁边经过。地图不加入现代国界，不将贸易联系涂作政治疆域；商品与强迫迁移分开叙述。每一项关键日期、器物用途、法律适用范围和来源访问限制记录在 `SOURCES.md`，不进入读者画布做施工/免责贴纸。
+
+### 验收与证据
+
+```sh
+BASE_PATH=/happy-journey/ npm run build && npm run build
+HISTORY_FROM=13 HISTORY_TO=15 JOURNEY_QA_OUTPUT=/tmp/golden-history-d/verified node src/workbench/history/qa.mjs
+```
+
+- 双路径 TypeScript、Vite 与 SSR 预渲染通过，无新增报错；既有大包体提示不计作构建错误。
+- 两视口 `1440×900`、`860×720`，所有选择/翻页后等待 320ms + 双帧：**60 页次、18 次导读精确目标跳转、6 组双向滚轮**，运行异常、重叠、安全区外溢、箭头穿字、字号小于 12、图文长句复读均为 0。
+- 截断检查包含 `.wb-tab__title`、`.wb-chapter__title`、`.wb-btn-next` 与内部 `.wb-btn-next span`，以及代码块横溢，均为 0。
+- 结构检查确认 18 章、183 页、153 黄金页，scene 缺失 0；本批 lead ≤34 字、points 2—4 项、takeaway 齐全、anchor 4—7 字，title 与 lead 不同。无裸 rect 卡片、Sheet、ink 导入、外链、禁用文案或伪动态页。
+- 人工逐张读完三章十页联系图，额外检查两视口的太平洋双岸路线、工厂法、独轮车与护照页。图文主题一致；路线绕过实际陆地，法律与权利没有从一项凭据过度外推。
+
+最终证据 `/tmp/golden-history-d/verified/report.json` 与 60 张逐页截图；联系图 `/tmp/golden-history-d/contact-ch13.png`、`contact-ch14.png`、`contact-ch15.png`；结构报告 `/tmp/golden-history-d/structure.json`；两份构建日志在同一 /tmp 目录。浏览器使用本任务独立 profile、port 0 与 file://，未启动预览服务，结束后清理 profile。
