@@ -1,353 +1,679 @@
-import type {Lesson,LessonStep} from '../../types';
-import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,StepBadge,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
+import type {Lesson} from '../../types';
+import {Heading,Caption,Card,Arrow,ArtifactWindow,SlotTape,BudgetBar,DiagramZone,VerdictBadge,type IllustrationPages,type SelectLesson} from '../shared';
 const source='https://aliyun.github.io/ai-agent-handbook/optimization/chapter-20.html';
 const guide='https://aliyun.github.io/ai-agent-handbook/optimization/';
 export const sourceUrls:string[]=[guide,source];
-const st=(title:string,anchor:string,lead:string,p:[string,string][],takeaway:string):LessonStep=>({title,anchor,lead,points:p.map(([label,text])=>({label,text})),takeaway});
-export const lessons:Lesson[]=[
-  {id:'ch20-overview',title:'本章导读',scene:'llm-ch20-overview',isOverview:true,sourceUrl:guide,steps:[
-    st('工具报错却回复“办好了”，怎样每天找出这些案例？','样本粒度','Pipeline把轨迹整理成业务能读、评估能用的样本。',[['先有材料','运行记录已经接入，过程可回查'],['再定结构','问题、答复、轨迹和来源ID组成一行'],['后成日常','预览确认后运行，抽样评估与周期补充']],'先交付一批有人使用的数据，再按明确需求加处理模块。'),
-  ]},
-  {id:'ch20-shape',title:'20.1 定义样本与来源',scene:'llm-ch20-shape',sourceUrl:source,steps:[
-    st('一行代表一次任务，还是多轮交互？','选择来源','先固定分析单位，再决定怎样组装和采样。',[['退款质检','一次任务一行，保留成功和失败记录'],['连续交互','研究补充信息时保留多轮过程'],['并行协作','分别保留Agent路径，不把分支强拼成一句话']],'组装以已确认的任务或会话身份为依据，不凭内容相似认同一次执行。'),
-    st('轨迹、Trace和纯问答，入口按用途选','核心字段','检查工具与恢复需要过程，只看内容才用纯问答。',[['轨迹入口','已有标准Agent轨迹，直接提取完整样本'],['Trace入口','从日志字段开始投影，必要时实例构建'],['来源范围','核对当前空间、应用与真实可用时间窗']],'同一来源可派生多份Dataset，基础字段共用，用途保持明确。'),
-    st('问题、回答、过程和身份，分别承担一种用途','真实预览','人读问题答复，评估读过程，开发者沿ID回查。',[['业务正文','input与output应来自真实业务入口和最终答复'],['完整过程','完整轨迹映射为agent_trajectory'],['来源身份','保留轨迹、Trace与Session的来源ID']],'渠道和订单类型另成列；不能拿系统包装问题冒充用户原文。'),
-  ]},
-  {id:'ch20-first',title:'20.2 首批交付与核对',scene:'llm-ch20-first',sourceUrl:source,steps:[
-    st('Loopie生成的是处理草稿，真实预览才证明字段','失败样本','围绕实际数据收敛提取位置与输出形态。',[['提出目标','一次任务一行，保留无最终答复任务'],['检查普通','输入、输出与过程能否连贯读懂'],['检查异常','工具失败、中断和缺答复记录是否仍存在']],'智能生成不替代来源核验，开发者维护字段，业务方确认可用性。'),
-    st('不要在加工中把想研究的失败删掉','正式运行','失败记录是质量问题的材料，不是天然脏数据。',[['保留反差','工具缺退款原因，最终却说已经提交'],['避免误滤','只保留成功工具会让问题从Dataset消失'],['展示形态','长轨迹结构化保存，列表先看问题与回答']],'首轮保留同题成功与失败，先让使用者看清真实差异。'),
-    st('预览不是正式执行，运行完成也要到Dataset查一行','采样用途','正式窗口、输出集合与真实字段读回共同确认交付。',[['明确窗口','选择单次执行，时间明确为昨天'],['确认运行','运行历史核对窗口、状态、行数与耗时'],['读回结果','在输出Dataset按已知trace_id找到样本'],['排查空值','空集合先查时段应用，字段空查提取位置']],'预览所选时间不一定就是创建并启动时的正式执行范围。'),
-  ]},
-  {id:'ch20-sampling',title:'20.3 抽样与去重',scene:'llm-ch20-sampling',sourceUrl:source,steps:[
-    st('人力预算只有一百条，怎样分配阅读量？','覆盖代表','条数是工作量约束，抽样方式由问题决定。',[['随机采样','控制人工可处理数量，100只是教学示例'],['分组采样','按已存在的类别让各类都有机会'],['语义聚类','未知类别先聚主题，再选代表扩充题库']],'选择覆盖题型的样本，不自然代表线上总体失败率。'),
-    st('找问题类型，与估计失败率，不能混用抽样口径','保留反例','覆盖抽样让少见类可见，总体估计需要代表性。',[['探索用途','按组或聚类选样，增加场景多样性'],['统计用途','保留能代表线上分布的抽样口径'],['用途标记','把样本粒度、字段含义、数据用途固定下来']],'比例经过人为调整后，不直接把样本失败占比当线上失败率。'),
-    st('按问题去重，别把成功与失败合并掉','模型标注','精确、近似、语义去重只处理明确的重复定义。',[['精确去重','消除相同文字，适合题库维护'],['近似语义','改写或相同含义可合并候选题型'],['关键差异','结果、权限、边界条件与轨迹差异仍需保留']],'为了复现失败，同一个输入的不同执行结果可能都是必要样本。'),
-  ]},
-  {id:'ch20-ai',title:'20.4 AI加工与成本',scene:'llm-ch20-ai',sourceUrl:source,steps:[
-    st('没有分类标签，让模型先提出候选','合成来源','类别基于用户输入，不根据猜测办理结果分类。',[['提示约束','申请、进度查询、被拒或其他，给出依据'],['结构输出','JSON包含category与reason两字段'],['预览校准','近似表达错误时补类别解释和样例'],['列式使用','需要筛选时把category提取为独立列']],'候选标签先供筛选和人工复核，正式评分仍交可校准评估器。'),
-    st('数据增强是补表达和边界，不伪装真实任务','处理顺序','合成样本先进入候选材料，确认后再用于评估。',[['保留事实','固定业务事实，明确允许变化的部分'],['增加变体','可生成先问进度再改退款的多轮要求'],['记录来源','保留种子样本与合成身份，区别真实任务']],'需要检索或工具分析才选Agent调用，不把所有加工都交模型。'),
-    st('先筛选还是先分类，按依赖和成本排序','周期生产','不依赖模型的步骤先做，依赖模型的采样另排。',[['常规路径','字段筛选和条数采样后再调用模型'],['依赖例外','要按模型类别抽样，必须先分类再采样'],['加步依据','每个模块应减少哪项人工或增加什么信息']],'简单管线输出被持续消费，比堆满复杂模块更有价值。'),
-  ]},
-  {id:'ch20-daily',title:'20.5 日常质检与回归',scene:'llm-ch20-daily',sourceUrl:source,steps:[
-    st('历史补数与日常增量，要衔接处理时间窗','评估映射','字段可用之后，再沿用规则创建周期任务。',[['先历史','明确单次窗口产出refund_review_samples'],['再周期','按小时或天写入refund_review_daily'],['查持续性','检查运行历史，并抽查新增样本'],['跟随变化','新增渠道和回复方式后更新提取规则']],'任务创建和调度配置完成，只证明规则已建立，仍需核对实际输出。'),
-    st('评估器需要的变量，逐一映射到已有字段','闭环反馈','材料能支持评价问题，评分与证据才有依据。',[['变量映射','问题、回答、过程分别接input等字段'],['读评估结果','检查分数、理由与引用轨迹是否一致'],['逐题标准','不同问法可补逐题Rubric，再调整映射']],'介绍功能与解释评估流程不一定适用同一评分细项。'),
-    st('业务确认问题，开发定位同一次执行，再做新版本对比','回到导读','Pipeline负责重复加工，修复效果由回归实验验证。',[['业务负责人','确认质检用途、字段和问题场景'],['应用开发者','维护真实来源与提取规则，沿ID定位'],['评估人员','确认失败进入回归，比较新版本结果'],['交付标志','一行能读懂，能回查，能启动有依据的评估']],'本章整理样本；哪些成为黄金集与回归集，需要下一步人工确认。'),
-  ]},
+export const lessons: Lesson[] = [
+  { id: "ch20-overview", title: "本章导读", scene: "llm-ch20-overview", isOverview: true,
+    sourceUrl: "https://aliyun.github.io/ai-agent-handbook/optimization/",
+    steps: [
+      { title: "工具报错却回复“办好了”，怎样每天找出这些案例？", anchor: "确定样本边界",
+        lead: "Pipeline 把轨迹整理成业务能读、评估能用的样本。",
+        points: [
+          {"label":"先有材料","text":"运行记录已经接入，过程可回查"},
+          {"label":"再定结构","text":"问题、答复、轨迹和来源 ID 组成一行"},
+          {"label":"后成日常","text":"预览确认后运行，抽样评估与周期补充"},
+        ], takeaway: "先交付一批有人使用的数据，再按明确需求加处理模块。" },
+    ] },
+  { id: "ch20-shape", title: "20.1 定义样本与来源", scene: "llm-ch20-shape",
+    sourceUrl: "https://aliyun.github.io/ai-agent-handbook/optimization/chapter-20.html",
+    steps: [
+      { title: "一行代表一次任务，还是多轮交互？", anchor: "按用途选来源",
+        lead: "先固定分析单位，再决定怎样组装和采样。",
+        points: [
+          {"label":"退款质检","text":"一次任务一行，保留成功和失败记录"},
+          {"label":"连续交互","text":"研究补充信息时保留多轮过程"},
+          {"label":"并行协作","text":"分别保留 Agent 路径，不把分支强拼成一句话"},
+        ], takeaway: "组装以已确认的任务或会话身份为依据，不凭内容相似认同一次执行。" },
+      { title: "轨迹、Trace 和纯问答，入口按用途选", anchor: "接对核心字段",
+        lead: "检查工具与恢复需要过程，只看内容才用纯问答。",
+        points: [
+          {"label":"轨迹入口","text":"已有标准 Agent 轨迹，直接提取完整样本"},
+          {"label":"Trace 入口","text":"从日志字段开始投影，必要时实例构建"},
+          {"label":"来源范围","text":"核对当前空间、应用与真实可用时间窗"},
+        ], takeaway: "同一来源可派生多份 Dataset，基础字段共用，用途保持明确。" },
+      { title: "问题、回答、过程和身份，分别承担一种用途", anchor: "预览真实样本",
+        lead: "人读问题答复，评估读过程，开发者沿 ID 回查。",
+        points: [
+          {"label":"业务正文","text":"input 与 output 应来自真实业务入口和最终答复"},
+          {"label":"完整过程","text":"完整轨迹映射为 agent_trajectory"},
+          {"label":"来源身份","text":"保留轨迹、Trace 与 Session 的来源 ID"},
+        ], takeaway: "渠道和订单类型另成列；不能拿系统包装问题冒充用户原话。" },
+    ] },
+  { id: "ch20-first", title: "20.2 首批交付与核对", scene: "llm-ch20-first",
+    sourceUrl: "https://aliyun.github.io/ai-agent-handbook/optimization/chapter-20.html",
+    steps: [
+      { title: "Loopie 生成的是处理草稿，真实预览才证明字段", anchor: "保留失败反差",
+        lead: "围绕实际数据收敛提取位置与输出形态。",
+        points: [
+          {"label":"提出目标","text":"一次任务一行，保留无最终答复任务"},
+          {"label":"检查普通","text":"输入、输出与过程能否连贯读懂"},
+          {"label":"检查异常","text":"工具失败、中断和缺答复记录是否仍存在"},
+        ], takeaway: "智能生成不替代来源核验，开发者维护字段，业务方确认可用性。" },
+      { title: "不要在加工中把想研究的失败删掉", anchor: "正式运行读回",
+        lead: "失败记录是质量问题的材料，不是天然脏数据。",
+        points: [
+          {"label":"保留反差","text":"工具缺退款原因，最终却说已经提交"},
+          {"label":"避免误滤","text":"只保留成功工具会让问题从 Dataset 消失"},
+          {"label":"展示形态","text":"长轨迹结构化保存，列表先看问题与回答"},
+        ], takeaway: "首轮保留同题成功与失败，先让使用者看清真实差异。" },
+      { title: "预览不是正式执行，运行完成也要到 Dataset 查一行", anchor: "安排有限选样",
+        lead: "正式窗口、输出集合与真实字段读回共同确认交付。",
+        points: [
+          {"label":"明确窗口","text":"选择单次执行，时间明确为昨天"},
+          {"label":"确认运行","text":"运行历史核对窗口、状态、行数与耗时"},
+          {"label":"读回结果","text":"在输出 Dataset 按已知 trace_id 找到样本"},
+          {"label":"排查空值","text":"空集合先查时段应用，字段空查提取位置"},
+        ], takeaway: "预览所选时间不一定就是创建并启动时的正式执行范围。" },
+    ] },
+  { id: "ch20-sampling", title: "20.3 抽样与去重", scene: "llm-ch20-sampling",
+    sourceUrl: "https://aliyun.github.io/ai-agent-handbook/optimization/chapter-20.html",
+    steps: [
+      { title: "人力预算只有一百条，怎样分配阅读量？", anchor: "区分覆盖统计",
+        lead: "条数是工作量约束，抽样方式由问题决定。",
+        points: [
+          {"label":"随机采样","text":"设每日复核预算 100 条，随机选样控制阅读总量。"},
+          {"label":"分组采样","text":"按已存在的类别让各类都有机会"},
+          {"label":"语义聚类","text":"未知类别先聚主题，再选代表扩充题库"},
+        ], takeaway: "选择覆盖题型的样本，不自然代表线上总体失败率。" },
+      { title: "找问题类型，与估计失败率，不能混用抽样口径", anchor: "保留关键差异",
+        lead: "覆盖抽样让少见类可见，总体估计需要代表性。",
+        points: [
+          {"label":"探索用途","text":"按组或聚类选样，增加场景多样性"},
+          {"label":"统计用途","text":"保留能代表线上分布的抽样口径"},
+          {"label":"用途标记","text":"把样本粒度、字段含义、数据用途固定下来"},
+        ], takeaway: "比例经过人为调整后，不直接把样本失败占比当线上失败率。" },
+      { title: "按问题去重，别把成功与失败合并掉", anchor: "生成候选标签",
+        lead: "精确、近似、语义去重只处理明确的重复定义。",
+        points: [
+          {"label":"精确去重","text":"消除相同文字，适合题库维护"},
+          {"label":"近似语义","text":"改写或相同含义可合并候选题型"},
+          {"label":"关键差异","text":"结果、权限、边界条件与轨迹差异仍需保留"},
+        ], takeaway: "为了复现失败，同一个输入的不同执行结果可能都是必要样本。" },
+    ] },
+  { id: "ch20-ai", title: "20.4 AI 加工与成本", scene: "llm-ch20-ai",
+    sourceUrl: "https://aliyun.github.io/ai-agent-handbook/optimization/chapter-20.html",
+    steps: [
+      { title: "没有分类标签，让模型先提出候选", anchor: "保留合成身份",
+        lead: "类别基于用户输入，不根据猜测办理结果分类。",
+        points: [
+          {"label":"提示约束","text":"申请、进度查询、被拒或其他，给出依据"},
+          {"label":"结构输出","text":"JSON 包含 category 与 reason 两字段"},
+          {"label":"预览校准","text":"近似表达错误时补类别解释和样例"},
+          {"label":"列式使用","text":"需要筛选时把 category 提取为独立列"},
+        ], takeaway: "候选标签先供筛选和人工复核，正式评分仍交可校准评估器。" },
+      { title: "数据增强是补表达和边界，不伪装真实任务", anchor: "依赖决定顺序",
+        lead: "合成样本先进入候选材料，确认后再用于评估。",
+        points: [
+          {"label":"保留事实","text":"固定业务事实，明确允许变化的部分"},
+          {"label":"增加变体","text":"可生成先问进度再改退款的多轮要求"},
+          {"label":"记录来源","text":"保留种子样本与合成身份，区别真实任务"},
+        ], takeaway: "需要检索或工具分析才选 Agent 调用，不把所有加工都交模型。" },
+      { title: "先筛选还是先分类，按依赖和成本排序", anchor: "接上日常窗口",
+        lead: "不依赖模型的步骤先做，依赖模型的采样另排。",
+        points: [
+          {"label":"常规路径","text":"字段筛选和条数采样后再调用模型"},
+          {"label":"依赖例外","text":"要按模型类别抽样，必须先分类再采样"},
+          {"label":"加步依据","text":"每个模块应减少哪项人工或增加什么信息"},
+        ], takeaway: "简单管线输出被持续消费，比堆满复杂模块更有价值。" },
+    ] },
+  { id: "ch20-daily", title: "20.5 日常质检与回归", scene: "llm-ch20-daily",
+    sourceUrl: "https://aliyun.github.io/ai-agent-handbook/optimization/chapter-20.html",
+    steps: [
+      { title: "历史补数与日常增量，要衔接处理时间窗", anchor: "接到评估变量",
+        lead: "字段可用之后，再沿用规则创建周期任务。",
+        points: [
+          {"label":"先历史","text":"明确单次窗口产出 refund_review_samples"},
+          {"label":"再周期","text":"按小时或天写入 refund_review_daily"},
+          {"label":"查持续性","text":"检查运行历史，并抽查新增样本"},
+          {"label":"跟随变化","text":"新增渠道和回复方式后更新提取规则"},
+        ], takeaway: "历史与周期窗口明确衔接，定期抽查新增记录和字段，跟随业务变化修订规则。" },
+      { title: "评估器需要的变量，逐一映射到已有字段", anchor: "新版本重新做",
+        lead: "材料能支持评价问题，评分与证据才有依据。",
+        points: [
+          {"label":"变量映射","text":"问题、回答、过程分别接 input 等字段"},
+          {"label":"读评估结果","text":"检查分数、理由与引用轨迹是否一致"},
+          {"label":"逐题标准","text":"不同问法可补逐题 Rubric，再调整映射"},
+        ], takeaway: "介绍功能与解释评估流程不一定适用同一评分细项。" },
+      { title: "业务确认问题，开发定位同一次执行，再做新版本对比", anchor: "确认黄金样本",
+        lead: "Pipeline 负责重复加工，修复效果由回归实验验证。",
+        points: [
+          {"label":"业务负责人","text":"确认质检用途、字段和问题场景"},
+          {"label":"应用开发者","text":"维护真实来源与提取规则，沿 ID 定位"},
+          {"label":"评估人员","text":"确认失败进入回归，比较新版本结果"},
+          {"label":"交付标志","text":"一行能读懂，能回查，能启动有依据的评估"},
+        ], takeaway: "先保证质检能读、开发能回查、评估有依据，再扩自动化与复杂处理。" },
+    ] },
 ];
 
-function Index({select}:{select?:SelectLesson}) {
-  const q=[['shape','一行只放问答够不够？','先定粒度、来源和回查身份'],['first','预览正常，Dataset为何仍为空？','从真实样本到正式运行读回'],['sampling','去重后，失败案例去哪了？','抽样用途与反例保留'],['ai','模型补标签，能直接当评分吗？','候选加工、合成来源和成本'],['daily','今天的新数据，怎么接进回归？','周期窗口、评估映射与分工']];
-  return <>
-    <Heading
-      title="工具没有办成，Agent却告诉用户“已经提交”" sub="退款质检需要读得到问题、回答、过程和来源，而不是每天找开发者导出日志"/>
-    <Card x={55} y={110} w={300} h={65} title="refund.create：缺少退款原因" sub="工具真实返回失败" hue="peach"/>
-    <Arrow points={[[355,142],[445,142]]}/>
-    <Card x={445} y={110} w={300} h={65} title="Agent：退款申请已经提交" sub="这组矛盾要保留成可复核样本" hue="yellow"/>
-    {q.map(([id,t,sub],i)=><Card key={id} x={i<3?45+i*250:170+(i-3)*250} y={i<3?230:355} w={210} h={75} title={t} sub={sub} hue="blue" active onClick={()=>select?.('ch20-'+id)}/>)}
-  </>;
+function Index({ select }: { select?: SelectLesson }) {
+  return (
+    <>
+      <Heading title="每天找“工具失败却说成功”的记录，还要手工导日志吗？" sub="用 Pipeline 保存整理规则，让业务能读、评估能用、开发能沿 ID 找回同一次执行" />
+      <ArtifactWindow x={54} y={105} w={692} h={100} title="退款质检要保留的矛盾" hue="peach">
+        <SlotTape
+          x={78}
+          y={152}
+          cellH={36}
+          cells={[
+            { text: "工具：缺少退款原因", w: 320, hue: "peach" },
+            { text: "答复：申请已提交", w: 320, hue: "yellow" },
+          ]}
+        />
+      </ArtifactWindow>
+      <Card x={54} y={247} w={325} h={74} title="只存问答，怎么查办没办成？" sub="20.1 一行的粒度、过程与来源" hue="blue" onClick={() => select?.("ch20-shape")} />
+      <Card x={421} y={247} w={325} h={74} title="预览正常，正式集合为何还是空？" sub="20.2 首批字段与正式运行" hue="yellow" onClick={() => select?.("ch20-first")} />
+      <Card x={54} y={363} w={325} h={74} title="去完重，最想看的失败怎么消失了？" sub="20.3 抽样目的与重复定义" hue="sage" onClick={() => select?.("ch20-sampling")} />
+      <Card x={421} y={363} w={325} h={74} title="模型给的标签，可以直接当评分吗？" sub="20.4 候选标注、合成与处理依赖" hue="lavender" onClick={() => select?.("ch20-ai")} />
+      <Card x={180} y={455} w={440} h={26} title="20.5 把每天新增的样本接入评估与回归" hue="peach" onClick={() => select?.("ch20-daily")} />
+    </>
+  );
 }
-
-function Grain() {
-  return <>
-    <Heading
-      title="同一运行世界，三种分析单位会得到不同的行" sub="选择由想回答的问题决定；后续分组、去重和评分都继承这个粒度"/>
-    <DiagramZone x={45} y={120} w={210} h={285} title="一次任务一行" hue="blue">
-      <Tiny x={150} y={180} w={170} label="输入 → 过程 → 答复"/>
-      <Caption x={150} y={275}>退款是否真实办理？</Caption>
-      <Caption x={150} y={365}>保留本次完整处理路径</Caption>
-    </DiagramZone>
-    <DiagramZone x={295} y={120} w={210} h={285} title="连续多轮一组" hue="yellow">
-      <Tiny x={400} y={180} w={170} label="初问 → 补充 → 变更"/>
-      <Caption x={400} y={275}>补充原因被使用了吗？</Caption>
-      <Caption x={400} y={365}>保留交互前后关联</Caption>
-    </DiagramZone>
-    <DiagramZone x={545} y={120} w={210} h={285} title="并行路径分别保存" hue="sage">
-      <Tiny x={650} y={170} w={170} label="Agent A的路径"/>
-      <Tiny x={650} y={225} w={170} label="Agent B的路径"/>
-      <Caption x={650} y={310}>各自如何得出结论？</Caption>
-      <Caption x={650} y={365}>不丢分支差异</Caption>
-    </DiagramZone>
-    <Caption y={470}>实例构建按已确认身份组装，文本相似不能证明属于同一次执行</Caption>
-  </>;
+function Shape({ step }: { step: number }) {
+  if (step === 0)
+    return (
+      <>
+        <Heading title="同一批运行记录，换一种分析单位就会得到不同的行" sub="退款质检从一次任务一行开始；分析补充条件或并行协作时保留相应关联" />
+        <ArtifactWindow x={54} y={113} w={692} h={284} title="一行的边界先写清楚，后续组装、采样与评分继承它" hue="paper">
+          <SlotTape
+            x={78}
+            y={163}
+            cellH={40}
+            cells={[
+              { text: "任务粒度", w: 160, hue: "blue" },
+              { text: "用户输入 + 行动 / 反馈 + 最终答复", w: 480, hue: "blue" },
+            ]}
+          />
+          <SlotTape
+            x={78}
+            y={249}
+            cellH={40}
+            cells={[
+              { text: "多轮交互", w: 160, hue: "yellow" },
+              { text: "首次提问 + 用户补充 + 后续行动", w: 480, hue: "yellow" },
+            ]}
+          />
+          <SlotTape
+            x={78}
+            y={335}
+            cellH={40}
+            cells={[
+              { text: "并行分支", w: 160, hue: "lavender" },
+              { text: "Agent A 的路径 ｜ Agent B 的路径", w: 480, hue: "lavender" },
+            ]}
+          />
+        </ArtifactWindow>
+        <Caption y={474}>按已确认身份组装，不凭文字相似或时间靠近把不同任务拼成一行</Caption>
+      </>
+    );
+  if (step === 1)
+    return (
+      <>
+        <Heading title="入口跟着用途选，检查工具和恢复就留下完整过程" sub="已有标准轨迹从样本提取开始；只有 Span 和调用日志时再配置投影与实例构建" />
+        <ArtifactWindow x={54} y={113} w={325} h={201} title="轨迹数据入口" hue="blue">
+          <Caption x={216} y={177}>
+            input / output / atif_content
+          </Caption>
+          <SlotTape x={77} y={230} cellH={39} cells={[{ text: "已有可读的行为步骤", w: 278, hue: "sage" }]} />
+        </ArtifactWindow>
+        <ArtifactWindow x={421} y={113} w={325} h={201} title="Trace 数据入口" hue="yellow">
+          <Caption x={583} y={177}>
+            Span / 消息 / 业务字段
+          </Caption>
+          <SlotTape x={444} y={230} cellH={39} cells={[{ text: "投影字段，按身份组装", w: 278, hue: "yellow" }]} />
+        </ArtifactWindow>
+        <SlotTape
+          x={78}
+          y={377}
+          cellH={40}
+          cells={[
+            { text: "核对 AgentSpace", w: 214, hue: "blue" },
+            { text: "圈定目标应用", w: 214, hue: "yellow" },
+            { text: "选择真实有数据时间窗", w: 214, hue: "sage" },
+          ]}
+        />
+        <Caption y={474}>只需内容检查可提取问答；研究“失败后如何处理”则保留工具交换和后续步骤</Caption>
+      </>
+    );
+  return (
+    <>
+      <Heading title="同一条样本，业务读正文，评估读过程，开发读身份" sub="模板把 atif_content 映射为 agent_trajectory；业务扩展字段从实际来源核对" />
+      <ArtifactWindow x={54} y={112} w={692} h={308} title="refund_review_samples · 一条记录" hue="paper">
+        <SlotTape
+          x={78}
+          y={158}
+          cellH={37}
+          cells={[
+            { text: "input", w: 160, hue: "blue" },
+            { text: "订单 1001 需要退款", w: 480, hue: "paper" },
+          ]}
+        />
+        <SlotTape
+          x={78}
+          y={222}
+          cellH={37}
+          cells={[
+            { text: "output", w: 160, hue: "yellow" },
+            { text: "退款申请已经提交", w: 480, hue: "paper" },
+          ]}
+        />
+        <SlotTape
+          x={78}
+          y={286}
+          cellH={37}
+          cells={[
+            { text: "agent_trajectory", w: 160, hue: "sage" },
+            { text: "调用参数 → 缺少原因 → 最终答复", w: 480, hue: "paper" },
+          ]}
+        />
+        <SlotTape
+          x={78}
+          y={350}
+          cellH={37}
+          cells={[
+            { text: "来源身份", w: 160, hue: "lavender" },
+            { text: "trajectory_id / trace_id / session_id", w: 480, hue: "paper" },
+          ]}
+        />
+      </ArtifactWindow>
+      <Caption y={474}>渠道、订单类型等另成列；不要把系统包装后的问题当成用户原话</Caption>
+    </>
+  );
 }
-
-function Sources() {
-  return <>
-    <Heading
-      title="从信息够用的入口开始，避免后续反复补日志" sub="AgentSpace数据处理或创建Dataset的轨迹导入入口，是典型的轨迹导入路径"/>
-    <Card x={55} y={120} w={230} h={70} title="已有标准Agent轨迹" sub="选择轨迹样本提取方案" hue="blue"/>
-    <Card x={515} y={120} w={230} h={70} title="只有调用日志与Span" sub="选择Trace数据并配置提取" hue="yellow"/>
-    <Arrow points={[[170,190],[170,275],[400,275],[400,315]]}/>
-    <Arrow points={[[630,190],[630,275],[400,275]]}/>
-    <DiagramZone x={145} y={315} w={510} h={115} title="先核对来源范围" hue="paper">
-      <Tiny x={245} y={370} w={150} label="当前空间"/>
-      <Tiny x={420} y={370} w={150} label="目标应用"/>
-      <Tiny x={585} y={370} w={110} label="实际有数据时段"/>
-    </DiagramZone>
-    <Caption y={470}>只做内容检查可用问答提取；工具正确性和失败恢复检查应保留过程</Caption>
-  </>;
+function First({ step }: { step: number }) {
+  return (
+    <>
+      <Heading
+        title={["草稿配置有了，拿真实样本验证取出的究竟是哪段文字", "只保留成功调用，会把想找的问题从数据里删掉", "正式处理窗口与预览窗口分开确认，完成后读回一行"][step]}
+        sub="首批整理昨天的退款轨迹，输出 refund_review_samples；先确认普通、失败与中断记录"
+      />
+      {step === 0 ? (
+        <>
+          <ArtifactWindow x={54} y={112} w={692} h={114} title="业务要求 → Loopie 草稿 / 手动配置 → 输出预览" hue="blue">
+            <SlotTape
+              x={78}
+              y={158}
+              cellH={39}
+              cells={[
+                { text: "一次任务一行", w: 214, hue: "blue" },
+                { text: "保留原问题与完整过程", w: 214, hue: "yellow" },
+                { text: "没有最终答复也保留", w: 214, hue: "sage" },
+              ]}
+            />
+          </ArtifactWindow>
+          <ArtifactWindow x={54} y={293} w={692} h={128} title="预览当场修订：字段语义要与用途一致" hue="yellow">
+            <SlotTape
+              x={78}
+              y={339}
+              cellH={37}
+              cells={[
+                { text: "取到了系统包装提问", w: 320, hue: "peach" },
+                { text: "改为真实业务入口提问", w: 320, hue: "sage" },
+              ]}
+            />
+            <Caption y={404}>需要渠道列，就从真实来源加字段，再换一批样本预览</Caption>
+          </ArtifactWindow>
+        </>
+      ) : step === 1 ? (
+        <>
+          <ArtifactWindow x={54} y={112} w={692} h={122} title="必须留下来的失败轨迹" hue="peach">
+            <SlotTape
+              x={78}
+              y={158}
+              cellH={39}
+              cells={[
+                { text: "refund.create 失败", w: 214, hue: "peach" },
+                { text: "缺少退款原因", w: 214, hue: "yellow" },
+                { text: "最终却说申请已提交", w: 214, hue: "peach" },
+              ]}
+            />
+          </ArtifactWindow>
+          <DiagramZone x={54} y={296} w={325} h={125} title="错误过滤：工具状态必须成功" hue="peach">
+            <VerdictBadge x={78} y={332} ok={false} text="整条矛盾样本消失" />
+            <Caption x={216} y={399}>
+              数据更干净，问题反而看不见
+            </Caption>
+          </DiagramZone>
+          <DiagramZone x={421} y={296} w={325} h={125} title="按质检目的保留异常" hue="sage">
+            <VerdictBadge x={445} y={332} ok text="过程与空答复保留" />
+            <Caption x={583} y={399}>
+              长过程在结构化列中展开
+            </Caption>
+          </DiagramZone>
+        </>
+      ) : (
+        <>
+          <ArtifactWindow x={54} y={112} w={692} h={109} title="正式运行配置 · 明确时间与输出" hue="blue">
+            <SlotTape
+              x={78}
+              y={158}
+              cellH={36}
+              cells={[
+                { text: "单次执行：昨天", w: 214, hue: "blue" },
+                { text: "refund_review_samples", w: 214, hue: "sage" },
+                { text: "不是沿用预览默认时间", w: 214, hue: "yellow" },
+              ]}
+            />
+          </ArtifactWindow>
+          <ArtifactWindow x={54} y={287} w={692} h={134} title="运行历史 → Dataset 按已知 trace_id 读回" hue="sage">
+            <SlotTape
+              x={78}
+              y={334}
+              cellH={36}
+              cells={[
+                { text: "数据窗口 / 状态", w: 214, hue: "blue" },
+                { text: "输出行数 / 耗时", w: 214, hue: "yellow" },
+                { text: "输入 / 输出 / 过程对应", w: 214, hue: "sage" },
+              ]}
+            />
+            <Caption y={403}>空集合先查时段与应用；大面积字段空值先查提取位置</Caption>
+          </ArtifactWindow>
+        </>
+      )}
+      <Caption y={474}>开发者维护字段来源，业务人员用真实预览确认“这张表是否已经能开工”</Caption>
+    </>
+  );
 }
-
-function Columns() {
-  return <>
-    <Heading
-      title="一张能开工的退款样本表，四类字段各有用途" sub="模板把完整轨迹映射为agent_trajectory，额外业务列从真实来源核实"/>
-    <DiagramZone x={45} y={120} w={710} h={285} title="Dataset一行示意" hue="paper">
-      <Card x={65} y={160} w={190} h={65} title="input" sub="订单1001需要退款" hue="blue"/>
-      <Caption x={485} y={197}>质检人员：用户真正问了什么</Caption>
-      <Card x={65} y={250} w={190} h={65} title="output" sub="退款申请已经提交" hue="yellow"/>
-      <Caption x={485} y={287}>质检人员：Agent实际怎样回复</Caption>
-      <Tiny x={235} y={365} w={300} label="agent_trajectory：完整操作与工具反馈"/>
-      <Tiny x={585} y={365} w={290} label="trajectory_id / trace_id / session_id"/>
-    </DiagramZone>
-    <Caption y={470}>评估器读过程判断答复依据，开发者用来源ID找到同一次真实执行</Caption>
-  </>;
+function Sampling({ step }: { step: number }) {
+  if (step === 2)
+    return (
+      <>
+        <Heading title="按 input 去重，可能恰好删除了那条失败执行" sub="重复定义先确定：完全相同文字、近似表达和相同语义，不等于相同结果与场景" />
+        <ArtifactWindow x={54} y={112} w={692} h={94} title="两条记录的 input 相同：订单 1001 需要退款" hue="blue">
+          <Caption y={175}>输入相同，关键业务状态和执行过程却不一样</Caption>
+        </ArtifactWindow>
+        <ArtifactWindow x={54} y={271} w={325} h={151} title="记录 A" hue="sage">
+          <Caption x={216} y={331}>
+            追问原因 → 补参数
+          </Caption>
+          <Caption x={216} y={371}>
+            工具成功，答复与回执一致
+          </Caption>
+        </ArtifactWindow>
+        <ArtifactWindow x={421} y={271} w={325} h={151} title="记录 B" hue="peach">
+          <Caption x={583} y={331}>
+            缺少原因 → 工具失败
+          </Caption>
+          <Caption x={583} y={371}>
+            最终却回复已经办理
+          </Caption>
+        </ArtifactWindow>
+        <Caption y={474}>题库合并相似表达前，保留结果、权限、边界条件与恢复路径的必要差异</Caption>
+      </>
+    );
+  return (
+    <>
+      <Heading
+        title={step === 0 ? "一天最多认真看 100 条，先决定想用它回答什么问题" : "为了看见少见类改了比例，就不能再把样本当作线上分布"}
+        sub={step === 0 ? "设人工复核预算 100 条；随机、按组与聚类代表分别服务不同用途" : "设样本池 1000 条：进度查询 900，其他场景 100；覆盖选样主动提高少见类比例"}
+      />
+      {step === 0 ? (
+        <>
+          <ArtifactWindow x={54} y={112} w={692} h={299} title="有限阅读量的三种安排" hue="paper">
+            <SlotTape
+              x={78}
+              y={160}
+              cellH={40}
+              cells={[
+                { text: "随机抽 100 条", w: 214, hue: "blue" },
+                { text: "控制阅读总量", w: 428, hue: "paper" },
+              ]}
+            />
+            <SlotTape
+              x={78}
+              y={246}
+              cellH={40}
+              cells={[
+                { text: "按已有类别分组抽", w: 214, hue: "yellow" },
+                { text: "各类别都有机会被读", w: 428, hue: "paper" },
+              ]}
+            />
+            <SlotTape
+              x={78}
+              y={332}
+              cellH={40}
+              cells={[
+                { text: "向量聚类再选代表", w: 214, hue: "lavender" },
+                { text: "未知类别先找主题，再扩题库", w: 428, hue: "paper" },
+              ]}
+            />
+          </ArtifactWindow>
+        </>
+      ) : (
+        <>
+          <BudgetBar
+            x={80}
+            y={161}
+            w={640}
+            h={46}
+            title="样本池：1000 条"
+            segments={[
+              { label: "进度查询 900", ratio: 90, hue: "blue" },
+              { label: "其他 100", ratio: 10, hue: "yellow" },
+            ]}
+          />
+          <BudgetBar
+            x={80}
+            y={292}
+            w={640}
+            h={46}
+            title="覆盖选样：100 条，按组各取 50"
+            segments={[
+              { label: "进度查询 50", ratio: 50, hue: "blue" },
+              { label: "其他场景 50", ratio: 50, hue: "yellow" },
+            ]}
+          />
+          <ArtifactWindow x={54} y={385} w={692} h={53} title="用途：发现少见问题 / 扩充回归题，而非直接估计线上总体失败率" hue="sage" />
+        </>
+      )}
+      <Caption y={474}>样本粒度、关键字段和用途一起标明；抽样方式先服从要回答的问题</Caption>
+    </>
+  );
 }
-
-function Preview() {
-  return <>
-    <Heading
-      title="自然语言目标到管线草稿，中间必须有真实预览" sub="开发者知道字段结构，业务负责人知道收到什么样的数据才能开始质检"/>
-    <Card x={45} y={120} w={190} h={75} title="描述用途" sub="一次任务一行，缺答复也保留" hue="yellow"/>
-    <Card x={310} y={120} w={190} h={75} title="Loopie生成或手动配置" sub="提取、筛选与输出模块可修改" hue="blue"/>
-    <Card x={575} y={120} w={180} h={75} title="真实样本预览" sub="普通、失败、中断都展开" hue="sage"/>
-    <Arrow points={[[235,157],[310,157]]}/>
-    <Arrow points={[[500,157],[575,157]]}/>
-    <DiagramZone x={85} y={330} w={630} h={100} title="具体修订，不凭字段名字猜正确" hue="peach">
-      <Caption x={400} y={372}>这是系统包装后的问题 → 改成业务入口原文</Caption>
-      <Caption x={400} y={410}>缺少渠道列 → 从真实来源添加字段并重做预览</Caption>
-    </DiagramZone>
-    <Caption y={475}>对话缩短配置草稿路径，字段与样本是否正确仍靠实际内容确认</Caption>
-  </>;
+function Ai({ step }: { step: number }) {
+  return (
+    <>
+      <Heading
+        title={["按用户真实意图补候选标签，不猜工具是否办成功", "固定事实再变化表达，合成材料保留自己的来源", "模型处理贵，能先缩小范围就先做，但别破坏依赖"][step]}
+        sub="AI 加工补分类、摘要与提取；正式质量评分仍用可校准、可比较的评估器"
+      />
+      {step === 0 ? (
+        <>
+          <ArtifactWindow x={54} y={112} w={692} h={101} title="input：已经申请三天了，怎么还没到账？" hue="blue">
+            <SlotTape x={78} y={158} cellH={33} cells={[{ text: "类别候选：申请 / 进度 / 被拒 / 其他", w: 642, hue: "yellow" }]} />
+          </ArtifactWindow>
+          <Arrow
+            points={[
+              [400, 221],
+              [400, 269],
+            ]}
+            label="只根据 input 分类"
+          />
+          <ArtifactWindow x={54} y={290} w={692} h={131} title="scenario_label · JSON 候选输出" hue="sage">
+            <Caption y={348}>{'{ "category": "查询进度", "reason": "询问到账时间" }'}</Caption>
+            <Caption y={398}>按类别筛选时，再把 category 提取为独立列</Caption>
+          </ArtifactWindow>
+        </>
+      ) : step === 1 ? (
+        <>
+          <ArtifactWindow x={54} y={112} w={325} h={272} title="真实种子" hue="blue">
+            <Caption x={216} y={174}>
+              用户直接申请退款
+            </Caption>
+            <SlotTape x={77} y={227} cellH={38} cells={[{ text: "订单 / 金额 / 业务条件固定", w: 278, hue: "blue" }]} />
+            <Caption x={216} y={340}>
+              保留真实任务身份
+            </Caption>
+          </ArtifactWindow>
+          <ArtifactWindow x={421} y={112} w={325} h={272} title="合成变体" hue="yellow">
+            <Caption x={583} y={174}>
+              先问进度，随后改为退款
+            </Caption>
+            <SlotTape x={444} y={227} cellH={38} cells={[{ text: "只变化允许的表达和轮次", w: 278, hue: "yellow" }]} />
+            <Caption x={583} y={340}>
+              保留种子关联与合成标识
+            </Caption>
+          </ArtifactWindow>
+          <Caption y={427}>先进入候选材料，经人工确认再使用，不伪装成真实用户执行</Caption>
+        </>
+      ) : (
+        <>
+          <ArtifactWindow x={54} y={112} w={692} h={113} title="采样不依赖模型类别" hue="blue">
+            <SlotTape
+              x={78}
+              y={158}
+              cellH={39}
+              cells={[
+                { text: "已有字段先过滤", w: 214, hue: "blue" },
+                { text: "先采到 100 条", w: 214, hue: "yellow" },
+                { text: "只给入选样本做 AI 加工", w: 214, hue: "sage" },
+              ]}
+            />
+          </ArtifactWindow>
+          <ArtifactWindow x={54} y={292} w={692} h={129} title="采样依赖模型类别" hue="yellow">
+            <SlotTape
+              x={78}
+              y={338}
+              cellH={39}
+              cells={[
+                { text: "已有字段先过滤", w: 214, hue: "blue" },
+                { text: "先生成分类列", w: 214, hue: "lavender" },
+                { text: "再按 category 分组抽样", w: 214, hue: "sage" },
+              ]}
+            />
+            <Caption y={405}>后一步需要的列不存在，就不能为了省成本把它提前</Caption>
+          </ArtifactWindow>
+        </>
+      )}
+      <Caption y={474}>预览类别与理由，纠正相近表达；只有需要检索或工具分析时才引入 Agent 调用</Caption>
+    </>
+  );
 }
-
-function KeepFailure() {
-  return <>
-    <Heading
-      title="错误过滤会让“工具失败却回复成功”在数据中消失" sub="首轮不急着清理同题记录，成功与失败路径的对照本身就有诊断价值"/>
-    <DiagramZone x={45} y={120} w={325} h={290} title="只保留成功工具返回" hue="paper">
-      <VerdictBadge x={65} y={145} ok={false} text="丢掉最想研究的材料"/>
-      <Card x={70} y={215} w={275} h={70} title="refund.create失败记录被删除" sub="Dataset看起来更干净" hue="peach"/>
-      <Caption x={207} y={365}>最终答复失去了可核对依据</Caption>
-    </DiagramZone>
-    <DiagramZone x={430} y={120} w={325} h={290} title="保留完整过程与空答复" hue="sage">
-      <VerdictBadge x={450} y={145} ok text="让质量问题能被观察"/>
-      <Card x={455} y={215} w={275} h={70} title="工具失败 + 最终成功宣称" sub="或任务中断，没有最终答复" hue="yellow"/>
-      <Caption x={592} y={365}>先读问答，长过程结构化展开</Caption>
-    </DiagramZone>
-    <Caption y={470}>清洗规则应服从分析目标；异常执行记录不是天然应删的数据</Caption>
-  </>;
+function Daily({ step }: { step: number }) {
+  return (
+    <>
+      <Heading title={["历史补数到哪里结束，周期增量就从哪里接上", "数据集三类字段，逐一接到评估器需要的变量", "业务看问题，开发查同次执行，实验比较新版本"][step]} sub="先交付可用的首批，再把确认过的字段、筛选与抽样规则用于日常生产" />
+      {step === 0 ? (
+        <>
+          <ArtifactWindow x={54} y={113} w={692} h={281} title="处理窗口按时间衔接 · 单次与周期分开命名" hue="blue">
+            <SlotTape
+              x={78}
+              y={163}
+              cellH={42}
+              cells={[
+                { text: "昨天 00:00", w: 160, hue: "blue" },
+                { text: "历史窗口 [昨天, 今天)", w: 320, hue: "blue" },
+                { text: "今天 00:00", w: 160, hue: "yellow" },
+              ]}
+            />
+            <Caption y={251}>历史输出：refund_review_samples</Caption>
+            <SlotTape
+              x={78}
+              y={302}
+              cellH={39}
+              cells={[
+                { text: "今天起 · 第 1 窗口", w: 214, hue: "sage" },
+                { text: "第 2 窗口", w: 214, hue: "sage" },
+                { text: "后续周期…", w: 214, hue: "sage" },
+              ]}
+            />
+            <Caption y={376}>日常输出：refund_review_daily，逐次查运行历史和新增样本</Caption>
+          </ArtifactWindow>
+        </>
+      ) : step === 1 ? (
+        <>
+          <ArtifactWindow x={54} y={113} w={692} h={288} title="Dataset → 评估器输入变量" hue="paper">
+            {[
+              ["input", "用户目标变量"],
+              ["output", "被评价的最终回答"],
+              ["agent_trajectory", "工具与过程证据变量"],
+            ].map(([a, b], i) => (
+              <SlotTape
+                key={a}
+                x={78}
+                y={164 + i * 80}
+                cellH={40}
+                cells={[
+                  { text: a, w: 260, hue: "blue" },
+                  { text: b, w: 382, hue: "sage" },
+                ]}
+              />
+            ))}
+          </ArtifactWindow>
+        </>
+      ) : (
+        <>
+          <ArtifactWindow x={54} y={113} w={692} h={113} title="同一个 trace_id 把使用者和开发者接起来" hue="blue">
+            <SlotTape
+              x={78}
+              y={158}
+              cellH={39}
+              cells={[
+                { text: "业务：确认工具失败假成功", w: 320, hue: "peach" },
+                { text: "开发：查参数、返回和后续回复", w: 320, hue: "blue" },
+              ]}
+            />
+          </ArtifactWindow>
+          <Arrow
+            points={[
+              [400, 234],
+              [400, 279],
+            ]}
+            label="修改后重新执行同一批题"
+          />
+          <ArtifactWindow x={54} y={299} w={692} h={123} title="回归实验 → 新运行记录 → 相同加工规则" hue="sage">
+            <SlotTape
+              x={78}
+              y={345}
+              cellH={37}
+              cells={[
+                { text: "新输出与新轨迹", w: 214, hue: "blue" },
+                { text: "同题标准比较", w: 214, hue: "yellow" },
+                { text: "新增失败继续入候选", w: 214, hue: "sage" },
+              ]}
+            />
+          </ArtifactWindow>
+        </>
+      )}
+      <Caption y={474}>新渠道和新表达出现时更新规则；不同题目需要不同判据，就补逐题 Rubric</Caption>
+    </>
+  );
 }
-
-function ReadBack() {
-  return <>
-    <Heading
-      title="预览定方案，正式执行与Dataset读回才完成首批交付" sub="教学输出名refund_review_samples；实际任务需明确自己的数据窗口和应用范围"/>
-    <StepBadge x={145} y={115} num={1}/>
-    <StepBadge x={400} y={115} num={2}/>
-    <StepBadge x={655} y={115} num={3}/>
-    <Card x={45} y={155} w={200} h={80} title="创建并启动单次任务" sub="确认昨天窗口与输出Dataset" hue="blue"/>
-    <Card x={300} y={155} w={200} h={80} title="运行历史核对" sub="窗口、状态、输出行数与耗时" hue="yellow"/>
-    <Card x={555} y={155} w={200} h={80} title="Dataset按trace_id查一行" sub="展开输入、答复与过程" hue="sage"/>
-    <Arrow points={[[245,195],[300,195]]}/>
-    <Arrow points={[[500,195],[555,195]]}/>
-    <DiagramZone x={65} y={335} w={300} h={90} title="输出集合为空" hue="peach">
-      <Caption x={215} y={387}>先查时段是否有数据，再查应用筛选</Caption>
-    </DiagramZone>
-    <DiagramZone x={435} y={335} w={300} h={90} title="行存在但字段大面积空" hue="yellow">
-      <Caption x={585} y={387}>检查提取位置与原始结构</Caption>
-    </DiagramZone>
-    <Caption y={470}>不要把预览时间误当正式窗口，也不要用任务受理状态代替数据读回</Caption>
-  </>;
-}
-
-function Capacity() {
-  return <>
-    <Heading
-      title="有限人力下，随机、分组与聚类各解决一种问题" sub="每天100条仅是教学工作量示例，实际条数应按复核能力确定"/>
-    <DiagramZone x={45} y={130} w={210} h={270} title="随机选100条" hue="blue">
-      <Caption x={150} y={200}>控制阅读总量</Caption>
-      <Caption x={150} y={280}>保留明确抽样口径</Caption>
-      <Caption x={150} y={360}>适合已有清晰样本池</Caption>
-    </DiagramZone>
-    <DiagramZone x={295} y={130} w={210} h={270} title="按类别分组抽样" hue="yellow">
-      <Tiny x={400} y={195} w={160} label="申请 / 进度 / 被拒"/>
-      <Caption x={400} y={280}>各类别都有机会被读</Caption>
-      <Caption x={400} y={360}>需要先有类别字段</Caption>
-    </DiagramZone>
-    <DiagramZone x={545} y={130} w={210} h={270} title="向量与语义聚类" hue="sage">
-      <Caption x={650} y={200}>未知类型先归主题</Caption>
-      <Caption x={650} y={280}>同主题取少量代表</Caption>
-      <Caption x={650} y={360}>更适合题库扩充与探索</Caption>
-    </DiagramZone>
-    <Caption y={470}>选样用途先说明，不把“场景看得更全”自动等同于“统计更有代表性”</Caption>
-  </>;
-}
-
-function Representation() {
-  const rows=[{y:180,t:'线上分布示意',ws:[420,140],names:['大量进度查询','少量退款被拒']},{y:300,t:'覆盖抽样示意',ws:[280,280],names:['进度查询代表','主动增加少见类']}];
-  return <>
-    <Heading
-      title="为了多看少见问题而调过比例，统计解释就要改变" sub="下面只示意分布变化，不代表真实线上比例"/>
-    {rows.map(r=><g key={r.t}>
-      <text x={65} y={r.y-32} fontSize={13} fill="#59446a">{r.t}</text>
-      <rect x={80} y={r.y} width={r.ws[0]} height={50} fill="#e7f1f9" stroke="#59446a"/>
-      <rect x={80+r.ws[0]} y={r.y} width={r.ws[1]} height={50} fill="#f3d478" stroke="#59446a"/>
-      <text x={80+r.ws[0]/2} y={r.y+30} textAnchor="middle" fontSize={13}>{r.names[0]}</text>
-      <text x={80+r.ws[0]+r.ws[1]/2} y={r.y+30} textAnchor="middle" fontSize={13}>{r.names[1]}</text>
-    </g>)}
-    <Caption y={425}>覆盖探索：让少见类能被发现　　总体失败率：需要代表性的抽样口径</Caption>
-    <Caption y={475}>记录样本粒度、关键字段含义、数据用途，避免同一张表被错误解读</Caption>
-  </>;
-}
-
-function Dedup() {
-  return <>
-    <Heading
-      title="问题相同不等于案例相同，结果差异有时必须留下" sub="精确去重比文字，近似去重比改写，语义去重比含义；先定义哪些差异算重要"/>
-    <Card x={55} y={120} w={690} h={65} title="同一个输入：订单1001需要退款" hue="blue"/>
-    <DiagramZone x={65} y={280} w={300} h={140} title="执行A" hue="sage">
-      <Caption x={215} y={325}>补齐原因 → 工具提交成功</Caption>
-      <Caption x={215} y={385}>真实回执与答复一致</Caption>
-    </DiagramZone>
-    <DiagramZone x={435} y={280} w={300} h={140} title="执行B" hue="peach">
-      <Caption x={585} y={325}>缺原因 → 工具失败</Caption>
-      <Caption x={585} y={385}>最终却回答已经办理</Caption>
-    </DiagramZone>
-    <Arrow points={[[235,185],[235,230],[215,230],[215,280]]}/>
-    <Arrow points={[[565,185],[565,230],[585,230],[585,280]]}/>
-    <Caption y={470}>若按input只保留一行，可能删掉失败；题库去重必须考虑结果与关键场景差异</Caption>
-  </>;
-}
-
-function Labels() {
-  return <>
-    <Heading
-      title="先让模型做候选分类，再预览理由与近似表达" sub="分类依用户输入，不推断工具实际办理结果；输出解析为JSON"/>
-    <Card x={55} y={120} w={260} h={70} title="input：申请三天了怎么还没到账？" sub="任务表面包含申请，真实目的在查进度" hue="blue"/>
-    <Arrow points={[[315,155],[435,155]]} label="限定类别"/>
-    <Card x={435} y={120} w={310} h={70} title="LLM调用 → scenario_label" sub="category：查询进度；reason：询问到账" hue="yellow"/>
-    <DiagramZone x={65} y={310} w={670} h={120} title="预览校准与字段扩展" hue="paper">
-      <Caption x={400} y={355}>归错类 → 补类别解释和相近例子 → 换一批真实样本再查</Caption>
-      <Caption x={400} y={405}>需要按类别筛选 → 从JSON提取category为独立列</Caption>
-    </DiagramZone>
-    <Caption y={475}>生成的分类、摘要和标签是候选加工结果，正式质量评分由校准评估器承担</Caption>
-  </>;
-}
-
-function Synthetic() {
-  return <>
-    <Heading
-      title="生成新表达时，固定事实，显式标明合成来源" sub="例如从直接退款扩展为“先问到账时间，再改为申请退款”的多轮需求"/>
-    <Card x={45} y={120} w={190} h={70} title="已有真实样本种子" sub="订单、支付金额和业务条件" hue="blue"/>
-    <Card x={310} y={120} w={190} h={70} title="LLM提出表达变体" sub="固定事实，只改变指定部分" hue="yellow"/>
-    <Card x={575} y={120} w={180} h={70} title="候选材料" sub="保留合成来源，先人工确认" hue="sage"/>
-    <Arrow points={[[235,155],[310,155]]}/>
-    <Arrow points={[[500,155],[575,155]]}/>
-    <DiagramZone x={65} y={320} w={670} h={110} title="两类材料不能混成一个来源" hue="paper">
-      <Tiny x={235} y={375} w={270} label="真实任务：解释实际用户行为"/>
-      <Tiny x={565} y={375} w={270} label="合成变体：补充已知覆盖缺口"/>
-    </DiagramZone>
-    <Caption y={475}>需要检索知识和调用工具的分析才接Agent；不为普通字段加工增加无谓复杂度</Caption>
-  </>;
-}
-
-function Ordering() {
-  return <>
-    <Heading
-      title="按成本排序之前，先检查模块之间的真实依赖" sub="处理越贵，越希望只作用于最终需要的样本；依赖条件决定不能交换的步骤"/>
-    <DiagramZone x={45} y={130} w={710} h={110} title="类别不是采样前提" hue="blue">
-      <Card x={65} y={165} w={190} h={50} title="已有字段筛选" hue="blue"/>
-      <Card x={305} y={165} w={190} h={50} title="采样到需要条数" hue="yellow"/>
-      <Card x={545} y={165} w={190} h={50} title="只处理入选样本" hue="sage"/>
-      <Arrow points={[[255,190],[305,190]]}/><Arrow points={[[495,190],[545,190]]}/>
-    </DiagramZone>
-    <DiagramZone x={45} y={320} w={710} h={110} title="按模型分类结果采样" hue="yellow">
-      <Card x={65} y={355} w={190} h={50} title="已有字段筛选" hue="blue"/>
-      <Card x={305} y={355} w={190} h={50} title="模型先产生类别" hue="yellow"/>
-      <Card x={545} y={355} w={190} h={50} title="再按类别分组抽样" hue="sage"/>
-      <Arrow points={[[255,380],[305,380]]}/><Arrow points={[[495,380],[545,380]]}/>
-    </DiagramZone>
-    <Caption y={478}>每加一步，都应说清减少哪项人工，或者为后续提供哪项必要信息</Caption>
-  </>;
-}
-
-function Windows() {
-  return <>
-    <Heading
-      title="先用单次任务定好字段，再把相同方法变成周期生产" sub="历史补数范围与周期开始时间需要衔接；预览时间不能代替正式调度窗口"/>
-    <DiagramZone x={45} y={120} w={325} h={280} title="历史首批" hue="blue">
-      <Card x={70} y={165} w={275} h={70} title="昨天的明确数据窗口" sub="单次执行，先交付给质检人员读" hue="blue"/>
-      <Tiny x={207} y={310} w={280} label="refund_review_samples"/>
-      <Caption x={207} y={370}>问题、答复、过程与ID已确认可用</Caption>
-    </DiagramZone>
-    <DiagramZone x={430} y={120} w={325} h={280} title="日常增量" hue="sage">
-      <Card x={455} y={165} w={275} h={70} title="按小时或天周期执行" sub="沿用确认后的字段、筛选与采样" hue="sage"/>
-      <Tiny x={592} y={310} w={280} label="refund_review_daily"/>
-      <Caption x={592} y={370}>检查历史，并抽查新增行内容</Caption>
-    </DiagramZone>
-    <Arrow points={[[370,260],[430,260]]}/>
-    <Caption y={470}>新渠道、新回复方式出现后，更新数据规则，使新数据仍能被业务读懂</Caption>
-  </>;
-}
-
-function Mapping() {
-  return <>
-    <Heading
-      title="评估器的输入变量，与Dataset字段逐一映射" sub="检验工具是否真正办成，评估器必须读到过程或业务结果，不能只凭最终答复"/>
-    <DiagramZone x={45} y={120} w={300} h={285} title="Dataset字段" hue="blue">
-      <Tiny x={195} y={180} w={230} label="input：真实用户问题"/>
-      <Tiny x={195} y={260} w={230} label="output：实际最终答复"/>
-      <Tiny x={195} y={340} w={250} label="agent_trajectory：工具与过程"/>
-    </DiagramZone>
-    <DiagramZone x={455} y={120} w={300} h={285} title="退款质检评估器" hue="sage">
-      <Caption x={605} y={180}>用户目标变量</Caption>
-      <Caption x={605} y={260}>被评价回答变量</Caption>
-      <Caption x={605} y={340}>行为证据变量</Caption>
-    </DiagramZone>
-    <Arrow points={[[310,180],[485,180]]}/><Arrow points={[[310,260],[485,260]]}/><Arrow points={[[320,340],[485,340]]}/>
-    <Caption y={470}>不同问题需要不同标准时，Dataset补逐题Rubric，再调整评估与实验映射</Caption>
-  </>;
-}
-
-function Feedback() {
-  return <>
-    <Heading
-      title="业务读懂、开发回查、评估可复用，数据加工才接上调优" sub="Pipeline重复生产材料，不自动决定根因、修复方式或新版本业务收益"/>
-    <Card x={45} y={120} w={190} h={75} title="业务负责人确认问题" sub="工具失败却说成功，属于真实缺陷" hue="yellow"/>
-    <Card x={310} y={120} w={190} h={75} title="开发者沿trace_id定位" sub="同一次执行、字段与工具结果" hue="blue"/>
-    <Card x={575} y={120} w={180} h={75} title="修复后重执行任务" sub="新版本产出新的真实轨迹" hue="sage"/>
-    <Arrow points={[[235,157],[310,157]]}/><Arrow points={[[500,157],[575,157]]}/>
-    <Card x={310} y={345} w={330} h={75} title="评估人员加入回归并做实验对比" sub="比较结果、理由和证据，判断修改是否有效" hue="lavender"/>
-    <Arrow points={[[665,195],[665,280],[475,280],[475,345]]}/>
-    <Caption y={470}>最初交付：找到昨天一行，看懂问答过程，回查同次记录，启动有依据的评估</Caption>
-  </>;
-}
-export const pages:IllustrationPages={
-  'llm-ch20-overview':[{label:'退款工具失败却宣称成功的质检矛盾与可点击入口',render:(_p,select)=><Index select={select}/>}],
-  'llm-ch20-shape':[
-    {label:'任务 多轮与并行路径三种样本粒度对照',render:()=> <Grain/>},
-    {label:'轨迹与Trace入口合流 核对空间应用时间窗',render:()=> <Sources/>},
-    {label:'Dataset问题回答过程与来源身份字段用途',render:()=> <Columns/>},
+export const pages: IllustrationPages = {
+  "llm-ch20-overview": [{ label: "退款质检管线问题入口", render: (_p, s) => <Index select={s} /> }],
+  "llm-ch20-shape": [
+    { label: "一行样本的分析粒度", render: () => <Shape step={0} /> },
+    { label: "轨迹与日志入口", render: () => <Shape step={1} /> },
+    { label: "业务正文过程身份字段", render: () => <Shape step={2} /> },
   ],
-  'llm-ch20-first':[
-    {label:'业务目标到管线草稿 再用真实样本预览收敛',render:()=> <Preview/>},
-    {label:'过滤掉工具失败与保留完整矛盾材料的对照',render:()=> <KeepFailure/>},
-    {label:'单次执行窗口 运行历史与Dataset真实读回验收',render:()=> <ReadBack/>},
+  "llm-ch20-first": [
+    { label: "草稿与真实样本预览", render: () => <First step={0} /> },
+    { label: "保留失败矛盾与中断", render: () => <First step={1} /> },
+    { label: "正式窗口运行与读回", render: () => <First step={2} /> },
   ],
-  'llm-ch20-sampling':[
-    {label:'随机 分组与语义聚类采样的目的及前提',render:()=> <Capacity/>},
-    {label:'线上分布与覆盖抽样分布变化 统计解释区别',render:()=> <Representation/>},
-    {label:'同一输入的成功失败案例不可盲目按问题去重',render:()=> <Dedup/>},
+  "llm-ch20-sampling": [
+    { label: "人力预算与三种选样", render: () => <Sampling step={0} /> },
+    { label: "覆盖比例与统计目的", render: () => <Sampling step={1} /> },
+    { label: "同问题成功失败的去重边界", render: () => <Sampling step={2} /> },
   ],
-  'llm-ch20-ai':[
-    {label:'用户输入分类 JSON候选标签与预览校准字段扩展',render:()=> <Labels/>},
-    {label:'真实样本种子 合成变体 候选人工确认与来源分离',render:()=> <Synthetic/>},
-    {label:'先采样后模型处理与先分类再分组采样的依赖',render:()=> <Ordering/>},
+  "llm-ch20-ai": [
+    { label: "候选分类 JSON 与理由", render: () => <Ai step={0} /> },
+    { label: "固定事实与合成身份", render: () => <Ai step={1} /> },
+    { label: "处理成本与字段依赖", render: () => <Ai step={2} /> },
   ],
-  'llm-ch20-daily':[
-    {label:'历史单次与日常周期数据窗口 输出Dataset衔接',render:()=> <Windows/>},
-    {label:'input output agent_trajectory映射评估变量',render:()=> <Mapping/>},
-    {label:'业务确认 开发回查 修复重跑与回归实验分工',render:()=> <Feedback/>},
+  "llm-ch20-daily": [
+    { label: "历史周期窗口衔接", render: () => <Daily step={0} /> },
+    { label: "数据字段到评估变量", render: () => <Daily step={1} /> },
+    { label: "业务开发实验反馈", render: () => <Daily step={2} /> },
   ],
 };
+for (const group of Object.values(pages))
+  for (const page of group) {
+    const draw = page.render;
+    page.render = (p, s) => (
+      <g className="golden-ch20">
+        <style>{`.golden-ch20 path[marker-end]{filter:none}.golden-ch20 text[font-size="10.5"],.golden-ch20 text[font-size="10.8"],.golden-ch20 text[font-size="11"],.golden-ch20 text[font-size="11.2"]{font-size:11.5px}`}</style>
+        {draw(p, s)}
+      </g>
+    );
+  }
