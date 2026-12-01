@@ -1,200 +1,719 @@
-import type {Lesson} from '../../../types';
-import {Heading,Caption,Card,Arrow,Tiny,DiagramZone,VerdictBadge,type IllustrationPages} from '../../shared';
-const base='https://aliyun.github.io/ai-agent-handbook/cases/jev/';
-export const sourceUrls:string[]=[base+'hiroute.html',base+'hiroute-local-d3.html',base+'decision-model-evals.html',base+'agenticops-decision-models.html'];
-export const lessons:Lesson[]=[
-  {id:'ch29-jev-hiroute',title:'HiRoute阶段路由',scene:'llm-ch29-jev-hiroute',sourceUrl:sourceUrls[0],steps:[
-    {title:'当前做什么、有多难、上阶段怎样，分成独立问题',anchor:'阶段证据',lead:'分类找分支，程度选能力，历史评价触发接力。',points:[{label:'当前',text:'Choice区分类别，类内Score评估需要多强能力'},{label:'历史',text:'独立评上阶段目标与产出，新增要求不倒扣旧分'},{label:'采用',text:'一次请求多题，返回后由HiRoute按阈值选择模型组'}],takeaway:'同轮工具续接通常沿用模型以保缓存，新消息等决策点再判断。'},
-    {title:'“没做好”和“看不清”，不能都拿来触发低分保护',anchor:'实测范围',lead:'评分要绑定完整的目标阶段与当时标准，证据不足时弃用评分。',points:[{label:'定位',text:'stage、branch、turn和原目标标明评哪段工作'},{label:'证据',text:'目标记录完整与整体历史有缺口分别记录'},{label:'接力',text:'有效低分且问题仍相关时，简单工作也可升级主力'}],takeaway:'completed只表示一轮结束，粗粒度工具状态不等于测试或任务验收。'},
-    {title:'节约成本与无人执行演示，要分别保留任务和对照范围',anchor:'本地决策',lead:'公开实验支持具体路由组合，不承诺任意任务同样收益。',points:[{label:'实操',text:'先测连接，再发布绑定决策版本的计划，观察实际模型'},{label:'扩展',text:'自定义服务转换决策格式，阈值选组仍归HiRoute'},{label:'验证',text:'对照质量成本耗时，计入决策调用重试与最终执行'}],takeaway:'路由评价不是执行验收；报错、无阶段和不完整证据各走明确回退。'},
-  ]},
-  {id:'ch29-jev-local',title:'本地d3与云端接力',scene:'llm-ch29-jev-local',sourceUrl:sourceUrls[1],steps:[
-    {title:'路由也留在内网，避免为问“要不要上云”先把内容上云',anchor:'演示边界',lead:'本地决策与工作模型分开部署，困难轮次才调云端主力。',points:[{label:'拓扑',text:'HiRoute调用本地d3，常规Qwen本地，主力在云端'},{label:'边界',text:'一旦升级，发送的历史可包含此前本地内容'},{label:'成本',text:'决策模型常驻显存与工作模型分别占资源，不是免费判断'}],takeaway:'此处“本地”指内网 GPU 节点，不代表笔记本可部署，也不构成隐私隔离。'},
-    {title:'门禁失败看起来简单，历史低分仍可以触发升级',anchor:'自动评测',lead:'小规模脚本演示跑通逐轮接力，不等同无人值守系统评测。',points:[{label:'触发',text:'简单概率与上阶段胜任分独立，低分保护优先补不足'},{label:'证据范围',text:'十一轮演示由人工逐条消息推进，最终测试和诊断门禁通过'},{label:'缺口',text:'部分升级缺记录原因，d3-mini只测接口未测会话路由'}],takeaway:'阶段内多请求沿用一次决策；能降回本地不证明全部真实工作均适用。'},
-  ]},
-  {id:'ch29-jev-evals',title:'阈值与概率校准',scene:'llm-ch29-jev-evals',sourceUrl:sourceUrls[2],steps:[
-    {title:'默认0.5阈值，不代表业务误报漏报的最优平衡',anchor:'校准与排序',lead:'先定查准率和召回率底线，再用独立折验证工作点。',points:[{label:'业务',text:'查准率控误报，召回率控漏报，权重随风险选择'},{label:'交叉验证',text:'训练折选阈值，未参与选择的验证折报告结果'},{label:'不达标',text:'整条曲线达不到双门槛就报告无解，不偷偷放宽'}],takeaway:'P/R都达到某百分比，不等于把单题概率阈值设为该百分比。'},
-    {title:'概率数字准，与把坏样本排在前面，是不同能力',anchor:'原子聚合',lead:'单调校准改读数，不改善样本顺序或整条PR曲线。',points:[{label:'排序',text:'看PR与业务工作点，区分好坏能否拉开'},{label:'校准',text:'分桶对照真实频率，交叉验证校准后看Brier是否改善'},{label:'训练',text:'正常评分规则有理想条件，有限容量和数据漂移仍需验证'}],takeaway:'Platt并不总改善；标签平滑、极端奖励和归一化可改变校准目标。'},
-    {title:'原子问题分别读出，不意味着真实错误事件相互独立',anchor:'运维实测',lead:'多项错误相关时，不能直接用独立乘积当总失败概率。',points:[{label:'拆细',text:'分别检查漏转人工、漏预订和报价冲突等失效模式'},{label:'告警',text:'各自校准阈值后，在轨迹级验收整体P/R'},{label:'总风险',text:'保留全部子分数用带标签聚合校准，防止漏掉未知错误类型'}],takeaway:'共享前缀降开销是架构条件，不从一次多问自动推导具体成本收益。'},
-  ]},
-  {id:'ch29-jev-ops',title:'运维接入实测',scene:'llm-ch29-jev-ops',sourceUrl:sourceUrls[3],steps:[
-    {title:'先拆判断，再测输入与读出，别把一个平均排名套所有任务',anchor:'回退净收益',lead:'筛对象、读信息、选行动、留上下文、查结果各有合适模型。',points:[{label:'材料',text:'长度分组题型不同，同题补证据删噪声更能说明影响'},{label:'读出',text:'分档取最高概率档，与连续score取整可能得出不同结论'},{label:'误判方向',text:'低估可能删有用证据，高估可能误停回读，后果不同'}],takeaway:'单题总耗时包含网络与外部服务等待，不是纯推理速度的硬件公平对照。'},
-    {title:'回退价值看修正减改错，还要超过较强单模型',anchor:'完整RCA',lead:'置信度分组验证有互补的题，更多回退不必然更准。',points:[{label:'选择',text:'按案例分折，训练折选阈值，测试折核净增正确'},{label:'基准',text:'同时比较原模型与两者较强者，防把转交当组合优势'},{label:'代价',text:'分任务阈值多一层策略，核额外调用、时间与Token'}],takeaway:'错误不重合且信号能识别才有组合收益；部分任务应保留单模型。'},
-    {title:'选型单位是“模型加接入位置”，单题优势仍要回到完整调查',anchor:'回看探索',lead:'固定主调查模型，每次只改一个位置，比较同批RCA质量与开销。',points:[{label:'位置',text:'对象、分派、进展、上下文、根因校验分别试，不整包替换'},{label:'逐题',text:'平均增分可能由单个案例拉动，也要查退步题'},{label:'证据缺口',text:'异常需追到发起工作负载，机制查清不等于对象已定位'}],takeaway:'十题小样本接入实验仅用于筛选候选组合，不能推断普适生产收益。'},
-  ]},
+import type { Lesson } from "../../../types";
+import {
+  Heading,
+  Caption,
+  Card,
+  Arrow,
+  ArtifactWindow,
+  SlotTape,
+  BudgetBar,
+  DiagramZone,
+  VerdictBadge,
+  type IllustrationPages
+} from "../../shared";
+export const sourceUrls: string[] = [
+  "https://aliyun.github.io/ai-agent-handbook/cases/jev/hiroute.html",
+  "https://aliyun.github.io/ai-agent-handbook/cases/jev/hiroute-local-d3.html",
+  "https://aliyun.github.io/ai-agent-handbook/cases/jev/decision-model-evals.html",
+  "https://aliyun.github.io/ai-agent-handbook/cases/jev/agenticops-decision-models.html",
 ];
-
-function RoutingQuestions() {
-  return <>
-    <Heading title="同一轮分清三件事：做什么、要多强、上一段完成得怎样" sub="HiRoute整理当前输入和历史阶段，百炼System One独立回答，网关代码采用结果"/>
-    <DiagramZone x={45} y={115} w={710} h={147} title="一次请求的独立判断" hue="paper">
-      <Card x={65} y={154} w={200} h={72} title="类别 Choice" sub="写稿 / 审稿等无序分支" hue="blue"/>
-      <Card x={300} y={154} w={200} h={72} title="当前程度 Score" sub="被选类别内，简单 / 复杂" hue="yellow"/>
-      <Card x={535} y={154} w={200} h={72} title="上阶段 Assessment" sub="按原目标评完成质量" hue="sage"/>
-    </DiagramZone>
-    <Card x={65} y={348} w={290} h={74} title="当前类别与难度选常规 / 主力" sub="取选中分支的复杂度，不混用其他分支" hue="blue"/>
-    <Card x={445} y={348} w={290} h={74} title="历史低分保护检查是否需接力" sub="新增用户要求不回头变成旧阶段扣分项" hue="peach"/>
-    <Caption y={476}>confidence、简单概率与胜任度不是同一个量；同轮工具续接通常沿用模型减少重复决策</Caption>
-  </>;
+export const lessons:Lesson[] = [
+  {id:"ch29-jev-hiroute",title:"HiRoute 阶段路由",scene:"llm-ch29-jev-hiroute",
+   sourceUrl:"https://aliyun.github.io/ai-agent-handbook/cases/jev/hiroute.html",steps:[
+    {title:"当前做什么、有多难、上阶段怎样，分成独立问题",anchor:"原目标证据核对",
+     lead:"分类找分支，程度选能力，历史评价触发接力。",
+     points:[
+      {label:"当前",text:"Choice 区分类别，类内 Score 评估需要多强能力"},
+      {label:"历史",text:"独立评上阶段目标与产出，新增要求不倒扣旧分"},
+      {label:"采用",text:"一次请求多题，返回后由 HiRoute 按阈值选择模型组"},
+     ],takeaway:"同轮工具续接通常沿用模型以保缓存，新消息等决策点再判断。"},
+    {title:"“没做好”和“看不清”，不能都拿来触发低分保护",anchor:"扩展协议采用",
+     lead:"评分要绑定完整的目标阶段与当时标准，证据不足时弃用评分。",
+     points:[
+      {label:"定位",text:"stage、branch、turn 和原目标标明评哪段工作"},
+      {label:"证据",text:"目标记录完整与整体历史有缺口分别记录"},
+      {label:"接力",text:"有效低分且问题仍相关时，简单工作也可升级主力"},
+     ],takeaway:"completed 只表示一轮结束，粗粒度工具状态不等于测试或任务验收。"},
+    {title:"节约成本与无人执行演示，要分别保留任务和对照范围",anchor:"本地决策边界",
+     lead:"公开实验支持具体路由组合，不承诺任意任务同样收益。",
+     points:[
+      {label:"实操",text:"先测连接，再发布绑定决策版本的计划，观察实际模型"},
+      {label:"扩展",text:"自定义服务转换决策格式，阈值选组仍归 HiRoute"},
+      {label:"验证",text:"对照质量成本耗时，计入决策调用重试与最终执行"},
+     ],takeaway:"版本发布后读回实际模型、选择原因、产物验收与全成本。"},
+   ]},
+  {id:"ch29-jev-local",title:"本地云端接力",scene:"llm-ch29-jev-local",
+   sourceUrl:"https://aliyun.github.io/ai-agent-handbook/cases/jev/hiroute-local-d3.html",steps:[
+    {title:"路由也留在内网，避免为问“要不要上云”先把内容上云",anchor:"低分保护接手",
+     lead:"本地决策与工作模型分开部署，困难轮次才调云端主力。",
+     points:[
+      {label:"拓扑",text:"HiRoute 调用本地 d3，常规 Qwen 本地，主力在云端"},
+      {label:"边界",text:"一旦升级，发送的历史可包含此前本地内容"},
+      {label:"成本",text:"决策模型常驻显存与工作模型分别占资源，不是免费判断"},
+     ],takeaway:"升级前核对完整请求的数据范围；内网决策不会替历史建立出网隔离。"},
+    {title:"门禁失败看起来简单，历史低分仍可以触发升级",anchor:"十一轮门禁验收",
+     lead:"小规模脚本演示跑通逐轮接力，不等同无人值守系统评测。",
+     points:[
+      {label:"触发",text:"简单概率与上阶段胜任分独立，低分保护优先补不足"},
+      {label:"证据范围",text:"十一轮演示由人工逐条消息推进，最终测试和诊断门禁通过"},
+      {label:"缺口",text:"部分升级缺记录原因，d3-mini 只测接口未测会话路由"},
+     ],takeaway:"只有历史目标可核且问题仍相关，才让低分保护影响下一轮。"},
+    {title:"十一轮接力之后，用测试和诊断两道门禁验收",anchor:"分数阈值拆开",
+     lead:"路由能降回本地，完成仍以实际验收结果为准。",
+     points:[
+      {label:"逐轮接力",text:"人工推进 11 轮，7 轮内网、4 轮云端"},
+      {label:"完成条件",text:"14 项测试通过，诊断 healthy 等五项为真"},
+      {label:"记录缺口",text:"第 4、10 轮缺明确原因，mini 只过端点连接检查"},
+     ],takeaway:"新增模型与计划版本后，重跑同任务的路由与验收，不只测连接。"},
+   ]},
+  {id:"ch29-jev-evals",title:"阈值与概率校准",scene:"llm-ch29-jev-evals",
+   sourceUrl:"https://aliyun.github.io/ai-agent-handbook/cases/jev/decision-model-evals.html",steps:[
+    {title:"默认 0.5 阈值，不代表业务误报漏报的最优平衡",anchor:"五折阈值验证",
+     lead:"先定查准率和召回率底线，再用独立折验证工作点。",
+     points:[
+      {label:"业务",text:"查准率控误报，召回率控漏报，权重随风险选择"},
+      {label:"交叉验证",text:"训练折选阈值，未参与选择的验证折报告结果"},
+      {label:"不达标",text:"整条曲线达不到双门槛就报告无解，不偷偷放宽"},
+     ],takeaway:"P/R 都达到某百分比，不等于把单题概率阈值设为该百分比。"},
+    {title:"五折选择阈值，验证折不能再参与调参",anchor:"排序概率分开",
+     lead:"先守查准召回底线，再在未见样本上报告得失。",
+     points:[
+      {label:"相同分折",text:"所有模型使用同一划分与已保存分数"},
+      {label:"训练选择",text:"仅在满足双门槛的阈值中优化目标"},
+      {label:"验证报告",text:"报告 P、R、F1、无解折与验证未达标折"},
+     ],takeaway:"无阈值达标就停止采用，不能偷偷降低业务底线。"},
+    {title:"概率数字准，与把坏样本排在前面，是不同能力",anchor:"训练校准目标",
+     lead:"单调校准改读数，不改善样本顺序或整条 PR 曲线。",
+     points:[
+      {label:"排序",text:"看 PR 与业务工作点，区分好坏能否拉开"},
+      {label:"校准",text:"分桶对照真实频率，交叉验证校准后看 Brier 是否改善"},
+      {label:"训练",text:"正常评分规则有理想条件，有限容量和数据漂移仍需验证"},
+     ],takeaway:"Platt 并不总改善；标签平滑、极端奖励和归一化可改变校准目标。"},
+    {title:"训练奖励与损失，决定概率是否被推向极端",anchor:"原子相关聚合",
+     lead:"校准目标要写进训练，阈值附近加权仍要验总体后果。",
+     points:[
+      {label:"正常评分",text:"Brier 与交叉熵在理想条件下以真实概率为最优点"},
+      {label:"目标改变",text:"标签平滑、只奖对错、组内归一化可能改变校准目标"},
+      {label:"有限容量",text:"阈值加权把拟合预算移到边界，不能保证 P/R 达标"},
+     ],takeaway:"完整标签优先直接监督；概率刻度、区分能力与业务门槛分别验证。"},
+    {title:"原子问题分别读出，不意味着真实错误事件相互独立",anchor:"运维读出规则",
+     lead:"多项错误相关时，不能直接用独立乘积当总失败概率。",
+     points:[
+      {label:"拆细",text:"分别检查漏转人工、漏预订和报价冲突等失效模式"},
+      {label:"告警",text:"各自校准阈值后，在轨迹级验收整体 P/R"},
+      {label:"总风险",text:"保留全部子分数用带标签聚合校准，防止漏掉未知错误类型"},
+     ],takeaway:"共享前缀降开销是架构条件，不从一次多问自动推导具体成本收益。"},
+   ]},
+  {id:"ch29-jev-ops",title:"运维接入实测",scene:"llm-ch29-jev-ops",
+   sourceUrl:"https://aliyun.github.io/ai-agent-handbook/cases/jev/agenticops-decision-models.html",steps:[
+    {title:"先拆判断，再测输入与读出，别把一个平均排名套所有任务",anchor:"回退净增收益",
+     lead:"筛对象、读信息、选行动、留上下文、查结果各有合适模型。",
+     points:[
+      {label:"材料",text:"长度分组题型不同，同题补证据删噪声更能说明影响"},
+      {label:"读出",text:"分档取最高概率档，与连续 score 取整可能得出不同结论"},
+      {label:"误判方向",text:"低估可能删有用证据，高估可能误停回读，后果不同"},
+     ],takeaway:"单题总耗时包含网络与外部服务等待，不是纯推理速度的硬件公平对照。"},
+    {title:"回退价值看修正减改错，还要超过较强单模型",anchor:"完整排障验证",
+     lead:"置信度分组验证有互补的题，更多回退不必然更准。",
+     points:[
+      {label:"选择",text:"按案例分折，训练折选阈值，测试折核净增正确"},
+      {label:"基准",text:"同时比较原模型与两者较强者，防把转交当组合优势"},
+      {label:"代价",text:"分任务阈值多一层策略，核额外调用、时间与 Token"},
+     ],takeaway:"错误不重合且信号能识别才有组合收益；部分任务应保留单模型。"},
+    {title:"选型单位是“模型加接入位置”，单题优势仍要回到完整调查",anchor:"持续委托导读",
+     lead:"固定主调查模型，每次只改一个位置，比较同批 RCA 质量与开销。",
+     points:[
+      {label:"位置",text:"对象、分派、进展、上下文、根因校验分别试，不整包替换"},
+      {label:"逐题",text:"平均增分可能由单个案例拉动，也要查退步题"},
+      {label:"证据缺口",text:"异常需追到发起工作负载，机制查清不等于对象已定位"},
+     ],takeaway:"先保留基线，再按逐题证据、耗时与 Token 选择模型和挂点。"},
+   ]},
+];
+function Routing({ step }: { step: number }) {
+  if (step === 0)
+    return (
+      <>
+        <Heading title="做什么、有多难、上一段做得怎样，分三道题" sub="同一 state 下独立返回答案，HiRoute 只采用选中分支的程度判断" />
+        <ArtifactWindow x={55} y={111} w={690} h={100} title="当前工作与历史阶段">
+          <SlotTape
+            x={80}
+            y={157}
+            cellH={36}
+            cells={[
+              { text: "latest_user", w: 210, hue: "blue" },
+              { text: "visible_conversation", w: 210, hue: "yellow" },
+              { text: "assessment_target", w: 210, hue: "lavender" },
+            ]}
+          />
+        </ArtifactWindow>
+        <ArtifactWindow x={55} y={275} w={210} h={144} title="Choice · 类别" hue="blue">
+          <text x={80} y={333} fontSize={14}>
+            写稿 / 审稿
+          </text>
+          <text x={80} y={379} fontSize={13}>
+            选中审稿分支
+          </text>
+        </ArtifactWindow>
+        <ArtifactWindow x={295} y={275} w={210} h={144} title="Score · 当前程度" hue="yellow">
+          <text x={320} y={333} fontSize={14}>
+            P(simple) = 0.91
+          </text>
+          <text x={320} y={379} fontSize={13}>
+            大于计划阈值 0.80
+          </text>
+        </ArtifactWindow>
+        <ArtifactWindow x={535} y={275} w={210} h={144} title="历史胜任度" hue="peach">
+          <text x={560} y={333} fontSize={14}>
+            0.96 / 2 = 0.48
+          </text>
+          <text x={560} y={379} fontSize={13}>
+            低于下限 0.50
+          </text>
+        </ArtifactWindow>
+        <Caption y={473}>当前看似简单，相关的历史低分仍可触发主力组接手</Caption>
+      </>
+    );
+  if (step === 1)
+    return (
+      <>
+        <Heading title="证据不足不是没做好，新要求也不能倒扣旧阶段" sub="stage、branch、turn 与计划版本锁定原目标，历史裁剪后 ID 仍然稳定" />
+        <ArtifactWindow x={55} y={112} w={320} h={258} title="assessment_target · 原定审稿" hue="blue">
+          <SlotTape
+            x={80}
+            y={160}
+            cellH={38}
+            cells={[
+              { text: "正常路径", w: 83, hue: "sage" },
+              { text: "事务回滚", w: 83, hue: "sage" },
+              { text: "提交后发信", w: 83, hue: "peach" },
+            ]}
+          />
+          <text x={80} y={252} fontSize={14}>
+            审稿只核两项，遗漏已可确认
+          </text>
+          <text x={80} y={298} fontSize={14}>
+            另问材料是否充分
+          </text>
+          <text x={80} y={347} fontSize={12}>
+            不把写稿内容当成审稿完成证据
+          </text>
+        </ArtifactWindow>
+        <ArtifactWindow x={425} y={112} w={320} h={258} title="HiRoute 采用条件" hue="sage">
+          <Card x={450} y={166} w={265} h={62} title="完整且可核对 → 采用评分" sub="同分支、同目标与评分标准" hue="sage" />
+          <Card x={450} y={278} w={265} h={62} title="缺证据 → 弃用本次评分" sub="仍按当前任务决定路由" hue="yellow" />
+        </ArtifactWindow>
+        <Caption y={472}>工具活动 failed 只说明状态，不能单独证明失败原因或模型不胜任</Caption>
+      </>
+    );
+  return (
+    <>
+      <Heading title="自定义扩展改判断材料，阈值与派发仍由网关掌握" sub="参考扩展把 HiRoute 输入转换为 System One 请求，再转回 decision 与 assessment" />
+      <ArtifactWindow x={55} y={112} w={310} h={225} title="扩展请求" hue="blue">
+        <text x={80} y={170} fontSize={14}>
+          决策定义、当前输入、可见历史
+        </text>
+        <text x={80} y={212} fontSize={14}>
+          原评分目标与团队术语说明
+        </text>
+        <SlotTape
+          x={80}
+          y={251}
+          cellH={42}
+          cells={[
+            { text: "/v1/decisions", w: 125, hue: "blue" },
+            { text: "/systemone", w: 125, hue: "yellow" },
+          ]}
+        />
+      </ArtifactWindow>
+      <Arrow
+        points={[
+          [365, 225],
+          [435, 225],
+        ]}
+      />
+      <ArtifactWindow x={435} y={112} w={310} h={225} title="计划采用" hue="sage">
+        <text x={460} y={170} fontSize={14}>
+          返回类别 / 有序概率 / 可选评分
+        </text>
+        <text x={460} y={212} fontSize={14}>
+          发布时固定连接与计划版本
+        </text>
+        <text x={460} y={254} fontSize={14}>
+          HiRoute 决定模型组与实际派发
+        </text>
+        <text x={460} y={307} fontSize={12}>
+          同轮工具续接复用本次选择
+        </text>
+      </ArtifactWindow>
+      <ArtifactWindow x={105} y={390} w={590} h={64} title="完整任务对照">
+        <text x={130} y={440} fontSize={13}>
+          同时核产物、验收断言、总时间与包括决策重试在内的成本
+        </text>
+      </ArtifactWindow>
+    </>
+  );
 }
-
-function StageAssessment() {
-  return <>
-    <Heading title="看清哪段工作没做好，才让历史评分影响下一次路由" sub="stage_id、branch_id、turn_id和原定目标定位评分对象，不依赖历史数组位置"/>
-    <Card x={55} y={121} w={190} h={72} title="原定审稿三项要求" sub="正常、事务回滚、提交后发信失败" hue="blue"/>
-    <Card x={305} y={121} w={190} h={72} title="指定审稿阶段产出" sub="只审了两项；写稿内容不能冒充审稿" hue="yellow"/>
-    <Card x={555} y={121} w={190} h={72} title="证据充分性单独判断" sub="缺记录不等于低质量" hue="sage"/>
-    <Arrow points={[[245,157],[305,157]]}/><Arrow points={[[495,157],[555,157]]}/>
-    <DiagramZone x={65} y={310} w={670} h={121} title="采用历史评价之前" hue="paper">
-      <Tiny x={225} y={357} w={270} label="证据完整且能核对 → 采用评分"/>
-      <Tiny x={590} y={357} w={250} label="关键证据不足 → 弃用本次评分"/>
-      <Caption y={410}>同一任务类别与评分标准下的有效低分，可使看似简单的下一步交给主力补不足</Caption>
-    </DiagramZone>
-    <Caption y={478}>工具只报failed/completed并未给完整验收证据；最终测试与任务结束仍由执行Agent判断</Caption>
-  </>;
+function Local({ step }: { step: number }) {
+  if (step === 0)
+    return (
+      <>
+        <Heading title="决策也在内网，但升级请求可能携带整段历史" sub="这套组合直接接 d3 决策模型，不经过 Semantic Router 服务本身" />
+        <DiagramZone x={55} y={114} w={440} h={292} title="内网 GPU 节点与客户端" hue="blue">
+          <Card x={80} y={160} w={170} h={62} title="Codex → HiRoute" sub="Agent 只见一个模型名" hue="lavender" />
+          <Card x={300} y={160} w={170} h={62} title="本地 d3" sub="独立权重与显存资源" hue="yellow" />
+          <Arrow
+            points={[
+              [250, 191],
+              [300, 191],
+            ]}
+          />
+          <Card x={180} y={310} w={290} h={62} title="本地 Qwen3.8-27B" sub="常规工作模型，与 d3 分开占资源" hue="sage" />
+          <Arrow points={[[385,160],[385,135],[165,135],[165,160]]} label="返回判断"/>
+          <Arrow points={[[165,222],[165,341],[180,341]]}/>
+        </DiagramZone>
+        <Card x={560} y={240} w={185} h={87} title="云端 Qwen4-Max" sub="难度或低分保护触发" hue="lavender" />
+        <Arrow points={[[250,210],[275,210],[275,280],[525,280],[525,283],[560,283]]}/>
+        <VerdictBadge x={155} y={440} ok={false} text="本地决策 ≠ 先前内容永远不出网" />
+      </>
+    );
+  if (step === 1)
+    return (
+      <>
+        <Heading title="P(simple) = 0.89，为什么仍交给云端？" sub="上阶段胜任 0.44 小于下限 0.50，且问题仍延续，低分保护优先" />
+        <ArtifactWindow x={55} y={112} w={320} h={245} title="上一轮 · 限流修复" hue="peach">
+          <SlotTape
+            x={80}
+            y={160}
+            cellH={40}
+            cells={[
+              { text: "本地执行", w: 125, hue: "blue" },
+              { text: "胜任 0.44", w: 125, hue: "peach" },
+            ]}
+          />
+          <text x={80} y={253} fontSize={14}>
+            pytest 仍失败，需要继续同一任务
+          </text>
+          <text x={80} y={303} fontSize={13}>
+            门禁消息由人按流水线口吻输入
+          </text>
+        </ArtifactWindow>
+        <ArtifactWindow x={425} y={112} w={320} h={245} title="下一轮 · 主力接手" hue="sage">
+          <BudgetBar
+            x={450}
+            y={182}
+            w={265}
+            title="P(simple) = 0.89 ≥ 0.80"
+            segments={[
+              { label: "0.89", ratio: 89, hue: "blue" },
+              { label: "", ratio: 11, hue: "muted" },
+            ]}
+          />
+          <text x={450} y={278} fontSize={14}>
+            当前简单，不抹去既有失败
+          </text>
+          <text x={450} y={324} fontSize={13}>
+            历史保护满足条件 → 云端主力
+          </text>
+        </ArtifactWindow>
+        <Caption y={430}>难度是事前预判，胜任是事后回看，不能当作同一个分数</Caption>
+      </>
+    );
+  return (
+    <>
+      <Heading title="十一轮能来回接力，最终以两道门禁一起通过收口" sub="逐条消息由人工推进；七轮留内网，四轮到云端，未把整夜无人执行测一遍" />
+      <SlotTape
+        x={65}
+        y={125}
+        cellH={46}
+        cells={["本", "本", "本", "云", "本", "云", "本", "云", "本", "云", "本"].map((t, i) => ({ text: t, sub: String(i + 1), w: 60, hue: t === "云" ? "lavender" : "sage" }))}
+      />
+      <ArtifactWindow x={65} y={265} w={310} h={153} title="完成验收" hue="sage">
+        <text x={90} y={323} fontSize={14}>
+          pytest：14 passed
+        </text>
+        <text x={90} y={363} fontSize={14}>
+          diagnose：五项均为 true
+        </text>
+        <text x={90} y={400} fontSize={12}>
+          不修改 fixtures，五个故障文件修复
+        </text>
+      </ArtifactWindow>
+      <ArtifactWindow x={425} y={265} w={310} h={153} title="记录中的未知" hue="yellow">
+        <text x={450} y={323} fontSize={14}>
+          第 4、10 轮缺明确选择原因
+        </text>
+        <text x={450} y={363} fontSize={14}>
+          d3-mini 仅完成端点与连接检查
+        </text>
+        <text x={450} y={400} fontSize={12}>
+          同一轮多请求不重复切换模型
+        </text>
+      </ArtifactWindow>
+      <Caption y={473}>常驻决策模型显存也要计费，短输入端点耗时不是长任务整体速度</Caption>
+    </>
+  );
 }
-
-function RoutingEvidence() {
-  return <>
-    <Heading title="路由能接力，要用真实产物和对照证明交付没有变差" sub="编码与调研实验数据是具体任务结果，不是全业务通用成本承诺"/>
-    <DiagramZone x={45} y={115} w={330} h={309} title="配置与扩展接线" hue="blue">
-      <Card x={65} y={156} w={290} h={65} title="决策连接测通后发布计划" sub="计划绑定发布时的连接版本" hue="blue"/>
-      <Card x={65} y={312} w={290} h={65} title="自定义HTTP扩展" sub="加入团队术语，转换问题与结果格式" hue="yellow"/>
-      <Arrow points={[[210,221],[210,312]]}/>
-    </DiagramZone>
-    <DiagramZone x={425} y={115} w={330} h={309} title="证据与采用边界" hue="sage">
-      <Card x={445} y={156} w={290} h={65} title="实际模型、原因与阶段表现" sub="质量、引用、关键产物与独立断言" hue="sage"/>
-      <Card x={445} y={312} w={290} h={65} title="全成本与总耗时" sub="包含决策调用和重试，核任务分布" hue="peach"/>
-      <Arrow points={[[590,221],[590,312]]}/>
-    </DiagramZone>
-    <Caption y={476}>扩展返回decision和可选assessment，阈值、模型组和派发仍由HiRoute掌握</Caption>
-  </>;
+function Evals({ step }: { step: number }) {
+  if (step === 0)
+    return (
+      <>
+        <Heading title="坏轨迹全报 0.40，默认阈值 0.50 会一条也抓不到" sub="构造一组能完全分开的分数：正常为 0.10，含错为 0.40，阈值改为 0.30" />
+        <ArtifactWindow x={55} y={113} w={690} h={132} title="相同分数，不同分类切点">
+          <SlotTape
+            x={80}
+            y={160}
+            cellH={43}
+            cells={[
+              { text: "正常 0.10", w: 158, hue: "sage" },
+              { text: "阈值 0.30", w: 158, hue: "yellow" },
+              { text: "含错 0.40", w: 158, hue: "peach" },
+              { text: "默认 0.50", w: 158, hue: "muted" },
+            ]}
+          />
+        </ArtifactWindow>
+        <Card x={65} y={307} w={300} h={98} title="查准率 Precision" sub="告警中真错误 / 所有告警" hue="blue" />
+        <Card x={435} y={307} w={300} h={98} title="召回率 Recall" sub="抓到的错误 / 所有真实错误" hue="yellow" />
+        <Caption y={473}>双 80% 是总体指标约束，绝不等于把每题概率阈值设为 0.80</Caption>
+      </>
+    );
+  if (step === 1)
+    return (
+      <>
+        <Heading title="业务底线先定，训练折找阈值，验证折只报告" sub="所有候选沿用相同分层五折，复用已保存分数与人工真值，不在测试答案上调参" />
+        <SlotTape
+          x={65}
+          y={122}
+          cellH={52}
+          cells={[
+            { text: "折 1", w: 132, hue: "blue" },
+            { text: "折 2", w: 132, hue: "blue" },
+            { text: "折 3", w: 132, hue: "blue" },
+            { text: "折 4", w: 132, hue: "blue" },
+            { text: "折 5", w: 132, hue: "yellow" },
+          ]}
+        />
+        <ArtifactWindow x={65} y={270} w={310} h={157} title="四折：选择阈值" hue="blue">
+          <text x={90} y={327} fontSize={14}>
+            只在 P ≥ 80%、R ≥ 80% 中选
+          </text>
+          <text x={90} y={367} fontSize={14}>
+            没有达标点就记录无解
+          </text>
+          <text x={90} y={405} fontSize={12}>
+            F1 等权只是一个目标，可按代价调整
+          </text>
+        </ArtifactWindow>
+        <ArtifactWindow x={425} y={270} w={310} h={157} title="一折：独立检验" hue="yellow">
+          <text x={450} y={327} fontSize={14}>
+            报告 P / R / F1 与未达标折
+          </text>
+          <text x={450} y={367} fontSize={14}>
+            轮流留出每一折，汇总结果
+          </text>
+          <text x={450} y={405} fontSize={12}>
+            整条 PR 曲线不达标，调阈值也无解
+          </text>
+        </ArtifactWindow>
+        <Caption y={473}>误报与漏报代价不等时，已校准概率的阈值为 C_FP / (C_FP + C_FN)</Caption>
+      </>
+    );
+  if (step === 2)
+    return (
+      <>
+        <Heading title="校准修读数，严格单调变换不会重排好坏样本" sub="同一批数据遍历所有阈值，排序不变，整条 PR 曲线与最优 F1 就不变" />
+        <ArtifactWindow x={55} y={112} w={320} h={253} title="排序与区分" hue="blue">
+          <SlotTape
+            x={80}
+            y={160}
+            cellH={40}
+            cells={[
+              { text: "低风险", w: 83, hue: "sage" },
+              { text: "灰区", w: 83, hue: "yellow" },
+              { text: "高风险", w: 83, hue: "peach" },
+            ]}
+          />
+          <text x={80} y={253} fontSize={14}>
+            能否把真实错误放在前面？
+          </text>
+          <text x={80} y={299} fontSize={13}>
+            看 PR 与业务可达工作点
+          </text>
+          <text x={80} y={341} fontSize={12}>
+            所有题报基率，也可校准却没区分力
+          </text>
+        </ArtifactWindow>
+        <ArtifactWindow x={425} y={112} w={320} h={253} title="概率刻度与观察频率" hue="sage">
+          <SlotTape
+            x={450}
+            y={160}
+            cellH={40}
+            cells={[
+              { text: "预测约 0.08", w: 125, hue: "blue" },
+              { text: "实际失败 0.60", w: 125, hue: "peach" },
+            ]}
+          />
+          <text x={450} y={253} fontSize={14}>
+            分桶显示模型低估真实失败风险
+          </text>
+          <text x={450} y={299} fontSize={13}>
+            交叉验证拟合 Platt，再看 Brier
+          </text>
+          <text x={450} y={341} fontSize={12}>
+            若指标反而变差，不采用该映射
+          </text>
+        </ArtifactWindow>
+        <Caption y={473}>Prompt、错误基率或任务分布改变后，旧阈值与旧校准映射都要重验</Caption>
+      </>
+    );
+  if (step === 3)
+    return (
+      <>
+        <Heading title="训练只奖答对会推向极端，校准目标需要保住" sub="Brier 与交叉熵在理想条件下以真实概率为最优点，有限容量仍有取舍" />
+        <ArtifactWindow x={55} y={112} w={320} h={268} title="目标怎样改变概率" hue="blue">
+          <text x={80} y={169} fontSize={14}>
+            Brier / CE：最优 s = q
+          </text>
+          <text x={80} y={218} fontSize={14}>
+            标签平滑：概率向 0.50 收缩
+          </text>
+          <text x={80} y={267} fontSize={14}>
+            只奖对错：概率被推到 0 或 1
+          </text>
+          <text x={80} y={344} fontSize={12}>
+            完整标签可直接监督，无需增加采样方差
+          </text>
+        </ArtifactWindow>
+        <ArtifactWindow x={425} y={112} w={320} h={268} title="边界附近的梯度预算" hue="yellow">
+          <BudgetBar
+            x={450}
+            y={187}
+            w={265}
+            title="非负阈值权重 + 正基础权重"
+            segments={[
+              { label: "基础", ratio: 30, hue: "blue" },
+              { label: "阈值附近", ratio: 40, hue: "yellow" },
+              { label: "基础", ratio: 30, hue: "blue" },
+            ]}
+          />
+          <text x={450} y={279} fontSize={14}>
+            加权正常评分保留最优点
+          </text>
+          <text x={450} y={322} fontSize={13}>
+            有限容量可能把误差搬到其他区域
+          </text>
+          <text x={450} y={358} fontSize={12}>
+            不保证 PR 门槛自动达标
+          </text>
+        </ArtifactWindow>
+        <Caption y={473}>RLCD 奖励里的校准因子，可能被组内标准差归一化抵消；目标与验证须一致</Caption>
+      </>
+    );
+  return (
+    <>
+      <Heading title="两项错误都为 0.30，总风险可能是 0.30、0.51 或 0.60" sub="分别问原子失效模式，不等于它们在真实轨迹里统计独立" />
+      <SlotTape
+        x={65}
+        y={118}
+        cellH={58}
+        cells={[
+          { text: "完全重合", sub: "并集 0.30", w: 220, hue: "blue" },
+          { text: "相互独立", sub: "1 − 0.7² = 0.51", w: 220, hue: "yellow" },
+          { text: "互斥出现", sub: "并集 0.60", w: 220, hue: "peach" },
+        ]}
+      />
+      <ArtifactWindow x={65} y={278} w={310} h={151} title="只告警：按原子问题设阈值" hue="blue">
+        <text x={90} y={336} fontSize={14}>
+          各失效模式独立校准采用点
+        </text>
+        <text x={90} y={376} fontSize={14}>
+          任一触发就附对应错因
+        </text>
+        <text x={90} y={410} fontSize={12}>
+          轨迹级再次验收整体 P / R
+        </text>
+      </ArtifactWindow>
+      <ArtifactWindow x={425} y={278} w={310} h={151} title="要总风险：保留全部子分数" hue="sage">
+        <text x={450} y={336} fontSize={14}>
+          带轨迹真值训练正则化聚合器
+        </text>
+        <text x={450} y={376} fontSize={14}>
+          独立验证，避免固定公式丢结构
+        </text>
+        <text x={450} y={410} fontSize={12}>
+          未建模错误仍要补成新的原子问题
+        </text>
+      </ArtifactWindow>
+      <Caption y={474}>未知相关性时：max(p_j) ≤ P(至少一种错) ≤ min(1, Σp_j)</Caption>
+    </>
+  );
 }
-
-function LocalTopology() {
-  return <>
-    <Heading title="连“是否上云”的判断也本地跑，但云端请求仍可能带走整段历史" sub="此处“本地”指内网 GPU 节点：决策d3与工作Qwen使用独立权重和显存资源"/>
-    <DiagramZone x={45} y={115} w={455} h={310} title="内网范围" hue="blue">
-      <Card x={65} y={156} w={180} h={65} title="Codex → HiRoute" sub="Agent只见一个连接模型名" hue="blue"/>
-      <Card x={290} y={156} w={190} h={65} title="本地d3决策" sub="先判断，再决定请求去哪" hue="yellow"/>
-      <Arrow points={[[245,188],[290,188]]}/>
-      <Card x={180} y={312} w={290} h={65} title="本地Qwen工作模型" sub="常规轮次，工具继续原Agent执行" hue="sage"/>
-      <Arrow points={[[385,221],[385,312]]}/>
-    </DiagramZone>
-    <Card x={565} y={237} w={180} h={83} title="云端Qwen主力" sub="难度或低分保护触发升级" hue="lavender"/>
-    <Arrow points={[[480,188],[530,188],[530,278],[565,278]]}/>
-    <Caption y={476}>升级请求若重发历史，之前本地内容也可能出网；本地决策不构成历史隐私隔离</Caption>
-  </>;
+function Ops({ step }: { step: number }) {
+  if (step === 0)
+    return (
+      <>
+        <Heading title="同一响应：score 取整得档 2，最高概率却是档 3" sub="摘要价值题的读出规则会改变采用动作，必须和模型一起验证" />
+        <ArtifactWindow x={55} y={112} w={690} h={121} title="保留响应，不重新调用模型">
+          <SlotTape
+            x={80}
+            y={160}
+            cellH={42}
+            cells={[
+              { text: "档 3 · 0.37", w: 210, hue: "sage" },
+              { text: "档 2 · 0.35", w: 210, hue: "yellow" },
+              { text: "score · 2.2", w: 210, hue: "blue" },
+            ]}
+          />
+        </ArtifactWindow>
+        <ArtifactWindow x={65} y={295} w={310} h={142} title="题目要求选择档位" hue="sage">
+          <text x={90} y={352} fontSize={14}>
+            argmax 概率 → 档 3
+          </text>
+          <text x={90} y={393} fontSize={13}>
+            保留重要机制、传播事实与数值
+          </text>
+        </ArtifactWindow>
+        <ArtifactWindow x={425} y={295} w={310} h={142} title="把连续分数取整" hue="peach">
+          <text x={450} y={352} fontSize={14}>
+            round(2.2) → 档 2
+          </text>
+          <text x={450} y={393} fontSize={13}>
+            低估可能删有用证据，高估会少回读
+          </text>
+        </ArtifactWindow>
+        <Caption y={474}>筛对象、读信息、选行动、留上下文、查结果，分别选型与测误判方向</Caption>
+      </>
+    );
+  if (step === 1)
+    return (
+      <>
+        <Heading title="回退阈值放宽，可能把原来答对的题也改错" sub="Pilot 对象筛选与 Flash 的组合，按案例五折验证，核修正减改错" />
+        <ArtifactWindow x={55} y={113} w={320} h={270} title="只交低于 0.56 的题" hue="sage">
+          <SlotTape
+            x={80}
+            y={160}
+            cellH={43}
+            cells={[
+              { text: "修正 195", w: 125, hue: "sage" },
+              { text: "改错 108", w: 125, hue: "peach" },
+            ]}
+          />
+          <text x={80} y={258} fontSize={20} fontWeight={750}>
+            净增 87 题
+          </text>
+          <text x={80} y={306} fontSize={14}>
+            只回退 6.92% 的题
+          </text>
+          <text x={80} y={355} fontSize={12}>
+            测试折上的改进才用于判断是否采用
+          </text>
+        </ArtifactWindow>
+        <ArtifactWindow x={425} y={113} w={320} h={270} title="额外放开 0.56～0.70 区间" hue="peach">
+          <SlotTape
+            x={450}
+            y={160}
+            cellH={43}
+            cells={[
+              { text: "修正 185", w: 125, hue: "sage" },
+              { text: "改错 382", w: 125, hue: "peach" },
+            ]}
+          />
+          <text x={450} y={258} fontSize={20} fontWeight={750}>
+            净损失 197 题
+          </text>
+          <text x={450} y={306} fontSize={14}>
+            更多交出，不等于组合更好
+          </text>
+          <text x={450} y={355} fontSize={12}>
+            还要超过两者中更强的单模型
+          </text>
+        </ArtifactWindow>
+        <Caption y={474}>55 组里 38 组超过较强单模型；按任务拆阈值仍要核额外调用与时间</Caption>
+      </>
+    );
+  return (
+    <>
+      <Heading title="选型单位是模型加接入位置，不能只拿离线排名" sub="同批十个 RCA 题固定主调查模型，每次只改一个位置，分别比较质量与开销" />
+      <SlotTape
+        x={65}
+        y={113}
+        cellH={46}
+        cells={[
+          { text: "对象与数据", w: 132, hue: "blue" },
+          { text: "任务分派", w: 132, hue: "yellow" },
+          { text: "进展判断", w: 132, hue: "lavender" },
+          { text: "上下文", w: 132, hue: "sage" },
+          { text: "根因校验", w: 132, hue: "peach" },
+        ]}
+      />
+      <ArtifactWindow x={55} y={265} w={210} h={157} title="Decision 1 · 分派" hue="yellow">
+        <text x={80} y={324} fontSize={17}>
+          +6.40 分
+        </text>
+        <text x={80} y={366} fontSize={14}>
+          耗时 +9.6%
+        </text>
+        <text x={80} y={403} fontSize={12}>
+          逐题检查退步与证据增量
+        </text>
+      </ArtifactWindow>
+      <ArtifactWindow x={295} y={265} w={210} h={157} title="27B · 进展配置" hue="lavender">
+        <text x={320} y={324} fontSize={17}>
+          +7.20 分
+        </text>
+        <text x={320} y={366} fontSize={14}>
+          耗时 +3.5%
+        </text>
+        <text x={320} y={403} fontSize={12}>
+          大部分增分由一题拉动
+        </text>
+      </ArtifactWindow>
+      <ArtifactWindow x={535} y={265} w={210} h={157} title="Pilot · 根因校验" hue="sage">
+        <text x={560} y={324} fontSize={17}>
+          +2.40 分
+        </text>
+        <text x={560} y={366} fontSize={14}>
+          耗时 −4.0%
+        </text>
+        <text x={560} y={403} fontSize={12}>
+          机制仍须追到发起 Pod / Job
+        </text>
+      </ArtifactWindow>
+      <Caption y={474}>对象筛选三配置均未胜基线；运行配置增分不能归因于并未触发的重规划动作</Caption>
+    </>
+  );
 }
-
-function LocalLimits() {
-  return <>
-    <Heading title="小规模脚本演示：阈值与历史保护共同决定是否升级" sub="十一轮任务由人工逐轮推进；简单步骤有显式提示，不能当自然无人任务评测"/>
-    <Card x={55} y={121} w={190} h={74} title="当前看起来简单" sub="P(simple)达到计划阈值" hue="blue"/>
-    <Card x={305} y={121} w={190} h={74} title="上阶段仍未胜任" sub="低分且相关问题仍延续" hue="peach"/>
-    <Card x={555} y={121} w={190} h={74} title="主力组接手补不足" sub="完成后简单轮次可降回本地" hue="lavender"/>
-    <Arrow points={[[245,158],[305,158]]}/><Arrow points={[[495,158],[555,158]]}/>
-    <DiagramZone x={65} y={310} w={670} h={121} title="结果证据与未验证范围" hue="paper">
-      <Tiny x={225} y={357} w={270} label="最终测试和diagnose门禁同时通过"/>
-      <Tiny x={590} y={357} w={250} label="部分原因缺记录，mini未测会话路由"/>
-      <Caption y={410}>d3完整模型跨两张L40运行；短用例端点耗时不代表大上下文与高并发表现</Caption>
-    </DiagramZone>
-    <Caption y={476}>一轮内部多次请求沿用一次路由，截图中的逐轮成功不证明可以整夜无人值守</Caption>
-  </>;
-}
-
-function ThresholdValidation() {
-  return <>
-    <Heading title="阈值只是在既有PR曲线上选工作点，不会凭空创造区分能力" sub="查准率：报警里多少真有错；召回率：真实错误中多少被抓到"/>
-    <Card x={55} y={120} w={190} h={73} title="先定业务双门槛" sub="误报与漏报容忍度分别确认" hue="blue"/>
-    <Card x={305} y={120} w={190} h={73} title="训练折选择阈值" sub="只在满足约束的候选点内选择" hue="yellow"/>
-    <Card x={555} y={120} w={190} h={73} title="未见验证折检查" sub="报告P/R/F与无解或未达标折" hue="sage"/>
-    <Arrow points={[[245,156],[305,156]]}/><Arrow points={[[495,156],[555,156]]}/>
-    <DiagramZone x={65} y={310} w={670} h={120} title="同一批已保存分数与真值，所有模型沿用相同分折" hue="paper">
-      <Tiny x={225} y={357} w={270} label="默认0.5不必然满足业务代价"/>
-      <Tiny x={590} y={357} w={250} label="无阈值达标 → 直说，不放松底线"/>
-      <Caption y={410}>F1隐含等权，实际目标可调整；P/R下限不是单题概率阈值</Caption>
-    </DiagramZone>
-    <Caption y={478}>历史轨迹回放实验有特定数据和模型版本；成本结论不直接推广至其他任务与价格</Caption>
-  </>;
-}
-
-function CalibrationRanking() {
-  return <>
-    <Heading title="概率校准修刻度，排序能力决定能不能把坏例放前面" sub="模型对每条题都报总体错误率，可以校准，却几乎没有区分好坏的能力"/>
-    <DiagramZone x={45} y={115} w={330} h={309} title="排序与阈值" hue="blue">
-      <Card x={65} y={156} w={290} h={65} title="好坏分数是否拉开？" sub="看PR曲线与满足业务门槛的工作点" hue="blue"/>
-      <Card x={65} y={312} w={290} h={65} title="严格单调变换不改变顺序" sub="整条PR与最佳F1不会因改刻度改善" hue="yellow"/>
-      <Arrow points={[[210,221],[210,312]]}/>
-    </DiagramZone>
-    <DiagramZone x={425} y={115} w={330} h={309} title="概率与真实频率" hue="sage">
-      <Card x={445} y={156} w={290} h={65} title="分桶检查预测与真实频率" sub="Brier衡量，校准映射也用交叉验证" hue="sage"/>
-      <Card x={445} y={312} w={290} h={65} title="Platt或其他映射实测是否改善" sub="校准可能变差，不能凭方法名保证" hue="peach"/>
-      <Arrow points={[[590,221],[590,312]]}/>
-    </DiagramZone>
-    <Caption y={476}>训练机理分析：评分规则的理想目标受容量、平滑、奖励与归一化影响，部署后仍需验证漂移</Caption>
-  </>;
-}
-
-function RiskAggregation() {
-  return <>
-    <Heading title="题间隔离不等于错误事件独立，原子分数不能随便相乘" sub="概率关系示例：两类错误概率都为0.30，但并集取决于重合、独立还是互斥"/>
-    <Card x={55} y={121} w={190} h={74} title="漏转人工判断" sub="一项错误可与其他错误同时出现" hue="blue"/>
-    <Card x={305} y={121} w={190} h={74} title="漏预订判断" sub="每个是独立是非题，不是单选类别" hue="yellow"/>
-    <Card x={555} y={121} w={190} h={74} title="报价冲突判断" sub="概率和不必等于1，可能大于1" hue="peach"/>
-    <DiagramZone x={65} y={305} w={670} h={126} title="两种采用路径" hue="paper">
-      <Card x={85} y={341} w={260} h={63} title="只告警：各子项独立调阈值" sub="轨迹级再验收整体误报漏报" hue="blue"/>
-      <Card x={455} y={341} w={260} h={63} title="总风险：保留子分数做聚合校准" sub="带真值正则化拟合，独立验证" hue="sage"/>
-    </DiagramZone>
-    <Caption y={476}>一维汇总易丢组合结构；聚合器看不到未建模的错误，仍需补失效模式和新样本</Caption>
-  </>;
-}
-
-function OpsReadout() {
-  return <>
-    <Heading title="同一个响应，不同读出规则，模型排名也可能翻转" sub="将运维任务拆为筛对象、读信息、选行动、留上下文、查结果五类判断"/>
-    <DiagramZone x={45} y={115} w={710} h={137} title="摘要价值分档示例" hue="paper">
-      <Tiny x={165} y={164} w={180} label="档3概率0.37"/><Tiny x={400} y={164} w={180} label="档2概率0.35"/><Tiny x={635} y={164} w={180} label="连续score为2.2"/>
-      <Caption y={229}>要求选择档位时取概率最高档；连续分数适合明确的排序或阈值任务</Caption>
-    </DiagramZone>
-    <Card x={65} y={341} w={290} h={76} title="最高概率读出 → 档3" sub="保留重要机制与后续决策信息" hue="sage"/>
-    <Card x={445} y={341} w={290} h={76} title="连续分数取整 → 档2" sub="同一响应被误读为较弱摘要" hue="peach"/>
-    <Caption y={476}>误判方向决定后果：低估可能删掉证据，高估可能过早停止回读；材料长度还混有题型差异</Caption>
-  </>;
-}
-
-function FallbackValue() {
-  return <>
-    <Heading title="把更多题交给另一个模型，可能修得多，也可能改错得更多" sub="按五折交叉验证选择回退阈值，固定Flash答案，单独报告回退比例和净增正确题"/>
-    <Card x={55} y={121} w={190} h={73} title="原决策模型答案与信号" sub="置信度不直接等于正确率" hue="blue"/>
-    <Card x={305} y={121} w={190} h={73} title="只回退有互补的部分" sub="训练折选阈值，测试折验证" hue="yellow"/>
-    <Card x={555} y={121} w={190} h={73} title="修正数 − 改错数" sub="再核额外请求、耗时和Token" hue="sage"/>
-    <Arrow points={[[245,157],[305,157]]}/><Arrow points={[[495,157],[555,157]]}/>
-    <DiagramZone x={65} y={310} w={670} h={120} title="不能只和弱基线比较" hue="paper">
-      <Tiny x={225} y={357} w={270} label="组合要超过两者中较强单模型"/>
-      <Tiny x={590} y={357} w={250} label="拆更细阈值也要算额外协调成本"/>
-      <Caption y={410}>错误不重合且信号能找对才有意义；独立作答更好的任务不强套回退</Caption>
-    </DiagramZone>
-    <Caption y={478}>离线多答对几题仍需接回Agent，不能直接推断完整故障恢复更快或更正确</Caption>
-  </>;
-}
-
-function OpsIntegration() {
-  return <>
-    <Heading title="离线候选要再接回完整RCA，比较“模型 + 位置”的组合" sub="同批十道故障诊断题，主调查模型固定，各配置每次只改一个接入位置"/>
-    <DiagramZone x={45} y={115} w={710} h={139} title="五个位置分别实验，不把决策组件整包替换" hue="paper">
-      <Tiny x={135} y={165} w={130} label="对象与数据"/><Tiny x={310} y={165} w={130} label="任务分派"/><Tiny x={485} y={165} w={130} label="进展重规划"/><Tiny x={660} y={165} w={130} label="上下文管理"/>
-      <Tiny x={400} y={224} w={200} label="交付前根因校验"/>
-    </DiagramZone>
-    <Card x={65} y={341} w={290} h={76} title="均分、总耗时与用量并排" sub="某些位置收益明显，对象选择本轮未胜原流程" hue="blue"/>
-    <Card x={445} y={341} w={290} h={76} title="逐题追溯证据增量与退步" sub="异常链还要关联到发起Pod / Job" hue="sage"/>
-    <Caption y={460}>进展判断配置可能没有实际触发交回，不能把配置整体增分归因于未发生的动作</Caption>
-  </>;
-}
-
-export const pages:IllustrationPages={
-  'llm-ch29-jev-hiroute':[{label:'任务分类当前复杂度历史胜任度三类独立问题',render:()=> <RoutingQuestions/>},{label:'阶段原目标记录充分性与低分保护的采用条件',render:()=> <StageAssessment/>},{label:'公开路由实践的配置扩展真实产物与全成本范围',render:()=> <RoutingEvidence/>}],
-  'llm-ch29-jev-local':[{label:'内网d3工作模型和云端主力拓扑及历史出网边界',render:()=> <LocalTopology/>},{label:'门禁反馈历史低分保护与人工小规模脚本演示局限',render:()=> <LocalLimits/>}],
-  'llm-ch29-jev-evals':[{label:'业务查准召回双约束与交叉验证选阈值',render:()=> <ThresholdValidation/>},{label:'概率刻度校准与分类排序PR边界对照',render:()=> <CalibrationRanking/>},{label:'原子Judge相关性与告警或多变量风险聚合校准',render:()=> <RiskAggregation/>}],
-  'llm-ch29-jev-ops':[{label:'摘要价值最高概率档与连续分数取整不同读出后果',render:()=> <OpsReadout/>},{label:'低置信回退净修正收益与较强单模型基线',render:()=> <FallbackValue/>},{label:'五接入位置单因素完整RCA质量时延用量和逐题证据',render:()=> <OpsIntegration/>}],
+export const pages: IllustrationPages = {
+  "llm-ch29-jev-hiroute": [
+    { label: "当前分类难度与历史胜任", render: () => <Routing step={0} /> },
+    { label: "原目标与证据充分性", render: () => <Routing step={1} /> },
+    { label: "扩展协议与计划采用", render: () => <Routing step={2} /> },
+  ],
+  "llm-ch29-jev-local": [
+    { label: "内网决策与历史出网边界", render: () => <Local step={0} /> },
+    { label: "低分保护优先于当前简单", render: () => <Local step={1} /> },
+    { label: "十一轮接力与两道门禁", render: () => <Local step={2} /> },
+  ],
+  "llm-ch29-jev-evals": [
+    { label: "分数阈值与查准召回", render: () => <Evals step={0} /> },
+    { label: "同折选择阈值独立验证", render: () => <Evals step={1} /> },
+    { label: "排序与校准的不同能力", render: () => <Evals step={2} /> },
+    { label: "训练目标与概率校准", render: () => <Evals step={3} /> },
+    { label: "相关原子错误与总风险聚合", render: () => <Evals step={4} /> },
+  ],
+  "llm-ch29-jev-ops": [
+    { label: "连续分数和最高概率读出", render: () => <Ops step={0} /> },
+    { label: "回退修正减改错净收益", render: () => <Ops step={1} /> },
+    { label: "模型与接入位置完整 RCA", render: () => <Ops step={2} /> },
+  ],
 };
+
+for (const group of Object.values(pages))
+  for (const page of group) {
+    const draw = page.render;
+    page.render = (p, s) => (
+      <g className="golden-ch29-jev-practices">
+        <style>{`.golden-ch29-jev-practices path[marker-end]{filter:none}.golden-ch29-jev-practices text[font-size="10.5"],.golden-ch29-jev-practices text[font-size="10.8"],.golden-ch29-jev-practices text[font-size="11"],.golden-ch29-jev-practices text[font-size="11.2"]{font-size:11.5px}`}</style>
+        {draw(p, s)}
+      </g>
+    );
+  }
