@@ -51,3 +51,8 @@
 - Open Music Theory 的 Simple Meter、Triads、Notating Rhythm、Inversion 页面能取得课程结构，后续部分正文请求返回 403。没有据此冒称已完整读完；具体定义改由可读取的大学教材交叉核对。
 - 四川音乐学院资料只采用五声音列结构与不同主音的内容；不采用其中以西洋功能完整性评价其他音乐体系的价值判断，也不照搬后段把多个调式主音误写成「商音」的文字。
 - 页内短旋律均为原创示意，不借用知名歌曲谱例。曲线用于解释对应坐标与关系，不以线条形状冒充可听音频。
+
+## 2026-12-02 必要知识澄清
+
+- 2.2 第 2 页：3/4 中六个等长八分音符分成三组「一二」，不能称为三组「长短」。依据 [Puget Sound · Meter](https://musictheory.pugetsound.edu/mt21c/meter.html) 对单拍子每拍二等分的定义。
+- 4.3 第 2 页：平行运动以同向且声部间的音程度数（generic interval）保持为判断基础；大、小性质可以改变。例如 C–E 到 D–F 仍为平行三度，两条声部不需要上行相同半音数。已更正文案与图注。依据 [Open Music Theory · Types of contrapuntal motion](https://open-musictheory.github.io/docs/fundamentals/motion-types/) 正文。

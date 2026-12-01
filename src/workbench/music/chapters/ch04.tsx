@@ -134,7 +134,7 @@ export const lessons: Lesson[] = [
         points: [
           { label: "反向", text: "一个上行，一个下行。" },
           { label: "斜向", text: "一个保持，另一个移动。" },
-          { label: "同向", text: "两者朝同一方向走，固定音程时为平行。" },
+          { label: "同向", text: "同向且声部间度数保持是平行，大小性质可变。" },
         ],
         takeaway: "需要旋律更独立时，试着保留一条线或让两条线反向移动。",
         anchor: "分清风格规则",
@@ -726,7 +726,7 @@ function Motion() {
           title: "平行",
           a: [249, 198],
           b: [335, 284],
-          label: "同方向，音程保持",
+          label: "同方向，度数保持",
           hue: "lavender" as const,
         },
       ].map((v) => (
@@ -771,7 +771,7 @@ function Motion() {
         </DiagramZone>
       ))}
       <Caption y={445}>
-        同向不一定平行：如果两条线移动幅度不同，音程就会改变
+        C–E → D–F 仍是平行三度：大三度变小三度，度数保持
       </Caption>
       <Caption y={474}>先选声部之间的关系，再决定每个声部具体走多远</Caption>
     </>
