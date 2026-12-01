@@ -390,10 +390,10 @@ function Bar() {
         title="四拍一轮：开始处有了反复的重心"
         sub="下方层级表示结构位置，不是每次必须演奏的音量"
       />
-      <text x={73} y={186} fontSize={27} fontWeight={700}>
+      <text x={73} y={178} fontSize={27} fontWeight={700}>
         4
       </text>
-      <text x={73} y={218} fontSize={27} fontWeight={700}>
+      <text x={73} y={222} fontSize={27} fontWeight={700}>
         4
       </text>
       <line
