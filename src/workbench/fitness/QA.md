@@ -91,3 +91,7 @@ SHOTS=1 node src/workbench/fitness/qa/browser.mjs
 所有数值、机制和来源可读取限制在 SOURCES.md 的第二批映射中记录。无统一减重速度、蛋白或补剂剂量、固定补水量、固定恢复天数或习惯养成时限。
 
 根代理已报告首批真实工作台检查通过；本分支新增 40 页及前言更新仍待根集成后的实际工作台全页检查、目录/问题卡精确跳转、滚轮翻页、SSR hydration 与八章发布验证。这里的静态 SVG 与独立打包通过，不替代该层验收。
+
+## 正式工作台集成验收补记
+
+全部 83 页在两视口实际渲染，共 166 次页面核查、64 次精确目标跳转、16 组上下滚轮往返；几何、长句复读与运行异常为 0。第 8 章两处下一节按钮在窄屏截断，已缩短 lesson.title，保持内容。整章在两视口补验 20 页、6 次跳转、2 组滚轮均为 0 缺陷。报告：`/tmp/core-music-first-finance-fitness-full/report.json`（按 track 筛选）和 `/tmp/core-last-navigation-fixed/report.json`。
